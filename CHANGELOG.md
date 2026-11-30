@@ -1,3 +1,10 @@
+# [1.30.0](https://github.com/SebastianFoder/fm-scoutreporter/compare/v1.29.2...v1.30.0) (2026-11-30)
+
+
+### Features
+
+* add a squad-to-signing scouting workflow ([#24](https://github.com/SebastianFoder/fm-scoutreporter/issues/24)) ([d55a1c0](https://github.com/SebastianFoder/fm-scoutreporter/commit/d55a1c0e72defb84f9f04ca6ad3c1d76e75a65c3))
+
 ## [1.29.2](https://github.com/SebastianFoder/fm-scoutreporter/compare/v1.29.1...v1.29.2) (2026-11-27)
 
 
