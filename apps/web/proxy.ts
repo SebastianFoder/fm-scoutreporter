@@ -22,11 +22,12 @@ const DESKTOP = process.env.SCOUTREPORTER_TARGET === "desktop";
  */
 export function proxy(request: NextRequest) {
   if (DESKTOP) return NextResponse.next();
-  const { pathname, search } = request.nextUrl;
+  // NextURL normalizes 127.0.0.1 to localhost, which makes the rewrite a second HTTP request.
+  const url = new URL(request.url);
+  const { pathname } = url;
   const { locale, path } = splitLocale(pathname);
 
   if (locale === DEFAULT_LOCALE) {
-    const url = request.nextUrl.clone();
     url.pathname = path;
     const res = NextResponse.redirect(url, 308);
     res.cookies.set(LOCALE_COOKIE, DEFAULT_LOCALE, { path: "/", maxAge: COOKIE_MAX_AGE, sameSite: "lax" });
@@ -36,7 +37,6 @@ export function proxy(request: NextRequest) {
   if (locale) {
     const headers = new Headers(request.headers);
     headers.set(LOCALE_HEADER, locale);
-    const url = request.nextUrl.clone();
     url.pathname = path;
     const res = NextResponse.rewrite(url, { request: { headers } });
     if (request.cookies.get(LOCALE_COOKIE)?.value !== locale) {
@@ -49,9 +49,7 @@ export function proxy(request: NextRequest) {
   const cookie = request.cookies.get(LOCALE_COOKIE)?.value;
   const wanted = isLocale(cookie) ? cookie : negotiateLocale(request.headers.get("accept-language"));
   if (wanted !== DEFAULT_LOCALE) {
-    const url = request.nextUrl.clone();
     url.pathname = localizePath(pathname, wanted);
-    url.search = search;
     const res = NextResponse.redirect(url, 307);
     // Caches must keep the English page and the redirect apart.
     res.headers.set("Vary", "Cookie, Accept-Language");
