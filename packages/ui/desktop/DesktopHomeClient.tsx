@@ -23,6 +23,7 @@ const ERROR_KEYS: Record<string, string> = {
   "nothing-found": "nothingFound",
   "too-much-unread": "tooMuchUnread",
   "no-search": "noSearch",
+  "no-club": "noClub",
   busy: "busy",
   "missing-reader": "missingReader",
 };
@@ -263,8 +264,9 @@ export function DesktopHomeClient() {
                 t("home.details.scanned", { time: formatTime(s.scannedAt) }),
                 s.bytes !== undefined && formatBytes(s.bytes),
                 s.scope === "search" && t("home.details.search", { search }),
-                s.scope !== "search" && !s.sample && t("home.details.wholeSave"),
-                s.scope !== "search" && (s.searchPlayers || s.searchStaff) && t("home.details.fmSearch", { search }),
+                s.scope === "club" && s.id !== activeId && t("scanRow.inUseClub"),
+                (!s.scope || s.scope === "full") && !s.sample && t("home.details.wholeSave"),
+                (!s.scope || s.scope === "full") && (s.searchPlayers || s.searchStaff) && t("home.details.fmSearch", { search }),
               ].filter((x): x is string => typeof x === "string" && x !== "");
               return (
                 <StoredScanRow

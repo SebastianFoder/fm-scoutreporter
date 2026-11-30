@@ -8,6 +8,9 @@
 export const SCAN_SCHEMA = "scoutreporter-scan";
 export const SCAN_SCHEMA_VERSION = 2;
 
+/** Which people the reader kept from the save. */
+export type ScanScope = "search" | "full" | "club";
+
 /** FM's position ratings (1..20) by position; missing = 0. */
 export type ScanPositionKey =
   | "GK"
@@ -60,9 +63,10 @@ export interface ScanMeta {
   searchStaff?: number;
   /**
    * "search": the reader kept only the people in FM's search result, plus your own club (playing
-   * there, or owned by it and out on loan). "full" or missing: the whole database.
+   * there, or owned by it and out on loan). "club": the managed club only. "full" or missing:
+   * the whole database.
    */
-  scope?: "search" | "full";
+  scope?: ScanScope;
 }
 
 export interface ScanPersonality {

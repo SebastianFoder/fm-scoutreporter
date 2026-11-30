@@ -19,11 +19,11 @@ internal static class DumpWriter
     /// scan that could not read more than 10% of memory, even after the snapshot retry, is probably
     /// thinned out: it is refused when there is an earlier scan to keep using (an existing file, or
     /// the app's stored scans, see --previous-exists), but with nothing yet it is better than nothing.
-    /// A scan that should keep only FM's search result (--only-search) needs one.
+    /// A search scan needs an FM search result. A club scan needs a managed club with records.
     /// </summary>
-    public static (bool write, ScanError? error, string message) Check(ScanResult r, bool existingFile, bool onlySearch = false)
+    public static (bool write, ScanError? error, string message) Check(ScanResult r, bool existingFile, ScanScope scope = ScanScope.Full)
     {
-        // A search scan reads only the people it keeps; everyone it found is counted in Found*.
+        // A scoped scan reads only the people it keeps; everyone it found is counted in Found*.
         if (r.Players.Count == 0 && r.Staff.Count == 0 && r.FoundPlayers == 0 && r.FoundStaff == 0)
             return (false, ScanError.NothingFound,
                 "The scan found no players. Is your save fully loaded? If it is, the reader may need an update for this FM version.");
@@ -31,10 +31,13 @@ internal static class DumpWriter
             return (false, ScanError.TooMuchUnread,
                 $"The scan could not read {Math.Round(r.UnreadFraction * 100)}% of FM's memory, even after a retry from a frozen snapshot. " +
                 "Windows is probably low on memory: close other apps or reboot, then scan again. Your previous scan was kept.");
-        if (onlySearch && r.SearchPlayers == 0 && r.SearchStaff == 0)
+        if (scope == ScanScope.Search && r.SearchPlayers == 0 && r.SearchStaff == 0)
             return (false, ScanError.NoSearch,
                 "Football Manager has no search result to read. In FM, open Player Search (or Staff Search), set your filters, " +
                 "leave the search on screen and scan again.");
+        if (scope == ScanScope.Club && (string.IsNullOrEmpty(r.MyClub) || (r.Players.Count == 0 && r.Staff.Count == 0)))
+            return (false, ScanError.NoClub,
+                "The scan found no players or staff for your club. Load a save where you manage a club and try again.");
         return (true, null, null);
     }
 
@@ -74,8 +77,7 @@ internal static class DumpWriter
         // People in FM's player/staff search at scan time ("inSearch" on each); 0 = no search found.
         j.Prop("searchPlayers", r.SearchPlayers);
         j.Prop("searchStaff", r.SearchStaff);
-        // "search": only FM's search result and your club were kept; "full": the whole database.
-        j.Prop("scope", r.SearchOnly ? "search" : "full");
+        j.Prop("scope", r.Scope.ToString().ToLowerInvariant());
         j.EndObj();
         j.EndObj();
         j.NewLine();

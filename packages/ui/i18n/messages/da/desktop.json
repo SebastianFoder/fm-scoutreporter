@@ -7,6 +7,8 @@
     "group": "Scan Football Manager",
     "scanning": "Scanner {progress, number, percent}",
     "search": "Scan søgning",
+    "club": "Scan klub",
+    "clubTitle": "Scan den klub, du træner, inklusive stab og spillere på lån ind og ud",
     "searchTitle": "Behold personerne i FM's Spillersøgning eller Personalesøgning plus din klub (F9)",
     "save": "Scan spil",
     "saveTitle": "Behold alle spillere og alt personale i det gemte spil"
@@ -22,7 +24,7 @@
       "body": "Denne side hører til Scout Reporters desktop-app, som læser dit Football Manager-spil direkte. På hjemmesiden importerer du i stedet en CSV-eksport: se <link>opsætningsguiden</link>."
     },
     "title": "Scan Football Manager",
-    "intro": "<b>Scan søgning</b> {hotkey, select, on {(eller F9, også inde i FM)} other {(eller F9, når genvejstasten er slået til, også inde i FM)}}: åbn Spillersøgning eller Personalesøgning i Football Manager, indstil dine filtre, og appen tager de personer, FM fandt, plus din egen klub. <b>Scan spil</b>: alle spillere og alt personale i det gemte spil, uden søgning. Alle skærme (Spillere, Bedste 11, Trup, Personale) virker på scanningen. Intet i dit spil bliver ændret. F9-tasten, skjulte egenskaber og opdateringer finder du under <settings>Indstillinger</settings>.",
+    "intro": "Scan klub gemmer din klub inklusive lån ind og ud. <b>Scan søgning</b> {hotkey, select, on {(eller F9, også inde i FM)} other {(eller F9, når genvejstasten er slået til, også inde i FM)}}: åbn Spillersøgning eller Personalesøgning i Football Manager, indstil dine filtre, og appen tager de personer, FM fandt, plus din egen klub. <b>Scan spil</b>: alle spillere og alt personale i det gemte spil, uden søgning. Alle skærme (Spillere, Bedste 11, Trup, Personale) virker på scanningen. Intet i dit spil bliver ændret. F9-tasten, skjulte egenskaber og opdateringer finder du under <settings>Indstillinger</settings>.",
     "phase": "{phase, select, importing {Gemmer scanningen…} writing {Skriver scanningen…} clubs {Læser klubber…} people {Læser personer…} other {Læser hukommelsen…}}",
     "errors": {
       "notRunning": "Football Manager kører ikke",
@@ -30,6 +32,7 @@
       "notLoaded": "Intet spil indlæst endnu",
       "nothingFound": "Ingen spillere fundet",
       "tooMuchUnread": "Scanningen er ufuldstændig",
+      "noClub": "Fandt ingen data for din klub",
       "noSearch": "Ingen søgning fundet i Football Manager",
       "busy": "En scanning kører allerede",
       "missingReader": "Læseren mangler",
@@ -153,6 +156,7 @@
     "maxAge": "Maks. alder",
     "search": "Søg",
     "searchPlaceholder": "Spiller eller klub",
+    "clubScans": "En klubscanning indeholder kun din klub inklusive lån. Udvikling sammenligner spillerne i begge scanninger. Brug Scan gemt spil på <link>Scansiden</link> for at følge alle spillere.",
     "searchScans": "En scanning af din FM-søgning indeholder spillerne fra søgningen og din egen klub, så Udvikling dækker de spillere, der er med i begge scanninger. Din egen klub er med i alle scanninger. Vil du følge alle spillere i spillet, så brug Scan spil på <link>siden Scanninger</link>.",
     "sameScan": {
       "title": "Samme scanning to gange",

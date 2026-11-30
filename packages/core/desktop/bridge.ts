@@ -4,8 +4,10 @@
  * uses it when present). On the website it is undefined.
  */
 import type { GrowthSort, PlayerGrowth } from "../scan/growth";
-import type { ScanFile } from "../scan/schema";
+import type { ScanFile, ScanScope } from "../scan/schema";
 import type { DesktopRelease } from "./releases";
+
+export type { ScanScope } from "../scan/schema";
 
 /** One stored scan. */
 export interface SnapshotInfo {
@@ -29,7 +31,7 @@ export interface SnapshotInfo {
   searchPlayers?: number;
   /** The same for FM's Staff Search. */
   searchStaff?: number;
-  /** "search": the scan holds only FM's search result and your club. Missing or "full": the whole save. */
+  /** The part of the save the scan holds. Missing means a whole-save scan. */
   scope?: ScanScope;
   /** Your own name for the scan; without one it is called after its in-game date. */
   name?: string;
@@ -59,12 +61,6 @@ export function normaliseSnapshotPatch(value: unknown): SnapshotPatch {
     ...(typeof v.favorite === "boolean" ? { favorite: v.favorite } : {}),
   };
 }
-
-/**
- * What a scan keeps. "search": the people in FM's Player Search or Staff Search result when the
- * scan ran, plus your own club (an export of the search on screen). "full": the whole database.
- */
-export type ScanScope = "search" | "full";
 
 /** What to load from a stored scan. The scan itself keeps its original scope. */
 export type SnapshotLoadMode = "scouting" | "club";
@@ -189,7 +185,7 @@ export type ScanOutcome =
   | { ok: true; snapshot: SnapshotInfo; log: string[] }
   | {
       ok: false;
-      /** The reader's error code: not-running, no-access, not-loaded, nothing-found, too-much-unread, no-search, busy, failed, missing-reader. */
+      /** The reader's error code: not-running, no-access, not-loaded, nothing-found, too-much-unread, no-search, no-club, busy, failed, missing-reader. */
       code: string;
       message: string;
       log: string[];
@@ -217,7 +213,7 @@ export interface DesktopBridge {
   version: string;
   /**
    * Run the reader against FM. "search": keep FM's Player Search or Staff Search result and your
-   * club (what F9 does). "full": keep the whole save. Resolves when the scan is stored (or failed).
+   * club (what F9 does). "club": keep your club and its loans. "full": keep the whole save.
    */
   scan(scope: ScanScope): Promise<ScanOutcome>;
   /** Progress of a running scan (also one started with F9). Returns an unsubscribe. */

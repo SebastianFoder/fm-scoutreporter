@@ -66,9 +66,9 @@ says which part of the scan the screens hold, and criteria search the **loaded p
 (the current CA / young PA / row limit selection). **Change scan** links to the Scans page.
 Scans loaded before this change lack game/manager metadata until they are loaded again.
 
-On **Scans**, choose **Load my club only** beside a stored scan to load club staff and players
-at your club, including incoming and outgoing loans. Squad lists outgoing loans and lets you
-count them in the lineup. **Use** restores the scouting pool from the same scan.
+Use **Scan club** in the top bar to scan the club you manage, its staff, and incoming and outgoing
+loans. **Load my club only** selects the same people from a stored scan. Squad lists outgoing loans
+and lets you count them in the lineup. **Use** restores the scouting pool when the scan has one.
 
 ## Deferred (follow-on scope)
 

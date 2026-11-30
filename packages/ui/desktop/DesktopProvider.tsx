@@ -99,7 +99,7 @@ type DesktopContextValue = {
   loadError: string | null;
   /** A snapshot is being loaded into the screens. */
   loading: boolean;
-  /** "search": FM's search and your club (Scan search, F9). "full": the whole save (Scan save). */
+  /** Scan the search, the managed club, or the whole save. */
   scan: (scope: ScanScope) => Promise<void>;
   loadSnapshot: (id: string, mode?: SnapshotLoadMode) => Promise<void>;
   /** Load the snapshot in use again with its current mode. */
@@ -188,7 +188,7 @@ function DesktopProviderInner({ bridge, children }: { bridge: DesktopBridge; chi
       try {
         const scan = await bridge.loadSnapshot(id, mode);
         if (stale()) return;
-        const clubOnly = mode === "club";
+        const clubOnly = mode === "club" || scan.scope === "club";
         const source: ImportSource = {
           kind: "scan",
           label: scanLabel({ gameDate: scan.meta.gameDate, scannedAt: scan.meta.scannedAt, sample: info?.sample, name: info?.name }),

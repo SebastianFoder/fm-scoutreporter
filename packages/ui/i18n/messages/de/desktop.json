@@ -7,6 +7,8 @@
     "group": "Football Manager scannen",
     "scanning": "Scan läuft {progress, number, percent}",
     "search": "Suche scannen",
+    "club": "Verein scannen",
+    "clubTitle": "Scannt deinen Verein mit Personal sowie ein- und ausgeliehenen Spielern",
     "searchTitle": "Die Personen aus der Spielersuche oder Personalsuche von FM übernehmen, plus Ihren Verein (F9)",
     "save": "Spielstand scannen",
     "saveTitle": "Alle Spieler und Mitarbeiter im Spielstand übernehmen"
@@ -22,7 +24,7 @@
       "body": "Diese Seite gehört zur Desktop-App von Scout Reporter, die Ihren Football-Manager-Spielstand direkt ausliest. Auf der Website importieren Sie stattdessen einen CSV-Export: siehe <link>Einrichtungsanleitung</link>."
     },
     "title": "Football Manager scannen",
-    "intro": "<b>Suche scannen</b> {hotkey, select, on {(oder F9, auch in FM)} other {(oder F9, sobald das Tastenkürzel aktiv ist, auch in FM)}}: Öffnen Sie in Football Manager die Spielersuche oder Personalsuche, setzen Sie Ihre Filter, und die App übernimmt die von FM gefundenen Personen plus Ihren eigenen Verein. <b>Spielstand scannen</b>: alle Spieler und Mitarbeiter im Spielstand, ganz ohne Suche. Jeder Bereich (Spieler, Beste Elf, Kader, Mitarbeiter) arbeitet mit dem Scan. An Ihrem Spiel wird nichts verändert. Die Taste F9, verborgene Attribute und Updates finden Sie unter <settings>Einstellungen</settings>.",
+    "intro": "Verein scannen speichert deinen Verein einschließlich aller Leihen. <b>Suche scannen</b> {hotkey, select, on {(oder F9, auch in FM)} other {(oder F9, sobald das Tastenkürzel aktiv ist, auch in FM)}}: Öffnen Sie in Football Manager die Spielersuche oder Personalsuche, setzen Sie Ihre Filter, und die App übernimmt die von FM gefundenen Personen plus Ihren eigenen Verein. <b>Spielstand scannen</b>: alle Spieler und Mitarbeiter im Spielstand, ganz ohne Suche. Jeder Bereich (Spieler, Beste Elf, Kader, Mitarbeiter) arbeitet mit dem Scan. An Ihrem Spiel wird nichts verändert. Die Taste F9, verborgene Attribute und Updates finden Sie unter <settings>Einstellungen</settings>.",
     "phase": "{phase, select, importing {Scan wird gespeichert…} writing {Scan wird geschrieben…} clubs {Vereine werden gelesen…} people {Personen werden gelesen…} other {Speicher wird gelesen…}}",
     "errors": {
       "notRunning": "Football Manager läuft nicht",
@@ -30,6 +32,7 @@
       "notLoaded": "Noch kein Spielstand geladen",
       "nothingFound": "Keine Spieler gefunden",
       "tooMuchUnread": "Scan unvollständig",
+      "noClub": "Keine Daten zum betreuten Verein gefunden",
       "noSearch": "Keine Suche in Football Manager gefunden",
       "busy": "Es läuft bereits ein Scan",
       "missingReader": "Leser fehlt",
@@ -153,6 +156,7 @@
     "maxAge": "Höchstalter",
     "search": "Suche",
     "searchPlaceholder": "Spieler oder Verein",
+    "clubScans": "Ein Vereinsscan enthält nur den betreuten Verein einschließlich seiner Leihen. Entwicklung vergleicht Spieler, die in beiden Scans vorkommen. Für den gesamten Spielstand nutze Spielstand scannen auf der Seite <link>Scans</link>.",
     "searchScans": "Ein Scan Ihrer FM-Suche enthält die Spieler aus dieser Suche und Ihren eigenen Verein, daher umfasst Fortschritt die Spieler, die in beiden Scans sind. Ihr eigener Verein ist in jedem Scan. Um alle Spieler im Spielstand zu verfolgen, nutzen Sie „Spielstand scannen“ auf der <link>Seite Scans</link>.",
     "sameScan": {
       "title": "Zweimal derselbe Scan",

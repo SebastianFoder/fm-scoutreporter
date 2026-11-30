@@ -7,6 +7,8 @@
     "group": "Scan Football Manager",
     "scanning": "Scanning {progress, number, percent}",
     "search": "Scan search",
+    "club": "Scan club",
+    "clubTitle": "Scan the club you manage, including club staff and players loaned in or out",
     "searchTitle": "Keep the people in FM's Player Search or Staff Search, plus your club (F9)",
     "save": "Scan save",
     "saveTitle": "Keep every player and staff member in the save"
@@ -22,7 +24,7 @@
       "body": "This page belongs to the Scout Reporter desktop app, which reads your Football Manager save directly. On the website, import a CSV export instead: see the <link>setup guide</link>."
     },
     "title": "Scan Football Manager",
-    "intro": "<b>Scan search</b> {hotkey, select, on {(or F9, also inside FM)} other {(or F9 once the hotkey is on, also inside FM)}}: open Player Search or Staff Search in Football Manager, set your filters, and the app takes the people FM found plus your own club. <b>Scan save</b>: every player and staff member in the save, no search needed. Every screen (Players, Best XI, Squad, Staff) works on the scan. Nothing in your game is changed. The F9 key, hidden attributes and updates are under <settings>Settings</settings>.",
+    "intro": "Scan club keeps your club, including loans in both directions. <b>Scan search</b> {hotkey, select, on {(or F9, also inside FM)} other {(or F9 once the hotkey is on, also inside FM)}}: open Player Search or Staff Search in Football Manager, set your filters, and the app takes the people FM found plus your own club. <b>Scan save</b>: every player and staff member in the save, no search needed. Every screen (Players, Best XI, Squad, Staff) works on the scan. Nothing in your game is changed. The F9 key, hidden attributes and updates are under <settings>Settings</settings>.",
     "phase": "{phase, select, importing {Saving the scan…} writing {Writing the scan…} clubs {Reading clubs…} people {Reading people…} other {Reading memory…}}",
     "errors": {
       "notRunning": "Football Manager is not running",
@@ -30,6 +32,7 @@
       "notLoaded": "No save loaded yet",
       "nothingFound": "No players found",
       "tooMuchUnread": "Scan incomplete",
+      "noClub": "No managed club records found",
       "noSearch": "No search found in Football Manager",
       "busy": "A scan is already running",
       "missingReader": "Reader missing",
@@ -153,6 +156,7 @@
     "maxAge": "Max age",
     "search": "Search",
     "searchPlaceholder": "Player or club",
+    "clubScans": "A club scan holds only the managed club, including its loans. Growth compares the players present in both scans. Use Scan save on the <link>Scans page</link> to follow the whole save.",
     "searchScans": "A scan of your FM search holds the players from that search and your own club, so Growth covers the players that are in both scans. Your own club is in every scan. To follow every player in the save, use Scan save on the <link>Scans page</link>.",
     "sameScan": {
       "title": "Same scan twice",

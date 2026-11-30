@@ -101,7 +101,7 @@ export class SnapshotStore {
       ...(scan.bytes !== undefined && { bytes: scan.bytes }),
       ...(meta.searchPlayers ? { searchPlayers: meta.searchPlayers } : {}),
       ...(meta.searchStaff ? { searchStaff: meta.searchStaff } : {}),
-      ...(meta.scope === "search" && { scope: "search" as const }),
+      ...((meta.scope === "search" || meta.scope === "club") && { scope: meta.scope }),
     };
     const next = [snapshot, ...list].sort((a, b) => b.scannedAt.localeCompare(a.scannedAt));
     const deleted: string[] = [];

@@ -101,8 +101,9 @@ export function GrowthClient() {
     };
   }, [bridge, base, current, filters, limit]);
 
-  // A scan that kept only FM's search and your club: Growth then covers the players in both scans.
-  const searchScans = [base, current].some((id) => snapshots.find((s) => s.id === id)?.scope === "search");
+  const scanScopes = [base, current].map((id) => snapshots.find((s) => s.id === id)?.scope);
+  const clubScans = scanScopes.includes("club");
+  const scopedScans = clubScans || scanScopes.includes("search");
 
   // Only loaded players have a profile page; the rest of the database is listed without a link.
   const loaded = useMemo(() => new Set(playersState.players.map((p) => p.raw.uniqueId)), [playersState.players]);
@@ -183,8 +184,8 @@ export function GrowthClient() {
             </label>
           </div>
 
-          {searchScans && base !== current && (
-            <p className="text-[13px] text-muted">{t.rich("searchScans", { link: scansLink })}</p>
+          {scopedScans && base !== current && (
+            <p className="text-[13px] text-muted">{t.rich(clubScans ? "clubScans" : "searchScans", { link: scansLink })}</p>
           )}
           {base === current && <Notice title={t("sameScan.title")}>{t("sameScan.body")}</Notice>}
           {error && <Notice title={t("compareError")}>{error}</Notice>}
@@ -197,7 +198,7 @@ export function GrowthClient() {
                   total: report.total,
                   hasDays: report.days !== null ? "yes" : "no",
                   days: report.days ?? 0,
-                  newPlayers: report.newPlayers > 0 ? (searchScans ? "search" : "full") : "none",
+                  newPlayers: report.newPlayers > 0 ? (scopedScans ? "search" : "full") : "none",
                   newCount: report.newPlayers,
                 })}
                 {loading && ` ${t("updating")}`}

@@ -10,8 +10,8 @@
  *
  * A scan: the reader writes scans/latest/scan.ndjson (one JSON object per line), the database process
  * (db-process.ts) imports it into a new scan.sqlite, and the store keeps it. Scan search (and F9)
- * keeps only FM's search result and your club, which the screens load whole; Scan save keeps the
- * whole save, of which the screens load the part in DEFAULT_LOAD_SCOPE. Growth compares two scans in SQL.
+ * keeps FM's search result and your club. Scan club keeps your club and its loans. Scan save keeps
+ * the whole save. Growth compares two scans in SQL.
  */
 import { app, BrowserWindow, globalShortcut, ipcMain, net, session, shell, Menu, type IpcMainInvokeEvent } from "electron";
 import { existsSync } from "node:fs";
@@ -226,12 +226,13 @@ async function doScan(scope: ScanScope): Promise<ScanOutcome> {
     // With a real scan stored already, a thinned-out scan is refused rather than stored.
     const previousExists = (await store().list()).some((s) => !s.sample);
     const started = performance.now();
+    const scopeArgs = scope === "club" ? ["--only-club"] : scope === "search" ? ["--only-search"] : [];
     const run = await runReader(
       paths.reader,
       workDir,
       settings.database,
       (p: ScanProgress) => send(IPC.scanProgress, { phase: p.phase, progress: p.progress * READ_SHARE }),
-      [...(scope === "search" ? ["--only-search"] : []), ...(previousExists ? ["--previous-exists"] : [])],
+      [...scopeArgs, ...(previousExists ? ["--previous-exists"] : [])],
     );
     const readerMs = performance.now() - started;
     if (run.done) {
@@ -319,7 +320,7 @@ function handle(channel: string, fn: (...args: unknown[]) => unknown) {
 }
 
 function registerIpc() {
-  handle(IPC.scan, (scope) => scan(scope === "full" ? "full" : "search"));
+  handle(IPC.scan, (scope) => scan(scope === "full" || scope === "club" ? scope : "search"));
   handle(IPC.listSnapshots, () => store().list());
   handle(IPC.loadSnapshot, async (id, mode) => {
     const started = performance.now();

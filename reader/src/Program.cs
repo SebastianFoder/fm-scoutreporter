@@ -7,10 +7,11 @@ namespace ScoutReporter.Reader;
 /// memory, read-only, and writes it as a lines file (scan.ndjson, one JSON object per line) for the
 /// Scout Reporter desktop app.
 ///
-///   ScoutReporter.Reader.exe scan --out &lt;dir&gt; [--db men|women|both] [--only-search] [--previous-exists]
+///   ScoutReporter.Reader.exe scan --out &lt;dir&gt; [--db men|women|both] [--only-search|--only-club] [--previous-exists]
 ///
 /// --only-search: keep only the people in FM's Player Search or Staff Search result, plus your own
 /// club, instead of the whole database. Fails (no-search) when FM has no search result.
+/// --only-club: keep only the managed club, including players loaned in and out.
 /// --previous-exists: the app already has a scan to fall back on, so a thinned-out scan (too much
 /// memory unreadable) is refused rather than stored.
 /// --force-retry (developer): do the snapshot retry even when memory read fine, to test it
@@ -27,7 +28,7 @@ namespace ScoutReporter.Reader;
 ///   {"type":"error","code":"not-running","message":"..."}
 /// Exit codes: 0 done, 2 FM not running, 3 another scan is running, 4 no access (FM runs as
 /// administrator), 5 save not loaded, 6 nothing found, 7 too much unreadable, 8 no search result
-/// (with --only-search), 64 usage, 1 other.
+/// (with --only-search), 9 no managed club records (with --only-club), 64 usage, 1 other.
 ///
 /// It only ever asks Windows for read access to fm.exe; nothing is written to the game.
 /// </summary>
@@ -67,7 +68,7 @@ internal static class Program
 
     private static int Usage()
     {
-        Console.Error.WriteLine("Usage: ScoutReporter.Reader scan --out <dir> [--db men|women|both] [--only-search] [--previous-exists] | version");
+        Console.Error.WriteLine("Usage: ScoutReporter.Reader scan --out <dir> [--db men|women|both] [--only-search|--only-club] [--previous-exists] | version");
         return 64;
     }
 
@@ -87,7 +88,9 @@ internal static class Program
     private static int Scan(string[] args)
     {
         string outDir = Arg(args, "--out");
-        if (string.IsNullOrWhiteSpace(outDir)) return Usage();
+        bool onlySearch = args.Contains("--only-search"), onlyClub = args.Contains("--only-club");
+        if (string.IsNullOrWhiteSpace(outDir) || (onlySearch && onlyClub)) return Usage();
+        var scope = onlyClub ? ScanScope.Club : onlySearch ? ScanScope.Search : ScanScope.Full;
         var db = (Arg(args, "--db") ?? "men").ToLowerInvariant() switch
         {
             "women" => DatabaseChoice.Women,
@@ -121,24 +124,23 @@ internal static class Program
             using var _ = game;
             Log($"Scout Reporter reader {ReaderVersion}: fm.exe pid {fm.Id}");
 
-            bool onlySearch = args.Contains("--only-search");
-            var result = new Scanner(game, db, Progress, onlySearch) { ForceRetry = args.Contains("--force-retry") }.Run();
+            var result = new Scanner(game, db, Progress, scope) { ForceRetry = args.Contains("--force-retry") }.Run();
             var steps = new StepTimer(result.Timings);
             foreach (var line in result.Log) Log(line);
             try { WriteDiagnostics(Path.Combine(outDir, "diagnostics.txt"), result, ReaderVersion); }
             catch (Exception e) { Log("Could not write diagnostics.txt: " + e.Message); }   // best effort, but say so
             bool previous = File.Exists(target) || args.Contains("--previous-exists");
-            var (write, error, message) = DumpWriter.Check(result, previous, onlySearch);
+            if (scope != ScanScope.Full)
+            {
+                int before = result.Log.Count;
+                result.KeepOnly(scope);
+                foreach (var line in result.Log.Skip(before)) Log(line);
+            }
+            var (write, error, message) = DumpWriter.Check(result, previous, scope);
             if (!write)
             {
                 Log("Steps: " + StepTimer.Format(result.Timings));
                 throw new ScanException(error!.Value, message);
-            }
-            if (onlySearch)
-            {
-                int before = result.Log.Count;
-                result.KeepSearchOnly();
-                foreach (var line in result.Log.Skip(before)) Log(line);
             }
             steps.Lap("diagnostics");
 
@@ -492,6 +494,7 @@ internal static class Program
             ScanError.NothingFound => "nothing-found",
             ScanError.TooMuchUnread => "too-much-unread",
             ScanError.NoSearch => "no-search",
+            ScanError.NoClub => "no-club",
             ScanError.Busy => "busy",
             _ => "failed",
         });

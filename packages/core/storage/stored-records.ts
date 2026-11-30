@@ -3,6 +3,7 @@
  * They are stored in the import store (IndexedDB) next to, and under the same keys as, CSV imports.
  */
 import type { PlayerAttributes } from "@scoutreporter/core/types/player-attributes";
+import type { ScanScope } from "@scoutreporter/core/scan/schema";
 import type { StaffMember } from "@scoutreporter/core/staff/staff-parser";
 import type { StaffAttributeKey } from "@scoutreporter/core/staff/staff-attributes";
 
@@ -30,8 +31,8 @@ export interface ImportSource {
   game?: string;
   manager?: string | null;
   database?: string;
-  /** "search": the scan kept only FM's search result and your club. "full": the whole save. */
-  scanScope?: "search" | "full";
+  /** The part of the save that the scan itself holds. */
+  scanScope?: ScanScope;
   /** The bundled sample scan. */
   sample?: boolean;
   /** False when the game version was not one the reader is verified on. */

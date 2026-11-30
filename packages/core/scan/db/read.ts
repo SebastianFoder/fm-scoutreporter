@@ -174,10 +174,10 @@ export function loadScan(db: SqlDatabase, scope: LoadScope): LoadedScan {
     totalStaff: totals.staff,
     searchPlayers,
     searchStaff,
-    scope: searchScan ? "search" : "full",
+    scope: meta.scope === "club" ? "club" : searchScan ? "search" : "full",
   };
 
-  if (scope.onlyClub) {
+  if (scope.onlyClub || source.scope === "club") {
     if (!myClub) throw new Error("This scan has no managed club.");
     // Match the current club (including loans in) or the contract club (loans out).
     const players = db.prepare(`${PLAYER_SELECT} WHERE c.name = ? OR oc.name = ? ORDER BY p.ca DESC, p.uid`)

@@ -69,7 +69,7 @@ export function describeDataset(
   if (source?.kind === "scan") {
     const total = source.total ?? null;
     const search = source.search ?? null;
-    const kind: DatasetKind = source.clubOnly
+    const kind: DatasetKind = source.clubOnly || source.scanScope === "club"
       ? "scanClub"
       : source.sample
         ? "scanSample"

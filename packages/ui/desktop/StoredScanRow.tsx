@@ -39,6 +39,7 @@ export function StoredScanRow({
   const scanLabel = useScanLabel();
   const label = scanLabel(scan);
   const dateLabel = scanLabel({ ...scan, name: undefined });
+  const canLoadBroaderPool = scan.scope !== "club";
 
   const save = () => {
     if (draft === null) return;
@@ -96,10 +97,10 @@ export function StoredScanRow({
           {details}
         </p>
       </div>
-      <Button color="alt" variant="outline" size="sm" disabled={loading || (inUse && !clubOnly)} onClick={onUse}>
+      <Button color="alt" variant="outline" size="sm" disabled={loading || (inUse && (!clubOnly || !canLoadBroaderPool))} onClick={onUse}>
         {t("use")}
       </Button>
-      {scan.myClub && (
+      {scan.myClub && canLoadBroaderPool && (
         <Button color="alt" variant="outline" size="sm" disabled={loading || (inUse && clubOnly)} onClick={onUseClub}>
           {t("useClub")}
         </Button>

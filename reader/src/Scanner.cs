@@ -5,6 +5,8 @@ namespace ScoutReporter.Reader;
 /// <summary>Which half of the database to keep.</summary>
 internal enum DatabaseChoice { Men, Women, Both }
 
+internal enum ScanScope { Full, Search, Club }
+
 /// <summary>Everything one scan found, ready for <see cref="DumpWriter"/>.</summary>
 internal sealed class ScanResult
 {
@@ -21,12 +23,11 @@ internal sealed class ScanResult
     /// <summary>Players and staff in FM's search result at scan time; 0 = no search found.</summary>
     public int SearchPlayers, SearchStaff;
     /// <summary>
-    /// Everyone the scan found. A search scan reads only the people it keeps, so Players and Staff
+    /// Everyone the scan found. A scoped scan reads only the people it keeps, so Players and Staff
     /// can hold fewer.
     /// </summary>
     public int FoundPlayers, FoundStaff;
-    /// <summary>Only FM's search result and your own club were kept (see KeepSearchOnly).</summary>
-    public bool SearchOnly;
+    public ScanScope Scope;
     /// <summary>Share of the scanned memory that could not be read (0..1).</summary>
     public double UnreadFraction;
     public bool FromSnapshot;
@@ -40,19 +41,21 @@ internal sealed class ScanResult
     public Dictionary<ulong, uint> PersonToUid = new();
 
     /// <summary>
-    /// Drop everyone who is neither in FM's search result nor at your own club (playing there, or
-    /// owned by it and out on loan). This turns a scan of the whole database into an export of the
-    /// search on screen: the club stays so the Squad and Best XI screens keep working.
+    /// Keep your club, including its loans. In search mode, also keep FM's search results.
     /// </summary>
-    public void KeepSearchOnly()
+    public void KeepOnly(ScanScope scope)
     {
         int players = Math.Max(Players.Count, FoundPlayers), staff = Math.Max(Staff.Count, FoundStaff);
-        bool Mine(Person p) => MyClub != null && (p.Club == MyClub || p.OwnerClub == MyClub);
-        Players = Players.Where(p => p.InSearch || Mine(p)).ToList();
-        Staff = Staff.Where(s => s.InSearch || Mine(s)).ToList();
-        SearchOnly = true;
-        Log.Add($"Kept FM's search result and your club: {Players.Count:N0} of {players:N0} players, {Staff.Count:N0} of {staff:N0} staff.");
+        bool Keep(Person p) => (scope == ScanScope.Search && p.InSearch) || BelongsToClub(MyClub, p.Club, p.OwnerClub);
+        Players = Players.Where(Keep).ToList();
+        Staff = Staff.Where(Keep).ToList();
+        Scope = scope;
+        string label = scope == ScanScope.Search ? "FM's search result and your club" : "your club";
+        Log.Add($"Kept {label}: {Players.Count:N0} of {players:N0} players, {Staff.Count:N0} of {staff:N0} staff.");
     }
+
+    internal static bool BelongsToClub(string mine, string club, string owner) =>
+        !string.IsNullOrEmpty(mine) && (club == mine || owner == mine);
 }
 
 /// <summary>
@@ -66,7 +69,7 @@ internal sealed class Scanner
     private readonly GameProcess _game;
     private readonly DatabaseChoice _db;
     private readonly Action<string, double> _progress;
-    private readonly bool _onlySearch;
+    private readonly ScanScope _scope;
     /// <summary>Developer option (--force-retry): retry from a snapshot even when memory read fine.</summary>
     public bool ForceRetry { get; init; }
     private Fields F = Fields.All[0];
@@ -76,15 +79,15 @@ internal sealed class Scanner
     // Read buffers, one per worker.
     private static readonly byte[][] BufPool = new byte[MemScan.MaxWorkers][];
 
-    /// <param name="onlySearch">
-    /// Read only the people a search scan keeps (FM's search result and your club, see
-    /// <see cref="ScanResult.KeepSearchOnly"/>). Everyone is still found: the search needs that.
+    /// <param name="scope">
+    /// Read the whole save, the search and your club, or only your club. The initial pass still
+    /// finds everyone so the club and loan relationships can be resolved.
     /// </param>
-    public Scanner(GameProcess game, DatabaseChoice db, Action<string, double> progress, bool onlySearch = false)
+    public Scanner(GameProcess game, DatabaseChoice db, Action<string, double> progress, ScanScope scope = ScanScope.Full)
     {
         _game = game;
         _db = db;
-        _onlySearch = onlySearch;
+        _scope = scope;
         _progress = progress ?? ((_, _) => { });
     }
 
@@ -420,27 +423,27 @@ internal sealed class Scanner
         result.Log.Add($"Found {foundPlayers.Count:N0} players and {foundStaff.Count:N0} staff ({staffRaw - foundStaff.Count:N0} staff entries were players).");
         steps.Lap("date");
 
-        var (searchPlayers, searchStaff) = ReadSearchResults(mem, searchSessions, personToUid, staffToUid, playerUids, staffUids, result);
+        if (_scope == ScanScope.Club && string.IsNullOrEmpty(result.MyClub)) return;
+        var (searchPlayers, searchStaff) = _scope == ScanScope.Club
+            ? (new HashSet<uint>(), new HashSet<uint>())
+            : ReadSearchResults(mem, searchSessions, personToUid, staffToUid, playerUids, staffUids, result);
         steps.Lap("search");
 
-        // Who to read: everyone, or for a search scan only the people it keeps (KeepSearchOnly): the
-        // search result and your club. A player is at your club when he plays there (squad walk) or
-        // it owns him; a staff member when his contract is with it.
+        // A club player plays there (squad walk) or is owned by it. Staff belong by contract.
         var readPlayers = foundPlayers;
         var readStaff = foundStaff;
-        if (_onlySearch)
+        if (_scope != ScanScope.Full)
         {
             string mine = result.MyClub;
-            bool Mine(string club, string owner) => mine != null && (club == mine || owner == mine);
             readPlayers = foundPlayers.Where(f =>
             {
                 string owner = owners[f.Uid];
                 string club = squadClub.TryGetValue(f.Uid, out var sq) ? sq.club : owner;
-                return searchPlayers.Contains(f.Uid) || Mine(club, owner);
+                return searchPlayers.Contains(f.Uid) || ScanResult.BelongsToClub(mine, club, owner);
             }).ToList();
             var staffClub = ContractClubs(mem, foundStaff, maxDop);
-            readStaff = foundStaff.Where((f, i) => searchStaff.Contains(f.Uid) || Mine(clubNames.Name(staffClub[i]), null)).ToList();
-            result.Log.Add($"Search scan: reading {readPlayers.Count:N0} players and {readStaff.Count:N0} staff.");
+            readStaff = foundStaff.Where((f, i) => searchStaff.Contains(f.Uid) || ScanResult.BelongsToClub(mine, clubNames.Name(staffClub[i]), null)).ToList();
+            result.Log.Add($"{_scope} scan: reading {readPlayers.Count:N0} players and {readStaff.Count:N0} staff.");
             steps.Lap("pick");
         }
 
@@ -949,7 +952,7 @@ internal sealed class StepTimer
         string.Join(", ", timings.Select(t => string.Create(System.Globalization.CultureInfo.InvariantCulture, $"{t.step} {t.ms:N0} ms")));
 }
 
-internal enum ScanError { NotRunning = 2, NoAccess = 4, NotLoaded = 5, NothingFound = 6, TooMuchUnread = 7, NoSearch = 8, Busy = 3 }
+internal enum ScanError { NotRunning = 2, NoAccess = 4, NotLoaded = 5, NothingFound = 6, TooMuchUnread = 7, NoSearch = 8, NoClub = 9, Busy = 3 }
 
 internal sealed class ScanException : Exception
 {

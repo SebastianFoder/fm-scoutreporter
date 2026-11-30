@@ -20,7 +20,7 @@ const STYLES = {
 } as const;
 
 /**
- * Scan search and Scan save: one group with the radar icon in its own section and the two buttons
+ * Scan search, Scan club and Scan save: one group with the radar icon in its own section and the buttons
  * side by side, equal, so neither looks like the default. While a scan runs, the buttons give way
  * to its progress. Desktop app only.
  */
@@ -51,6 +51,9 @@ export function ScanButton({ variant = "bar" }: { variant?: keyof typeof STYLES 
             className={button}
           >
             {t("search")}
+          </button>
+          <button type="button" onClick={() => void scan("club")} title={t("clubTitle")} className={button}>
+            {t("club")}
           </button>
           <button type="button" onClick={() => void scan("full")} title={t("saveTitle")} className={button}>
             {t("save")}

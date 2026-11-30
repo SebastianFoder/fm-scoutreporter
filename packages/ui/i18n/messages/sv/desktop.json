@@ -7,6 +7,8 @@
     "group": "Skanna Football Manager",
     "scanning": "Skannar {progress, number, percent}",
     "search": "Skanna sökning",
+    "club": "Skanna klubb",
+    "clubTitle": "Skanna klubben du leder, inklusive personal och inlånade eller utlånade spelare",
     "searchTitle": "Behåll personerna i FM:s Spelarsökning eller Personalsökning, plus din klubb (F9)",
     "save": "Skanna sparfil",
     "saveTitle": "Behåll alla spelare och all personal i sparfilen"
@@ -22,7 +24,7 @@
       "body": "Den här sidan hör till Scout Reporters datorapp, som läser din Football Manager-sparfil direkt. På webbplatsen importerar du en CSV-export i stället: se <link>installationsguiden</link>."
     },
     "title": "Skanna Football Manager",
-    "intro": "<b>Skanna sökning</b> {hotkey, select, on {(eller F9, även inne i FM)} other {(eller F9 när snabbtangenten är på, även inne i FM)}}: öppna Spelarsökning eller Personalsökning i Football Manager, ställ in dina filter, så tar appen personerna som FM hittade plus din egen klubb. <b>Skanna sparfil</b>: alla spelare och all personal i sparfilen, ingen sökning behövs. Alla skärmar (Spelare, Bästa elva, Trupp, Personal) fungerar med skanningen. Inget i ditt spel ändras. F9-tangenten, dolda egenskaper och uppdateringar finns under <settings>Inställningar</settings>.",
+    "intro": "Skanna klubb sparar din klubb inklusive lån. <b>Skanna sökning</b> {hotkey, select, on {(eller F9, även inne i FM)} other {(eller F9 när snabbtangenten är på, även inne i FM)}}: öppna Spelarsökning eller Personalsökning i Football Manager, ställ in dina filter, så tar appen personerna som FM hittade plus din egen klubb. <b>Skanna sparfil</b>: alla spelare och all personal i sparfilen, ingen sökning behövs. Alla skärmar (Spelare, Bästa elva, Trupp, Personal) fungerar med skanningen. Inget i ditt spel ändras. F9-tangenten, dolda egenskaper och uppdateringar finns under <settings>Inställningar</settings>.",
     "phase": "{phase, select, importing {Sparar skanningen…} writing {Skriver skanningen…} clubs {Läser klubbar…} people {Läser personer…} other {Läser minnet…}}",
     "errors": {
       "notRunning": "Football Manager körs inte",
@@ -30,6 +32,7 @@
       "notLoaded": "Inget sparat spel är laddat än",
       "nothingFound": "Inga spelare hittades",
       "tooMuchUnread": "Skanningen är ofullständig",
+      "noClub": "Hittade inga uppgifter om din klubb",
       "noSearch": "Ingen sökning hittades i Football Manager",
       "busy": "En skanning pågår redan",
       "missingReader": "Läsaren saknas",
@@ -153,6 +156,7 @@
     "maxAge": "Max ålder",
     "search": "Sök",
     "searchPlaceholder": "Spelare eller klubb",
+    "clubScans": "En klubbskanning innehåller bara klubben du leder, inklusive lån. Utveckling jämför spelarna som finns i båda skanningarna. Använd Skanna spel på <link>skanningssidan</link> för att följa hela sparfilen.",
     "searchScans": "En skanning av din FM-sökning innehåller spelarna från sökningen och din egen klubb, så Utveckling omfattar spelarna som finns i båda skanningarna. Din egen klubb finns i varje skanning. För att följa alla spelare i sparfilen använder du Skanna sparfil på <link>sidan Skanningar</link>.",
     "sameScan": {
       "title": "Samma skanning två gånger",

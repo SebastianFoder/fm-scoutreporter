@@ -7,6 +7,8 @@
     "group": "Scanner Football Manager",
     "scanning": "Scan en cours {progress, number, percent}",
     "search": "Scanner la recherche",
+    "club": "Scanner le club",
+    "clubTitle": "Scanne le club que tu diriges, son staff et les joueurs prêtés ou empruntés",
     "searchTitle": "Garder les personnes de la Recherche de joueur ou de la Recherche de staff de FM, plus votre club (F9)",
     "save": "Scanner la sauvegarde",
     "saveTitle": "Garder tous les joueurs et membres du staff de la sauvegarde"
@@ -22,7 +24,7 @@
       "body": "Cette page fait partie de l’appli Windows Scout Reporter, qui lit directement votre sauvegarde Football Manager. Sur le site, importez plutôt un export CSV : voir le <link>guide d’installation</link>."
     },
     "title": "Scanner Football Manager",
-    "intro": "<b>Scanner la recherche</b> {hotkey, select, on {(ou F9, aussi dans FM)} other {(ou F9 une fois le raccourci activé, aussi dans FM)}} : ouvrez la Recherche de joueur ou la Recherche de staff dans Football Manager, réglez vos filtres, et l’appli récupère les personnes trouvées par FM plus votre propre club. <b>Scanner la sauvegarde</b> : tous les joueurs et membres du staff de la sauvegarde, sans recherche. Tous les écrans (Joueurs, Meilleur 11, Effectif, Staff) fonctionnent avec le scan. Rien n’est modifié dans votre partie. La touche F9, les attributs cachés et les mises à jour se règlent dans les <settings>Paramètres</settings>.",
+    "intro": "Scanner le club conserve ton club et ses prêts. <b>Scanner la recherche</b> {hotkey, select, on {(ou F9, aussi dans FM)} other {(ou F9 une fois le raccourci activé, aussi dans FM)}} : ouvrez la Recherche de joueur ou la Recherche de staff dans Football Manager, réglez vos filtres, et l’appli récupère les personnes trouvées par FM plus votre propre club. <b>Scanner la sauvegarde</b> : tous les joueurs et membres du staff de la sauvegarde, sans recherche. Tous les écrans (Joueurs, Meilleur 11, Effectif, Staff) fonctionnent avec le scan. Rien n’est modifié dans votre partie. La touche F9, les attributs cachés et les mises à jour se règlent dans les <settings>Paramètres</settings>.",
     "phase": "{phase, select, importing {Enregistrement du scan…} writing {Écriture du scan…} clubs {Lecture des clubs…} people {Lecture des personnes…} other {Lecture de la mémoire…}}",
     "errors": {
       "notRunning": "Football Manager n’est pas lancé",
@@ -30,6 +32,7 @@
       "notLoaded": "Aucune sauvegarde chargée",
       "nothingFound": "Aucun joueur trouvé",
       "tooMuchUnread": "Scan incomplet",
+      "noClub": "Aucune donnée trouvée pour le club dirigé",
       "noSearch": "Aucune recherche trouvée dans Football Manager",
       "busy": "Un scan est déjà en cours",
       "missingReader": "Lecteur manquant",
@@ -153,6 +156,7 @@
     "maxAge": "Âge max.",
     "search": "Rechercher",
     "searchPlaceholder": "Joueur ou club",
+    "clubScans": "Un scan de club contient uniquement le club dirigé, prêts compris. Progression compare les joueurs présents dans les deux scans. Scanne la sauvegarde sur la page <link>Scans</link> pour suivre tous les joueurs.",
     "searchScans": "Un scan de votre recherche FM contient les joueurs de cette recherche et votre propre club : Progression couvre donc les joueurs présents dans les deux scans. Votre club est dans chaque scan. Pour suivre tous les joueurs de la sauvegarde, utilisez Scanner la sauvegarde sur la <link>page Scans</link>.",
     "sameScan": {
       "title": "Deux fois le même scan",
