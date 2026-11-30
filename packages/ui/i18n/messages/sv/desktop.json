@@ -39,6 +39,7 @@
     "doneSearch": "<b>{players, plural, one {# spelare} other {# spelare}}</b> och {staff, plural, one {# i personalen} other {# i personalen}} sparade: din FM-sökning ({search}) plus din klubb{hasClub, select, yes {, {club}} other {}}. Öppna <playersLink>Spelare</playersLink>, <squadLink>Trupp</squadLink> eller <growthLink>Utveckling</growthLink>.",
     "doneFull": "<b>{players, plural, one {# spelare} other {# spelare}}</b> och {staff, plural, one {# i personalen} other {# i personalen}} skannade{hasClub, select, yes {, din klubb: {club}} other {}}. Öppna <playersLink>Spelare</playersLink>, <squadLink>Trupp</squadLink> eller <growthLink>Utveckling</growthLink>.",
     "loading": "Laddar skanningen till skärmarna…",
+    "clubLoaded": "{club} har lästs in med inlånade och utlånade spelare samt klubbens personal.",
     "partial": "Skärmarna innehåller {players, number} av {totalPlayers, plural, one {# spelare} other {# spelare}} och {staff, number} av {totalStaff, plural, one {# i personalen} other {# i personalen}} från den här skanningen: din klubb plus {loadedFrom}, högst NF först, så att skärmarna går snabbt. Utveckling jämför alltid alla spelare i båda skanningarna.",
     "loadedFrom": {
       "playersSearch": "spelare från FM:s spelarsökning ({count, number} hittade)",
@@ -82,8 +83,10 @@
     "rename": "Byt namn på {label}",
     "renameTitle": "Byt namn",
     "inUse": "Används",
+    "inUseClub": "Bara min klubb",
     "versionDiffers": "annan version",
     "nameFor": "Namn på {label}",
+    "useClub": "Läs bara in min klubb",
     "use": "Använd",
     "delete": "Ta bort {label}"
   },

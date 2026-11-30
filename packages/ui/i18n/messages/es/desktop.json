@@ -39,6 +39,7 @@
     "doneSearch": "Guardados <b>{players, plural, one {# jugador} other {# jugadores}}</b> y {staff, plural, one {# empleado} other {# empleados}}: tu búsqueda de FM ({search}) más tu club{hasClub, select, yes {, {club}} other {}}. Abre <playersLink>Jugadores</playersLink>, <squadLink>Plantilla</squadLink> o <growthLink>Evolución</growthLink>.",
     "doneFull": "Escaneados <b>{players, plural, one {# jugador} other {# jugadores}}</b> y {staff, plural, one {# empleado} other {# empleados}}{hasClub, select, yes {, tu club: {club}} other {}}. Abre <playersLink>Jugadores</playersLink>, <squadLink>Plantilla</squadLink> o <growthLink>Evolución</growthLink>.",
     "loading": "Cargando el escaneo en las pantallas…",
+    "clubLoaded": "Se ha cargado {club}, con los jugadores cedidos y recibidos a préstamo y el personal del club.",
     "partial": "Las pantallas tienen {players, number} de {totalPlayers, plural, one {# jugador} other {# jugadores}} y {staff, number} de {totalStaff, plural, one {# empleado} other {# empleados}} de este escaneo: tu club más {loadedFrom}, primero los de mayor CA, para que las pantallas vayan rápidas. Evolución siempre compara a todos los jugadores de ambos escaneos.",
     "loadedFrom": {
       "playersSearch": "los jugadores de la búsqueda de jugador de FM ({count, number} encontrados)",
@@ -82,8 +83,10 @@
     "rename": "Renombrar {label}",
     "renameTitle": "Renombrar",
     "inUse": "En uso",
+    "inUseClub": "Solo mi club",
     "versionDiffers": "otra versión",
     "nameFor": "Nombre de {label}",
+    "useClub": "Cargar solo mi club",
     "use": "Usar",
     "delete": "Eliminar {label}"
   },

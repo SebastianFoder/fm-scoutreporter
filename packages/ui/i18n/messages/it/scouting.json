@@ -6,6 +6,7 @@
       "csv": "Importazione CSV",
       "scanSample": "Scansione di esempio",
       "scanSearch": "Scansione: risultato della ricerca FM",
+      "scanClub": "Scansione: solo il mio club",
       "scanFull": "Scansione: salvataggio intero",
       "scanSubset": "Scansione: parte caricata del salvataggio",
       "unknown": "Importazione CSV"
@@ -20,6 +21,7 @@
       "csv": "in questo CSV",
       "scanSample": "nella scansione di esempio",
       "scanSearch": "nel risultato della ricerca FM",
+      "scanClub": "nel tuo club, prestiti inclusi",
       "scanFull": "in tutta la scansione",
       "scanSubset": "solo nella parte caricata della scansione",
       "unknown": "in questo CSV"

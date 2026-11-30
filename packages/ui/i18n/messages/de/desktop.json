@@ -39,6 +39,7 @@
     "doneSearch": "<b>{players, plural, one {# Spieler} other {# Spieler}}</b> und {staff, plural, one {# Mitarbeiter} other {# Mitarbeiter}} übernommen: Ihre FM-Suche ({search}) plus Ihr Verein{hasClub, select, yes {, {club}} other {}}. Öffnen Sie <playersLink>Spieler</playersLink>, <squadLink>Kader</squadLink> oder <growthLink>Fortschritt</growthLink>.",
     "doneFull": "<b>{players, plural, one {# Spieler} other {# Spieler}}</b> und {staff, plural, one {# Mitarbeiter} other {# Mitarbeiter}} gescannt{hasClub, select, yes {, Ihr Verein: {club}} other {}}. Öffnen Sie <playersLink>Spieler</playersLink>, <squadLink>Kader</squadLink> oder <growthLink>Fortschritt</growthLink>.",
     "loading": "Scan wird in die Bereiche geladen…",
+    "clubLoaded": "{club} wurde mitsamt verliehenen und ausgeliehenen Spielern sowie dem Personal des Vereins geladen.",
     "partial": "Die Bereiche enthalten {players, number} von {totalPlayers, plural, one {# Spieler} other {# Spielern}} und {staff, number} von {totalStaff, plural, one {# Mitarbeiter} other {# Mitarbeitern}} aus diesem Scan: Ihren Verein plus {loadedFrom}, beste CA zuerst, damit alles schnell bleibt. Fortschritt vergleicht immer alle Spieler in beiden Scans.",
     "loadedFrom": {
       "playersSearch": "Spieler aus der FM-Spielersuche ({count, number} gefunden)",
@@ -82,8 +83,10 @@
     "rename": "{label} umbenennen",
     "renameTitle": "Umbenennen",
     "inUse": "In Verwendung",
+    "inUseClub": "Nur mein Verein",
     "versionDiffers": "Version abweichend",
     "nameFor": "Name für {label}",
+    "useClub": "Nur meinen Verein laden",
     "use": "Verwenden",
     "delete": "{label} löschen"
   },

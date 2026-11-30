@@ -6,6 +6,7 @@
       "csv": "CSV-import",
       "scanSample": "Exempelskanning",
       "scanSearch": "Skanning: FM-sökresultat",
+      "scanClub": "Skanning: bara min klubb",
       "scanFull": "Skanning: hela sparfilen",
       "scanSubset": "Skanning: inläst del av sparfilen",
       "unknown": "CSV-import"
@@ -20,6 +21,7 @@
       "csv": "i den här CSV-filen",
       "scanSample": "i exempelskanningen",
       "scanSearch": "i FM-sökresultatet",
+      "scanClub": "i din klubb, inklusive lån",
       "scanFull": "i hela skanningen",
       "scanSubset": "bara i den inlästa delen av skanningen",
       "unknown": "i den här CSV-filen"

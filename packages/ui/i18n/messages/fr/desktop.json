@@ -39,6 +39,7 @@
     "doneSearch": "<b>{players, plural, one {# joueur} other {# joueurs}}</b> et {staff, plural, one {# membre du staff} other {# membres du staff}} conservés : votre recherche FM ({search}) plus votre club{hasClub, select, yes {, {club}} other {}}. Ouvrez <playersLink>Joueurs</playersLink>, <squadLink>Effectif</squadLink> ou <growthLink>Progression</growthLink>.",
     "doneFull": "<b>{players, plural, one {# joueur} other {# joueurs}}</b> et {staff, plural, one {# membre du staff} other {# membres du staff}} scannés{hasClub, select, yes {, votre club : {club}} other {}}. Ouvrez <playersLink>Joueurs</playersLink>, <squadLink>Effectif</squadLink> ou <growthLink>Progression</growthLink>.",
     "loading": "Chargement du scan dans les écrans…",
+    "clubLoaded": "{club} est chargé, avec les joueurs prêtés ou empruntés et le staff du club.",
     "partial": "Les écrans contiennent {players, number} sur {totalPlayers, plural, one {# joueur} other {# joueurs}} et {staff, number} sur {totalStaff, plural, one {# membre du staff} other {# membres du staff}} de ce scan : votre club plus {loadedFrom}, meilleur NA en premier, pour garder des écrans rapides. Progression compare toujours tous les joueurs présents dans les deux scans.",
     "loadedFrom": {
       "playersSearch": "les joueurs de la recherche de joueurs FM ({count, number} trouvés)",
@@ -82,8 +83,10 @@
     "rename": "Renommer {label}",
     "renameTitle": "Renommer",
     "inUse": "Utilisé",
+    "inUseClub": "Mon club uniquement",
     "versionDiffers": "version différente",
     "nameFor": "Nom de {label}",
+    "useClub": "Charger mon club uniquement",
     "use": "Utiliser",
     "delete": "Supprimer {label}"
   },

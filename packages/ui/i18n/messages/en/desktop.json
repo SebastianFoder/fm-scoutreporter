@@ -39,6 +39,7 @@
     "doneSearch": "<b>{players, plural, one {# player} other {# players}}</b> and {staff, plural, one {# staff} other {# staff}} kept: your FM search ({search}) plus your club{hasClub, select, yes {, {club}} other {}}. Open <playersLink>Players</playersLink>, <squadLink>Squad</squadLink> or <growthLink>Growth</growthLink>.",
     "doneFull": "<b>{players, plural, one {# player} other {# players}}</b> and {staff, plural, one {# staff} other {# staff}} scanned{hasClub, select, yes {, your club: {club}} other {}}. Open <playersLink>Players</playersLink>, <squadLink>Squad</squadLink> or <growthLink>Growth</growthLink>.",
     "loading": "Loading the scan into the screens…",
+    "clubLoaded": "Loaded {club}, including loans in both directions and club staff.",
     "partial": "The screens hold {players, number} of {totalPlayers, plural, one {# player} other {# players}} and {staff, number} of {totalStaff, plural, one {# staff} other {# staff}} from this scan: your club plus {loadedFrom}, best CA first, to keep the screens quick. Growth always compares every player in both scans.",
     "loadedFrom": {
       "playersSearch": "players from FM's player search ({count, number} found)",
@@ -82,8 +83,10 @@
     "rename": "Rename {label}",
     "renameTitle": "Rename",
     "inUse": "In use",
+    "inUseClub": "My club only",
     "versionDiffers": "version differs",
     "nameFor": "Name for {label}",
+    "useClub": "Load my club only",
     "use": "Use",
     "delete": "Delete {label}"
   },

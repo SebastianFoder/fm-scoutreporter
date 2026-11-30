@@ -13,6 +13,8 @@ export type DatasetKind =
   | "scanSample"
   /** A scan that kept only FM's Player Search result (plus your club). */
   | "scanSearch"
+  /** The managed club and its loans, loaded from a stored scan. */
+  | "scanClub"
   /** A whole-save scan, all of it loaded. */
   | "scanFull"
   /** A whole-save scan of which only part (best CA, young high PA, up to a limit) was loaded. */
@@ -67,13 +69,15 @@ export function describeDataset(
   if (source?.kind === "scan") {
     const total = source.total ?? null;
     const search = source.search ?? null;
-    const kind: DatasetKind = source.sample
-      ? "scanSample"
-      : source.scanScope === "search" || search !== null
-        ? "scanSearch"
-        : total !== null && total > loaded
-          ? "scanSubset"
-          : "scanFull";
+    const kind: DatasetKind = source.clubOnly
+      ? "scanClub"
+      : source.sample
+        ? "scanSample"
+        : source.scanScope === "search" || search !== null
+          ? "scanSearch"
+          : total !== null && total > loaded
+            ? "scanSubset"
+            : "scanFull";
     return {
       kind,
       loaded,

@@ -39,6 +39,7 @@
     "doneSearch": "<b>{players, plural, one {# spiller} other {# spillere}}</b> og {staff, plural, one {# medarbejder} other {# medarbejdere}} beholdt: din FM-søgning ({search}) plus din klub{hasClub, select, yes {, {club}} other {}}. Åbn <playersLink>Spillere</playersLink>, <squadLink>Trup</squadLink> eller <growthLink>Udvikling</growthLink>.",
     "doneFull": "<b>{players, plural, one {# spiller} other {# spillere}}</b> og {staff, plural, one {# medarbejder} other {# medarbejdere}} scannet{hasClub, select, yes {, din klub: {club}} other {}}. Åbn <playersLink>Spillere</playersLink>, <squadLink>Trup</squadLink> eller <growthLink>Udvikling</growthLink>.",
     "loading": "Indlæser scanningen på skærmene…",
+    "clubLoaded": "{club} er indlæst med spillere på lån ind og ud samt klubbens stab.",
     "partial": "Skærmene indeholder {players, number} af {totalPlayers, plural, one {# spiller} other {# spillere}} og {staff, number} af {totalStaff, plural, one {# medarbejder} other {# medarbejdere}} fra denne scanning: din klub plus {loadedFrom}, højeste NE først, så skærmene forbliver hurtige. Udvikling sammenligner altid alle spillere i begge scanninger.",
     "loadedFrom": {
       "playersSearch": "spillere fra FM's spillersøgning ({count, number} fundet)",
@@ -82,8 +83,10 @@
     "rename": "Omdøb {label}",
     "renameTitle": "Omdøb",
     "inUse": "I brug",
+    "inUseClub": "Kun min klub",
     "versionDiffers": "anden version",
     "nameFor": "Navn til {label}",
+    "useClub": "Indlæs kun min klub",
     "use": "Brug",
     "delete": "Slet {label}"
   },

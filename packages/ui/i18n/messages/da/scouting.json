@@ -6,6 +6,7 @@
       "csv": "CSV-import",
       "scanSample": "Eksempelscan",
       "scanSearch": "Scan: FM-søgeresultat",
+      "scanClub": "Scanning: kun min klub",
       "scanFull": "Scan: hele spillet",
       "scanSubset": "Scan: indlæst del af spillet",
       "unknown": "CSV-import"
@@ -20,6 +21,7 @@
       "csv": "i denne CSV",
       "scanSample": "i eksempelscannet",
       "scanSearch": "i FM-søgeresultatet",
+      "scanClub": "i din klub, inklusive lån",
       "scanFull": "i hele scannet",
       "scanSubset": "kun i den indlæste del af scannet",
       "unknown": "i denne CSV"

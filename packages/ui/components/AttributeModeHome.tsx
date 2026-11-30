@@ -100,9 +100,10 @@ function PlayersWorkspace() {
   );
   const mine = useMemo(() => state.players.filter((p) => mineIds.has(p.raw.uniqueId)).length, [state.players, mineIds]);
   const [showMine, setShowMine] = useStoredToggle("playersShowMyClub", true);
+  const canHideMine = mine > 0 && !state.source?.clubOnly;
   const players = useMemo(
-    () => (showMine || mine === 0 ? state.players : state.players.filter((p) => !mineIds.has(p.raw.uniqueId))),
-    [state.players, showMine, mine, mineIds],
+    () => (showMine || !canHideMine ? state.players : state.players.filter((p) => !mineIds.has(p.raw.uniqueId))),
+    [state.players, showMine, canHideMine, mineIds],
   );
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
 
@@ -204,7 +205,7 @@ function PlayersWorkspace() {
               </>
             )}
           </p>
-          {mine > 0 && (
+          {canHideMine && (
             <label className="flex items-center gap-2 text-sm md:mr-auto md:ml-4" title={t("home.myPlayersTitle")}>
               <input
                 type="checkbox"

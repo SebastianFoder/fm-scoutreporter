@@ -6,6 +6,7 @@
       "csv": "CSV-Import",
       "scanSample": "Beispiel-Scan",
       "scanSearch": "Scan: FM-Suchergebnis",
+      "scanClub": "Scan: nur mein Verein",
       "scanFull": "Scan: ganzer Spielstand",
       "scanSubset": "Scan: geladener Teil des Spielstands",
       "unknown": "CSV-Import"
@@ -20,6 +21,7 @@
       "csv": "in dieser CSV",
       "scanSample": "im Beispiel-Scan",
       "scanSearch": "im FM-Suchergebnis",
+      "scanClub": "in deinem Verein, einschließlich Leihen",
       "scanFull": "im ganzen Scan",
       "scanSubset": "nur im geladenen Teil des Scans",
       "unknown": "in dieser CSV"

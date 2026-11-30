@@ -110,6 +110,9 @@ test("dataset scope: careers are separate, a replaced CSV keeps its career, the 
 
   assert.equal(describeDataset(5000, { kind: "scan", label: "x", total: 400_000 }, null).kind, "scanSubset");
   assert.equal(describeDataset(120, { kind: "scan", label: "x", search: 100, scanScope: "search" }, null).kind, "scanSearch");
+  const club = describeDataset(10, { kind: "scan", label: "x", clubOnly: true, sample: true, total: 120 }, null);
+  assert.equal(club.kind, "scanClub");
+  assert.equal(club.scope, "scan-sample");
   assert.equal(describeDataset(300, { kind: "scan", label: "x", total: 300 }, null).kind, "scanFull");
   assert.equal(describeDataset(40, null, { kind: "sample", name: "attribute", importedAt: "", career: "Default" }).kind, "sample");
 });

@@ -33,7 +33,7 @@ type Basis = "current" | "potential";
 type Settings = {
   slots: SlotSetting[];
   basis: Basis;
-  /** Count players out on loan at other clubs (Squad view exports). */
+  /** Count players out on loan at other clubs. */
   includeLoans: boolean;
   /** Leave injured players out of the elevens. */
   excludeInjured: boolean;
@@ -117,15 +117,24 @@ export default function SquadClient() {
   const roles = useMemo(() => settings.slots.map((s) => resolveRole(s, profiles)), [settings.slots, profiles]);
   const byId = useMemo(() => new Map(players.map((p) => [p.raw.uniqueId, p])), [players]);
 
-  const loanCount = useMemo(() => [...fields.values()].filter(isOnLoan).length, [fields]);
+  const loanedOut = squad.state.source?.loanedOut;
+  const loanIds = useMemo(
+    () => new Set(loanedOut ?? [...fields].filter(([, f]) => isOnLoan(f)).map(([id]) => id)),
+    [fields, loanedOut],
+  );
+  const canCountLoans = columns?.playingTime || loanIds.size > 0;
   const injuredCount = useMemo(() => [...fields.values()].filter(isInjured).length, [fields]);
 
   /** The squad analysis for a set of players (the squad, or the squad plus one trial signing). */
   const analyse = useCallback((squadPlayers: PlayerWithGroups[]) => {
     const unavailable = new Map<string, Unavailable>();
-    for (const [id, f] of fields) {
-      if (!settings.includeLoans && isOnLoan(f)) unavailable.set(id, "loan");
-      else if (settings.excludeInjured && isInjured(f)) unavailable.set(id, "injured");
+    if (!settings.includeLoans) {
+      for (const id of loanIds) unavailable.set(id, "loan");
+    }
+    if (settings.excludeInjured) {
+      for (const [id, f] of fields) {
+        if (!unavailable.has(id) && isInjured(f)) unavailable.set(id, "injured");
+      }
     }
     return analyseSquad({
       slots: scoreSlots(squadPlayers, settings.slots, roles, basis),
@@ -148,7 +157,7 @@ export default function SquadClient() {
       potentialBasis: basis === "potential",
       unavailable,
     });
-  }, [fields, columns, settings.slots, settings.includeLoans, settings.excludeInjured, roles, basis]);
+  }, [fields, columns, loanIds, settings.slots, settings.includeLoans, settings.excludeInjured, roles, basis]);
 
   const analysis = useMemo(() => (players.length === 0 ? null : analyse(players)), [players, analyse]);
 
@@ -266,18 +275,18 @@ export default function SquadClient() {
                   potentialAvailable={Boolean(caModels)}
                   hiddenViewName="Squad Hidden Attributes"
                 />
-                {(columns?.playingTime || columns?.injury) && (
+                {(canCountLoans || columns?.injury) && (
                   <fieldset className="mt-3.5 flex flex-col gap-2">
                     <legend className="mb-1 text-[13px] text-muted">{t("setup.availability")}</legend>
-                    {columns.playingTime && (
+                    {canCountLoans && (
                       <Checkbox
                         checked={settings.includeLoans}
                         onChange={(includeLoans) => update({ includeLoans })}
                         label={t("setup.includeLoans")}
-                        hint={t("setup.loanHint", { count: loanCount })}
+                        hint={t("setup.loanHint", { count: loanIds.size })}
                       />
                     )}
-                    {columns.injury && (
+                    {columns?.injury && (
                       <Checkbox
                         checked={settings.excludeInjured}
                         onChange={(excludeInjured) => update({ excludeInjured })}

@@ -6,6 +6,7 @@
       "csv": "CSV import",
       "scanSample": "Sample scan",
       "scanSearch": "Scan: FM search result",
+      "scanClub": "Scan: my club only",
       "scanFull": "Scan: whole save",
       "scanSubset": "Scan: loaded part of the save",
       "unknown": "CSV import"
@@ -20,6 +21,7 @@
       "csv": "in this CSV",
       "scanSample": "in the sample scan",
       "scanSearch": "in FM's search result",
+      "scanClub": "in your club, including loans",
       "scanFull": "in the whole scan",
       "scanSubset": "in the loaded part of the scan only",
       "unknown": "in this CSV"

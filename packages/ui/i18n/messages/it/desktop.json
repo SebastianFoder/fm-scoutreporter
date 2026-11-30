@@ -39,6 +39,7 @@
     "doneSearch": "<b>{players, plural, one {# giocatore} other {# giocatori}}</b> e {staff, plural, one {# membro dello staff} other {# membri dello staff}} tenuti: la tua ricerca in FM ({search}) più la tua società{hasClub, select, yes {, {club}} other {}}. Apri <playersLink>Giocatori</playersLink>, <squadLink>Rosa</squadLink> o <growthLink>Crescita</growthLink>.",
     "doneFull": "<b>{players, plural, one {# giocatore} other {# giocatori}}</b> e {staff, plural, one {# membro dello staff} other {# membri dello staff}} scansionati{hasClub, select, yes {, la tua società: {club}} other {}}. Apri <playersLink>Giocatori</playersLink>, <squadLink>Rosa</squadLink> o <growthLink>Crescita</growthLink>.",
     "loading": "Caricamento della scansione nelle schermate…",
+    "clubLoaded": "Caricato {club}, compresi i prestiti in entrata e in uscita e lo staff del club.",
     "partial": "Le schermate contengono {players, number} di {totalPlayers, plural, one {# giocatore} other {# giocatori}} e {staff, number} di {totalStaff, plural, one {# membro dello staff} other {# membri dello staff}} di questa scansione: la tua società più {loadedFrom}, prima chi ha la CA più alta, per mantenere le schermate veloci. Crescita confronta sempre tutti i giocatori presenti in entrambe le scansioni.",
     "loadedFrom": {
       "playersSearch": "i giocatori della ricerca giocatori di FM ({count, number} trovati)",
@@ -82,8 +83,10 @@
     "rename": "Rinomina {label}",
     "renameTitle": "Rinomina",
     "inUse": "In uso",
+    "inUseClub": "Solo il mio club",
     "versionDiffers": "versione diversa",
     "nameFor": "Nome per {label}",
+    "useClub": "Carica solo il mio club",
     "use": "Usa",
     "delete": "Elimina {label}"
   },

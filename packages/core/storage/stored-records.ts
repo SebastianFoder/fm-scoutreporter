@@ -19,9 +19,11 @@ export interface ImportSource {
   search?: number;
   /** Your club in the save the scan came from (for "show my club" on the staff list). */
   myClub?: string | null;
+  /** Only the managed club was loaded from the stored scan. */
+  clubOnly?: boolean;
   /**
-   * Unique IDs of players your club owns who are out on loan elsewhere. The squad import only has
-   * the players at your club, so "show my club" on the players list reads these too.
+   * Unique IDs of players your club owns who are out on loan elsewhere. Used by the Players filter
+   * and by Squad availability when loading only your club.
    */
   loanedOut?: string[];
   /** "FM27" / "FM26", from the scan. With `manager` and `database`, it names the career. */

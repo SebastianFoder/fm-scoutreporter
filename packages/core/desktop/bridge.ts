@@ -66,6 +66,9 @@ export function normaliseSnapshotPatch(value: unknown): SnapshotPatch {
  */
 export type ScanScope = "search" | "full";
 
+/** What to load from a stored scan. The scan itself keeps its original scope. */
+export type SnapshotLoadMode = "scouting" | "club";
+
 /**
  * Which part of a scan the screens load. A full FM database (about 400,000 players) is too much for
  * the window, so a big scan loads your club plus the players worth scouting. A scan that fits under
@@ -83,6 +86,8 @@ export interface LoadScope {
   /** Staff at or above this CA. */
   staffMinCa: number;
   maxStaff: number;
+  /** Load your club's players (including both sides of a loan) and staff only. */
+  onlyClub?: boolean;
   /**
    * From a whole-save scan, load only people from FM's search result (plus your club), when the
    * scan has one. The app does not use it: it loads a whole-save scan by the limits
@@ -221,8 +226,8 @@ export interface DesktopBridge {
   onScanFinished(listener: (outcome: ScanOutcome) => void): () => void;
   /** Stored scans, newest first. */
   listSnapshots(): Promise<SnapshotInfo[]>;
-  /** The part of a stored scan the screens load (see LoadScope and the load setting). */
-  loadSnapshot(id: string): Promise<LoadedScan>;
+  /** The part of a stored scan the screens load. Defaults to the scouting pool. */
+  loadSnapshot(id: string, mode?: SnapshotLoadMode): Promise<LoadedScan>;
   /** Growth between two stored scans, filtered, sorted and paged. */
   compareSnapshots(fromId: string, toId: string, query: GrowthQuery): Promise<GrowthPage>;
   deleteSnapshot(id: string): Promise<void>;

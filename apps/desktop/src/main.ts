@@ -321,9 +321,10 @@ function handle(channel: string, fn: (...args: unknown[]) => unknown) {
 function registerIpc() {
   handle(IPC.scan, (scope) => scan(scope === "full" ? "full" : "search"));
   handle(IPC.listSnapshots, () => store().list());
-  handle(IPC.loadSnapshot, async (id) => {
+  handle(IPC.loadSnapshot, async (id, mode) => {
     const started = performance.now();
-    const loaded = await db.request<LoadedScan>({ op: "load", file: store().scanFile(String(id)), scope: DEFAULT_LOAD_SCOPE });
+    const scope = mode === "club" ? { ...DEFAULT_LOAD_SCOPE, onlyClub: true } : DEFAULT_LOAD_SCOPE;
+    const loaded = await db.request<LoadedScan>({ op: "load", file: store().scanFile(String(id)), scope });
     console.info(`Loaded scan ${String(id)} in ${ms(performance.now() - started)}`);
     return loaded;
   });

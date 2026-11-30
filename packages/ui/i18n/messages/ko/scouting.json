@@ -6,6 +6,7 @@
       "csv": "CSV 가져오기",
       "scanSample": "샘플 스캔",
       "scanSearch": "스캔: FM 검색 결과",
+      "scanClub": "스캔: 내 구단만",
       "scanFull": "스캔: 전체 세이브",
       "scanSubset": "스캔: 세이브 중 불러온 부분",
       "unknown": "CSV 가져오기"
@@ -20,6 +21,7 @@
       "csv": "이 CSV에서",
       "scanSample": "샘플 스캔에서",
       "scanSearch": "FM 검색 결과에서",
+      "scanClub": "내 구단의 선수 중 (임대 포함)",
       "scanFull": "전체 스캔에서",
       "scanSubset": "스캔 중 불러온 부분에서만",
       "unknown": "이 CSV에서"

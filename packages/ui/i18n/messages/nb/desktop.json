@@ -39,6 +39,7 @@
     "doneSearch": "<b>{players, plural, one {# spiller} other {# spillere}}</b> og {staff, plural, one {# ansatt} other {# ansatte}} beholdt: FM-søket ditt ({search}) pluss klubben din{hasClub, select, yes {, {club}} other {}}. Åpne <playersLink>Spillere</playersLink>, <squadLink>Tropp</squadLink> eller <growthLink>Vekst</growthLink>.",
     "doneFull": "<b>{players, plural, one {# spiller} other {# spillere}}</b> og {staff, plural, one {# ansatt} other {# ansatte}} skannet{hasClub, select, yes {, klubben din: {club}} other {}}. Åpne <playersLink>Spillere</playersLink>, <squadLink>Tropp</squadLink> eller <growthLink>Vekst</growthLink>.",
     "loading": "Laster skanningen inn i skjermene…",
+    "clubLoaded": "{club} er lastet inn med innleide og utlånte spillere og klubbens stab.",
     "partial": "Skjermene inneholder {players, number} av {totalPlayers, plural, one {# spiller} other {# spillere}} og {staff, number} av {totalStaff, plural, one {# ansatt} other {# ansatte}} fra denne skanningen: klubben din pluss {loadedFrom}, høyest NF først, for at skjermene skal gå raskt. Vekst sammenligner alltid alle spillere i begge skanningene.",
     "loadedFrom": {
       "playersSearch": "spillere fra FMs spillersøk ({count, number} funnet)",
@@ -82,8 +83,10 @@
     "rename": "Gi nytt navn til {label}",
     "renameTitle": "Gi nytt navn",
     "inUse": "I bruk",
+    "inUseClub": "Bare klubben min",
     "versionDiffers": "annen versjon",
     "nameFor": "Navn på {label}",
+    "useClub": "Last bare inn klubben min",
     "use": "Bruk",
     "delete": "Slett {label}"
   },

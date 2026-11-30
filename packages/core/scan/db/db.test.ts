@@ -212,6 +212,38 @@ test("a scan without an FM search loads as usual when only the search is wanted"
   assert.equal(loaded.searchPlayers, 0);
 });
 
+test("club-only loads both sides of loans and club staff from full and search scans", () => {
+  const myClub = sample.meta.myClub!;
+  const [regular, incoming, outgoing, other] = sample.players;
+  const players = [
+    { ...regular, club: myClub, ownerClub: undefined },
+    { ...incoming, club: myClub, ownerClub: "Parent FC" },
+    { ...outgoing, club: "Loan FC", ownerClub: myClub, ca: 20, pa: 30, inSearch: false },
+    { ...other, club: "Other FC", ownerClub: "Parent FC", inSearch: true },
+  ];
+  const [clubStaff, otherStaff] = sample.staff;
+  const staff = [{ ...clubStaff, club: myClub }, { ...otherStaff, club: "Other FC", inSearch: true }];
+  const loadScope = { ...DEFAULT_LOAD_SCOPE, onlyClub: true, onlySearch: true, maxPlayers: 1 };
+  for (const scope of ["full", "search"] as const) {
+    const db = memoryDb({ ...sample, meta: { ...sample.meta, scope }, players, staff });
+    const loaded = loadScan(db, loadScope);
+    assert.equal(loaded.scope, scope);
+    assert.equal(loaded.totalPlayers, 4);
+    assert.equal(loaded.totalStaff, 2);
+    assert.deepEqual(byUid(loaded.players).map((p) => p.uid), byUid(players.slice(0, 3)).map((p) => p.uid));
+    assert.deepEqual(loaded.staff.map((s) => s.uid), [clubStaff.uid]);
+    assert.deepEqual(loaded.bySearch, { players: false, staff: false });
+    assert.equal(loadScan(db, DEFAULT_LOAD_SCOPE).players.length, 4);
+    db.close();
+  }
+});
+
+test("club-only reports when the scan has no managed club", () => {
+  const db = memoryDb({ ...sample, meta: { ...sample.meta, myClub: null } });
+  assert.throws(() => loadScan(db, { ...DEFAULT_LOAD_SCOPE, onlyClub: true }), /no managed club/);
+  db.close();
+});
+
 function laterScan(): ScanFile {
   const players = sample.players.map((p, i) => {
     if (i % 3 !== 0) return p;

@@ -16,6 +16,7 @@ import type {
   ScanOutcome,
   ScanProgress,
   ScanScope,
+  SnapshotLoadMode,
   SnapshotInfo,
   SnapshotPatch,
   UpdateState,
@@ -100,8 +101,8 @@ type DesktopContextValue = {
   loading: boolean;
   /** "search": FM's search and your club (Scan search, F9). "full": the whole save (Scan save). */
   scan: (scope: ScanScope) => Promise<void>;
-  loadSnapshot: (id: string) => Promise<void>;
-  /** Load the snapshot in use again (after changing the limits or hidden attributes). */
+  loadSnapshot: (id: string, mode?: SnapshotLoadMode) => Promise<void>;
+  /** Load the snapshot in use again with its current mode. */
   reloadActive: () => Promise<void>;
   deleteSnapshot: (id: string) => Promise<void>;
   /** Rename (empty name: back to the date) or star a stored scan. */
@@ -179,16 +180,15 @@ function DesktopProviderInner({ bridge, children }: { bridge: DesktopBridge; chi
   const loadGenRef = useRef(0);
 
   const loadSnapshot = useCallback(
-    async (id: string) => {
+    async (id: string, mode: SnapshotLoadMode = "scouting", info = snapshots.find((s) => s.id === id)) => {
       const gen = ++loadGenRef.current;
       const stale = () => gen !== loadGenRef.current;
       setLoadError(null);
       setLoading(true);
       try {
-        // Only the part of the scan the load setting picks (a full database does not fit the window).
-        const scan = await bridge.loadSnapshot(id);
+        const scan = await bridge.loadSnapshot(id, mode);
         if (stale()) return;
-        const info = snapshots.find((s) => s.id === id);
+        const clubOnly = mode === "club";
         const source: ImportSource = {
           kind: "scan",
           label: scanLabel({ gameDate: scan.meta.gameDate, scannedAt: scan.meta.scannedAt, sample: info?.sample, name: info?.name }),
@@ -202,6 +202,7 @@ function DesktopProviderInner({ bridge, children }: { bridge: DesktopBridge; chi
           database: scan.meta.database,
           scanScope: scan.scope,
           versionOk: scan.meta.versionOk,
+          ...(clubOnly && { clubOnly: true }),
           ...(info?.sample && { sample: true }),
         };
         // Ask for the settings now: a scan is also loaded right after a setting changed, or before
@@ -210,14 +211,21 @@ function DesktopProviderInner({ bridge, children }: { bridge: DesktopBridge; chi
         const strip = (list: PlayerAttributes[]) => (hide ? list.map(withoutHidden) : list);
         if (stale()) return;
         const myClub = scan.meta.myClub;
-        await players.importRecords(strip(scanPlayers(scan)), {
+        const playerRecords = strip(scanPlayers(scan));
+        const loanedOut = myClub ? scanLoanedOut(scan, myClub) : [];
+        await players.importRecords(playerRecords, {
           ...source,
-          ...(myClub && { loanedOut: scanLoanedOut(scan, myClub) }),
+          ...(myClub && { loanedOut }),
           total: scan.totalPlayers,
           ...(scan.bySearch.players && { search: scan.searchPlayers }),
         });
         if (stale()) return;
-        if (scan.meta.myClub) await squad.importRecords(strip(scanPlayers(scan, { club: scan.meta.myClub })), source);
+        if (myClub) {
+          const result = clubOnly
+            ? await squad.importRecords(playerRecords, { ...source, loanedOut })
+            : await squad.importRecords(strip(scanPlayers(scan, { club: myClub })), source);
+          if (!stale() && clubOnly && !result.ok) squad.clear();
+        }
         if (stale()) return;
         await staff.importRecords(scanStaff(scan), SCAN_STAFF_COLUMNS, {
           ...source,
@@ -240,9 +248,13 @@ function DesktopProviderInner({ bridge, children }: { bridge: DesktopBridge; chi
     [bridge, snapshots, players, squad, staff, scanLabel],
   );
 
+  const activeSource = players.state.source;
   const reloadActive = useCallback(async () => {
-    if (activeId) await loadSnapshot(activeId);
-  }, [activeId, loadSnapshot]);
+    if (activeId) {
+      const mode = activeSource?.snapshotId === activeId && activeSource.clubOnly ? "club" : "scouting";
+      await loadSnapshot(activeId, mode);
+    }
+  }, [activeId, activeSource, loadSnapshot]);
 
   // The finished-scan listener is registered once; it calls the latest loadSnapshot through a ref.
   const loadSnapshotRef = useLatest(loadSnapshot);
@@ -262,7 +274,7 @@ function DesktopProviderInner({ bridge, children }: { bridge: DesktopBridge; chi
       if (!outcome.ok && window.location.pathname !== "/desktop") router.push("/desktop");
       void bridge.listSnapshots().then((list) => {
         setSnapshots(list);
-        if (outcome.ok) void loadSnapshotRef.current(outcome.snapshot.id);
+        if (outcome.ok) void loadSnapshotRef.current(outcome.snapshot.id, "scouting", outcome.snapshot);
       });
     });
     return () => {

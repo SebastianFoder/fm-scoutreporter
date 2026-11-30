@@ -39,6 +39,7 @@
     "doneSearch": "<b>{players, plural, one {선수 #명} other {선수 #명}}</b>, {staff, plural, one {스탭 #명} other {스탭 #명}} 저장됨: FM 검색({search})과 내 구단{hasClub, select, yes {({club})} other {}}. <playersLink>선수</playersLink>, <squadLink>선수단</squadLink> 또는 <growthLink>성장</growthLink>을 여십시오.",
     "doneFull": "<b>{players, plural, one {선수 #명} other {선수 #명}}</b>, {staff, plural, one {스탭 #명} other {스탭 #명}} 스캔됨{hasClub, select, yes {, 내 구단: {club}} other {}}. <playersLink>선수</playersLink>, <squadLink>선수단</squadLink> 또는 <growthLink>성장</growthLink>을 여십시오.",
     "loading": "스캔을 화면에 불러오는 중…",
+    "clubLoaded": "임대 영입 및 임대 이적 선수와 구단 스태프를 포함해 {club}을 불러왔습니다.",
     "partial": "화면을 빠르게 유지하기 위해 이 스캔의 {totalPlayers, plural, one {선수 #명} other {선수 #명}} 중 {players, number}명, {totalStaff, plural, one {스탭 #명} other {스탭 #명}} 중 {staff, number}명만 불러왔습니다: 내 구단과 {loadedFrom}, 현재 기량이 높은 순. 성장 화면은 항상 두 스캔의 모든 선수를 비교합니다.",
     "loadedFrom": {
       "playersSearch": "FM 선수 검색의 선수(찾은 수 {count, number})",
@@ -82,8 +83,10 @@
     "rename": "이름 바꾸기: {label}",
     "renameTitle": "이름 바꾸기",
     "inUse": "사용 중",
+    "inUseClub": "내 구단만",
     "versionDiffers": "버전 다름",
     "nameFor": "이름: {label}",
+    "useClub": "내 구단만 불러오기",
     "use": "사용",
     "delete": "삭제: {label}"
   },

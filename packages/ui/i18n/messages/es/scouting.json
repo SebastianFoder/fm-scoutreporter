@@ -6,6 +6,7 @@
       "csv": "Importación CSV",
       "scanSample": "Escaneo de ejemplo",
       "scanSearch": "Escaneo: resultado de búsqueda de FM",
+      "scanClub": "Escaneo: solo mi club",
       "scanFull": "Escaneo: partida completa",
       "scanSubset": "Escaneo: parte cargada de la partida",
       "unknown": "Importación CSV"
@@ -20,6 +21,7 @@
       "csv": "en este CSV",
       "scanSample": "en el escaneo de ejemplo",
       "scanSearch": "en el resultado de búsqueda de FM",
+      "scanClub": "en tu club, incluidas las cesiones",
       "scanFull": "en todo el escaneo",
       "scanSubset": "solo en la parte cargada del escaneo",
       "unknown": "en este CSV"

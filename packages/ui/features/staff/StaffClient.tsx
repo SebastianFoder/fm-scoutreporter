@@ -114,7 +114,8 @@ export default function StaffClient() {
   const myClub = state.source?.myClub ?? null;
   const mine = useMemo(() => (myClub ? staff.filter((s) => s.club === myClub).length : 0), [staff, myClub]);
   const [showMine, setShowMine] = useStoredToggle("staffShowMyClub", true);
-  const hideMine = !showMine && mine > 0;
+  const canHideMine = mine > 0 && !state.source?.clubOnly;
+  const hideMine = !showMine && canHideMine;
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -297,7 +298,7 @@ export default function StaffClient() {
                 />
                 {t("list.freeAgentsOnly")}
               </label>
-              {mine > 0 && (
+              {canHideMine && (
                 <label className="flex h-9 items-center gap-2 text-sm" title={t("list.myClubTitle", { club: myClub ?? "" })}>
                   <input
                     type="checkbox"
