@@ -28,6 +28,19 @@ import {
 import { useActiveWeightProfile } from "@scoutreporter/ui/components/WeightConfig";
 import { useHighlightedAttributes } from "@scoutreporter/ui/components/HighlightedAttributesConfig";
 import { ArrowDown, ArrowUp, ExternalLink, Search, X } from "lucide-react";
+import type { AttributeWeights, WeightEmphasis } from "@scoutreporter/core/types/weights";
+import {
+  EMPTY_CRITERIA,
+  criteriaFromParams,
+  matchCriteria,
+  unknownCostCounts,
+  writeCriteria,
+  type PlayerCriteria,
+} from "@scoutreporter/core/scouting/criteria";
+import { feeStatus, weeklyWage, type FeeStatus } from "@scoutreporter/core/scouting/fee";
+import { CriteriaBar, Chip } from "@scoutreporter/ui/features/scouting/CriteriaBar";
+import { FeeText } from "@scoutreporter/ui/features/scouting/FeeText";
+import { ShortlistToggle } from "@scoutreporter/ui/features/scouting/Shortlists";
 import { useSearchParams } from "next/navigation";
 import { Link, usePathname, useRouter } from "../../../i18n/navigation";
 import {
@@ -48,6 +61,26 @@ interface Props {
   selectable?: boolean;
   selectedIds?: string[];
   onToggleSelect?: (id: string) => void;
+  /** Weights to score with instead of the active profile (a search started from a squad slot). */
+  scoring?: { weights: AttributeWeights; emphasis: WeightEmphasis };
+  /** The player now starting at the searched slot: rows show their score difference (1–20). */
+  incumbent?: { name: string; avg: number } | null;
+  /** Shortlist membership for the bookmark column. */
+  shortlist?: {
+    isIn: (id: string) => boolean;
+    toggle: (p: PlayerWithGroups["raw"]) => void;
+    listName: string | null;
+  };
+  /** Search criteria bar: currency and formatter, and where the results come from. */
+  filters?: {
+    money: (n: number) => string;
+    currency: string;
+    scopeNote: string;
+    /** Chip for the squad-slot context, if any. */
+    contextChip?: ReactNode;
+    /** Parameters Clear all removes besides the criteria and the name search. */
+    contextParams?: readonly string[];
+  };
 }
 
 type SortDir = "asc" | "desc";
@@ -64,6 +97,9 @@ type Row = {
   potentialAvg: number | null;
   /** Middle of FM's transfer value range, for sorting; null without a valuation. */
   value: number | null;
+  fee: FeeStatus;
+  /** Weekly wage; null when the source has none. */
+  wage: number | null;
 };
 
 const DEFAULT_SORT = "score";
@@ -73,6 +109,7 @@ function isDefaultSort(sort: string, dir: SortDir): boolean {
   return sort === DEFAULT_SORT && dir === DEFAULT_SORT_DIR;
 }
 
+/** The list URL: `base`'s other parameters (criteria, squad context) are kept. */
 function buildListQuery(
   pathname: string,
   opts: {
@@ -81,9 +118,13 @@ function buildListQuery(
     sort: string;
     sortDir: SortDir;
     q?: string;
+    criteria?: PlayerCriteria;
   },
+  base?: URLSearchParams,
 ): string {
-  const p = new URLSearchParams();
+  const p = new URLSearchParams(base);
+  for (const k of ["q", "page", "pageSize", "sort", "sortDir"]) p.delete(k);
+  if (opts.criteria) writeCriteria(p, opts.criteria);
   if (opts.q) p.set("q", opts.q);
   if (opts.page > 1) p.set("page", String(opts.page));
   if (opts.pageSize !== 10) {
@@ -117,6 +158,8 @@ function parseListSort(
     rawSort === "vsAge" ||
     rawSort === "potential" ||
     rawSort === "value" ||
+    rawSort === "wage" ||
+    rawSort === "delta" ||
     rawSort === "age"
   ) {
     return { sort: rawSort, sortDir };
@@ -224,6 +267,12 @@ function compareRows(a: Row, b: Row, sort: string, sortDir: SortDir): number {
   if (sort === "value") {
     return m * ((a.value ?? -1) - (b.value ?? -1));
   }
+  if (sort === "wage") {
+    return m * ((a.wage ?? -1) - (b.wage ?? -1));
+  }
+  if (sort === "delta") {
+    return m * (a.avg - b.avg);
+  }
   if (sort.startsWith("attr:")) {
     const key = sort.slice(5) as AttributeKey;
     return (
@@ -246,7 +295,7 @@ function nextSortFromClick(
     };
   }
   const defaultDir: SortDir =
-    column === "player" || column === "position" || column === "age" ? "asc" : "desc";
+    column === "player" || column === "position" || column === "age" || column === "wage" ? "asc" : "desc";
   return { sort: column, sortDir: defaultDir };
 }
 
@@ -318,13 +367,19 @@ function PlayersListClientInner({
   selectable = false,
   selectedIds = [],
   onToggleSelect,
+  scoring,
+  incumbent = null,
+  shortlist,
+  filters,
 }: Props) {
   const t = useTranslations("players.list");
+  const tScout = useTranslations("scouting.list");
   const tFm = useTranslations("fm.terms");
   const attributeLabel = useAttributeLabel();
   const formatNumber = useFormatNumber();
   const highlighted = useHighlightedAttributes();
-  const { weights, emphasis } = useActiveWeightProfile();
+  const activeProfile = useActiveWeightProfile();
+  const { weights, emphasis } = scoring ?? activeProfile;
   const profile = useActiveAttributeProfile();
   const pathname = usePathname();
   const router = useRouter();
@@ -386,6 +441,8 @@ function PlayersListClientInner({
           potential: potentialAvg === null ? null : scaleScore(potentialAvg),
           potentialAvg,
           value: transferValueSortKey(p.raw.transferValueRange),
+          fee: feeStatus(p.raw),
+          wage: weeklyWage(p.raw),
         };
       }),
     [players, weights, emphasis],
@@ -394,10 +451,15 @@ function PlayersListClientInner({
   // In the desktop app a new tab would open the system browser, which has none of the app's data.
   const desktop = useDesktopBridge() !== null;
 
+  // Criteria from the URL, applied to every loaded row before sorting and paging.
+  const criteria = useMemo(() => criteriaFromParams(searchParams), [searchParams]);
+  const unknownCounts = useMemo(() => unknownCostCounts(players.map((p) => p.raw)), [players]);
   const filteredRows = useMemo(() => {
-    if (!searchQuery) return rows;
-    return rows.filter((r) => playerMatchesNameSearch(r.p.raw.player, searchQuery));
-  }, [rows, searchQuery]);
+    const matches = matchCriteria(criteria);
+    return rows.filter(
+      (r) => matches(r.p.raw) && (!searchQuery || playerMatchesNameSearch(r.p.raw.player, searchQuery)),
+    );
+  }, [rows, searchQuery, criteria]);
 
   const sortedRows = useMemo(() => {
     const copy = [...filteredRows];
@@ -421,19 +483,24 @@ function PlayersListClientInner({
     () => ({ page, pageSize, sort: listSort, sortDir: listSortDir, q: searchQuery }),
     [page, pageSize, listSort, listSortDir, searchQuery],
   );
+  const baseParams = useMemo(() => new URLSearchParams(listQueryKey), [listQueryKey]);
 
   useEffect(() => {
     const trimmed = draft.trim();
     if (trimmed === searchQuery) return;
     const id = setTimeout(() => {
       replacePreservingScroll(
-        buildListQuery(pathname, {
-          page: 1,
-          pageSize,
-          sort: listSort,
-          sortDir: listSortDir,
-          q: trimmed,
-        }),
+        buildListQuery(
+          pathname,
+          {
+            page: 1,
+            pageSize,
+            sort: listSort,
+            sortDir: listSortDir,
+            q: trimmed,
+          },
+          baseParams,
+        ),
       );
     }, 300);
     return () => clearTimeout(id);
@@ -445,14 +512,15 @@ function PlayersListClientInner({
     listSort,
     listSortDir,
     replacePreservingScroll,
+    baseParams,
   ]);
 
   useEffect(() => {
     if (rawPage === page) return;
     replacePreservingScroll(
-      buildListQuery(pathname, { ...listQueryOpts, page }),
+      buildListQuery(pathname, { ...listQueryOpts, page }, baseParams),
     );
-  }, [rawPage, page, pathname, replacePreservingScroll, listQueryOpts]);
+  }, [rawPage, page, pathname, replacePreservingScroll, listQueryOpts, baseParams]);
 
   const effectiveSize = pageSize === "all" ? Math.max(1, total) : pageSize;
   const pageItems =
@@ -470,8 +538,29 @@ function PlayersListClientInner({
     sort: string;
     sortDir: SortDir;
     q?: string;
+    criteria?: PlayerCriteria;
   }) => {
-    replacePreservingScroll(buildListQuery(pathname, opts));
+    replacePreservingScroll(buildListQuery(pathname, opts, baseParams));
+  };
+
+  const setCriteria = (next: PlayerCriteria) => {
+    replaceListUrl({ page: 1, pageSize, sort: listSort, sortDir: listSortDir, q: searchQuery, criteria: next });
+  };
+
+  /** What a saved view stores: everything but the page. */
+  const viewQuery = useMemo(() => {
+    const p = new URLSearchParams(baseParams);
+    p.delete("page");
+    return p.toString();
+  }, [baseParams]);
+
+  const clearAll = () => {
+    const p = new URLSearchParams(baseParams);
+    for (const k of filters?.contextParams ?? []) p.delete(k);
+    setDraftState(null);
+    replacePreservingScroll(
+      buildListQuery(pathname, { page: 1, pageSize, sort: listSort, sortDir: listSortDir, criteria: EMPTY_CRITERIA }, p),
+    );
   };
 
   const setUrlPagination = (nextPage: number, nextSize: PageSizeChoice) => {
@@ -541,9 +630,45 @@ function PlayersListClientInner({
         </label>
       </div>
 
-      {searchQuery && total === 0 && (
+      {filters && (
+        <div className="px-4 pb-3">
+          <CriteriaBar
+            criteria={criteria}
+            onChange={setCriteria}
+            money={filters.money}
+            currency={filters.currency}
+            unknownFee={unknownCounts.fee}
+            unknownWage={unknownCounts.wage}
+            shown={total}
+            total={players.length}
+            scopeNote={filters.scopeNote}
+            currentQuery={viewQuery}
+            onApplyView={(query) => {
+              setDraftState(null);
+              replacePreservingScroll(query ? `${pathname}?${query}` : pathname);
+            }}
+            extraChips={
+              searchQuery || filters.contextChip ? (
+                <>
+                  {searchQuery && (
+                    <Chip
+                      label={tScout("nameChip", { query: searchQuery })}
+                      removeLabel={t("clearSearch")}
+                      onRemove={() => setDraft("")}
+                    />
+                  )}
+                  {filters.contextChip}
+                </>
+              ) : undefined
+            }
+            onClearAll={clearAll}
+          />
+        </div>
+      )}
+
+      {total === 0 && (searchQuery || filters) && (
         <p className="px-4 pb-3 text-sm text-muted">
-          {t("noMatch", { query: searchQuery })}
+          {searchQuery && !filters ? t("noMatch", { query: searchQuery }) : tScout("noMatch")}
         </p>
       )}
 
@@ -606,6 +731,16 @@ function PlayersListClientInner({
                   onSort={() => onColumnSort("potential")}
                 />
               )}
+              {incumbent && (
+                <SortableTh
+                  label={<span title={tScout("deltaTitle", { name: incumbent.name })}>{tScout("delta")}</span>}
+                  align="right"
+                  columnSort="delta"
+                  listSort={listSort}
+                  listSortDir={listSortDir}
+                  onSort={() => onColumnSort("delta")}
+                />
+              )}
               <SortableTh
                 label={<span title={t("columns.valueTitle")}>{tFm("value")}</span>}
                 align="right"
@@ -613,6 +748,14 @@ function PlayersListClientInner({
                 listSort={listSort}
                 listSortDir={listSortDir}
                 onSort={() => onColumnSort("value")}
+              />
+              <SortableTh
+                label={<span title={tScout("wageTitle")}>{tFm("wage")}</span>}
+                align="right"
+                columnSort="wage"
+                listSort={listSort}
+                listSortDir={listSortDir}
+                onSort={() => onColumnSort("wage")}
               />
               {highlighted.map((key) => (
                 <SortableTh
@@ -625,10 +768,15 @@ function PlayersListClientInner({
                   onSort={() => onColumnSort(`attr:${key}`)}
                 />
               ))}
+              {shortlist && (
+                <th className="w-10 px-2 py-2">
+                  <span className="sr-only">{tScout("shortlistColumn")}</span>
+                </th>
+              )}
             </tr>
           </thead>
           <tbody>
-            {pageItems.map(({ p, score, avg, vsAge, potential, potentialAvg }) => (
+            {pageItems.map(({ p, score, avg, vsAge, potential, potentialAvg, fee, wage }) => (
               <tr
                 key={p.raw.uniqueId}
                 data-selected={selectable && selectedIds.includes(p.raw.uniqueId)}
@@ -682,8 +830,18 @@ function PlayersListClientInner({
                     )}
                   </td>
                 )}
+                {incumbent && (
+                  <td
+                    className={`px-3 py-2 text-right tabular-nums ${avg - incumbent.avg > 0 ? "font-semibold text-positive" : "text-muted"}`}
+                  >
+                    {formatNumber(avg - incumbent.avg, { signDisplay: "exceptZero", minimumFractionDigits: 1, maximumFractionDigits: 1 })}
+                  </td>
+                )}
+                <td className="whitespace-nowrap px-3 py-2 text-right text-[13px]">
+                  <FeeText fee={fee} text={p.raw.transferValueRange} />
+                </td>
                 <td className="whitespace-nowrap px-3 py-2 text-right text-[13px] text-muted">
-                  {p.raw.transferValueRange ?? "–"}
+                  {wage === null ? <span className="italic">{tScout("unknown")}</span> : p.raw.wage}
                 </td>
                 {highlighted.map((key) => {
                   const value = getPlayerAttributeValue(p, key);
@@ -696,6 +854,16 @@ function PlayersListClientInner({
                     </td>
                   );
                 })}
+                {shortlist && (
+                  <td className="px-2 py-1 text-center">
+                    <ShortlistToggle
+                      player={p.raw}
+                      on={shortlist.isIn(p.raw.uniqueId)}
+                      listName={shortlist.listName}
+                      onToggle={() => shortlist.toggle(p.raw)}
+                    />
+                  </td>
+                )}
               </tr>
             ))}
           </tbody>

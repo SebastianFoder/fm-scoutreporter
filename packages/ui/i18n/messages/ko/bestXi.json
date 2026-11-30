@@ -19,8 +19,8 @@
       "mid": "범위의 중간값",
       "high": "범위의 상한"
     },
-    "includeFree": "몸값이 없는 선수 포함",
-    "includeFreeHint": "대부분 자유 계약 선수입니다. {amount} 기준으로 계산합니다."
+    "includeUnknownFee": "이적료 미상 선수 포함 ({count, number})",
+    "includeUnknownFeeHint": "예산이 있을 때만 적용됩니다. FM은 평가가 없으면 €0이나 빈칸으로 내보내며 이는 자유 이적이 아니므로, 포함하지 않으면 예산이 있는 베스트 11에서 빠집니다. 포함하면 {amount}로 계산되고 미상으로 표시됩니다."
   },
   "notices": {
     "budgetsCross": {
@@ -30,7 +30,7 @@
     "slots": {
       "title": "이 포메이션을 채울 선수가 부족합니다.",
       "body": "다음 포지션에 남은 적격 선수가 없습니다: {positions}. 내보낸 파일의 주 포지션만 인정됩니다.",
-      "leftOut": "제외한 선수와 몸값이 없는 선수는 빠집니다."
+      "leftOut": "제외한 선수와, 예산이 있을 때 이적료 미상 선수는 빠집니다."
     },
     "budget": {
       "title": "이 예산에 맞는 11명이 없습니다.",
@@ -46,6 +46,8 @@
   },
   "footnote": "각 포지션에는 그 포지션을 주 포지션으로 가진 선수 1명이 들어가며, 해당 포지션 역할로 점수를 매깁니다(1–20). 표시된 11명은 예산에 맞는 모든 조합 중 총점이 가장 높습니다.",
   "unpriced": "{count, plural, one {#명은} other {#명은}} 내보낸 파일에 가격이 없어(예: “매각 불가”) 제외됩니다.",
+  "unknownFeeLeftOut": "{count, plural, other {이적료 미상 선수 #명}}이 이 예산 베스트 11에서 빠졌습니다.",
+  "unknownFeeIncluded": "{count, plural, other {이적료 미상 선수 #명}}은 예산에서 0으로 계산됩니다.",
   "result": {
     "title": "베스트 11",
     "summary": "평균 점수 <b>{average}</b>{basis, select, potential { (잠재력 도달 시)} other {}} · 비용 <b>{cost}</b>{budget, select, range { (예산 {min}~{max})} max { (예산 {max} 중)} min { (최소 {min})} other {}} · 급료 <b>주당 {wages}</b>{unknownWages, plural, =0 {} one { (#명 계약 없음)} other { (#명 계약 없음)}}",
@@ -63,7 +65,11 @@
     "excludeLabel": "제외하고 다시 선택: {name}",
     "excludeTitle": "제외하고 다시 선택",
     "total": "합계",
-    "perWeek": "주당 {amount}"
+    "perWeek": "주당 {amount}",
+    "unknownFees": "{count, plural, other {선택된 선수 #명}}의 이적료가 미상입니다: 비용에 포함되지 않아 실제 합계가 더 높을 수 있습니다.",
+    "feeUnknown": "미상",
+    "feeUnknownTitle": "내보내기에 이 선수의 이적료가 없습니다. 0으로 계산",
+    "freeAgentTitle": "자유 계약: 스캔에서 소속 클럽 없음"
   },
   "formation": {
     "custom": "사용자 지정",

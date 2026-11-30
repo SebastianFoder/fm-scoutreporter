@@ -23,6 +23,7 @@ const ERROR_KEYS: Record<string, string> = {
   "nothing-found": "nothingFound",
   "too-much-unread": "tooMuchUnread",
   "no-search": "noSearch",
+  "no-club": "noClub",
   busy: "busy",
   "missing-reader": "missingReader",
 };
@@ -95,7 +96,7 @@ export function DesktopHomeClient() {
   const loadedPlayers = playersState.players.length;
   const loadedStaff = staffState.staff.length;
   const partial =
-    fromScan && active && (loadedPlayers < active.players || loadedStaff < active.staff)
+    fromScan && !fromScan.clubOnly && active && (loadedPlayers < active.players || loadedStaff < active.staff)
       ? { players: loadedPlayers, staff: loadedStaff, totalPlayers: active.players, totalStaff: active.staff }
       : null;
   // FM's search result in the scan in use, and whether the screens were loaded from it.
@@ -205,6 +206,9 @@ export function DesktopHomeClient() {
           {t("home.loading")}
         </p>
       )}
+      {fromScan?.clubOnly && !loading && (
+        <p className="text-[13px] text-muted" role="status">{t("home.clubLoaded", { club: fromScan.myClub ?? "" })}</p>
+      )}
       {partial && !loading && (
         <p className="text-[13px] text-muted">
           {t("home.partial", {
@@ -260,16 +264,19 @@ export function DesktopHomeClient() {
                 t("home.details.scanned", { time: formatTime(s.scannedAt) }),
                 s.bytes !== undefined && formatBytes(s.bytes),
                 s.scope === "search" && t("home.details.search", { search }),
-                s.scope !== "search" && !s.sample && t("home.details.wholeSave"),
-                s.scope !== "search" && (s.searchPlayers || s.searchStaff) && t("home.details.fmSearch", { search }),
+                s.scope === "club" && s.id !== activeId && t("scanRow.inUseClub"),
+                (!s.scope || s.scope === "full") && !s.sample && t("home.details.wholeSave"),
+                (!s.scope || s.scope === "full") && (s.searchPlayers || s.searchStaff) && t("home.details.fmSearch", { search }),
               ].filter((x): x is string => typeof x === "string" && x !== "");
               return (
                 <StoredScanRow
                   key={s.id}
                   scan={s}
                   inUse={s.id === activeId}
+                  clubOnly={fromScan?.snapshotId === s.id && fromScan.clubOnly === true}
                   loading={loading}
                   onUse={() => void loadSnapshot(s.id)}
+                  onUseClub={() => void loadSnapshot(s.id, "club")}
                   onDelete={() => void deleteSnapshot(s.id)}
                   onUpdate={(patch) => updateSnapshot(s.id, patch)}
                   details={details.join(" · ")}

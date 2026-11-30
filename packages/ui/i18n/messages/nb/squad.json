@@ -228,5 +228,9 @@
     },
     "times": "×{count}",
     "none": "Ingen forsterkning i importen din for {positions}."
+  },
+  "trialMissing": {
+    "title": "Den spilleren er ikke i speiderimporten din.",
+    "body": "Prøv i troppen virker med spillere fra Spillere-importen som ikke allerede er i troppen. Les inn dataene han kommer fra, og prøv igjen."
   }
 }

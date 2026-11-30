@@ -17,6 +17,8 @@ export const CLIENT_NAMESPACES = [
   "importer",
   /** Players screens: list, profile, side panel, compare. */
   "players",
+  /** Player search: source bar, criteria, saved views, shortlists, compare extras, signing trial. */
+  "scouting",
   "bestXi",
   "squad",
   "staff",

@@ -228,5 +228,9 @@
     },
     "times": "×{count}",
     "none": "Ingen forstærkning i din import til {positions}."
+  },
+  "trialMissing": {
+    "title": "Den spiller er ikke i din scoutingimport.",
+    "body": "Prøv i truppen virker med spillere fra Spillere-importen, som ikke allerede er i truppen. Indlæs de data, han kommer fra, og prøv igen."
   }
 }

@@ -19,8 +19,8 @@
       "mid": "Valore medio dell’intervallo",
       "high": "Massimo dell’intervallo"
     },
-    "includeFree": "Includi giocatori senza costo trasferimento",
-    "includeFreeHint": "Per lo più svincolati. Contano come {amount}."
+    "includeUnknownFee": "Includi giocatori con costo sconosciuto ({count, number})",
+    "includeUnknownFeeHint": "Conta solo con un budget. FM esporta €0 o niente quando non ha una valutazione, e non è un parametro zero: restano fuori da un undici con budget a meno che tu non li includa. Inclusi, valgono {amount} e sono segnati come Sconosciuto."
   },
   "notices": {
     "budgetsCross": {
@@ -30,7 +30,7 @@
     "slots": {
       "title": "Non ci sono abbastanza giocatori per questa formazione.",
       "body": "Nessun giocatore disponibile per: {positions}. Contano solo i ruoli naturali dell’esportazione.",
-      "leftOut": "I giocatori esclusi e quelli senza costo trasferimento non vengono considerati."
+      "leftOut": "Restano fuori i giocatori esclusi e, con un budget, quelli con costo sconosciuto."
     },
     "budget": {
       "title": "Nessun undici rientra in questo budget.",
@@ -46,6 +46,8 @@
   },
   "footnote": "Ogni posizione prende un giocatore che la indica come ruolo naturale, valutato sul ruolo di quella posizione (1–20). Gli undici mostrati hanno il punteggio totale più alto tra tutte le combinazioni che rientrano nel budget.",
   "unpriced": "{count, plural, one {# giocatore è escluso} other {# giocatori sono esclusi}} perché l’esportazione non indica un prezzo (per esempio “Non in vendita”).",
+  "unknownFeeLeftOut": "{count, plural, one {# giocatore con costo sconosciuto resta fuori} other {# giocatori con costo sconosciuto restano fuori}} da questo undici con budget.",
+  "unknownFeeIncluded": "{count, plural, one {# giocatore con costo sconosciuto vale} other {# giocatori con costo sconosciuto valgono}} 0 nel budget.",
   "result": {
     "title": "Migliori undici",
     "summary": "Punteggio medio <b>{average}</b>{basis, select, potential { al pieno potenziale} other {}} · Costo <b>{cost}</b>{budget, select, range { (budget da {min} a {max})} max { su {max}} min { (almeno {min})} other {}} · Ingaggi <b>{wages} p/s</b>{unknownWages, plural, =0 {} one { (# senza contratto)} other { (# senza contratto)}}",
@@ -63,7 +65,11 @@
     "excludeLabel": "Escludi {name} e scegli di nuovo",
     "excludeTitle": "Escludi e scegli di nuovo",
     "total": "Totale",
-    "perWeek": "{amount} p/s"
+    "perWeek": "{amount} p/s",
+    "unknownFees": "{count, plural, one {# scelto ha un costo sconosciuto:} other {# scelti hanno un costo sconosciuto:}} il costo non li conta, quindi il totale reale può essere più alto.",
+    "feeUnknown": "Sconosciuto",
+    "feeUnknownTitle": "L'esportazione non indica un costo per questo giocatore; conta 0",
+    "freeAgentTitle": "Svincolato: senza club nella scansione"
   },
   "formation": {
     "custom": "Personalizzata",

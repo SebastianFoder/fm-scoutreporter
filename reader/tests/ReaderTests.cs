@@ -239,9 +239,9 @@ public class DumpWriterTests
         r.Players.Add(Player(4, null));
         r.Staff.Add(new Person { Uid = 5, Name = "S5", Club = "Parent FC" });
         r.SearchPlayers = 1;
-        Assert.True(DumpWriter.Check(r, existingFile: false, onlySearch: true).write);
+        Assert.True(DumpWriter.Check(r, existingFile: false, scope: ScanScope.Search).write);
 
-        r.KeepSearchOnly();
+        r.KeepOnly(ScanScope.Search);
         Assert.Equal(new uint[] { 2002083882, 1, 2 }, r.Players.Select(p => p.Uid).ToArray());
         Assert.Equal(new uint[] { 5 }, r.Staff.Select(s => s.Uid).ToArray());
         Assert.Equal("search", WriteSample(r)[0].GetProperty("meta").GetProperty("scope").GetString());
@@ -251,10 +251,10 @@ public class DumpWriterTests
     public void A_search_only_scan_needs_a_search_result()
     {
         var r = Sample();
-        Assert.Equal((false, ScanError.NoSearch), Pick(DumpWriter.Check(r, existingFile: false, onlySearch: true)));
+        Assert.Equal((false, ScanError.NoSearch), Pick(DumpWriter.Check(r, existingFile: false, scope: ScanScope.Search)));
         Assert.True(DumpWriter.Check(r, existingFile: false).write);
         r.SearchStaff = 1;
-        Assert.True(DumpWriter.Check(r, existingFile: false, onlySearch: true).write);
+        Assert.True(DumpWriter.Check(r, existingFile: false, scope: ScanScope.Search).write);
     }
 
     [Fact]
@@ -262,9 +262,30 @@ public class DumpWriterTests
     {
         // A search scan only reads the people it keeps: with no search and no club, it read nobody.
         var r = new ScanResult { FoundPlayers = 395_000, FoundStaff = 170_000 };
-        Assert.Equal((false, ScanError.NoSearch), Pick(DumpWriter.Check(r, existingFile: false, onlySearch: true)));
+        Assert.Equal((false, ScanError.NoSearch), Pick(DumpWriter.Check(r, existingFile: false, scope: ScanScope.Search)));
         r.FoundPlayers = r.FoundStaff = 0;
-        Assert.Equal((false, ScanError.NothingFound), Pick(DumpWriter.Check(r, existingFile: false, onlySearch: true)));
+        Assert.Equal((false, ScanError.NothingFound), Pick(DumpWriter.Check(r, existingFile: false, scope: ScanScope.Search)));
+    }
+
+    [Fact]
+    public void A_club_scan_keeps_both_directions_of_a_loan_and_club_staff()
+    {
+        var r = Sample();   // the existing player is loaned out from Parent FC
+        r.Players.Add(new Person { Uid = 1, IsPlayer = true, Club = r.MyClub, OwnerClub = "Other FC" });
+        r.Players.Add(new Person { Uid = 2, IsPlayer = true, Club = "Other FC", InSearch = true });
+        r.Staff.Add(new Person { Uid = 3, Club = r.MyClub });
+        r.KeepOnly(ScanScope.Club);
+        Assert.True(DumpWriter.Check(r, existingFile: false, scope: ScanScope.Club).write);
+        Assert.Equal(new uint[] { 2002083882, 1 }, r.Players.Select(p => p.Uid).ToArray());
+        Assert.Equal(new uint[] { 3 }, r.Staff.Select(s => s.Uid).ToArray());
+        Assert.Equal("club", WriteSample(r)[0].GetProperty("meta").GetProperty("scope").GetString());
+    }
+
+    [Fact]
+    public void A_club_scan_with_no_managed_club_does_not_replace_a_scan()
+    {
+        var r = new ScanResult { FoundPlayers = 5000 };
+        Assert.Equal((false, ScanError.NoClub), Pick(DumpWriter.Check(r, existingFile: true, scope: ScanScope.Club)));
     }
 
     [Fact]

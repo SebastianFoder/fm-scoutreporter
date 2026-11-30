@@ -19,8 +19,8 @@
       "mid": "Milieu de la fourchette",
       "high": "Haut de la fourchette"
     },
-    "includeFree": "Inclure les joueurs sans valeur de transfert",
-    "includeFreeHint": "Surtout des joueurs libres de tout contrat. Ils comptent pour {amount}."
+    "includeUnknownFee": "Inclure les joueurs à indemnité inconnue ({count, number})",
+    "includeUnknownFeeHint": "Ne compte qu'avec un budget. FM exporte €0 ou rien quand il n'a pas d'estimation, ce qui n'est pas un transfert libre : ces joueurs sont exclus d'un onze avec budget sauf si vous les incluez. Inclus, ils comptent pour {amount} et sont marqués Inconnue."
   },
   "notices": {
     "budgetsCross": {
@@ -30,7 +30,7 @@
     "slots": {
       "title": "Pas assez de joueurs pour remplir cette formation.",
       "body": "Plus aucun joueur éligible pour : {positions}. Seuls les postes naturels de l’export comptent.",
-      "leftOut": "Les joueurs exclus et ceux sans valeur de transfert sont écartés."
+      "leftOut": "Les joueurs exclus, et ceux à indemnité inconnue avec un budget, sont écartés."
     },
     "budget": {
       "title": "Aucun onze ne rentre dans ce budget.",
@@ -46,6 +46,8 @@
   },
   "footnote": "Chaque poste accueille un joueur pour qui c’est un poste naturel, noté sur le rôle de ce poste (1–20). Le onze affiché a le meilleur score total de toutes les combinaisons qui respectent le budget.",
   "unpriced": "{count, plural, one {# joueur est écarté} other {# joueurs sont écartés}} car l’export ne donne pas de prix (par exemple « Pas à vendre »).",
+  "unknownFeeLeftOut": "{count, plural, one {# joueur à indemnité inconnue est écarté} other {# joueurs à indemnité inconnue sont écartés}} de ce onze avec budget.",
+  "unknownFeeIncluded": "{count, plural, one {# joueur à indemnité inconnue compte} other {# joueurs à indemnité inconnue comptent}} pour 0 dans le budget.",
   "result": {
     "title": "Meilleur onze",
     "summary": "Score moyen <b>{average}</b>{basis, select, potential { au potentiel maximum} other {}} · Coût <b>{cost}</b>{budget, select, range { (budget de {min} à {max})} max { sur {max}} min { (au moins {min})} other {}} · Salaires <b>{wages}/sem.</b>{unknownWages, plural, =0 {} one { (# sans contrat)} other { (# sans contrat)}}",
@@ -63,7 +65,11 @@
     "excludeLabel": "Exclure {name} et refaire le choix",
     "excludeTitle": "Exclure et refaire le choix",
     "total": "Total",
-    "perWeek": "{amount}/sem."
+    "perWeek": "{amount}/sem.",
+    "unknownFees": "{count, plural, one {# choix a une indemnité inconnue :} other {# choix ont une indemnité inconnue :}} le coût ne les compte pas, le total réel peut donc être plus élevé.",
+    "feeUnknown": "Inconnue",
+    "feeUnknownTitle": "L'export ne donne pas d'indemnité pour ce joueur ; compté pour 0",
+    "freeAgentTitle": "Libre : sans club dans le scan"
   },
   "formation": {
     "custom": "Personnalisée",

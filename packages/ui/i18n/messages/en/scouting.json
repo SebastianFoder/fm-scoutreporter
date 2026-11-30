@@ -1,0 +1,208 @@
+{
+  "source": {
+    "label": "Data source",
+    "kind": {
+      "sample": "Sample data",
+      "csv": "CSV import",
+      "scanSample": "Sample scan",
+      "scanSearch": "Scan: FM search result",
+      "scanClub": "Scan: my club only",
+      "scanFull": "Scan: whole save",
+      "scanSubset": "Scan: loaded part of the save",
+      "unknown": "CSV import"
+    },
+    "coverage": {
+      "all": "{loaded} players",
+      "subset": "{loaded} of {total} players loaded",
+      "search": "{loaded} players ({search, number} in FM's search, plus your club)"
+    },
+    "scope": {
+      "sample": "in the sample data",
+      "csv": "in this CSV",
+      "scanSample": "in the sample scan",
+      "scanSearch": "in FM's search result",
+      "scanClub": "in your club, including loans",
+      "scanFull": "in the whole scan",
+      "scanSubset": "in the loaded part of the scan only",
+      "unknown": "in this CSV"
+    },
+    "scanned": "Scanned {when}",
+    "imported": "Imported {when}",
+    "career": "Career: <b>{name}</b>",
+    "careerLabel": "Career name",
+    "careerTitle": "Shortlists are kept per career, because FM player IDs repeat across saves. Rename it when you import a CSV from another save.",
+    "unverified": "Game version not verified: values may be wrong",
+    "change": "Change source",
+    "hideImport": "Hide import",
+    "changeScan": "Change scan",
+    "outfieldSample": "Outfield sample (fees, wages)"
+  },
+  "list": {
+    "label": "Player search",
+    "basis": "Ranked by <b>role score</b> on <link>{profile}</link>.",
+    "scale": "Score is an index: a weighted average of 13/20 scores 100.",
+    "nameChip": "Name: {query}",
+    "noMatch": "No players match these criteria. Remove a criterion, or include unknown fees.",
+    "delta": "± starter",
+    "deltaTitle": "Weighted average minus {name}'s, on the same role (1–20 scale)",
+    "wageTitle": "Weekly wage in the export",
+    "unknown": "Unknown",
+    "shortlistColumn": "Shortlist",
+    "compareWithStarter": "Compare with starter ({count})"
+  },
+  "filters": {
+    "position": {
+      "any": "Any position",
+      "some": "{count, plural, one {# position} other {# positions}}",
+      "legend": "Natural positions (from the Position column)"
+    },
+    "age": {
+      "label": "Age",
+      "min": "From",
+      "max": "To"
+    },
+    "fee": {
+      "label": "Fee",
+      "max": "Max fee ({currency})",
+      "hint": "Compared with the middle of FM's value range. Not for Sale never fits.",
+      "includeUnknown": "Include unknown fees ({count, number})",
+      "unknownHint": "FM exports €0 or nothing when it has no valuation. That is not a free transfer."
+    },
+    "wage": {
+      "label": "Wage",
+      "max": "Max wage per week ({currency})",
+      "includeUnknown": "Include unknown wages ({count, number})"
+    },
+    "noLimit": "No limit",
+    "views": {
+      "label": "Saved filters ({count, number})",
+      "empty": "No saved filters yet. Set your filters, then give them a name and save them here.",
+      "delete": "Delete filter {name}",
+      "namePlaceholder": "U21 full-backs under 2M",
+      "nameLabel": "Filter name",
+      "save": "Save filters",
+      "hint": "Saved filters also keep your sort, name search and scoring settings. Apply them to any loaded data."
+    },
+    "count": "{shown, plural, one {# player} other {# players}} of {total, number}",
+    "remove": "Remove {criterion}",
+    "clearAll": "Clear all",
+    "chips": {
+      "positions": "Plays {positions}",
+      "age": "{range, select, both {Age {min, number}–{max, number}} min {Age {min, number}+} other {Age up to {max, number}}}",
+      "fee": "Fee up to {amount}{unknown, select, yes { or unknown} other {}}",
+      "wage": "Wage up to {amount} p/w{unknown, select, yes { or unknown} other {}}"
+    }
+  },
+  "fee": {
+    "free": "Free agent",
+    "freeTitle": "No club in the scan: free to sign",
+    "unknown": "Unknown",
+    "unknownTitle": "The export gives no fee for this player"
+  },
+  "context": {
+    "label": "Search from your squad",
+    "findingFor": "Finding targets for {slot}",
+    "finding": "Finding targets",
+    "scoredAs": "Scored as {role}",
+    "starter": "Starter <b>{name}</b> ({score} on 1–20)",
+    "starterMissing": "Starter not in the loaded data",
+    "backToSquad": "Back to Squad",
+    "chip": "Squad slot: {role}",
+    "clear": "Stop searching from the squad slot"
+  },
+  "shortlist": {
+    "title": "Shortlists",
+    "scopeNote": "Kept in this browser for {scope}.",
+    "sampleScope": "the sample data ({name})",
+    "defaultName": "Shortlist",
+    "slotTargets": "{slot} targets",
+    "chooseList": "Shortlist to show and add to",
+    "listOption": "{name} ({count, number})",
+    "listName": "Shortlist name",
+    "new": "New list",
+    "create": "Create",
+    "rename": "Rename",
+    "cancel": "Cancel",
+    "renameList": "Rename {name}",
+    "deleteList": "Delete {name}",
+    "confirmDelete": "Delete {name} and its {count, plural, one {# player} other {# players}}?",
+    "compare": "Compare ({count, number})",
+    "compareWithStarter": "Compare with starter ({count, number})",
+    "empty": "No shortlist for this data yet. Press the bookmark on a player to start one.",
+    "emptyList": "This list is empty. Press the bookmark on a player to add them.",
+    "addTo": "Add {name} to {list}",
+    "addNew": "Add {name} to a new shortlist",
+    "removeFrom": "Remove {name} from {list}",
+    "columns": {
+      "player": "Player",
+      "position": "Pos",
+      "age": "Age",
+      "fee": "Fee",
+      "wage": "Wage",
+      "status": "Status",
+      "note": "Note",
+      "remove": "Remove"
+    },
+    "status": {
+      "watching": "Watching",
+      "compare": "Ready to compare",
+      "passed": "Passed"
+    },
+    "statusFor": "Status of {name}",
+    "noteFor": "Note on {name}",
+    "notePlaceholder": "Add a note",
+    "missing": "Not in the loaded data. Last seen {date}.",
+    "unknownDate": "at an unknown time",
+    "unknown": "Unknown",
+    "tryInSquad": "Try in squad",
+    "otherScopes": "{count, plural, one {# list} other {# lists}} from other data",
+    "otherScopeLine": "({scope}, {count, plural, one {# player} other {# players}})",
+    "otherScopesHint": "Load that data (or name your CSV's career the same) to work with these lists."
+  },
+  "compare": {
+    "basis": "Role score on {profile}, as an index (13/20 = 100).",
+    "roleAttributes": "Attributes: the ones this role weighs most.",
+    "roleScore": "Role score",
+    "vsStarter": "± starter (1–20)",
+    "starter": "Starter",
+    "naturalAt": "Natural at {slot}",
+    "yes": "Yes",
+    "no": "No",
+    "unknown": "Unknown",
+    "contract": "Contract expires",
+    "differencesOnly": "Differences only",
+    "showAll": "Show all ({count, number} hidden)",
+    "missing": "{count, plural, one {# selected player is} other {# selected players are}} not in the loaded data."
+  },
+  "squad": {
+    "findTargets": "Find targets",
+    "noneScouted": "No upgrade in your scouting import yet.",
+    "compare": "Compare",
+    "tryInSquad": "Try in squad"
+  },
+  "trial": {
+    "title": "Trying <link>{name}</link> in your squad",
+    "starts": "Would start at {spot} ({position}).",
+    "covers": "Would not start: backup at {spot} ({position}).",
+    "neither": "Would not make either eleven.",
+    "age": "{age}y",
+    "fee": "Fee",
+    "wage": "Wage",
+    "unknown": "unknown",
+    "undo": "Undo",
+    "averages": "Average score (1–20)",
+    "firstXi": "First XI",
+    "secondXi": "Second XI",
+    "noChange": "Neither eleven changes.",
+    "columns": {
+      "eleven": "Eleven",
+      "pos": "Pos",
+      "before": "Now",
+      "after": "With signing"
+    },
+    "empty": "Nobody",
+    "signing": "New",
+    "dropped": "Out of the first eleven: {names}.",
+    "footnote": "Same formation, roles and score basis as below; the analysis below is still your current squad. Check the fee, wages, work permit and whether the player would join in FM."
+  }
+}

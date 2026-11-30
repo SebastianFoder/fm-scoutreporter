@@ -14,6 +14,8 @@ const desktop = process.env.SCOUTREPORTER_TARGET === "desktop";
 
 const nextConfig: NextConfig = {
   ...(desktop && { output: "standalone" as const, distDir: ".next-desktop" }),
+  // Keep the original origin for locale rewrites, including a 127.0.0.1 dev server.
+  skipProxyUrlNormalize: !desktop,
   pageExtensions: desktop ? ["desktop.tsx", "tsx", "ts", "jsx", "js"] : ["tsx", "ts", "jsx", "js"],
   /* Read by the pages (packages/ui/desktop/target.ts) to leave out what the desktop app does not need. */
   env: { SCOUTREPORTER_TARGET: desktop ? "desktop" : "web" },

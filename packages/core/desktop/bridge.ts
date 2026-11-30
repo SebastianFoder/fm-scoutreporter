@@ -4,8 +4,10 @@
  * uses it when present). On the website it is undefined.
  */
 import type { GrowthSort, PlayerGrowth } from "../scan/growth";
-import type { ScanFile } from "../scan/schema";
+import type { ScanFile, ScanScope } from "../scan/schema";
 import type { DesktopRelease } from "./releases";
+
+export type { ScanScope } from "../scan/schema";
 
 /** One stored scan. */
 export interface SnapshotInfo {
@@ -29,7 +31,7 @@ export interface SnapshotInfo {
   searchPlayers?: number;
   /** The same for FM's Staff Search. */
   searchStaff?: number;
-  /** "search": the scan holds only FM's search result and your club. Missing or "full": the whole save. */
+  /** The part of the save the scan holds. Missing means a whole-save scan. */
   scope?: ScanScope;
   /** Your own name for the scan; without one it is called after its in-game date. */
   name?: string;
@@ -60,11 +62,8 @@ export function normaliseSnapshotPatch(value: unknown): SnapshotPatch {
   };
 }
 
-/**
- * What a scan keeps. "search": the people in FM's Player Search or Staff Search result when the
- * scan ran, plus your own club (an export of the search on screen). "full": the whole database.
- */
-export type ScanScope = "search" | "full";
+/** What to load from a stored scan. The scan itself keeps its original scope. */
+export type SnapshotLoadMode = "scouting" | "club";
 
 /**
  * Which part of a scan the screens load. A full FM database (about 400,000 players) is too much for
@@ -83,6 +82,8 @@ export interface LoadScope {
   /** Staff at or above this CA. */
   staffMinCa: number;
   maxStaff: number;
+  /** Load your club's players (including both sides of a loan) and staff only. */
+  onlyClub?: boolean;
   /**
    * From a whole-save scan, load only people from FM's search result (plus your club), when the
    * scan has one. The app does not use it: it loads a whole-save scan by the limits
@@ -184,7 +185,7 @@ export type ScanOutcome =
   | { ok: true; snapshot: SnapshotInfo; log: string[] }
   | {
       ok: false;
-      /** The reader's error code: not-running, no-access, not-loaded, nothing-found, too-much-unread, no-search, busy, failed, missing-reader. */
+      /** The reader's error code: not-running, no-access, not-loaded, nothing-found, too-much-unread, no-search, no-club, busy, failed, missing-reader. */
       code: string;
       message: string;
       log: string[];
@@ -212,7 +213,7 @@ export interface DesktopBridge {
   version: string;
   /**
    * Run the reader against FM. "search": keep FM's Player Search or Staff Search result and your
-   * club (what F9 does). "full": keep the whole save. Resolves when the scan is stored (or failed).
+   * club (what F9 does). "club": keep your club and its loans. "full": keep the whole save.
    */
   scan(scope: ScanScope): Promise<ScanOutcome>;
   /** Progress of a running scan (also one started with F9). Returns an unsubscribe. */
@@ -221,8 +222,8 @@ export interface DesktopBridge {
   onScanFinished(listener: (outcome: ScanOutcome) => void): () => void;
   /** Stored scans, newest first. */
   listSnapshots(): Promise<SnapshotInfo[]>;
-  /** The part of a stored scan the screens load (see LoadScope and the load setting). */
-  loadSnapshot(id: string): Promise<LoadedScan>;
+  /** The part of a stored scan the screens load. Defaults to the scouting pool. */
+  loadSnapshot(id: string, mode?: SnapshotLoadMode): Promise<LoadedScan>;
   /** Growth between two stored scans, filtered, sorted and paged. */
   compareSnapshots(fromId: string, toId: string, query: GrowthQuery): Promise<GrowthPage>;
   deleteSnapshot(id: string): Promise<void>;

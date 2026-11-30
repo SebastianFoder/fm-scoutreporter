@@ -167,6 +167,30 @@ export function loadScan(db: SqlDatabase, scope: LoadScope): LoadedScan {
   const inSearch = (table: string) => Number((db.prepare(`SELECT count(*) AS n FROM ${table} WHERE in_search = 1`).get() as SqlRow).n);
   const searchPlayers = inSearch("player");
   const searchStaff = inSearch("staff");
+  const searchScan = meta.scope === "search";
+  const source: Omit<LoadedScan, "players" | "staff" | "bySearch"> = {
+    meta,
+    totalPlayers: totals.players,
+    totalStaff: totals.staff,
+    searchPlayers,
+    searchStaff,
+    scope: meta.scope === "club" ? "club" : searchScan ? "search" : "full",
+  };
+
+  if (scope.onlyClub || source.scope === "club") {
+    if (!myClub) throw new Error("This scan has no managed club.");
+    // Match the current club (including loans in) or the contract club (loans out).
+    const players = db.prepare(`${PLAYER_SELECT} WHERE c.name = ? OR oc.name = ? ORDER BY p.ca DESC, p.uid`)
+      .all(myClub, myClub) as SqlRow[];
+    const staff = db.prepare(`${STAFF_SELECT} WHERE c.name = ? ORDER BY s.ca DESC, s.uid`)
+      .all(myClub) as SqlRow[];
+    return {
+      ...source,
+      players: players.map(rowToPlayer),
+      staff: staff.map(rowToStaff),
+      bySearch: { players: false, staff: false },
+    };
+  }
 
   /** Your club first, then the pool (cut down by `worthIt` when it is over the limit), best CA first. */
   const load = (select: string, t: string, bySearch: boolean, poolSize: number, limit: number, worthIt: string, worthItParams: SqlValue[]) => {
@@ -179,7 +203,6 @@ export function loadScan(db: SqlDatabase, scope: LoadScope): LoadedScan {
   };
 
   // A search scan holds nothing but the search and your club, so it needs no filter.
-  const searchScan = meta.scope === "search";
   const playersBySearch = (searchScan || scope.onlySearch) && searchPlayers > 0;
   const filterPlayers = playersBySearch && !searchScan;
   const players = load(
@@ -205,14 +228,9 @@ export function loadScan(db: SqlDatabase, scope: LoadScope): LoadedScan {
   ).map(rowToStaff);
 
   return {
-    meta,
+    ...source,
     players,
     staff,
-    totalPlayers: totals.players,
-    totalStaff: totals.staff,
-    searchPlayers,
-    searchStaff,
     bySearch: { players: playersBySearch, staff: staffBySearch },
-    scope: searchScan ? "search" : "full",
   };
 }

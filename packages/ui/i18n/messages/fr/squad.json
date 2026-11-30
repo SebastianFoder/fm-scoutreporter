@@ -228,5 +228,9 @@
     },
     "times": "×{count}",
     "none": "Aucun renfort dans votre import pour {positions}."
+  },
+  "trialMissing": {
+    "title": "Ce joueur n'est pas dans votre import de recrutement.",
+    "body": "L'essai fonctionne avec les joueurs de l'import Joueurs qui ne sont pas déjà dans votre effectif. Chargez les données d'où il vient et réessayez."
   }
 }

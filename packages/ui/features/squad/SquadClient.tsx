@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { RotateCcw } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { usePlayersData, type PlayerWithGroups } from "@scoutreporter/ui/components/PlayersDataProvider";
@@ -16,6 +16,7 @@ import { DEFAULT_FORMATION, SLOT_LABEL } from "@scoutreporter/core/best-xi/forma
 import { parseSlotSettings, resolveRole, settingsFor, type Role, type SlotSetting } from "@scoutreporter/core/best-xi/roles";
 import { VIEW_SQUAD, VIEW_SQUAD_HIDDEN } from "@scoutreporter/core/view-files";
 import { analyseSquad, findUpgrades, type SquadSlotInput, type Unavailable } from "@scoutreporter/core/squad/analysis";
+import { compareTrial } from "@scoutreporter/core/squad/trial";
 import { isInjured, isOnLoan, isPickedToStart } from "@scoutreporter/core/squad/squad-fields";
 import type { AttributeKey } from "@scoutreporter/core/types/weights";
 import { FormationEditor } from "@scoutreporter/ui/features/best-xi/FormationEditor";
@@ -24,6 +25,7 @@ import { SquadOverview } from "./SquadOverview";
 import { DepthChart } from "./DepthChart";
 import { SquadRest } from "./SquadRest";
 import { SquadUpgrades } from "./SquadUpgrades";
+import { SquadTrial } from "./SquadTrial";
 
 const STORAGE_KEY = "squadAnalysisSettings";
 
@@ -31,7 +33,7 @@ type Basis = "current" | "potential";
 type Settings = {
   slots: SlotSetting[];
   basis: Basis;
-  /** Count players out on loan at other clubs (Squad view exports). */
+  /** Count players out on loan at other clubs. */
   includeLoans: boolean;
   /** Leave injured players out of the elevens. */
   excludeInjured: boolean;
@@ -115,19 +117,28 @@ export default function SquadClient() {
   const roles = useMemo(() => settings.slots.map((s) => resolveRole(s, profiles)), [settings.slots, profiles]);
   const byId = useMemo(() => new Map(players.map((p) => [p.raw.uniqueId, p])), [players]);
 
-  const loanCount = useMemo(() => [...fields.values()].filter(isOnLoan).length, [fields]);
+  const loanedOut = squad.state.source?.loanedOut;
+  const loanIds = useMemo(
+    () => new Set(loanedOut ?? [...fields].filter(([, f]) => isOnLoan(f)).map(([id]) => id)),
+    [fields, loanedOut],
+  );
+  const canCountLoans = columns?.playingTime || loanIds.size > 0;
   const injuredCount = useMemo(() => [...fields.values()].filter(isInjured).length, [fields]);
 
-  const analysis = useMemo(() => {
-    if (players.length === 0) return null;
+  /** The squad analysis for a set of players (the squad, or the squad plus one trial signing). */
+  const analyse = useCallback((squadPlayers: PlayerWithGroups[]) => {
     const unavailable = new Map<string, Unavailable>();
-    for (const [id, f] of fields) {
-      if (!settings.includeLoans && isOnLoan(f)) unavailable.set(id, "loan");
-      else if (settings.excludeInjured && isInjured(f)) unavailable.set(id, "injured");
+    if (!settings.includeLoans) {
+      for (const id of loanIds) unavailable.set(id, "loan");
+    }
+    if (settings.excludeInjured) {
+      for (const [id, f] of fields) {
+        if (!unavailable.has(id) && isInjured(f)) unavailable.set(id, "injured");
+      }
     }
     return analyseSquad({
-      slots: scoreSlots(players, settings.slots, roles, basis),
-      players: players.map((p) => {
+      slots: scoreSlots(squadPlayers, settings.slots, roles, basis),
+      players: squadPlayers.map((p) => {
         const f = fields.get(p.raw.uniqueId);
         return {
           id: p.raw.uniqueId,
@@ -146,7 +157,9 @@ export default function SquadClient() {
       potentialBasis: basis === "potential",
       unavailable,
     });
-  }, [players, fields, columns, settings.slots, settings.includeLoans, settings.excludeInjured, roles, basis]);
+  }, [fields, columns, loanIds, settings.slots, settings.includeLoans, settings.excludeInjured, roles, basis]);
+
+  const analysis = useMemo(() => (players.length === 0 ? null : analyse(players)), [players, analyse]);
 
   // Scouting targets: the player import, minus anyone already in the squad.
   const scoutPool = useMemo(
@@ -159,7 +172,30 @@ export default function SquadClient() {
     return findUpgrades(analysis, scoreSlots(scoutPool, settings.slots, roles, basis));
   }, [analysis, scoutPool, settings.slots, roles, basis]);
 
-  const name = (id: string) => byId.get(id)?.raw.player ?? t("unknownPlayer");
+  // One hypothetical signing from the scouting import (Try in squad, or /squad?trial=<id> from Players).
+  const [trialId, setTrialId] = useState<string | null>(null);
+  /* eslint-disable react-hooks/set-state-in-effect -- read the link's trial once, after SSR */
+  useEffect(() => {
+    const id = new URLSearchParams(window.location.search).get("trial");
+    if (id) setTrialId(id);
+  }, []);
+  /* eslint-enable react-hooks/set-state-in-effect */
+  const trialPlayer = trialId ? (scoutById.get(trialId) ?? null) : null;
+  const trial = useMemo(() => {
+    if (!analysis || !trialPlayer) return null;
+    const after = analyse([...players, trialPlayer]);
+    return compareTrial(analysis, after, trialPlayer.raw.uniqueId);
+  }, [analysis, trialPlayer, analyse, players]);
+  const setTrial = (id: string | null) => {
+    setTrialId(id);
+    const url = new URL(window.location.href);
+    if (id) url.searchParams.set("trial", id);
+    else url.searchParams.delete("trial");
+    window.history.replaceState(window.history.state, "", url);
+    if (id) document.getElementById("squad-trial-anchor")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
+  const name = (id: string) => byId.get(id)?.raw.player ?? scoutById.get(id)?.raw.player ?? t("unknownPlayer");
   const age = (id: string) => byId.get(id)?.raw.age ?? 0;
 
   const scoutingCount = scouting.state.players.length;
@@ -239,18 +275,18 @@ export default function SquadClient() {
                   potentialAvailable={Boolean(caModels)}
                   hiddenViewName="Squad Hidden Attributes"
                 />
-                {(columns?.playingTime || columns?.injury) && (
+                {(canCountLoans || columns?.injury) && (
                   <fieldset className="mt-3.5 flex flex-col gap-2">
                     <legend className="mb-1 text-[13px] text-muted">{t("setup.availability")}</legend>
-                    {columns.playingTime && (
+                    {canCountLoans && (
                       <Checkbox
                         checked={settings.includeLoans}
                         onChange={(includeLoans) => update({ includeLoans })}
                         label={t("setup.includeLoans")}
-                        hint={t("setup.loanHint", { count: loanCount })}
+                        hint={t("setup.loanHint", { count: loanIds.size })}
                       />
                     )}
-                    {columns.injury && (
+                    {columns?.injury && (
                       <Checkbox
                         checked={settings.excludeInjured}
                         onChange={(excludeInjured) => update({ excludeInjured })}
@@ -270,7 +306,7 @@ export default function SquadClient() {
               </div>
             </section>
 
-            <div className="flex min-w-0 flex-col gap-4">
+            <div id="squad-trial-anchor" className="flex min-w-0 scroll-mt-20 flex-col gap-4">
               {analysis.firstXi.filled < settings.slots.length && (
                 <Notice title={t("cannotFill.title")}>
                   {t("cannotFill.body", {
@@ -279,6 +315,13 @@ export default function SquadClient() {
                     ].join(", "),
                   })}
                 </Notice>
+              )}
+
+              {trialPlayer && trial && (
+                <SquadTrial player={trialPlayer} trial={trial} slots={settings.slots} name={name} onUndo={() => setTrial(null)} />
+              )}
+              {trialId && !trialPlayer && (
+                <Notice title={t("trialMissing.title")}>{t("trialMissing.body")}</Notice>
               )}
 
               <SquadOverview
@@ -315,9 +358,12 @@ export default function SquadClient() {
               <SquadUpgrades
                 upgrades={upgrades}
                 slots={settings.slots}
+                roles={roles}
                 name={name}
                 scoutById={scoutById}
                 scoutingCount={scoutingCount}
+                onTry={(id) => setTrial(trialId === id ? null : id)}
+                trialId={trialId}
               />
 
               <p className="max-w-3xl text-[13px] leading-relaxed text-muted">

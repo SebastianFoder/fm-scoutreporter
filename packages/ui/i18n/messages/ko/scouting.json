@@ -1,0 +1,208 @@
+{
+  "source": {
+    "label": "데이터 출처",
+    "kind": {
+      "sample": "샘플 데이터",
+      "csv": "CSV 가져오기",
+      "scanSample": "샘플 스캔",
+      "scanSearch": "스캔: FM 검색 결과",
+      "scanClub": "스캔: 내 구단만",
+      "scanFull": "스캔: 전체 세이브",
+      "scanSubset": "스캔: 세이브 중 불러온 부분",
+      "unknown": "CSV 가져오기"
+    },
+    "coverage": {
+      "all": "선수 {loaded}명",
+      "subset": "선수 {total}명 중 {loaded}명 불러옴",
+      "search": "선수 {loaded}명 (FM 검색 {search, number}명과 내 클럽)"
+    },
+    "scope": {
+      "sample": "샘플 데이터에서",
+      "csv": "이 CSV에서",
+      "scanSample": "샘플 스캔에서",
+      "scanSearch": "FM 검색 결과에서",
+      "scanClub": "내 구단의 선수 중 (임대 포함)",
+      "scanFull": "전체 스캔에서",
+      "scanSubset": "스캔 중 불러온 부분에서만",
+      "unknown": "이 CSV에서"
+    },
+    "scanned": "스캔 {when}",
+    "imported": "가져옴 {when}",
+    "career": "커리어: <b>{name}</b>",
+    "careerLabel": "커리어 이름",
+    "careerTitle": "FM 선수 ID는 세이브마다 겹치므로 목록은 커리어별로 저장됩니다. 다른 세이브의 CSV를 가져올 때 이름을 바꾸세요.",
+    "unverified": "확인되지 않은 게임 버전: 값이 틀릴 수 있습니다",
+    "change": "출처 변경",
+    "hideImport": "가져오기 숨기기",
+    "changeScan": "스캔 변경",
+    "outfieldSample": "필드 선수 샘플 (이적료, 주급)"
+  },
+  "list": {
+    "label": "선수 검색",
+    "basis": "<link>{profile}</link> 기준 <b>역할 점수</b> 순.",
+    "scale": "점수는 지수입니다: 가중 평균 13/20이 100입니다.",
+    "nameChip": "이름: {query}",
+    "noMatch": "조건에 맞는 선수가 없습니다. 조건을 하나 빼거나 이적료 미상을 포함하세요.",
+    "delta": "± 주전",
+    "deltaTitle": "같은 역할에서 {name} 대비 가중 평균 차이 (1–20 척도)",
+    "wageTitle": "내보내기의 주급",
+    "unknown": "미상",
+    "shortlistColumn": "관심 목록",
+    "compareWithStarter": "주전과 비교 ({count})"
+  },
+  "filters": {
+    "position": {
+      "any": "모든 포지션",
+      "some": "{count, plural, other {포지션 #개}}",
+      "legend": "본 포지션 (포지션 열 기준)"
+    },
+    "age": {
+      "label": "나이",
+      "min": "부터",
+      "max": "까지"
+    },
+    "fee": {
+      "label": "이적료",
+      "max": "최대 이적료 ({currency})",
+      "hint": "FM 가치 범위의 중간값과 비교합니다. 이적 불가는 포함되지 않습니다.",
+      "includeUnknown": "이적료 미상 포함 ({count, number})",
+      "unknownHint": "FM은 평가가 없으면 €0이나 빈칸으로 내보냅니다. 자유 이적이라는 뜻이 아닙니다."
+    },
+    "wage": {
+      "label": "주급",
+      "max": "최대 주급 ({currency})",
+      "includeUnknown": "주급 미상 포함 ({count, number})"
+    },
+    "noLimit": "제한 없음",
+    "views": {
+      "label": "저장한 필터 ({count, number})",
+      "empty": "저장한 필터가 없습니다. 조건을 정한 뒤 여기에서 이름을 붙여 저장하세요.",
+      "delete": "필터 {name} 삭제",
+      "namePlaceholder": "2M 이하 U21 풀백",
+      "nameLabel": "필터 이름",
+      "save": "필터 저장",
+      "hint": "저장한 필터는 조건, 정렬, 이름 검색, 점수 기준을 기억하며 현재 불러온 데이터에 적용됩니다."
+    },
+    "count": "{total, number}명 중 {shown, plural, other {#명}}",
+    "remove": "{criterion} 제거",
+    "clearAll": "모두 지우기",
+    "chips": {
+      "positions": "{positions} 가능",
+      "age": "{range, select, both {나이 {min, number}–{max, number}} min {나이 {min, number}+} other {나이 {max, number} 이하}}",
+      "fee": "이적료 {amount} 이하{unknown, select, yes { 또는 미상} other {}}",
+      "wage": "주급 {amount} 이하{unknown, select, yes { 또는 미상} other {}}"
+    }
+  },
+  "fee": {
+    "free": "자유 계약",
+    "freeTitle": "스캔에서 소속 클럽 없음: 자유롭게 영입 가능",
+    "unknown": "미상",
+    "unknownTitle": "내보내기에 이 선수의 이적료가 없습니다"
+  },
+  "context": {
+    "label": "스쿼드에서 시작한 검색",
+    "findingFor": "{slot} 영입 대상 찾기",
+    "finding": "영입 대상 찾기",
+    "scoredAs": "{role} 기준 점수",
+    "starter": "주전 <b>{name}</b> (1–20 기준 {score})",
+    "starterMissing": "불러온 데이터에 주전이 없습니다",
+    "backToSquad": "스쿼드로 돌아가기",
+    "chip": "스쿼드 자리: {role}",
+    "clear": "스쿼드 자리 기준 검색 해제"
+  },
+  "shortlist": {
+    "title": "관심 목록",
+    "scopeNote": "{scope}용으로 이 브라우저에 저장됩니다.",
+    "sampleScope": "샘플 데이터 ({name})",
+    "defaultName": "관심 목록",
+    "slotTargets": "{slot} 영입 대상",
+    "chooseList": "표시하고 추가할 목록",
+    "listOption": "{name} ({count, number})",
+    "listName": "목록 이름",
+    "new": "새 목록",
+    "create": "만들기",
+    "rename": "이름 바꾸기",
+    "cancel": "취소",
+    "renameList": "{name} 이름 바꾸기",
+    "deleteList": "{name} 삭제",
+    "confirmDelete": "{name} 목록과 {count, plural, other {선수 #명}}을 삭제할까요?",
+    "compare": "비교 ({count, number})",
+    "compareWithStarter": "주전과 비교 ({count, number})",
+    "empty": "이 데이터의 목록이 아직 없습니다. 선수의 북마크를 눌러 시작하세요.",
+    "emptyList": "목록이 비어 있습니다. 선수의 북마크를 눌러 추가하세요.",
+    "addTo": "{name} 선수를 {list}에 추가",
+    "addNew": "{name} 선수를 새 목록에 추가",
+    "removeFrom": "{list}에서 {name} 선수 제거",
+    "columns": {
+      "player": "선수",
+      "position": "포지션",
+      "age": "나이",
+      "fee": "이적료",
+      "wage": "주급",
+      "status": "상태",
+      "note": "메모",
+      "remove": "제거"
+    },
+    "status": {
+      "watching": "관찰 중",
+      "compare": "비교 준비",
+      "passed": "제외"
+    },
+    "statusFor": "{name} 상태",
+    "noteFor": "{name} 메모",
+    "notePlaceholder": "메모 추가",
+    "missing": "불러온 데이터에 없습니다. 마지막 확인: {date}.",
+    "unknownDate": "알 수 없음",
+    "unknown": "미상",
+    "tryInSquad": "스쿼드에 넣어 보기",
+    "otherScopes": "다른 데이터의 {count, plural, other {목록 #개}}",
+    "otherScopeLine": "({scope}, {count, plural, other {선수 #명}})",
+    "otherScopesHint": "이 목록을 쓰려면 해당 데이터를 불러오거나 CSV에 같은 커리어 이름을 붙이세요."
+  },
+  "compare": {
+    "basis": "{profile} 기준 역할 점수, 지수로 표시 (13/20 = 100).",
+    "roleAttributes": "능력치: 이 역할이 가장 중시하는 것.",
+    "roleScore": "역할 점수",
+    "vsStarter": "± 주전 (1–20)",
+    "starter": "주전",
+    "naturalAt": "{slot} 본 포지션",
+    "yes": "예",
+    "no": "아니요",
+    "unknown": "미상",
+    "contract": "계약 만료",
+    "differencesOnly": "차이만 보기",
+    "showAll": "모두 보기 ({count, number}개 숨김)",
+    "missing": "선택한 {count, plural, other {선수 #명}}이 불러온 데이터에 없습니다."
+  },
+  "squad": {
+    "findTargets": "영입 대상 찾기",
+    "noneScouted": "스카우팅 데이터에 아직 보강 후보가 없습니다.",
+    "compare": "비교",
+    "tryInSquad": "스쿼드에 넣어 보기"
+  },
+  "trial": {
+    "title": "<link>{name}</link> 선수를 스쿼드에 넣어 보기",
+    "starts": "{spot} ({position}) 주전이 됩니다.",
+    "covers": "주전 아님: {spot} ({position}) 백업.",
+    "neither": "두 라인업 어디에도 들지 못합니다.",
+    "age": "{age}세",
+    "fee": "이적료",
+    "wage": "주급",
+    "unknown": "미상",
+    "undo": "되돌리기",
+    "averages": "평균 점수 (1–20)",
+    "firstXi": "1군 베스트 11",
+    "secondXi": "2군 11",
+    "noChange": "두 라인업 모두 바뀌지 않습니다.",
+    "columns": {
+      "eleven": "라인업",
+      "pos": "포지션",
+      "before": "현재",
+      "after": "영입 후"
+    },
+    "empty": "없음",
+    "signing": "신규",
+    "dropped": "베스트 11에서 빠짐: {names}.",
+    "footnote": "아래와 같은 포메이션, 역할, 점수 기준입니다. 아래 분석은 현재 스쿼드 그대로입니다. 이적료, 주급, 취업 허가, 선수의 이적 의사는 FM에서 확인하세요."
+  }
+}

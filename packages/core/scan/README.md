@@ -106,9 +106,10 @@ answer to "would he join my club", not an estimate. The counts are 0 when FM had
 
 With `--only-search` (the app's Scan search button and F9) the reader
 writes only those people plus your own club (playing there, or owned by it and out on loan) and
-sets `meta.scope` to "search"; it refuses to write a scan when FM has no search result. Without the
-flag everyone is written (`meta.scope` "full") and the app can still load only the search from it
-(`LoadScope.onlySearch`).
+sets `meta.scope` to "search"; it refuses to write a scan when FM has no search result.
+`--only-club` (Scan club) writes the managed club's staff and players, including incoming and
+outgoing loans, with `meta.scope` "club". With neither flag everyone is written (`meta.scope`
+"full"), and the app can load just the search or club from that stored scan.
 
 A new field is a minor change (readers ignore unknown fields). Renaming or removing one, or
 changing a unit, bumps `schemaVersion`; `assertScanFile` and `assertScanHeader` reject versions they

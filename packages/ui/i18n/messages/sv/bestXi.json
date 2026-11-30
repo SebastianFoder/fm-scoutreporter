@@ -19,8 +19,8 @@
       "mid": "Intervallets mittvärde",
       "high": "Intervallets övre del"
     },
-    "includeFree": "Ta med spelare utan övergångsvärde",
-    "includeFreeHint": "Mest kontraktslösa spelare. De räknas som {amount}."
+    "includeUnknownFee": "Ta med spelare med okänd avgift ({count, number})",
+    "includeUnknownFeeHint": "Spelar bara roll med en budget. FM exporterar €0 eller inget när det saknar värdering, och det är ingen fri övergång, så de lämnas utanför en elva med budget om du inte tar med dem. Medtagna räknas de som {amount} och markeras Okänd."
   },
   "notices": {
     "budgetsCross": {
@@ -30,7 +30,7 @@
     "slots": {
       "title": "Inte tillräckligt med spelare för att fylla uppställningen.",
       "body": "Ingen tillgänglig spelare kvar för: {positions}. Bara naturliga positioner från exporten räknas.",
-      "leftOut": "Exkluderade spelare och spelare utan övergångsvärde är bortlämnade."
+      "leftOut": "Uteslutna spelare och, med budget, spelare med okänd avgift lämnas utanför."
     },
     "budget": {
       "title": "Ingen elva ryms inom budgeten.",
@@ -46,6 +46,8 @@
   },
   "footnote": "Varje position tar en spelare som har den som naturlig position, poängsatt efter positionens roll (1–20). Elvan som visas har högst total poäng av alla kombinationer som ryms inom budgeten.",
   "unpriced": "{count, plural, one {# spelare är bortlämnad} other {# spelare är bortlämnade}} eftersom exporten inte anger något pris (till exempel ”Ej till salu”).",
+  "unknownFeeLeftOut": "{count, plural, one {# spelare med okänd avgift lämnas} other {# spelare med okänd avgift lämnas}} utanför den här elvan med budget.",
+  "unknownFeeIncluded": "{count, plural, one {# spelare med okänd avgift räknas} other {# spelare med okänd avgift räknas}} som 0 i budgeten.",
   "result": {
     "title": "Bästa elvan",
     "summary": "Medelpoäng <b>{average}</b>{basis, select, potential { vid full potential} other {}} · Kostnad <b>{cost}</b>{budget, select, range { (budget {min} till {max})} max { av {max}} min { (minst {min})} other {}} · Löner <b>{wages} p/v</b>{unknownWages, plural, =0 {} one { (# utan kontrakt)} other { (# utan kontrakt)}}",
@@ -63,7 +65,11 @@
     "excludeLabel": "Exkludera {name} och välj igen",
     "excludeTitle": "Exkludera och välj igen",
     "total": "Totalt",
-    "perWeek": "{amount} p/v"
+    "perWeek": "{amount} p/v",
+    "unknownFees": "{count, plural, one {# vald spelare har okänd avgift:} other {# valda spelare har okänd avgift:}} kostnaden räknar inte med dem, så den verkliga summan kan vara högre.",
+    "feeUnknown": "Okänd",
+    "feeUnknownTitle": "Exporten anger ingen avgift för den här spelaren; räknas som 0",
+    "freeAgentTitle": "Kontraktslös: ingen klubb i skanningen"
   },
   "formation": {
     "custom": "Anpassad",

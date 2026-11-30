@@ -10,23 +10,27 @@ import { useScanLabel } from "./DesktopProvider";
 /**
  * One stored scan on the Scans page: a star (starred scans are never deleted to make room for new
  * ones), its name (click the pencil to rename; an empty name brings back the date), the details,
- * and Use / Delete.
+ * and actions to load or delete it.
  */
 export function StoredScanRow({
   scan,
   inUse,
+  clubOnly,
   loading,
   details,
   onUse,
+  onUseClub,
   onDelete,
   onUpdate,
 }: {
   scan: SnapshotInfo;
   inUse: boolean;
+  clubOnly: boolean;
   loading: boolean;
   /** The line under the name: counts, club, version, size, search. */
   details: ReactNode;
   onUse: () => void;
+  onUseClub: () => void;
   onDelete: () => void;
   onUpdate: (patch: SnapshotPatch) => Promise<void>;
 }) {
@@ -35,6 +39,7 @@ export function StoredScanRow({
   const scanLabel = useScanLabel();
   const label = scanLabel(scan);
   const dateLabel = scanLabel({ ...scan, name: undefined });
+  const canLoadBroaderPool = scan.scope !== "club";
 
   const save = () => {
     if (draft === null) return;
@@ -68,7 +73,7 @@ export function StoredScanRow({
             >
               <Pencil className="h-3.5 w-3.5" aria-hidden />
             </button>
-            {inUse && <span className="rounded bg-accent/12 px-1.5 py-0.5 text-[12px] font-semibold text-accent">{t("inUse")}</span>}
+            {inUse && <span className="rounded bg-accent/12 px-1.5 py-0.5 text-[12px] font-semibold text-accent">{t(clubOnly ? "inUseClub" : "inUse")}</span>}
             {!scan.versionOk && <span className="text-[12px] font-normal text-red">{t("versionDiffers")}</span>}
           </p>
         ) : (
@@ -92,9 +97,14 @@ export function StoredScanRow({
           {details}
         </p>
       </div>
-      <Button color="alt" variant="outline" size="sm" disabled={inUse || loading} onClick={onUse}>
+      <Button color="alt" variant="outline" size="sm" disabled={loading || (inUse && (!clubOnly || !canLoadBroaderPool))} onClick={onUse}>
         {t("use")}
       </Button>
+      {scan.myClub && canLoadBroaderPool && (
+        <Button color="alt" variant="outline" size="sm" disabled={loading || (inUse && clubOnly)} onClick={onUseClub}>
+          {t("useClub")}
+        </Button>
+      )}
       <Button
         color="red"
         variant="ghost"

@@ -7,6 +7,8 @@
     "group": "Football Manager 스캔",
     "scanning": "스캔 중 {progress, number, percent}",
     "search": "검색 스캔",
+    "club": "구단 스캔",
+    "clubTitle": "감독 중인 구단의 스태프와 임대 영입 및 임대 이적 선수를 스캔합니다",
     "searchTitle": "FM의 선수 검색 또는 스탭 검색 결과와 내 구단을 저장합니다(F9)",
     "save": "세이브 스캔",
     "saveTitle": "세이브의 모든 선수와 스탭을 저장합니다"
@@ -22,7 +24,7 @@
       "body": "이 페이지는 Football Manager 세이브를 직접 읽는 Scout Reporter 데스크톱 앱 전용입니다. 웹사이트에서는 CSV 내보내기를 가져오십시오. <link>설정 가이드</link>를 참고하십시오."
     },
     "title": "Football Manager 스캔",
-    "intro": "<b>검색 스캔</b>{hotkey, select, on {(또는 F9, FM 안에서도 작동)} other {(또는 단축키를 켠 후 F9, FM 안에서도 작동)}}: Football Manager에서 선수 검색이나 스탭 검색을 열고 필터를 설정하면, 앱이 FM이 찾은 인원과 내 구단을 가져옵니다. <b>세이브 스캔</b>: 검색 없이 세이브의 모든 선수와 스탭을 가져옵니다. 모든 화면(선수, 베스트 11, 선수단, 스탭)이 스캔 데이터로 작동합니다. 게임은 전혀 변경되지 않습니다. F9 키, 숨은 능력치, 업데이트는 <settings>설정</settings>에 있습니다.",
+    "intro": "구단 스캔은 임대 선수를 포함해 내 구단의 데이터를 저장합니다. <b>검색 스캔</b>{hotkey, select, on {(또는 F9, FM 안에서도 작동)} other {(또는 단축키를 켠 후 F9, FM 안에서도 작동)}}: Football Manager에서 선수 검색이나 스탭 검색을 열고 필터를 설정하면, 앱이 FM이 찾은 인원과 내 구단을 가져옵니다. <b>세이브 스캔</b>: 검색 없이 세이브의 모든 선수와 스탭을 가져옵니다. 모든 화면(선수, 베스트 11, 선수단, 스탭)이 스캔 데이터로 작동합니다. 게임은 전혀 변경되지 않습니다. F9 키, 숨은 능력치, 업데이트는 <settings>설정</settings>에 있습니다.",
     "phase": "{phase, select, importing {스캔 저장 중…} writing {스캔 기록 중…} clubs {구단 읽는 중…} people {인물 읽는 중…} other {메모리 읽는 중…}}",
     "errors": {
       "notRunning": "Football Manager가 실행 중이 아닙니다",
@@ -30,6 +32,7 @@
       "notLoaded": "아직 불러온 세이브가 없습니다",
       "nothingFound": "선수를 찾을 수 없습니다",
       "tooMuchUnread": "스캔이 완료되지 않았습니다",
+      "noClub": "감독 중인 구단의 데이터를 찾을 수 없습니다",
       "noSearch": "Football Manager에서 검색을 찾을 수 없습니다",
       "busy": "이미 스캔이 진행 중입니다",
       "missingReader": "리더가 없습니다",
@@ -39,6 +42,7 @@
     "doneSearch": "<b>{players, plural, one {선수 #명} other {선수 #명}}</b>, {staff, plural, one {스탭 #명} other {스탭 #명}} 저장됨: FM 검색({search})과 내 구단{hasClub, select, yes {({club})} other {}}. <playersLink>선수</playersLink>, <squadLink>선수단</squadLink> 또는 <growthLink>성장</growthLink>을 여십시오.",
     "doneFull": "<b>{players, plural, one {선수 #명} other {선수 #명}}</b>, {staff, plural, one {스탭 #명} other {스탭 #명}} 스캔됨{hasClub, select, yes {, 내 구단: {club}} other {}}. <playersLink>선수</playersLink>, <squadLink>선수단</squadLink> 또는 <growthLink>성장</growthLink>을 여십시오.",
     "loading": "스캔을 화면에 불러오는 중…",
+    "clubLoaded": "임대 영입 및 임대 이적 선수와 구단 스태프를 포함해 {club}을 불러왔습니다.",
     "partial": "화면을 빠르게 유지하기 위해 이 스캔의 {totalPlayers, plural, one {선수 #명} other {선수 #명}} 중 {players, number}명, {totalStaff, plural, one {스탭 #명} other {스탭 #명}} 중 {staff, number}명만 불러왔습니다: 내 구단과 {loadedFrom}, 현재 기량이 높은 순. 성장 화면은 항상 두 스캔의 모든 선수를 비교합니다.",
     "loadedFrom": {
       "playersSearch": "FM 선수 검색의 선수(찾은 수 {count, number})",
@@ -82,8 +86,10 @@
     "rename": "이름 바꾸기: {label}",
     "renameTitle": "이름 바꾸기",
     "inUse": "사용 중",
+    "inUseClub": "내 구단만",
     "versionDiffers": "버전 다름",
     "nameFor": "이름: {label}",
+    "useClub": "내 구단만 불러오기",
     "use": "사용",
     "delete": "삭제: {label}"
   },
@@ -150,6 +156,7 @@
     "maxAge": "최대 나이",
     "search": "검색",
     "searchPlaceholder": "선수 또는 구단",
+    "clubScans": "구단 스캔에는 임대 선수를 포함한 내 구단만 담깁니다. 성장 화면은 두 스캔에 모두 있는 선수를 비교합니다. 전체 세이브를 추적하려면 <link>스캔 화면</link>에서 세이브 스캔을 사용하세요.",
     "searchScans": "FM 검색 스캔에는 그 검색 결과의 선수와 내 구단만 들어 있으므로, 성장은 두 스캔에 모두 있는 선수를 다룹니다. 내 구단은 모든 스캔에 들어 있습니다. 세이브의 모든 선수를 추적하려면 <link>스캔 페이지</link>에서 세이브 스캔을 사용하십시오.",
     "sameScan": {
       "title": "같은 스캔을 두 번 선택함",

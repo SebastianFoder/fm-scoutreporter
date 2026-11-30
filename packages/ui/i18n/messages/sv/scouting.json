@@ -1,0 +1,208 @@
+{
+  "source": {
+    "label": "Datakälla",
+    "kind": {
+      "sample": "Exempeldata",
+      "csv": "CSV-import",
+      "scanSample": "Exempelskanning",
+      "scanSearch": "Skanning: FM-sökresultat",
+      "scanClub": "Skanning: bara min klubb",
+      "scanFull": "Skanning: hela sparfilen",
+      "scanSubset": "Skanning: inläst del av sparfilen",
+      "unknown": "CSV-import"
+    },
+    "coverage": {
+      "all": "{loaded} spelare",
+      "subset": "{loaded} av {total} spelare inlästa",
+      "search": "{loaded} spelare ({search, number} i FM-sökningen, plus din klubb)"
+    },
+    "scope": {
+      "sample": "i exempeldatan",
+      "csv": "i den här CSV-filen",
+      "scanSample": "i exempelskanningen",
+      "scanSearch": "i FM-sökresultatet",
+      "scanClub": "i din klubb, inklusive lån",
+      "scanFull": "i hela skanningen",
+      "scanSubset": "bara i den inlästa delen av skanningen",
+      "unknown": "i den här CSV-filen"
+    },
+    "scanned": "Skannad {when}",
+    "imported": "Importerad {when}",
+    "career": "Karriär: <b>{name}</b>",
+    "careerLabel": "Karriärens namn",
+    "careerTitle": "Listor sparas per karriär, eftersom FM:s spelar-id:n återkommer mellan sparfiler. Byt namn när du importerar en CSV från en annan sparfil.",
+    "unverified": "Spelversionen är inte verifierad: värdena kan vara fel",
+    "change": "Byt källa",
+    "hideImport": "Dölj import",
+    "changeScan": "Byt skanning",
+    "outfieldSample": "Exempel med utespelare (avgifter, löner)"
+  },
+  "list": {
+    "label": "Spelarsökning",
+    "basis": "Sorterat efter <b>rollpoäng</b> med <link>{profile}</link>.",
+    "scale": "Poängen är ett index: ett viktat snitt på 13/20 ger 100.",
+    "nameChip": "Namn: {query}",
+    "noMatch": "Inga spelare matchar kriterierna. Ta bort ett kriterium eller ta med okända avgifter.",
+    "delta": "± startspelare",
+    "deltaTitle": "Viktat snitt minus {name}s, i samma roll (skala 1–20)",
+    "wageTitle": "Veckolön i exporten",
+    "unknown": "Okänd",
+    "shortlistColumn": "Lista",
+    "compareWithStarter": "Jämför med startspelare ({count})"
+  },
+  "filters": {
+    "position": {
+      "any": "Alla positioner",
+      "some": "{count, plural, one {# position} other {# positioner}}",
+      "legend": "Naturliga positioner (kolumnen Position)"
+    },
+    "age": {
+      "label": "Ålder",
+      "min": "Från",
+      "max": "Till"
+    },
+    "fee": {
+      "label": "Avgift",
+      "max": "Max avgift ({currency})",
+      "hint": "Jämförs med mitten av FM:s värdeintervall. Ej till salu passar aldrig.",
+      "includeUnknown": "Ta med okända avgifter ({count, number})",
+      "unknownHint": "FM exporterar €0 eller inget när det saknar värdering. Det är inte en fri övergång."
+    },
+    "wage": {
+      "label": "Lön",
+      "max": "Max lön per vecka ({currency})",
+      "includeUnknown": "Ta med okända löner ({count, number})"
+    },
+    "noLimit": "Ingen gräns",
+    "views": {
+      "label": "Sparade filter ({count, number})",
+      "empty": "Inga sparade filter än. Välj kriterier och spara dem här med ett namn.",
+      "delete": "Ta bort filtret {name}",
+      "namePlaceholder": "U21-ytterbackar under 2M",
+      "nameLabel": "Filternamn",
+      "save": "Spara filter",
+      "hint": "Sparade filter behåller kriterier, sortering, namnsökning och poänginställningar och används på inlästa data."
+    },
+    "count": "{shown, plural, one {# spelare} other {# spelare}} av {total, number}",
+    "remove": "Ta bort {criterion}",
+    "clearAll": "Rensa alla",
+    "chips": {
+      "positions": "Spelar {positions}",
+      "age": "{range, select, both {Ålder {min, number}–{max, number}} min {Ålder {min, number}+} other {Ålder upp till {max, number}}}",
+      "fee": "Avgift upp till {amount}{unknown, select, yes { eller okänd} other {}}",
+      "wage": "Lön upp till {amount} per vecka{unknown, select, yes { eller okänd} other {}}"
+    }
+  },
+  "fee": {
+    "free": "Kontraktslös",
+    "freeTitle": "Ingen klubb i skanningen: kan skriva på gratis",
+    "unknown": "Okänd",
+    "unknownTitle": "Exporten anger ingen avgift för den här spelaren"
+  },
+  "context": {
+    "label": "Sökning från din trupp",
+    "findingFor": "Söker mål för {slot}",
+    "finding": "Söker mål",
+    "scoredAs": "Poängsatt som {role}",
+    "starter": "Startspelare <b>{name}</b> ({score} på 1–20)",
+    "starterMissing": "Startspelaren finns inte i inläst data",
+    "backToSquad": "Tillbaka till truppen",
+    "chip": "Plats i truppen: {role}",
+    "clear": "Sluta söka från platsen i truppen"
+  },
+  "shortlist": {
+    "title": "Bevakningslistor",
+    "scopeNote": "Sparade i den här webbläsaren för {scope}.",
+    "sampleScope": "exempeldatan ({name})",
+    "defaultName": "Bevakningslista",
+    "slotTargets": "Mål för {slot}",
+    "chooseList": "Lista att visa och lägga till i",
+    "listOption": "{name} ({count, number})",
+    "listName": "Listans namn",
+    "new": "Ny lista",
+    "create": "Skapa",
+    "rename": "Byt namn",
+    "cancel": "Avbryt",
+    "renameList": "Byt namn på {name}",
+    "deleteList": "Ta bort {name}",
+    "confirmDelete": "Ta bort {name} och {count, plural, one {dess # spelare} other {dess # spelare}}?",
+    "compare": "Jämför ({count, number})",
+    "compareWithStarter": "Jämför med startspelare ({count, number})",
+    "empty": "Ingen lista för den här datan än. Tryck på bokmärket vid en spelare för att börja en.",
+    "emptyList": "Listan är tom. Tryck på bokmärket vid en spelare för att lägga till honom.",
+    "addTo": "Lägg till {name} i {list}",
+    "addNew": "Lägg till {name} i en ny lista",
+    "removeFrom": "Ta bort {name} från {list}",
+    "columns": {
+      "player": "Spelare",
+      "position": "Pos",
+      "age": "Ålder",
+      "fee": "Avgift",
+      "wage": "Lön",
+      "status": "Status",
+      "note": "Anteckning",
+      "remove": "Ta bort"
+    },
+    "status": {
+      "watching": "Bevakas",
+      "compare": "Redo att jämföras",
+      "passed": "Bortvald"
+    },
+    "statusFor": "Status för {name}",
+    "noteFor": "Anteckning om {name}",
+    "notePlaceholder": "Lägg till en anteckning",
+    "missing": "Finns inte i inläst data. Senast sedd {date}.",
+    "unknownDate": "vid okänd tidpunkt",
+    "unknown": "Okänd",
+    "tryInSquad": "Prova i truppen",
+    "otherScopes": "{count, plural, one {# lista} other {# listor}} från annan data",
+    "otherScopeLine": "({scope}, {count, plural, one {# spelare} other {# spelare}})",
+    "otherScopesHint": "Läs in den datan (eller ge din CSV samma karriärnamn) för att arbeta med de här listorna."
+  },
+  "compare": {
+    "basis": "Rollpoäng med {profile}, som index (13/20 = 100).",
+    "roleAttributes": "Egenskaper: de som rollen väger tyngst.",
+    "roleScore": "Rollpoäng",
+    "vsStarter": "± startspelare (1–20)",
+    "starter": "Startspelare",
+    "naturalAt": "Naturlig på {slot}",
+    "yes": "Ja",
+    "no": "Nej",
+    "unknown": "Okänd",
+    "contract": "Kontraktet går ut",
+    "differencesOnly": "Bara skillnader",
+    "showAll": "Visa alla ({count, number} dolda)",
+    "missing": "{count, plural, one {# vald spelare finns} other {# valda spelare finns}} inte i inläst data."
+  },
+  "squad": {
+    "findTargets": "Hitta mål",
+    "noneScouted": "Ingen förstärkning i din scoutingimport än.",
+    "compare": "Jämför",
+    "tryInSquad": "Prova i truppen"
+  },
+  "trial": {
+    "title": "Provar <link>{name}</link> i din trupp",
+    "starts": "Skulle starta på {spot} ({position}).",
+    "covers": "Skulle inte starta: reserv på {spot} ({position}).",
+    "neither": "Skulle inte ta plats i någon av de två elvorna.",
+    "age": "{age} år",
+    "fee": "Avgift",
+    "wage": "Lön",
+    "unknown": "okänd",
+    "undo": "Ångra",
+    "averages": "Snittpoäng (1–20)",
+    "firstXi": "Första elvan",
+    "secondXi": "Andra elvan",
+    "noChange": "Ingen av elvorna ändras.",
+    "columns": {
+      "eleven": "Elva",
+      "pos": "Pos",
+      "before": "Nu",
+      "after": "Med värvningen"
+    },
+    "empty": "Ingen",
+    "signing": "Ny",
+    "dropped": "Ut ur första elvan: {names}.",
+    "footnote": "Samma formation, roller och poänggrund som nedan; analysen nedan är fortfarande din nuvarande trupp. Kontrollera avgift, lön, arbetstillstånd och om spelaren skulle komma i FM."
+  }
+}

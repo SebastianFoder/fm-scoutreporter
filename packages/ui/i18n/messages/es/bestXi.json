@@ -19,8 +19,8 @@
       "mid": "Punto medio del rango",
       "high": "Parte alta del rango"
     },
-    "includeFree": "Incluir jugadores sin valor de traspaso",
-    "includeFreeHint": "Sobre todo agentes libres. Cuentan como {amount}."
+    "includeUnknownFee": "Incluir jugadores con traspaso desconocido ({count, number})",
+    "includeUnknownFeeHint": "Solo importa con presupuesto. FM exporta €0 o nada cuando no tiene valoración, y eso no es un fichaje libre, así que quedan fuera de un once con presupuesto salvo que los incluyas. Incluidos, cuentan como {amount} y se marcan como Desconocido."
   },
   "notices": {
     "budgetsCross": {
@@ -30,7 +30,7 @@
     "slots": {
       "title": "No hay jugadores suficientes para completar esta formación.",
       "body": "No queda ningún jugador válido para: {positions}. Solo cuentan las posiciones naturales de la exportación.",
-      "leftOut": "Se dejan fuera los jugadores excluidos y los que no tienen valor de traspaso."
+      "leftOut": "Se dejan fuera los jugadores excluidos y, con presupuesto, los de traspaso desconocido."
     },
     "budget": {
       "title": "Ningún once encaja en este presupuesto.",
@@ -46,6 +46,8 @@
   },
   "footnote": "Cada posición la ocupa un jugador que la tenga como posición natural, puntuado con el rol de esa posición (1–20). El once que se muestra tiene la mayor puntuación total de todas las combinaciones que caben en el presupuesto.",
   "unpriced": "{count, plural, one {Se deja fuera # jugador} other {Se dejan fuera # jugadores}} porque la exportación no da precio (por ejemplo, «No a la venta»).",
+  "unknownFeeLeftOut": "{count, plural, one {# jugador con traspaso desconocido queda fuera} other {# jugadores con traspaso desconocido quedan fuera}} de este once con presupuesto.",
+  "unknownFeeIncluded": "{count, plural, one {# jugador con traspaso desconocido cuenta} other {# jugadores con traspaso desconocido cuentan}} como 0 en el presupuesto.",
   "result": {
     "title": "Mejor once",
     "summary": "Puntuación media <b>{average}</b>{basis, select, potential { a pleno potencial} other {}} · Coste <b>{cost}</b>{budget, select, range { (presupuesto de {min} a {max})} max { de {max}} min { (al menos {min})} other {}} · Salarios <b>{wages} p/sem</b>{unknownWages, plural, =0 {} one { (# sin contrato)} other { (# sin contrato)}}",
@@ -63,7 +65,11 @@
     "excludeLabel": "Excluir a {name} y volver a elegir",
     "excludeTitle": "Excluir y volver a elegir",
     "total": "Total",
-    "perWeek": "{amount} p/sem"
+    "perWeek": "{amount} p/sem",
+    "unknownFees": "{count, plural, one {# elegido tiene traspaso desconocido:} other {# elegidos tienen traspaso desconocido:}} el coste no los cuenta, así que el total real puede ser mayor.",
+    "feeUnknown": "Desconocido",
+    "feeUnknownTitle": "La exportación no da traspaso para este jugador; cuenta como 0",
+    "freeAgentTitle": "Agente libre: sin club en el escaneo"
   },
   "formation": {
     "custom": "Personalizada",

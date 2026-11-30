@@ -7,6 +7,8 @@
     "group": "Escanear Football Manager",
     "scanning": "Escaneando {progress, number, percent}",
     "search": "Escanear búsqueda",
+    "club": "Escanear club",
+    "clubTitle": "Escanea el club que diriges, con su personal y los jugadores cedidos o recibidos a préstamo",
     "searchTitle": "Conserva a las personas de la Búsqueda de jugador o de empleado de FM, más tu club (F9)",
     "save": "Escanear partida",
     "saveTitle": "Conserva a todos los jugadores y empleados de la partida"
@@ -22,7 +24,7 @@
       "body": "Esta página es de la app de escritorio de Scout Reporter, que lee directamente tu partida de Football Manager. En la web, importa una exportación CSV: consulta la <link>guía de configuración</link>."
     },
     "title": "Escanear Football Manager",
-    "intro": "<b>Escanear búsqueda</b> {hotkey, select, on {(o F9, también dentro de FM)} other {(o F9 cuando actives el atajo, también dentro de FM)}}: abre la Búsqueda de jugador o la Búsqueda de empleado en Football Manager, pon tus filtros y la app se queda con las personas que ha encontrado FM más tu propio club. <b>Escanear partida</b>: todos los jugadores y empleados de la partida, sin necesidad de búsqueda. Todas las pantallas (Jugadores, Mejor once, Plantilla, Cuerpo técnico) funcionan con el escaneo. No se cambia nada de tu juego. La tecla F9, los atributos ocultos y las actualizaciones están en <settings>Configuración</settings>.",
+    "intro": "Escanear club guarda los datos de tu club, incluidas las cesiones. <b>Escanear búsqueda</b> {hotkey, select, on {(o F9, también dentro de FM)} other {(o F9 cuando actives el atajo, también dentro de FM)}}: abre la Búsqueda de jugador o la Búsqueda de empleado en Football Manager, pon tus filtros y la app se queda con las personas que ha encontrado FM más tu propio club. <b>Escanear partida</b>: todos los jugadores y empleados de la partida, sin necesidad de búsqueda. Todas las pantallas (Jugadores, Mejor once, Plantilla, Cuerpo técnico) funcionan con el escaneo. No se cambia nada de tu juego. La tecla F9, los atributos ocultos y las actualizaciones están en <settings>Configuración</settings>.",
     "phase": "{phase, select, importing {Guardando el escaneo…} writing {Escribiendo el escaneo…} clubs {Leyendo clubes…} people {Leyendo personas…} other {Leyendo memoria…}}",
     "errors": {
       "notRunning": "Football Manager no se está ejecutando",
@@ -30,6 +32,7 @@
       "notLoaded": "Aún no hay ninguna partida cargada",
       "nothingFound": "No se han encontrado jugadores",
       "tooMuchUnread": "Escaneo incompleto",
+      "noClub": "No se encontraron datos del club que diriges",
       "noSearch": "No hay ninguna búsqueda en Football Manager",
       "busy": "Ya hay un escaneo en curso",
       "missingReader": "Falta el lector",
@@ -39,6 +42,7 @@
     "doneSearch": "Guardados <b>{players, plural, one {# jugador} other {# jugadores}}</b> y {staff, plural, one {# empleado} other {# empleados}}: tu búsqueda de FM ({search}) más tu club{hasClub, select, yes {, {club}} other {}}. Abre <playersLink>Jugadores</playersLink>, <squadLink>Plantilla</squadLink> o <growthLink>Evolución</growthLink>.",
     "doneFull": "Escaneados <b>{players, plural, one {# jugador} other {# jugadores}}</b> y {staff, plural, one {# empleado} other {# empleados}}{hasClub, select, yes {, tu club: {club}} other {}}. Abre <playersLink>Jugadores</playersLink>, <squadLink>Plantilla</squadLink> o <growthLink>Evolución</growthLink>.",
     "loading": "Cargando el escaneo en las pantallas…",
+    "clubLoaded": "Se ha cargado {club}, con los jugadores cedidos y recibidos a préstamo y el personal del club.",
     "partial": "Las pantallas tienen {players, number} de {totalPlayers, plural, one {# jugador} other {# jugadores}} y {staff, number} de {totalStaff, plural, one {# empleado} other {# empleados}} de este escaneo: tu club más {loadedFrom}, primero los de mayor CA, para que las pantallas vayan rápidas. Evolución siempre compara a todos los jugadores de ambos escaneos.",
     "loadedFrom": {
       "playersSearch": "los jugadores de la búsqueda de jugador de FM ({count, number} encontrados)",
@@ -82,8 +86,10 @@
     "rename": "Renombrar {label}",
     "renameTitle": "Renombrar",
     "inUse": "En uso",
+    "inUseClub": "Solo mi club",
     "versionDiffers": "otra versión",
     "nameFor": "Nombre de {label}",
+    "useClub": "Cargar solo mi club",
     "use": "Usar",
     "delete": "Eliminar {label}"
   },
@@ -150,6 +156,7 @@
     "maxAge": "Edad máx.",
     "search": "Buscar",
     "searchPlaceholder": "Jugador o club",
+    "clubScans": "Un escaneo de club solo incluye al club que diriges y sus cesiones. Progreso compara los jugadores presentes en ambos escaneos. Usa Escanear partida en <link>Escaneos</link> para seguir toda la partida.",
     "searchScans": "Un escaneo de tu búsqueda de FM contiene los jugadores de esa búsqueda y los de tu propio club, así que Evolución cubre a los jugadores que están en ambos escaneos. Tu club está en todos los escaneos. Para seguir a todos los jugadores de la partida, usa Escanear partida en la <link>página Escaneos</link>.",
     "sameScan": {
       "title": "El mismo escaneo dos veces",

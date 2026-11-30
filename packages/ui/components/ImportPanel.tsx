@@ -27,6 +27,7 @@ export function ImportPanel({
   title,
   description,
   testFixture,
+  extraSamples = [],
   onLoad,
   onClear,
   onImported,
@@ -35,8 +36,13 @@ export function ImportPanel({
   description: ReactNode;
   /** Fixture name served by /api/fixtures/[name]. */
   testFixture: string;
+  /** More sample fixtures, each with its own button (label already translated). */
+  extraSamples?: { fixture: string; label: string }[];
   /** Resolves (or returns) a message to show, or null when the import went well. */
-  onLoad: (csvText: string) => ImportMessage | null | Promise<ImportMessage | null>;
+  onLoad: (
+    csvText: string,
+    info: { kind: "csv" | "sample"; name: string },
+  ) => ImportMessage | null | Promise<ImportMessage | null>;
   onClear: () => void;
   onImported?: () => void;
 }) {
@@ -45,17 +51,17 @@ export function ImportPanel({
   const [error, setError] = useState<ImportMessage | null>(null);
   const [testDataLoading, setTestDataLoading] = useState(false);
 
-  const load = async (text: string) => {
-    setError(await onLoad(text));
+  const load = async (text: string, info: { kind: "csv" | "sample"; name: string }) => {
+    setError(await onLoad(text, info));
     onImported?.();
   };
 
-  const loadTestData = async () => {
+  const loadTestData = async (fixture: string = testFixture) => {
     setTestDataLoading(true);
     try {
-      const res = await fetch(`/api/fixtures/${testFixture}`);
+      const res = await fetch(`/api/fixtures/${fixture}`);
       if (!res.ok) throw new Error("Failed to fetch fixture");
-      await load(await res.text());
+      await load(await res.text(), { kind: "sample", name: fixture });
     } catch {
       setError("testDataFailed");
     } finally {
@@ -67,7 +73,7 @@ export function ImportPanel({
     const file = event.target.files?.[0];
     if (!file) return;
     try {
-      await load(await file.text());
+      await load(await file.text(), { kind: "csv", name: file.name });
     } catch (e) {
       console.error(e);
       setError("parseFailed");
@@ -103,11 +109,23 @@ export function ImportPanel({
             color="alt"
             variant="outline"
             size="md"
-            onClick={() => void loadTestData()}
+            onClick={() => void loadTestData(testFixture)}
             disabled={testDataLoading}
           >
             {testDataLoading ? tCommon("loading") : t("panel.loadTestData")}
           </Button>
+          {extraSamples.map((s) => (
+            <Button
+              key={s.fixture}
+              color="alt"
+              variant="outline"
+              size="md"
+              onClick={() => void loadTestData(s.fixture)}
+              disabled={testDataLoading}
+            >
+              {s.label}
+            </Button>
+          ))}
           <label
             className={`${LINK_BUTTON_CLASS} cursor-pointer has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-series-1`}
           >

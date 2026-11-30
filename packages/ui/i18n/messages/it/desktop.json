@@ -7,6 +7,8 @@
     "group": "Scansiona Football Manager",
     "scanning": "Scansione {progress, number, percent}",
     "search": "Scansiona ricerca",
+    "club": "Scansiona club",
+    "clubTitle": "Scansiona il club che alleni, incluso lo staff e i giocatori in prestito in entrata o in uscita",
     "searchTitle": "Tieni le persone nella Ricerca giocatori o Ricerca staff di FM, più la tua società (F9)",
     "save": "Scansiona salvataggio",
     "saveTitle": "Tieni ogni giocatore e membro dello staff della partita"
@@ -22,7 +24,7 @@
       "body": "Questa pagina fa parte dell’app desktop di Scout Reporter, che legge direttamente la tua partita di Football Manager. Sul sito, importa invece un’esportazione CSV: vedi la <link>guida all’installazione</link>."
     },
     "title": "Scansiona Football Manager",
-    "intro": "<b>Scansiona ricerca</b> {hotkey, select, on {(o F9, anche dentro FM)} other {(o F9 una volta attivato il tasto rapido, anche dentro FM)}}: apri Ricerca giocatori o Ricerca staff in Football Manager, imposta i filtri e l’app prende le persone trovate da FM più la tua società. <b>Scansiona salvataggio</b>: ogni giocatore e membro dello staff della partita, senza bisogno di una ricerca. Ogni schermata (Giocatori, Migliori 11, Rosa, Staff) funziona sulla scansione. Nel gioco non cambia nulla. Il tasto F9, gli attributi nascosti e gli aggiornamenti sono in <settings>Impostazioni</settings>.",
+    "intro": "Scansiona club conserva il tuo club, prestiti inclusi. <b>Scansiona ricerca</b> {hotkey, select, on {(o F9, anche dentro FM)} other {(o F9 una volta attivato il tasto rapido, anche dentro FM)}}: apri Ricerca giocatori o Ricerca staff in Football Manager, imposta i filtri e l’app prende le persone trovate da FM più la tua società. <b>Scansiona salvataggio</b>: ogni giocatore e membro dello staff della partita, senza bisogno di una ricerca. Ogni schermata (Giocatori, Migliori 11, Rosa, Staff) funziona sulla scansione. Nel gioco non cambia nulla. Il tasto F9, gli attributi nascosti e gli aggiornamenti sono in <settings>Impostazioni</settings>.",
     "phase": "{phase, select, importing {Salvataggio della scansione…} writing {Scrittura della scansione…} clubs {Lettura delle società…} people {Lettura delle persone…} other {Lettura della memoria…}}",
     "errors": {
       "notRunning": "Football Manager non è in esecuzione",
@@ -30,6 +32,7 @@
       "notLoaded": "Nessuna partita ancora caricata",
       "nothingFound": "Nessun giocatore trovato",
       "tooMuchUnread": "Scansione incompleta",
+      "noClub": "Nessun dato trovato per il club che alleni",
       "noSearch": "Nessuna ricerca trovata in Football Manager",
       "busy": "Una scansione è già in corso",
       "missingReader": "Lettore mancante",
@@ -39,6 +42,7 @@
     "doneSearch": "<b>{players, plural, one {# giocatore} other {# giocatori}}</b> e {staff, plural, one {# membro dello staff} other {# membri dello staff}} tenuti: la tua ricerca in FM ({search}) più la tua società{hasClub, select, yes {, {club}} other {}}. Apri <playersLink>Giocatori</playersLink>, <squadLink>Rosa</squadLink> o <growthLink>Crescita</growthLink>.",
     "doneFull": "<b>{players, plural, one {# giocatore} other {# giocatori}}</b> e {staff, plural, one {# membro dello staff} other {# membri dello staff}} scansionati{hasClub, select, yes {, la tua società: {club}} other {}}. Apri <playersLink>Giocatori</playersLink>, <squadLink>Rosa</squadLink> o <growthLink>Crescita</growthLink>.",
     "loading": "Caricamento della scansione nelle schermate…",
+    "clubLoaded": "Caricato {club}, compresi i prestiti in entrata e in uscita e lo staff del club.",
     "partial": "Le schermate contengono {players, number} di {totalPlayers, plural, one {# giocatore} other {# giocatori}} e {staff, number} di {totalStaff, plural, one {# membro dello staff} other {# membri dello staff}} di questa scansione: la tua società più {loadedFrom}, prima chi ha la CA più alta, per mantenere le schermate veloci. Crescita confronta sempre tutti i giocatori presenti in entrambe le scansioni.",
     "loadedFrom": {
       "playersSearch": "i giocatori della ricerca giocatori di FM ({count, number} trovati)",
@@ -82,8 +86,10 @@
     "rename": "Rinomina {label}",
     "renameTitle": "Rinomina",
     "inUse": "In uso",
+    "inUseClub": "Solo il mio club",
     "versionDiffers": "versione diversa",
     "nameFor": "Nome per {label}",
+    "useClub": "Carica solo il mio club",
     "use": "Usa",
     "delete": "Elimina {label}"
   },
@@ -150,6 +156,7 @@
     "maxAge": "Età max.",
     "search": "Cerca",
     "searchPlaceholder": "Giocatore o società",
+    "clubScans": "Una scansione del club contiene solo il club che alleni, prestiti inclusi. Crescita confronta i giocatori presenti in entrambe le scansioni. Usa Scansiona salvataggio nella pagina <link>Scansioni</link> per seguire tutti i giocatori.",
     "searchScans": "Una scansione della tua ricerca in FM contiene i giocatori di quella ricerca e della tua società, quindi Crescita copre i giocatori presenti in entrambe le scansioni. La tua società è in ogni scansione. Per seguire ogni giocatore della partita, usa Scansiona salvataggio nella <link>pagina Scansioni</link>.",
     "sameScan": {
       "title": "Stessa scansione due volte",

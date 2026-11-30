@@ -228,5 +228,9 @@
     },
     "times": "×{count}",
     "none": "No upgrade in your import for {positions}."
+  },
+  "trialMissing": {
+    "title": "That player is not in your scouting import.",
+    "body": "Try in squad works with players from the Players import who are not already in your squad. Load the data they came from and try again."
   }
 }

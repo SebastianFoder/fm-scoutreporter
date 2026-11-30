@@ -8,10 +8,12 @@ import { VIEW_HIDDEN, VIEW_STANDARD } from "@scoutreporter/core/view-files";
 /** CSV import + view download, shared by Players and Best XI (both use the same imported data). */
 export function CsvImportPanel({
   testFixture = "attribute",
+  extraSamples,
   onImported,
 }: {
   /** Fixture name served by /api/fixtures/[name]. */
   testFixture?: string;
+  extraSamples?: { fixture: string; label: string }[];
   onImported?: () => void;
 }) {
   const { state, setCsvText, clear } = usePlayersData();
@@ -37,7 +39,8 @@ export function CsvImportPanel({
         ),
       })}
       testFixture={testFixture}
-      onLoad={async (text) => ((await setCsvText(text)) ? null : STORAGE_FULL_MESSAGE)}
+      extraSamples={extraSamples}
+      onLoad={async (text, info) => ((await setCsvText(text, info)) ? null : STORAGE_FULL_MESSAGE)}
       onClear={clear}
       onImported={onImported}
     />

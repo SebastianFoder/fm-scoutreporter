@@ -19,8 +19,8 @@
       "mid": "Midten af intervallet",
       "high": "Højeste ende af intervallet"
     },
-    "includeFree": "Medtag spillere uden transferværdi",
-    "includeFreeHint": "Mest fritstillede spillere. De tæller som {amount}."
+    "includeUnknownFee": "Medtag spillere med ukendt pris ({count, number})",
+    "includeUnknownFeeHint": "Har kun betydning med et budget. FM eksporterer €0 eller ingenting, når der ikke er en vurdering, og det er ikke en fri transfer, så de holdes ude af et hold med budget, medmindre du medtager dem. Medtaget tæller de {amount} og markeres Ukendt."
   },
   "notices": {
     "budgetsCross": {
@@ -30,7 +30,7 @@
     "slots": {
       "title": "Ikke nok spillere til at udfylde denne formation.",
       "body": "Ingen egnet spiller tilbage til: {positions}. Kun naturlige positioner fra eksporten tæller.",
-      "leftOut": "Udelukkede spillere og spillere uden transferværdi er udeladt."
+      "leftOut": "Udelukkede spillere og, med budget, spillere med ukendt pris holdes ude."
     },
     "budget": {
       "title": "Ingen elleve passer til dette budget.",
@@ -46,6 +46,8 @@
   },
   "footnote": "Hver position får én spiller, der har den som naturlig position, med score efter positionens rolle (1–20). De viste elleve har den højeste samlede score af alle kombinationer, der passer til budgettet.",
   "unpriced": "{count, plural, one {# spiller er} other {# spillere er}} udeladt, fordi eksporten ikke angiver en pris (for eksempel \"Ikke til salg\").",
+  "unknownFeeLeftOut": "{count, plural, one {# spiller med ukendt pris holdes} other {# spillere med ukendt pris holdes}} ude af dette hold med budget.",
+  "unknownFeeIncluded": "{count, plural, one {# spiller med ukendt pris tæller} other {# spillere med ukendt pris tæller}} 0 i budgettet.",
   "result": {
     "title": "Bedste elleve",
     "summary": "Gennemsnitlig score <b>{average}</b>{basis, select, potential { ved fuldt potentiale} other {}} · Pris <b>{cost}</b>{budget, select, range { (budget {min} til {max})} max { af {max}} min { (mindst {min})} other {}} · Løn <b>{wages} pr. uge</b>{unknownWages, plural, =0 {} one { (# uden kontrakt)} other { (# uden kontrakt)}}",
@@ -63,7 +65,11 @@
     "excludeLabel": "Udeluk {name}, og vælg igen",
     "excludeTitle": "Udeluk og vælg igen",
     "total": "I alt",
-    "perWeek": "{amount} pr. uge"
+    "perWeek": "{amount} pr. uge",
+    "unknownFees": "{count, plural, one {# valgt spiller har ukendt pris:} other {# valgte spillere har ukendt pris:}} prisen tæller dem ikke med, så den reelle sum kan være højere.",
+    "feeUnknown": "Ukendt",
+    "feeUnknownTitle": "Eksporten angiver ingen pris for denne spiller; tæller 0",
+    "freeAgentTitle": "Kontraktløs: ingen klub i scannet"
   },
   "formation": {
     "custom": "Brugerdefineret",

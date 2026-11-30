@@ -228,5 +228,9 @@
     },
     "times": "×{count}",
     "none": "Nessun rinforzo nella tua importazione per {positions}."
+  },
+  "trialMissing": {
+    "title": "Quel giocatore non è nella tua importazione di scouting.",
+    "body": "Prova in rosa funziona con i giocatori dell'importazione Giocatori che non sono già in rosa. Carica i dati da cui proviene e riprova."
   }
 }

@@ -27,7 +27,7 @@ function saveLocale(locale: Locale) {
 /**
  * The language menu in the site header: the current language's flag, opening a list of the
  * languages by their own names. On the website the language is in the URL (/da/players), so
- * choosing one loads the same page's URL in that language; the cookie remembers it for
+ * choosing one updates the current URL and refreshes the translations; the cookie remembers it for
  * unprefixed links (apps/web/proxy.ts). The desktop app's URLs carry no language and its
  * scoutreporter:// pages can't hold cookies, so there the choice is saved in the app's settings,
  * the app sends the cookie (apps/desktop/src/app-origin.ts) and the page re-renders in place.
@@ -68,10 +68,13 @@ export function LanguagePicker() {
     } else if (DESKTOP_BUILD) {
       startTransition(() => router.refresh());
     } else {
-      // A full load, not router.push: every page's layout (html lang, messages) is shared between
-      // /players and /da/players, so a client navigation would keep the old language's layout.
       const { pathname, search, hash } = window.location;
-      window.location.assign(`${localizePath(stripLocale(pathname), locale)}${search}${hash}`);
+      const href = `${localizePath(stripLocale(pathname), locale)}${search}${hash}`;
+      startTransition(() => {
+        // Update the router's URL before refreshing the shared layout's language and messages.
+        router.replace(href, { scroll: false });
+        router.refresh();
+      });
     }
   };
 

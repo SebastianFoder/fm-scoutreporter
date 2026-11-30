@@ -2,7 +2,7 @@
 
 A small Windows program that reads the database of a running Football Manager 27 (or 26) from
 `fm.exe`'s memory and writes it as one JSON file. The desktop app (`apps/desktop`) runs it when you
-press **Scan search** (or F9) or **Scan save**. Adapted from [FMSuperScout](https://github.com/mavarobli/FMSuperScout) (MIT),
+press **Scan search** (or F9), **Scan club**, or **Scan save**. Adapted from [FMSuperScout](https://github.com/mavarobli/FMSuperScout) (MIT),
 see `UPSTREAM.md`.
 
 It only asks Windows for read access to `fm.exe` (`PROCESS_VM_READ | PROCESS_QUERY_INFORMATION`)
@@ -11,7 +11,7 @@ and never writes to the game.
 ## Use
 
 ```bash
-ScoutReporter.Reader.exe scan --out <dir> [--db men|women|both] [--only-search] [--previous-exists]
+ScoutReporter.Reader.exe scan --out <dir> [--db men|women|both] [--only-search|--only-club] [--previous-exists]
 ScoutReporter.Reader.exe version
 ```
 
@@ -20,7 +20,7 @@ ScoutReporter.Reader.exe version
 SQLite line by line), and `<dir>/diagnostics.txt`,
 and reports on stdout as JSON lines (`progress`, `log`, `done`, `error`). Exit codes: 0 done, 2 FM
 not running, 3 a scan is already running, 4 FM runs as administrator, 5 save not loaded, 6 nothing
-found, 7 too much memory unreadable, 8 no search result (with `--only-search`), 64 usage.
+found, 7 too much memory unreadable, 8 no search result, 9 no managed club records, 64 usage.
 
 The scan also reads the result of FM's Player Search and Staff Search screens (every person FM
 found with the filters set there, such as "Player's interest"): those people get `inSearch`, and
@@ -28,9 +28,10 @@ found with the filters set there, such as "Player's interest"): those people get
 
 With `--only-search` (how the desktop app scans by default) only those people are written, plus
 your own club: its players and staff, and its players out on loan. The scan is then an export of
-the search on screen (`meta.scope` is "search", otherwise "full"). The reader still walks all of
-FM's memory, so the scan takes as long; the file is a few MB, not 700. When FM has no search
-result, nothing is written and the scan fails with `no-search`.
+the search on screen (`meta.scope` is "search"). When FM has no search result, the scan fails with
+`no-search`. **Scan club** passes `--only-club` and uses `meta.scope` "club". It reads the managed
+club's staff and players, including players loaned in or out, and reports `no-club` when no
+records for the managed club are found. With neither flag, the scan keeps the whole save.
 
 Developer commands for finding things in FM's memory (plain text output, read-only like the scan):
 `probe-chain --uids a,b,c,d,...` finds a list that leads to the given players in order (for example
