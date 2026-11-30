@@ -1,11 +1,15 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { Search, X } from "lucide-react";
 import type { PlayerWithGroups } from "@scoutreporter/core/players";
 import type { AttributeKey } from "@scoutreporter/core/types/weights";
-import { computeScore } from "@scoutreporter/core/scoring";
-import { useActiveWeightProfile } from "@scoutreporter/ui/components/WeightConfig";
+import { computeWeightedAverage, scaleScore } from "@scoutreporter/core/scoring";
+import { parsePositionSlots } from "@scoutreporter/core/position-slots";
+import { SLOT_LABEL } from "@scoutreporter/core/best-xi/formations";
+import { feeStatus, weeklyWage, feeAmount } from "@scoutreporter/core/scouting/fee";
+import { FeeText } from "@scoutreporter/ui/features/scouting/FeeText";
+import { useListScoring, type SearchContext } from "@scoutreporter/ui/features/scouting/context";
 import { useHighlightedAttributes } from "@scoutreporter/ui/components/HighlightedAttributesConfig";
 import { PlayerLink } from "@scoutreporter/ui/components/PlayerPanel";
 import { Button } from "@scoutreporter/ui/components/Button";
@@ -17,6 +21,8 @@ import { useAttributeLabel, useFormatNumber } from "@scoutreporter/ui/i18n/hooks
 interface Props {
   players: PlayerWithGroups[];
   initialSelectedIds?: string[];
+  /** A search from a squad slot: its role, position and incumbent. */
+  context?: SearchContext;
 }
 
 const FALLBACK_HIGHLIGHTED_KEYS: AttributeKey[] = [
@@ -28,20 +34,39 @@ const FALLBACK_HIGHLIGHTED_KEYS: AttributeKey[] = [
 export default function CompareClient({
   players,
   initialSelectedIds = [],
+  context,
 }: Props) {
   const [selectedIds, setSelectedIds] = useState<string[]>(initialSelectedIds);
+  const [differencesOnly, setDifferencesOnly] = useState(false);
+  const tScout = useTranslations("scouting.compare");
   const [query, setQuery] = useState("");
   const [debouncedQuery, setDebouncedQuery] = useState("");
   const [page, setPage] = useState(1);
-  const { weights, emphasis } = useActiveWeightProfile();
+  const scoring = useListScoring(context ?? { role: null });
+  const { weights, emphasis } = scoring;
+  const refId = context?.incumbent?.raw.uniqueId ?? null;
+  const slot = context?.slot ?? null;
   const highlighted = useHighlightedAttributes();
   const t = useTranslations("players");
   const tFm = useTranslations("fm.terms");
   const attributeLabel = useAttributeLabel();
   const formatNumber = useFormatNumber();
 
+  // With a role from Squad, the attributes that role weighs most; else the highlighted columns.
+  const role = context?.role ?? null;
+  const roleKeys = useMemo(
+    () =>
+      role
+        ? (Object.entries(role.weights) as [AttributeKey, number][])
+            .filter(([, w]) => w > 0)
+            .sort((a, b) => b[1] - a[1])
+            .slice(0, 10)
+            .map(([k]) => k)
+        : null,
+    [role],
+  );
   const highlightedKeys =
-    highlighted.length > 0 ? highlighted : FALLBACK_HIGHLIGHTED_KEYS;
+    roleKeys ?? (highlighted.length > 0 ? highlighted : FALLBACK_HIGHLIGHTED_KEYS);
 
   useEffect(() => {
     const timer = window.setTimeout(() => {
@@ -68,19 +93,101 @@ export default function CompareClient({
     return filteredPlayers.slice(start, start + PAGE_SIZE);
   }, [filteredPlayers, page]);
 
-  const selected = useMemo(
-    () => players.filter((p) => selectedIds.includes(p.raw.uniqueId)),
-    [players, selectedIds],
-  );
+  // In the order chosen, the incumbent first.
+  const selected = useMemo(() => {
+    const byId = new Map(players.map((p) => [p.raw.uniqueId, p]));
+    const ids = refId && selectedIds.includes(refId) ? [refId, ...selectedIds.filter((id) => id !== refId)] : selectedIds;
+    return ids.map((id) => byId.get(id)).filter((p): p is PlayerWithGroups => p !== undefined);
+  }, [players, selectedIds, refId]);
+  const missingIds = selectedIds.filter((id) => !players.some((p) => p.raw.uniqueId === id));
 
   const scored = useMemo(
     () =>
-      selected.map((p) => ({
-        p,
-        score: computeScore(p, weights, emphasis),
-      })),
+      selected.map((p) => {
+        const avg = computeWeightedAverage(p, weights, emphasis);
+        return { p, avg, score: scaleScore(avg) };
+      }),
     [selected, weights, emphasis],
   );
+  const refAvg = scored.find((s) => s.p.raw.uniqueId === refId)?.avg ?? null;
+
+  /** Fit and cost rows ahead of the attributes; "differences only" hides those where everyone is equal. */
+  type InfoRow = { key: string; label: string; cells: { id: string; node: ReactNode; cmp: string }[] };
+  const infoRows: InfoRow[] = scored.length === 0 ? [] : [
+    ...(refAvg !== null
+      ? [{
+          key: "delta",
+          label: tScout("vsStarter"),
+          cells: scored.map(({ p, avg }) => {
+            const d = avg - refAvg;
+            return {
+              id: p.raw.uniqueId,
+              cmp: p.raw.uniqueId === refId ? "ref" : d.toFixed(1),
+              node:
+                p.raw.uniqueId === refId ? (
+                  <span className="text-[12px] font-semibold uppercase text-muted">{tScout("starter")}</span>
+                ) : (
+                  <span className={d > 0 ? "font-semibold text-positive" : "text-muted"}>
+                    {formatNumber(d, { signDisplay: "exceptZero", minimumFractionDigits: 1, maximumFractionDigits: 1 })}
+                  </span>
+                ),
+            };
+          }),
+        }]
+      : []),
+    ...(slot
+      ? [{
+          key: "natural",
+          label: tScout("naturalAt", { slot: SLOT_LABEL[slot] }),
+          cells: scored.map(({ p }) => {
+            const ok = parsePositionSlots(p.raw.position).includes(slot);
+            return {
+              id: p.raw.uniqueId,
+              cmp: String(ok),
+              node: ok ? tScout("yes") : <span className="font-semibold text-red">{tScout("no")}</span>,
+            };
+          }),
+        }]
+      : []),
+    {
+      key: "fee",
+      label: tFm("value"),
+      cells: scored.map(({ p }) => {
+        const fee = feeStatus(p.raw);
+        return { id: p.raw.uniqueId, cmp: String(feeAmount(fee) ?? fee.kind), node: <FeeText fee={fee} text={p.raw.transferValueRange} /> };
+      }),
+    },
+    {
+      key: "wage",
+      label: tFm("wage"),
+      cells: scored.map(({ p }) => ({
+        id: p.raw.uniqueId,
+        cmp: String(weeklyWage(p.raw)),
+        node: p.raw.wage ?? <span className="italic text-muted">{tScout("unknown")}</span>,
+      })),
+    },
+    {
+      key: "contract",
+      label: tScout("contract"),
+      cells: scored.map(({ p }) => ({
+        id: p.raw.uniqueId,
+        cmp: p.raw.expires,
+        node: p.raw.expires && p.raw.expires !== "N/A" ? p.raw.expires : <span className="italic text-muted">{tScout("unknown")}</span>,
+      })),
+    },
+    {
+      key: "age",
+      label: tFm("age"),
+      cells: scored.map(({ p }) => ({ id: p.raw.uniqueId, cmp: String(p.raw.age), node: p.raw.age })),
+    },
+  ];
+  const allSame = (values: string[]) => values.every((v) => v === values[0]);
+  const shownInfo = differencesOnly && scored.length > 1 ? infoRows.filter((r) => !allSame(r.cells.map((c) => c.cmp))) : infoRows;
+  const shownKeys =
+    differencesOnly && scored.length > 1
+      ? highlightedKeys.filter((key) => !allSame(scored.map(({ p }) => String(getGroupedAttributeValue(p.grouped, key)))))
+      : highlightedKeys;
+  const hiddenCount = infoRows.length - shownInfo.length + highlightedKeys.length - shownKeys.length;
 
   const toggleSelected = (id: string) => {
     setSelectedIds((prev) =>
@@ -237,16 +344,35 @@ export default function CompareClient({
 
           {selected.length > 0 && (
             <section aria-label={t("compare.comparison")} className="panel overflow-hidden">
-              <div className="flex items-baseline justify-between gap-3 px-4 py-3">
-                <h2 className="section-title">
-                  {t.rich("compare.comparisonTitle", {
-                    count: selected.length,
-                    muted: (chunks) => <span className="font-normal text-muted">{chunks}</span>,
-                  })}
-                </h2>
-                <p className="text-[13px] text-muted">
-                  {t("compare.summary", { count: highlightedKeys.length })}
-                </p>
+              <div className="flex flex-wrap items-baseline justify-between gap-3 px-4 py-3">
+                <div>
+                  <h2 className="section-title">
+                    {t.rich("compare.comparisonTitle", {
+                      count: selected.length,
+                      muted: (chunks) => <span className="font-normal text-muted">{chunks}</span>,
+                    })}
+                  </h2>
+                  <p className="text-[13px] text-muted">
+                    {tScout("basis", { profile: scoring.name })}
+                    {roleKeys && ` ${tScout("roleAttributes")}`}
+                  </p>
+                </div>
+                <div className="flex items-center gap-3">
+                  <label className="flex items-center gap-2 text-sm">
+                    <input
+                      type="checkbox"
+                      className="h-4 w-4"
+                      checked={differencesOnly}
+                      onChange={(e) => setDifferencesOnly(e.target.checked)}
+                    />
+                    {tScout("differencesOnly")}
+                  </label>
+                  {differencesOnly && hiddenCount > 0 && (
+                    <button type="button" className="link text-[13px]" onClick={() => setDifferencesOnly(false)}>
+                      {tScout("showAll", { count: hiddenCount })}
+                    </button>
+                  )}
+                </div>
               </div>
 
               <div className="overflow-x-auto border-t border-line">
@@ -266,6 +392,11 @@ export default function CompareClient({
                             {p.raw.player}
                           </PlayerLink>
                           <span className="block text-[12px] font-normal">{p.raw.position}</span>
+                          {p.raw.uniqueId === refId && (
+                            <span className="mt-0.5 inline-block rounded bg-series-1/15 px-1.5 text-[11px] font-semibold uppercase text-ink">
+                              {tScout("starter")}
+                            </span>
+                          )}
                         </th>
                       ))}
                     </tr>
@@ -273,7 +404,7 @@ export default function CompareClient({
                   <tbody>
                     <tr>
                       <td className="sticky left-0 z-10 border-r border-line bg-surface px-3 py-2 font-semibold">
-                        {t("compare.weightedScore")}
+                        {tScout("roleScore")}
                       </td>
                       {(() => {
                         const medals = medalsByPlayerId(
@@ -296,7 +427,18 @@ export default function CompareClient({
                       })()}
                     </tr>
 
-                    {highlightedKeys.map((key) => {
+                    {shownInfo.map((row) => (
+                      <tr key={row.key}>
+                        <td className="sticky left-0 z-10 border-r border-line bg-surface px-3 py-2 font-semibold">{row.label}</td>
+                        {row.cells.map((c) => (
+                          <td key={c.id} className="whitespace-nowrap px-3 py-2 text-right text-[13px]">
+                            {c.node}
+                          </td>
+                        ))}
+                      </tr>
+                    ))}
+
+                    {shownKeys.map((key) => {
                       const values = scored.map(({ p }) => {
                         const value = getGroupedAttributeValue(p.grouped, key);
                         return { id: p.raw.uniqueId, value };
@@ -341,6 +483,10 @@ export default function CompareClient({
                 </li>
               </ul>
             </section>
+          )}
+
+          {missingIds.length > 0 && (
+            <p className="text-[13px] text-muted">{tScout("missing", { count: missingIds.length })}</p>
           )}
 
           {selected.length === 0 && (

@@ -24,6 +24,33 @@ export interface ImportSource {
    * the players at your club, so "show my club" on the players list reads these too.
    */
   loanedOut?: string[];
+  /** "FM27" / "FM26", from the scan. With `manager` and `database`, it names the career. */
+  game?: string;
+  manager?: string | null;
+  database?: string;
+  /** "search": the scan kept only FM's search result and your club. "full": the whole save. */
+  scanScope?: "search" | "full";
+  /** The bundled sample scan. */
+  sample?: boolean;
+  /** False when the game version was not one the reader is verified on. */
+  versionOk?: boolean;
+}
+
+/**
+ * Where a CSV import came from. Stored next to the import (in localStorage), because the import
+ * itself is just the CSV text.
+ */
+export interface CsvOrigin {
+  kind: "csv" | "sample";
+  /** File name, or the fixture name for the sample. */
+  name: string;
+  /** ISO time of the import. */
+  importedAt: string;
+  /**
+   * The career this CSV belongs to, named by the user ("Default" until then). FM player IDs repeat
+   * across saves, so shortlists are kept per career.
+   */
+  career: string;
 }
 
 export interface StoredPlayerRecords {

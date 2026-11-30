@@ -66,6 +66,11 @@ export interface PlayerAttributes {
   vision: number;
   commandOfArea: number;
   transferValueRange: string | null; // e.g. "€140K - €1.4M" or null for "€0"
+  /**
+   * Confirmed free agent: only a desktop scan can tell (the player has no club). A CSV export's
+   * "€0" or blank value means "no valuation", not "free", so CSV imports never set this.
+   */
+  freeAgent?: boolean;
 
   communication: number;
   aerialReach: number;

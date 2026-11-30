@@ -1,0 +1,206 @@
+{
+  "source": {
+    "label": "Datenquelle",
+    "kind": {
+      "sample": "Beispieldaten",
+      "csv": "CSV-Import",
+      "scanSample": "Beispiel-Scan",
+      "scanSearch": "Scan: FM-Suchergebnis",
+      "scanFull": "Scan: ganzer Spielstand",
+      "scanSubset": "Scan: geladener Teil des Spielstands",
+      "unknown": "CSV-Import"
+    },
+    "coverage": {
+      "all": "{loaded} Spieler",
+      "subset": "{loaded} von {total} Spielern geladen",
+      "search": "{loaded} Spieler ({search, number} aus der FM-Suche, plus dein Verein)"
+    },
+    "scope": {
+      "sample": "in den Beispieldaten",
+      "csv": "in dieser CSV",
+      "scanSample": "im Beispiel-Scan",
+      "scanSearch": "im FM-Suchergebnis",
+      "scanFull": "im ganzen Scan",
+      "scanSubset": "nur im geladenen Teil des Scans",
+      "unknown": "in dieser CSV"
+    },
+    "scanned": "Gescannt {when}",
+    "imported": "Importiert {when}",
+    "career": "Karriere: <b>{name}</b>",
+    "careerLabel": "Name der Karriere",
+    "careerTitle": "Listen werden pro Karriere gespeichert, weil sich FM-Spieler-IDs zwischen Spielständen wiederholen. Benenne sie um, wenn du eine CSV aus einem anderen Spielstand importierst.",
+    "unverified": "Spielversion nicht geprüft: Werte können falsch sein",
+    "change": "Quelle ändern",
+    "hideImport": "Import ausblenden",
+    "changeScan": "Scan wechseln",
+    "outfieldSample": "Feldspieler-Beispiel (Ablösen, Gehälter)"
+  },
+  "list": {
+    "label": "Spielersuche",
+    "basis": "Sortiert nach <b>Rollenwert</b> mit <link>{profile}</link>.",
+    "scale": "Der Wert ist ein Index: ein gewichteter Schnitt von 13/20 ergibt 100.",
+    "nameChip": "Name: {query}",
+    "noMatch": "Kein Spieler erfüllt diese Kriterien. Entferne ein Kriterium oder schließe unbekannte Ablösen ein.",
+    "delta": "± Stammspieler",
+    "deltaTitle": "Gewichteter Schnitt minus der von {name}, gleiche Rolle (Skala 1–20)",
+    "wageTitle": "Wochengehalt laut Export",
+    "unknown": "Unbekannt",
+    "shortlistColumn": "Liste",
+    "compareWithStarter": "Mit Stammspieler vergleichen ({count})"
+  },
+  "filters": {
+    "position": {
+      "any": "Jede Position",
+      "some": "{count, plural, one {# Position} other {# Positionen}}",
+      "legend": "Natürliche Positionen (Spalte Position)"
+    },
+    "age": {
+      "label": "Alter",
+      "min": "Von",
+      "max": "Bis"
+    },
+    "fee": {
+      "label": "Ablöse",
+      "max": "Max. Ablöse ({currency})",
+      "hint": "Verglichen mit der Mitte von FMs Wertspanne. „Unverkäuflich“ passt nie.",
+      "includeUnknown": "Unbekannte Ablösen einschließen ({count, number})",
+      "unknownHint": "FM exportiert €0 oder nichts, wenn es keine Bewertung hat. Das ist kein ablösefreier Wechsel."
+    },
+    "wage": {
+      "label": "Gehalt",
+      "max": "Max. Gehalt pro Woche ({currency})",
+      "includeUnknown": "Unbekannte Gehälter einschließen ({count, number})"
+    },
+    "noLimit": "Keine Grenze",
+    "views": {
+      "label": "Gespeicherte Ansichten ({count, number})",
+      "empty": "Noch keine gespeicherten Ansichten. Setze Kriterien, dann benenne und speichere sie hier.",
+      "delete": "Ansicht {name} löschen",
+      "namePlaceholder": "U21-Außenverteidiger unter 2 Mio.",
+      "nameLabel": "Name der Ansicht",
+      "save": "Speichern",
+      "hint": "Eine Ansicht speichert Kriterien, Sortierung, Namenssuche und Bewertung und läuft erneut auf den gerade geladenen Daten."
+    },
+    "count": "{shown, plural, one {# Spieler} other {# Spieler}} von {total, number}",
+    "remove": "{criterion} entfernen",
+    "clearAll": "Alle löschen",
+    "chips": {
+      "positions": "Spielt {positions}",
+      "age": "{range, select, both {Alter {min, number}–{max, number}} min {Alter ab {min, number}} other {Alter bis {max, number}}}",
+      "fee": "Ablöse bis {amount}{unknown, select, yes { oder unbekannt} other {}}",
+      "wage": "Gehalt bis {amount} pro Woche{unknown, select, yes { oder unbekannt} other {}}"
+    }
+  },
+  "fee": {
+    "free": "Vereinslos",
+    "freeTitle": "Kein Verein im Scan: ablösefrei zu haben",
+    "unknown": "Unbekannt",
+    "unknownTitle": "Der Export nennt für diesen Spieler keine Ablöse"
+  },
+  "context": {
+    "label": "Suche aus deinem Kader",
+    "findingFor": "Ziele für {slot}",
+    "finding": "Zielsuche",
+    "scoredAs": "Bewertet als {role}",
+    "starter": "Stammspieler <b>{name}</b> ({score} auf 1–20)",
+    "starterMissing": "Stammspieler nicht in den geladenen Daten",
+    "backToSquad": "Zurück zum Kader",
+    "chip": "Kaderposition: {role}",
+    "clear": "Nicht mehr von der Kaderposition aus suchen"
+  },
+  "shortlist": {
+    "title": "Beobachtungslisten",
+    "scopeNote": "In diesem Browser gespeichert für {scope}.",
+    "sampleScope": "die Beispieldaten ({name})",
+    "defaultName": "Beobachtungsliste",
+    "slotTargets": "Ziele {slot}",
+    "chooseList": "Liste zum Anzeigen und Ergänzen",
+    "listOption": "{name} ({count, number})",
+    "listName": "Name der Liste",
+    "new": "Neue Liste",
+    "create": "Erstellen",
+    "rename": "Umbenennen",
+    "cancel": "Abbrechen",
+    "renameList": "{name} umbenennen",
+    "deleteList": "{name} löschen",
+    "confirmDelete": "{name} mit {count, plural, one {# Spieler} other {# Spielern}} löschen?",
+    "compare": "Vergleichen ({count, number})",
+    "compareWithStarter": "Mit Stammspieler vergleichen ({count, number})",
+    "empty": "Noch keine Liste für diese Daten. Klicke bei einem Spieler auf das Lesezeichen, um eine anzulegen.",
+    "emptyList": "Diese Liste ist leer. Klicke bei einem Spieler auf das Lesezeichen, um ihn hinzuzufügen.",
+    "addTo": "{name} zu {list} hinzufügen",
+    "addNew": "{name} zu einer neuen Liste hinzufügen",
+    "removeFrom": "{name} aus {list} entfernen",
+    "columns": {
+      "player": "Spieler",
+      "position": "Pos",
+      "age": "Alter",
+      "fee": "Ablöse",
+      "wage": "Gehalt",
+      "status": "Status",
+      "note": "Notiz",
+      "remove": "Entfernen"
+    },
+    "status": {
+      "watching": "Beobachten",
+      "compare": "Bereit zum Vergleich",
+      "passed": "Abgelehnt"
+    },
+    "statusFor": "Status von {name}",
+    "noteFor": "Notiz zu {name}",
+    "notePlaceholder": "Notiz hinzufügen",
+    "missing": "Nicht in den geladenen Daten. Zuletzt gesehen {date}.",
+    "unknownDate": "zu einem unbekannten Zeitpunkt",
+    "unknown": "Unbekannt",
+    "tryInSquad": "Im Kader testen",
+    "otherScopes": "{count, plural, one {# Liste} other {# Listen}} aus anderen Daten",
+    "otherScopeLine": "({scope}, {count, plural, one {# Spieler} other {# Spieler}})",
+    "otherScopesHint": "Lade diese Daten (oder gib deiner CSV denselben Karrierenamen), um mit diesen Listen zu arbeiten."
+  },
+  "compare": {
+    "basis": "Rollenwert mit {profile}, als Index (13/20 = 100).",
+    "roleAttributes": "Attribute: die, die diese Rolle am stärksten gewichtet.",
+    "roleScore": "Rollenwert",
+    "vsStarter": "± Stammspieler (1–20)",
+    "starter": "Stammspieler",
+    "naturalAt": "Natürlich auf {slot}",
+    "yes": "Ja",
+    "no": "Nein",
+    "unknown": "Unbekannt",
+    "contract": "Vertrag bis",
+    "differencesOnly": "Nur Unterschiede",
+    "showAll": "Alle zeigen ({count, number} ausgeblendet)",
+    "missing": "{count, plural, one {# ausgewählter Spieler ist} other {# ausgewählte Spieler sind}} nicht in den geladenen Daten."
+  },
+  "squad": {
+    "findTargets": "Ziele finden",
+    "noneScouted": "Noch keine Verstärkung in deinem Scouting-Import.",
+    "compare": "Vergleichen",
+    "tryInSquad": "Im Kader testen"
+  },
+  "trial": {
+    "title": "<link>{name}</link> im Kader testen",
+    "starts": "Würde auf {spot} ({position}) starten.",
+    "covers": "Kein Stammspieler: Ersatz auf {spot} ({position}).",
+    "neither": "Würde in keiner der beiden Elfen stehen.",
+    "age": "{age} J.",
+    "fee": "Ablöse",
+    "wage": "Gehalt",
+    "unknown": "unbekannt",
+    "undo": "Rückgängig",
+    "averages": "Durchschnittswert (1–20)",
+    "firstXi": "Erste Elf",
+    "secondXi": "Zweite Elf",
+    "noChange": "Keine der beiden Elfen ändert sich.",
+    "columns": {
+      "eleven": "Elf",
+      "pos": "Pos",
+      "before": "Jetzt",
+      "after": "Mit Neuzugang"
+    },
+    "empty": "Niemand",
+    "signing": "Neu",
+    "dropped": "Raus aus der ersten Elf: {names}.",
+    "footnote": "Gleiche Formation, Rollen und Bewertungsbasis wie unten; die Analyse unten zeigt weiter deinen aktuellen Kader. Prüfe in FM Ablöse, Gehalt, Arbeitserlaubnis und ob der Spieler wechseln würde."
+  }
+}

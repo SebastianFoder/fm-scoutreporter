@@ -1,0 +1,206 @@
+{
+  "source": {
+    "label": "Origine dei dati",
+    "kind": {
+      "sample": "Dati di esempio",
+      "csv": "Importazione CSV",
+      "scanSample": "Scansione di esempio",
+      "scanSearch": "Scansione: risultato della ricerca FM",
+      "scanFull": "Scansione: salvataggio intero",
+      "scanSubset": "Scansione: parte caricata del salvataggio",
+      "unknown": "Importazione CSV"
+    },
+    "coverage": {
+      "all": "{loaded} giocatori",
+      "subset": "{loaded} giocatori caricati su {total}",
+      "search": "{loaded} giocatori ({search, number} nella ricerca FM, più il tuo club)"
+    },
+    "scope": {
+      "sample": "nei dati di esempio",
+      "csv": "in questo CSV",
+      "scanSample": "nella scansione di esempio",
+      "scanSearch": "nel risultato della ricerca FM",
+      "scanFull": "in tutta la scansione",
+      "scanSubset": "solo nella parte caricata della scansione",
+      "unknown": "in questo CSV"
+    },
+    "scanned": "Scansionato {when}",
+    "imported": "Importato {when}",
+    "career": "Carriera: <b>{name}</b>",
+    "careerLabel": "Nome della carriera",
+    "careerTitle": "Le liste sono salvate per carriera, perché gli ID dei giocatori FM si ripetono tra i salvataggi. Rinominala quando importi un CSV da un altro salvataggio.",
+    "unverified": "Versione del gioco non verificata: i valori potrebbero essere errati",
+    "change": "Cambia origine",
+    "hideImport": "Nascondi importazione",
+    "changeScan": "Cambia scansione",
+    "outfieldSample": "Esempio giocatori di movimento (costi, stipendi)"
+  },
+  "list": {
+    "label": "Ricerca giocatori",
+    "basis": "Ordinati per <b>punteggio di ruolo</b> con <link>{profile}</link>.",
+    "scale": "Il punteggio è un indice: una media ponderata di 13/20 vale 100.",
+    "nameChip": "Nome: {query}",
+    "noMatch": "Nessun giocatore soddisfa questi criteri. Rimuovi un criterio o includi i costi sconosciuti.",
+    "delta": "± titolare",
+    "deltaTitle": "Media ponderata meno quella di {name}, sullo stesso ruolo (scala 1–20)",
+    "wageTitle": "Stipendio settimanale dell'esportazione",
+    "unknown": "Sconosciuto",
+    "shortlistColumn": "Lista",
+    "compareWithStarter": "Confronta con il titolare ({count})"
+  },
+  "filters": {
+    "position": {
+      "any": "Qualsiasi ruolo",
+      "some": "{count, plural, one {# posizione} other {# posizioni}}",
+      "legend": "Posizioni naturali (colonna Posizione)"
+    },
+    "age": {
+      "label": "Età",
+      "min": "Da",
+      "max": "A"
+    },
+    "fee": {
+      "label": "Costo",
+      "max": "Costo max ({currency})",
+      "hint": "Confrontato con il punto medio della fascia di valore di FM. «Incedibile» non rientra mai.",
+      "includeUnknown": "Includi costi sconosciuti ({count, number})",
+      "unknownHint": "FM esporta €0 o niente quando non ha una valutazione. Non è un trasferimento a parametro zero."
+    },
+    "wage": {
+      "label": "Stipendio",
+      "max": "Stipendio max a settimana ({currency})",
+      "includeUnknown": "Includi stipendi sconosciuti ({count, number})"
+    },
+    "noLimit": "Nessun limite",
+    "views": {
+      "label": "Viste salvate ({count, number})",
+      "empty": "Ancora nessuna vista salvata. Imposta i criteri, poi dagli un nome e salvali qui.",
+      "delete": "Elimina la vista {name}",
+      "namePlaceholder": "Terzini U21 sotto i 2M",
+      "nameLabel": "Nome della vista",
+      "save": "Salva",
+      "hint": "Una vista salva criteri, ordinamento, ricerca per nome e punteggio, e si riapplica ai dati caricati, quali che siano."
+    },
+    "count": "{shown, plural, one {# giocatore} other {# giocatori}} su {total, number}",
+    "remove": "Rimuovi {criterion}",
+    "clearAll": "Cancella tutto",
+    "chips": {
+      "positions": "Gioca {positions}",
+      "age": "{range, select, both {Età {min, number}–{max, number}} min {Età {min, number}+} other {Età fino a {max, number}}}",
+      "fee": "Costo fino a {amount}{unknown, select, yes { o sconosciuto} other {}}",
+      "wage": "Stipendio fino a {amount} a sett.{unknown, select, yes { o sconosciuto} other {}}"
+    }
+  },
+  "fee": {
+    "free": "Svincolato",
+    "freeTitle": "Senza club nella scansione: libero di firmare",
+    "unknown": "Sconosciuto",
+    "unknownTitle": "L'esportazione non indica un costo per questo giocatore"
+  },
+  "context": {
+    "label": "Ricerca dalla tua rosa",
+    "findingFor": "Obiettivi per {slot}",
+    "finding": "Ricerca obiettivi",
+    "scoredAs": "Valutato come {role}",
+    "starter": "Titolare <b>{name}</b> ({score} su 1–20)",
+    "starterMissing": "Titolare non presente nei dati caricati",
+    "backToSquad": "Torna alla rosa",
+    "chip": "Posto in rosa: {role}",
+    "clear": "Smetti di cercare dal posto in rosa"
+  },
+  "shortlist": {
+    "title": "Liste osservati",
+    "scopeNote": "Salvate in questo browser per {scope}.",
+    "sampleScope": "i dati di esempio ({name})",
+    "defaultName": "Lista",
+    "slotTargets": "Obiettivi {slot}",
+    "chooseList": "Lista da mostrare e completare",
+    "listOption": "{name} ({count, number})",
+    "listName": "Nome della lista",
+    "new": "Nuova lista",
+    "create": "Crea",
+    "rename": "Rinomina",
+    "cancel": "Annulla",
+    "renameList": "Rinomina {name}",
+    "deleteList": "Elimina {name}",
+    "confirmDelete": "Eliminare {name} e {count, plural, one {il suo giocatore} other {i suoi # giocatori}}?",
+    "compare": "Confronta ({count, number})",
+    "compareWithStarter": "Confronta con il titolare ({count, number})",
+    "empty": "Ancora nessuna lista per questi dati. Premi il segnalibro di un giocatore per iniziarne una.",
+    "emptyList": "Questa lista è vuota. Premi il segnalibro di un giocatore per aggiungerlo.",
+    "addTo": "Aggiungi {name} a {list}",
+    "addNew": "Aggiungi {name} a una nuova lista",
+    "removeFrom": "Rimuovi {name} da {list}",
+    "columns": {
+      "player": "Giocatore",
+      "position": "Pos",
+      "age": "Età",
+      "fee": "Costo",
+      "wage": "Stipendio",
+      "status": "Stato",
+      "note": "Nota",
+      "remove": "Rimuovi"
+    },
+    "status": {
+      "watching": "Da seguire",
+      "compare": "Pronto al confronto",
+      "passed": "Scartato"
+    },
+    "statusFor": "Stato di {name}",
+    "noteFor": "Nota su {name}",
+    "notePlaceholder": "Aggiungi una nota",
+    "missing": "Non presente nei dati caricati. Visto l'ultima volta {date}.",
+    "unknownDate": "in una data sconosciuta",
+    "unknown": "Sconosciuto",
+    "tryInSquad": "Prova in rosa",
+    "otherScopes": "{count, plural, one {# lista} other {# liste}} da altri dati",
+    "otherScopeLine": "({scope}, {count, plural, one {# giocatore} other {# giocatori}})",
+    "otherScopesHint": "Carica quei dati (o dai al tuo CSV lo stesso nome di carriera) per usare queste liste."
+  },
+  "compare": {
+    "basis": "Punteggio di ruolo con {profile}, come indice (13/20 = 100).",
+    "roleAttributes": "Attributi: quelli che questo ruolo pesa di più.",
+    "roleScore": "Punteggio di ruolo",
+    "vsStarter": "± titolare (1–20)",
+    "starter": "Titolare",
+    "naturalAt": "Naturale in {slot}",
+    "yes": "Sì",
+    "no": "No",
+    "unknown": "Sconosciuto",
+    "contract": "Scadenza contratto",
+    "differencesOnly": "Solo differenze",
+    "showAll": "Mostra tutto ({count, number} nascoste)",
+    "missing": "{count, plural, one {# giocatore selezionato non è} other {# giocatori selezionati non sono}} nei dati caricati."
+  },
+  "squad": {
+    "findTargets": "Trova obiettivi",
+    "noneScouted": "Ancora nessun miglioramento nella tua importazione di scouting.",
+    "compare": "Confronta",
+    "tryInSquad": "Prova in rosa"
+  },
+  "trial": {
+    "title": "Prova di <link>{name}</link> nella tua rosa",
+    "starts": "Sarebbe titolare in {spot} ({position}).",
+    "covers": "Non titolare: riserva in {spot} ({position}).",
+    "neither": "Non entrerebbe in nessuno dei due undici.",
+    "age": "{age} anni",
+    "fee": "Costo",
+    "wage": "Stipendio",
+    "unknown": "sconosciuto",
+    "undo": "Annulla",
+    "averages": "Punteggio medio (1–20)",
+    "firstXi": "Primo undici",
+    "secondXi": "Secondo undici",
+    "noChange": "Nessuno dei due undici cambia.",
+    "columns": {
+      "eleven": "Undici",
+      "pos": "Pos",
+      "before": "Ora",
+      "after": "Con l'acquisto"
+    },
+    "empty": "Nessuno",
+    "signing": "Nuovo",
+    "dropped": "Esce dal primo undici: {names}.",
+    "footnote": "Stesso modulo, stessi ruoli e stessa base di punteggio di sotto; l'analisi sotto resta la tua rosa attuale. Verifica in FM costo, stipendio, permesso di lavoro e se il giocatore verrebbe."
+  }
+}

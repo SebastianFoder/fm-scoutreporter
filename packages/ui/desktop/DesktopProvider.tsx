@@ -196,6 +196,13 @@ function DesktopProviderInner({ bridge, children }: { bridge: DesktopBridge; chi
           scannedAt: scan.meta.scannedAt,
           gameDate: scan.meta.gameDate,
           myClub: scan.meta.myClub,
+          // Identify the career (shortlists are kept per career) and how much of the scan is loaded.
+          game: scan.meta.game,
+          manager: scan.meta.manager,
+          database: scan.meta.database,
+          scanScope: scan.scope,
+          versionOk: scan.meta.versionOk,
+          ...(info?.sample && { sample: true }),
         };
         // Ask for the settings now: a scan is also loaded right after a setting changed, or before
         // the settings in state have arrived, and must honour them either way.

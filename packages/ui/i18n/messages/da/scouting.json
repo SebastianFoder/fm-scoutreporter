@@ -1,0 +1,206 @@
+{
+  "source": {
+    "label": "Datakilde",
+    "kind": {
+      "sample": "Eksempeldata",
+      "csv": "CSV-import",
+      "scanSample": "Eksempelscan",
+      "scanSearch": "Scan: FM-søgeresultat",
+      "scanFull": "Scan: hele spillet",
+      "scanSubset": "Scan: indlæst del af spillet",
+      "unknown": "CSV-import"
+    },
+    "coverage": {
+      "all": "{loaded} spillere",
+      "subset": "{loaded} af {total} spillere indlæst",
+      "search": "{loaded} spillere ({search, number} i FM-søgningen, plus din klub)"
+    },
+    "scope": {
+      "sample": "i eksempeldataene",
+      "csv": "i denne CSV",
+      "scanSample": "i eksempelscannet",
+      "scanSearch": "i FM-søgeresultatet",
+      "scanFull": "i hele scannet",
+      "scanSubset": "kun i den indlæste del af scannet",
+      "unknown": "i denne CSV"
+    },
+    "scanned": "Scannet {when}",
+    "imported": "Importeret {when}",
+    "career": "Karriere: <b>{name}</b>",
+    "careerLabel": "Karrierens navn",
+    "careerTitle": "Lister gemmes pr. karriere, fordi FM's spiller-id'er går igen på tværs af spil. Omdøb den, når du importerer en CSV fra et andet spil.",
+    "unverified": "Spilversion ikke bekræftet: værdierne kan være forkerte",
+    "change": "Skift kilde",
+    "hideImport": "Skjul import",
+    "changeScan": "Skift scan",
+    "outfieldSample": "Eksempel med markspillere (priser, løn)"
+  },
+  "list": {
+    "label": "Spillersøgning",
+    "basis": "Sorteret efter <b>rollescore</b> med <link>{profile}</link>.",
+    "scale": "Scoren er et indeks: et vægtet gennemsnit på 13/20 giver 100.",
+    "nameChip": "Navn: {query}",
+    "noMatch": "Ingen spillere opfylder disse kriterier. Fjern et kriterium, eller medtag ukendte priser.",
+    "delta": "± startspiller",
+    "deltaTitle": "Vægtet gennemsnit minus {name}s, i samme rolle (skala 1–20)",
+    "wageTitle": "Ugeløn i eksporten",
+    "unknown": "Ukendt",
+    "shortlistColumn": "Liste",
+    "compareWithStarter": "Sammenlign med startspiller ({count})"
+  },
+  "filters": {
+    "position": {
+      "any": "Alle positioner",
+      "some": "{count, plural, one {# position} other {# positioner}}",
+      "legend": "Naturlige positioner (kolonnen Position)"
+    },
+    "age": {
+      "label": "Alder",
+      "min": "Fra",
+      "max": "Til"
+    },
+    "fee": {
+      "label": "Pris",
+      "max": "Maks. pris ({currency})",
+      "hint": "Sammenlignes med midten af FM's værdiinterval. Ikke til salg passer aldrig.",
+      "includeUnknown": "Medtag ukendte priser ({count, number})",
+      "unknownHint": "FM eksporterer €0 eller ingenting, når der ikke er en vurdering. Det er ikke en fri transfer."
+    },
+    "wage": {
+      "label": "Løn",
+      "max": "Maks. løn pr. uge ({currency})",
+      "includeUnknown": "Medtag ukendte lønninger ({count, number})"
+    },
+    "noLimit": "Ingen grænse",
+    "views": {
+      "label": "Gemte visninger ({count, number})",
+      "empty": "Ingen gemte visninger endnu. Vælg kriterier, og navngiv og gem dem så her.",
+      "delete": "Slet visningen {name}",
+      "namePlaceholder": "U21-backer under 2M",
+      "nameLabel": "Visningens navn",
+      "save": "Gem",
+      "hint": "En visning gemmer kriterier, sortering, navnesøgning og scoring og køres igen på de data, der er indlæst."
+    },
+    "count": "{shown, plural, one {# spiller} other {# spillere}} af {total, number}",
+    "remove": "Fjern {criterion}",
+    "clearAll": "Ryd alle",
+    "chips": {
+      "positions": "Spiller {positions}",
+      "age": "{range, select, both {Alder {min, number}–{max, number}} min {Alder {min, number}+} other {Alder op til {max, number}}}",
+      "fee": "Pris op til {amount}{unknown, select, yes { eller ukendt} other {}}",
+      "wage": "Løn op til {amount} pr. uge{unknown, select, yes { eller ukendt} other {}}"
+    }
+  },
+  "fee": {
+    "free": "Kontraktløs",
+    "freeTitle": "Ingen klub i scannet: kan skrive under gratis",
+    "unknown": "Ukendt",
+    "unknownTitle": "Eksporten angiver ingen pris for denne spiller"
+  },
+  "context": {
+    "label": "Søgning fra din trup",
+    "findingFor": "Finder mål til {slot}",
+    "finding": "Finder mål",
+    "scoredAs": "Scoret som {role}",
+    "starter": "Startspiller <b>{name}</b> ({score} på 1–20)",
+    "starterMissing": "Startspilleren er ikke i de indlæste data",
+    "backToSquad": "Tilbage til truppen",
+    "chip": "Plads i truppen: {role}",
+    "clear": "Stop med at søge fra pladsen i truppen"
+  },
+  "shortlist": {
+    "title": "Ønskelister",
+    "scopeNote": "Gemt i denne browser for {scope}.",
+    "sampleScope": "eksempeldataene ({name})",
+    "defaultName": "Ønskeliste",
+    "slotTargets": "Mål til {slot}",
+    "chooseList": "Liste der vises og tilføjes til",
+    "listOption": "{name} ({count, number})",
+    "listName": "Listens navn",
+    "new": "Ny liste",
+    "create": "Opret",
+    "rename": "Omdøb",
+    "cancel": "Annuller",
+    "renameList": "Omdøb {name}",
+    "deleteList": "Slet {name}",
+    "confirmDelete": "Slet {name} og {count, plural, one {dens # spiller} other {dens # spillere}}?",
+    "compare": "Sammenlign ({count, number})",
+    "compareWithStarter": "Sammenlign med startspiller ({count, number})",
+    "empty": "Ingen liste til disse data endnu. Tryk på bogmærket ved en spiller for at starte en.",
+    "emptyList": "Listen er tom. Tryk på bogmærket ved en spiller for at tilføje ham.",
+    "addTo": "Føj {name} til {list}",
+    "addNew": "Føj {name} til en ny liste",
+    "removeFrom": "Fjern {name} fra {list}",
+    "columns": {
+      "player": "Spiller",
+      "position": "Pos",
+      "age": "Alder",
+      "fee": "Pris",
+      "wage": "Løn",
+      "status": "Status",
+      "note": "Note",
+      "remove": "Fjern"
+    },
+    "status": {
+      "watching": "Følges",
+      "compare": "Klar til sammenligning",
+      "passed": "Fravalgt"
+    },
+    "statusFor": "Status for {name}",
+    "noteFor": "Note om {name}",
+    "notePlaceholder": "Tilføj en note",
+    "missing": "Ikke i de indlæste data. Sidst set {date}.",
+    "unknownDate": "på et ukendt tidspunkt",
+    "unknown": "Ukendt",
+    "tryInSquad": "Prøv i truppen",
+    "otherScopes": "{count, plural, one {# liste} other {# lister}} fra andre data",
+    "otherScopeLine": "({scope}, {count, plural, one {# spiller} other {# spillere}})",
+    "otherScopesHint": "Indlæs de data (eller giv din CSV samme karrierenavn) for at arbejde med disse lister."
+  },
+  "compare": {
+    "basis": "Rollescore med {profile}, som indeks (13/20 = 100).",
+    "roleAttributes": "Egenskaber: dem, rollen vægter mest.",
+    "roleScore": "Rollescore",
+    "vsStarter": "± startspiller (1–20)",
+    "starter": "Startspiller",
+    "naturalAt": "Naturlig på {slot}",
+    "yes": "Ja",
+    "no": "Nej",
+    "unknown": "Ukendt",
+    "contract": "Kontraktudløb",
+    "differencesOnly": "Kun forskelle",
+    "showAll": "Vis alle ({count, number} skjult)",
+    "missing": "{count, plural, one {# valgt spiller er} other {# valgte spillere er}} ikke i de indlæste data."
+  },
+  "squad": {
+    "findTargets": "Find mål",
+    "noneScouted": "Endnu ingen forbedring i din scoutingimport.",
+    "compare": "Sammenlign",
+    "tryInSquad": "Prøv i truppen"
+  },
+  "trial": {
+    "title": "Prøver <link>{name}</link> i din trup",
+    "starts": "Ville starte på {spot} ({position}).",
+    "covers": "Ville ikke starte: reserve på {spot} ({position}).",
+    "neither": "Ville ikke komme med på nogen af de to hold.",
+    "age": "{age} år",
+    "fee": "Pris",
+    "wage": "Løn",
+    "unknown": "ukendt",
+    "undo": "Fortryd",
+    "averages": "Gennemsnitlig score (1–20)",
+    "firstXi": "Førstehold",
+    "secondXi": "Andethold",
+    "noChange": "Ingen af de to hold ændrer sig.",
+    "columns": {
+      "eleven": "Hold",
+      "pos": "Pos",
+      "before": "Nu",
+      "after": "Med nyindkøb"
+    },
+    "empty": "Ingen",
+    "signing": "Ny",
+    "dropped": "Ude af førsteholdet: {names}.",
+    "footnote": "Samme formation, roller og scoringsgrundlag som nedenfor; analysen nedenfor er stadig din nuværende trup. Tjek pris, løn, arbejdstilladelse og om spilleren vil skifte i FM."
+  }
+}

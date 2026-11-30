@@ -22,11 +22,10 @@ import {
   currencyPrefix,
   formatMoney,
   parseBudgetInput,
-  parseTransferValue,
   parseWeeklyWage,
-  valueEstimate,
   type Valuation,
 } from "@scoutreporter/core/best-xi/money";
+import { feeAmount, feeStatus } from "@scoutreporter/core/scouting/fee";
 import { solveBestXi, xiCostRange, type XiCandidate, type XiSlot } from "@scoutreporter/core/best-xi/solver";
 import type { AttributeKey } from "@scoutreporter/core/types/weights";
 import { FormationEditor, useRoleName } from "./FormationEditor";
@@ -41,7 +40,11 @@ type Settings = {
   valuation: Valuation;
   minBudget: string;
   maxBudget: string;
-  includeFree: boolean;
+  /**
+   * With a budget: also pick players whose fee the export does not give ("€0" or blank), counted as
+   * 0 and marked unresolved. Off by default: FM writes "€0" for any player it has no valuation for.
+   */
+  includeUnknownFee: boolean;
   excluded: string[];
 };
 
@@ -51,7 +54,7 @@ const DEFAULTS: Settings = {
   valuation: "mid",
   minBudget: "",
   maxBudget: "",
-  includeFree: true,
+  includeUnknownFee: false,
   excluded: [],
 };
 
@@ -66,7 +69,7 @@ function loadSettings(): Settings {
       valuation: s.valuation === "low" || s.valuation === "high" ? s.valuation : "mid",
       minBudget: typeof s.minBudget === "string" ? s.minBudget : "",
       maxBudget: typeof s.maxBudget === "string" ? s.maxBudget : "",
-      includeFree: s.includeFree !== false,
+      includeUnknownFee: s.includeUnknownFee === true,
       excluded: Array.isArray(s.excluded) ? s.excluded.filter((x) => typeof x === "string") : [],
     };
   } catch {
@@ -80,6 +83,8 @@ type Pick = {
   player: PlayerWithGroups;
   score: number;
   cost: number;
+  /** The export gives no fee: counted as 0, but unresolved. */
+  feeUnknown: boolean;
   wage: number | null;
 };
 
@@ -120,6 +125,7 @@ export default function BestXiClient() {
   const basis = settings.basis === "potential" && caModels ? "potential" : "current";
   const minBudget = parseBudgetInput(settings.minBudget);
   const maxBudget = parseBudgetInput(settings.maxBudget);
+  const budgetActive = (minBudget.value !== null || maxBudget.value !== null) && minBudget.valid && maxBudget.valid;
   const budgetsCross =
     minBudget.value !== null && maxBudget.value !== null && minBudget.value > maxBudget.value;
 
@@ -137,28 +143,36 @@ export default function BestXiClient() {
   const pool = useMemo(() => {
     const excluded = new Set(settings.excluded);
     let unavailable = 0;
-    const eligible: { p: PlayerWithGroups; slots: Set<PositionSlot>; cost: number }[] = [];
+    let unknownFee = 0;
+    const eligible: { p: PlayerWithGroups; slots: Set<PositionSlot>; cost: number; feeUnknown: boolean }[] = [];
     for (const p of players) {
       if (excluded.has(p.raw.uniqueId)) continue;
-      const value = parseTransferValue(p.raw.transferValueRange);
-      if (value.kind === "unavailable") {
+      const fee = feeStatus(p.raw);
+      if (fee.kind === "notForSale") {
         unavailable++;
         continue;
       }
-      if (value.kind === "none" && !settings.includeFree) continue;
+      const feeUnknown = fee.kind === "unknown";
+      if (feeUnknown) {
+        unknownFee++;
+        // Without a budget the cost does not matter; with one, an unknown fee is not "free".
+        if (budgetActive && !settings.includeUnknownFee) continue;
+      }
       eligible.push({
         p,
         slots: new Set(parsePositionSlots(p.raw.position)),
-        cost: value.kind === "range" ? valueEstimate(value, settings.valuation) : 0,
+        cost: feeAmount(fee, settings.valuation) ?? 0,
+        feeUnknown,
       });
     }
-    return { eligible, unavailable };
-  }, [players, settings.excluded, settings.includeFree, settings.valuation]);
+    return { eligible, unavailable, unknownFee };
+  }, [players, settings.excluded, settings.includeUnknownFee, settings.valuation, budgetActive]);
 
   const outcome = useMemo<Outcome | null>(() => {
     if (players.length === 0) return null;
     const roles = settings.slots.map((s) => resolveRole(s, profiles));
     const byId = new Map<string, PlayerWithGroups>();
+    const unknownIds = new Set(pool.eligible.filter((e) => e.feeUnknown).map((e) => e.p.raw.uniqueId));
     const groups = new Map<string, XiCandidate[]>();
 
     const xiSlots: XiSlot[] = settings.slots.map((setting, i) => {
@@ -206,6 +220,7 @@ export default function BestXiClient() {
           player,
           score: c.score,
           cost: c.cost,
+          feeUnknown: unknownIds.has(c.id),
           wage: parseWeeklyWage(player.raw.wage),
         };
       }),
@@ -325,14 +340,14 @@ export default function BestXiClient() {
                 <label className="flex items-start gap-2 text-sm">
                   <input
                     type="checkbox"
-                    checked={settings.includeFree}
-                    onChange={(e) => update({ includeFree: e.target.checked })}
+                    checked={settings.includeUnknownFee}
+                    onChange={(e) => update({ includeUnknownFee: e.target.checked })}
                     className="mt-0.5 h-4 w-4 accent-[oklch(var(--primary))]"
                   />
                   <span>
-                    {t("setup.includeFree")}
+                    {t("setup.includeUnknownFee", { count: pool.unknownFee })}
                     <span className="block text-[12px] text-muted">
-                      {t("setup.includeFreeHint", { amount: money(0) })}
+                      {t("setup.includeUnknownFeeHint", { amount: money(0) })}
                     </span>
                   </span>
                 </label>
@@ -359,7 +374,8 @@ export default function BestXiClient() {
                   {t("notices.slots.body", {
                     positions: [...new Set(outcome.unfilled.map((s) => SLOT_LABEL[s.slot]))].join(", "),
                   })}
-                  {(settings.excluded.length > 0 || !settings.includeFree) && ` ${t("notices.slots.leftOut")}`}
+                  {(settings.excluded.length > 0 || (budgetActive && !settings.includeUnknownFee && pool.unknownFee > 0)) &&
+                    ` ${t("notices.slots.leftOut")}`}
                 </Notice>
               )}
 
@@ -410,6 +426,9 @@ export default function BestXiClient() {
               <p className="max-w-3xl text-[13px] leading-relaxed text-muted">
                 {t("footnote")}
                 {pool.unavailable > 0 && ` ${t("unpriced", { count: pool.unavailable })}`}
+                {budgetActive &&
+                  pool.unknownFee > 0 &&
+                  ` ${t(settings.includeUnknownFee ? "unknownFeeIncluded" : "unknownFeeLeftOut", { count: pool.unknownFee })}`}
               </p>
             </div>
           </div>
@@ -443,6 +462,7 @@ function XiResultPanel({
   const { picks, totalScore, totalCost } = outcome;
   const wages = picks.reduce((sum, p) => sum + (p.wage ?? 0), 0);
   const unknownWages = picks.filter((p) => p.wage === null).length;
+  const unknownFees = picks.filter((p) => p.feeUnknown).length;
   const budget =
     maxBudget !== null && minBudget !== null ? "range" : maxBudget !== null ? "max" : minBudget !== null ? "min" : "none";
   const bold = (chunks: ReactNode) => <span className="font-semibold text-ink">{chunks}</span>;
@@ -466,6 +486,9 @@ function XiResultPanel({
             unknownWages,
           })}
         </p>
+        {unknownFees > 0 && (
+          <p className="mt-1 text-[13px] font-semibold text-ink">{t("unknownFees", { count: unknownFees })}</p>
+        )}
         {!outcome.optimal && (
           <p className="mt-1 text-[13px] text-muted">
             {t("notOptimal", { gap: fixed(outcome.gap, 2), total: fixed(totalScore) })}
@@ -524,7 +547,17 @@ function XiResultPanel({
                     <td className="whitespace-nowrap px-2.5 py-1.5 text-right text-[13px] text-muted">
                       {raw.transferValueRange ?? "–"}
                     </td>
-                    <td className="px-2.5 py-1.5 text-right">{money(pick.cost)}</td>
+                    <td className="whitespace-nowrap px-2.5 py-1.5 text-right">
+                      {pick.feeUnknown ? (
+                        <span className="text-[13px] font-semibold text-muted" title={t("feeUnknownTitle")}>
+                          {t("feeUnknown")}
+                        </span>
+                      ) : raw.freeAgent ? (
+                        <span title={t("freeAgentTitle")}>{money(0)}</span>
+                      ) : (
+                        money(pick.cost)
+                      )}
+                    </td>
                     <td className="whitespace-nowrap px-2.5 py-1.5 text-right text-[13px] text-muted">
                       {raw.wage ?? "–"}
                     </td>

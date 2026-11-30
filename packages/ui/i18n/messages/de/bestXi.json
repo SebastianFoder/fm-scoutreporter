@@ -19,8 +19,8 @@
       "mid": "Mitte der Spanne",
       "high": "Oberes Ende der Spanne"
     },
-    "includeFree": "Spieler ohne Transferwert einbeziehen",
-    "includeFreeHint": "Meist vertragslose Spieler. Sie zählen mit {amount}."
+    "includeUnknownFee": "Spieler mit unbekannter Ablöse einschließen ({count, number})",
+    "includeUnknownFeeHint": "Zählt nur mit Budget. FM exportiert €0 oder nichts, wenn es keine Bewertung hat; das ist kein ablösefreier Wechsel. Deshalb fehlen diese Spieler in einer Elf mit Budget, außer du schließt sie ein. Dann zählen sie {amount} und sind als Unbekannt markiert."
   },
   "notices": {
     "budgetsCross": {
@@ -30,7 +30,7 @@
     "slots": {
       "title": "Nicht genug Spieler für diese Formation.",
       "body": "Kein passender Spieler mehr für: {positions}. Es zählen nur Idealpositionen aus dem Export.",
-      "leftOut": "Ausgeschlossene Spieler und Spieler ohne Transferwert werden nicht berücksichtigt."
+      "leftOut": "Ausgeschlossene Spieler und, mit Budget, Spieler mit unbekannter Ablöse bleiben außen vor."
     },
     "budget": {
       "title": "Keine Elf passt in dieses Budget.",
@@ -46,6 +46,8 @@
   },
   "footnote": "Jede Position bekommt einen Spieler, für den sie eine Idealposition ist, bewertet nach der Rolle dieser Position (1–20). Die gezeigte Elf hat die höchste Gesamtwertung aller Kombinationen, die ins Budget passen.",
   "unpriced": "{count, plural, one {# Spieler wird} other {# Spieler werden}} nicht berücksichtigt, weil der Export keinen Preis angibt (zum Beispiel „Steht nicht zum Verkauf“).",
+  "unknownFeeLeftOut": "{count, plural, one {# Spieler mit unbekannter Ablöse bleibt} other {# Spieler mit unbekannter Ablöse bleiben}} bei dieser Elf mit Budget außen vor.",
+  "unknownFeeIncluded": "{count, plural, one {# Spieler mit unbekannter Ablöse zählt} other {# Spieler mit unbekannter Ablöse zählen}} mit 0 fürs Budget.",
   "result": {
     "title": "Beste Elf",
     "summary": "Durchschnittliche Wertung <b>{average}</b>{basis, select, potential { bei vollem Potenzial} other {}} · Kosten <b>{cost}</b>{budget, select, range { (Budget {min} bis {max})} max { von {max}} min { (mindestens {min})} other {}} · Gehälter <b>{wages} p/W</b>{unknownWages, plural, =0 {} one { (# ohne Vertrag)} other { (# ohne Vertrag)}}",
@@ -63,7 +65,11 @@
     "excludeLabel": "{name} ausschließen und neu aufstellen",
     "excludeTitle": "Ausschließen und neu aufstellen",
     "total": "Gesamt",
-    "perWeek": "{amount} p/W"
+    "perWeek": "{amount} p/W",
+    "unknownFees": "{count, plural, one {# Spieler der Elf hat eine unbekannte Ablöse:} other {# Spieler der Elf haben eine unbekannte Ablöse:}} die Kosten zählen sie nicht, die echte Summe ist also höher.",
+    "feeUnknown": "Unbekannt",
+    "feeUnknownTitle": "Der Export nennt keine Ablöse für diesen Spieler; mit 0 gezählt",
+    "freeAgentTitle": "Vereinslos: kein Verein im Scan"
   },
   "formation": {
     "custom": "Eigene",

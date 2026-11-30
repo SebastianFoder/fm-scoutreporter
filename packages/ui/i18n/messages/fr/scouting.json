@@ -1,0 +1,206 @@
+{
+  "source": {
+    "label": "Source des données",
+    "kind": {
+      "sample": "Données d'exemple",
+      "csv": "Import CSV",
+      "scanSample": "Scan d'exemple",
+      "scanSearch": "Scan : résultat de recherche FM",
+      "scanFull": "Scan : sauvegarde entière",
+      "scanSubset": "Scan : partie chargée de la sauvegarde",
+      "unknown": "Import CSV"
+    },
+    "coverage": {
+      "all": "{loaded} joueurs",
+      "subset": "{loaded} joueurs chargés sur {total}",
+      "search": "{loaded} joueurs ({search, number} dans la recherche FM, plus votre club)"
+    },
+    "scope": {
+      "sample": "dans les données d'exemple",
+      "csv": "dans ce CSV",
+      "scanSample": "dans le scan d'exemple",
+      "scanSearch": "dans le résultat de recherche FM",
+      "scanFull": "dans tout le scan",
+      "scanSubset": "uniquement dans la partie chargée du scan",
+      "unknown": "dans ce CSV"
+    },
+    "scanned": "Scanné {when}",
+    "imported": "Importé {when}",
+    "career": "Carrière : <b>{name}</b>",
+    "careerLabel": "Nom de la carrière",
+    "careerTitle": "Les listes sont gardées par carrière, car les identifiants FM se répètent d'une sauvegarde à l'autre. Renommez-la quand vous importez un CSV d'une autre sauvegarde.",
+    "unverified": "Version du jeu non vérifiée : les valeurs peuvent être fausses",
+    "change": "Changer de source",
+    "hideImport": "Masquer l'import",
+    "changeScan": "Changer de scan",
+    "outfieldSample": "Exemple joueurs de champ (indemnités, salaires)"
+  },
+  "list": {
+    "label": "Recherche de joueurs",
+    "basis": "Classé par <b>note de rôle</b> sur <link>{profile}</link>.",
+    "scale": "La note est un indice : une moyenne pondérée de 13/20 vaut 100.",
+    "nameChip": "Nom : {query}",
+    "noMatch": "Aucun joueur ne correspond à ces critères. Retirez un critère ou incluez les indemnités inconnues.",
+    "delta": "± titulaire",
+    "deltaTitle": "Moyenne pondérée moins celle de {name}, sur le même rôle (échelle 1–20)",
+    "wageTitle": "Salaire hebdomadaire de l'export",
+    "unknown": "Inconnu",
+    "shortlistColumn": "Liste",
+    "compareWithStarter": "Comparer au titulaire ({count})"
+  },
+  "filters": {
+    "position": {
+      "any": "Tous les postes",
+      "some": "{count, plural, one {# poste} other {# postes}}",
+      "legend": "Postes naturels (colonne Poste)"
+    },
+    "age": {
+      "label": "Âge",
+      "min": "De",
+      "max": "À"
+    },
+    "fee": {
+      "label": "Indemnité",
+      "max": "Indemnité max ({currency})",
+      "hint": "Comparée au milieu de la fourchette de valeur FM. « Non transférable » ne passe jamais.",
+      "includeUnknown": "Inclure les indemnités inconnues ({count, number})",
+      "unknownHint": "FM exporte €0 ou rien quand il n'a pas d'estimation. Ce n'est pas un transfert libre."
+    },
+    "wage": {
+      "label": "Salaire",
+      "max": "Salaire max par semaine ({currency})",
+      "includeUnknown": "Inclure les salaires inconnus ({count, number})"
+    },
+    "noLimit": "Sans limite",
+    "views": {
+      "label": "Vues enregistrées ({count, number})",
+      "empty": "Aucune vue enregistrée. Choisissez des critères, puis nommez-les et enregistrez-les ici.",
+      "delete": "Supprimer la vue {name}",
+      "namePlaceholder": "Latéraux U21 à moins de 2M",
+      "nameLabel": "Nom de la vue",
+      "save": "Enregistrer",
+      "hint": "Une vue garde les critères, le tri, la recherche par nom et la notation, et s'applique aux données chargées, quelles qu'elles soient."
+    },
+    "count": "{shown, plural, one {# joueur} other {# joueurs}} sur {total, number}",
+    "remove": "Retirer {criterion}",
+    "clearAll": "Tout effacer",
+    "chips": {
+      "positions": "Joue {positions}",
+      "age": "{range, select, both {Âge {min, number}–{max, number}} min {Âge {min, number}+} other {Âge jusqu'à {max, number}}}",
+      "fee": "Indemnité jusqu'à {amount}{unknown, select, yes { ou inconnue} other {}}",
+      "wage": "Salaire jusqu'à {amount} p/s{unknown, select, yes { ou inconnu} other {}}"
+    }
+  },
+  "fee": {
+    "free": "Libre",
+    "freeTitle": "Sans club dans le scan : libre de signer",
+    "unknown": "Inconnue",
+    "unknownTitle": "L'export ne donne pas d'indemnité pour ce joueur"
+  },
+  "context": {
+    "label": "Recherche depuis votre effectif",
+    "findingFor": "Cibles pour {slot}",
+    "finding": "Recherche de cibles",
+    "scoredAs": "Noté comme {role}",
+    "starter": "Titulaire <b>{name}</b> ({score} sur 1–20)",
+    "starterMissing": "Titulaire absent des données chargées",
+    "backToSquad": "Retour à l'effectif",
+    "chip": "Poste de l'effectif : {role}",
+    "clear": "Ne plus chercher depuis ce poste"
+  },
+  "shortlist": {
+    "title": "Listes de joueurs",
+    "scopeNote": "Gardées dans ce navigateur pour {scope}.",
+    "sampleScope": "les données d'exemple ({name})",
+    "defaultName": "Liste",
+    "slotTargets": "Cibles {slot}",
+    "chooseList": "Liste à afficher et compléter",
+    "listOption": "{name} ({count, number})",
+    "listName": "Nom de la liste",
+    "new": "Nouvelle liste",
+    "create": "Créer",
+    "rename": "Renommer",
+    "cancel": "Annuler",
+    "renameList": "Renommer {name}",
+    "deleteList": "Supprimer {name}",
+    "confirmDelete": "Supprimer {name} et {count, plural, one {son joueur} other {ses # joueurs}} ?",
+    "compare": "Comparer ({count, number})",
+    "compareWithStarter": "Comparer au titulaire ({count, number})",
+    "empty": "Pas encore de liste pour ces données. Appuyez sur le signet d'un joueur pour en commencer une.",
+    "emptyList": "Cette liste est vide. Appuyez sur le signet d'un joueur pour l'ajouter.",
+    "addTo": "Ajouter {name} à {list}",
+    "addNew": "Ajouter {name} à une nouvelle liste",
+    "removeFrom": "Retirer {name} de {list}",
+    "columns": {
+      "player": "Joueur",
+      "position": "Poste",
+      "age": "Âge",
+      "fee": "Indemnité",
+      "wage": "Salaire",
+      "status": "Statut",
+      "note": "Note",
+      "remove": "Retirer"
+    },
+    "status": {
+      "watching": "À suivre",
+      "compare": "Prêt à comparer",
+      "passed": "Écarté"
+    },
+    "statusFor": "Statut de {name}",
+    "noteFor": "Note sur {name}",
+    "notePlaceholder": "Ajouter une note",
+    "missing": "Absent des données chargées. Vu pour la dernière fois {date}.",
+    "unknownDate": "à une date inconnue",
+    "unknown": "Inconnu",
+    "tryInSquad": "Essayer dans l'effectif",
+    "otherScopes": "{count, plural, one {# liste} other {# listes}} d'autres données",
+    "otherScopeLine": "({scope}, {count, plural, one {# joueur} other {# joueurs}})",
+    "otherScopesHint": "Chargez ces données (ou donnez le même nom de carrière à votre CSV) pour utiliser ces listes."
+  },
+  "compare": {
+    "basis": "Note de rôle sur {profile}, en indice (13/20 = 100).",
+    "roleAttributes": "Attributs : ceux que ce rôle pondère le plus.",
+    "roleScore": "Note de rôle",
+    "vsStarter": "± titulaire (1–20)",
+    "starter": "Titulaire",
+    "naturalAt": "Naturel en {slot}",
+    "yes": "Oui",
+    "no": "Non",
+    "unknown": "Inconnu",
+    "contract": "Fin de contrat",
+    "differencesOnly": "Différences seulement",
+    "showAll": "Tout afficher ({count, number} masquées)",
+    "missing": "{count, plural, one {# joueur sélectionné n'est pas} other {# joueurs sélectionnés ne sont pas}} dans les données chargées."
+  },
+  "squad": {
+    "findTargets": "Trouver des cibles",
+    "noneScouted": "Pas encore d'amélioration dans votre import de recrutement.",
+    "compare": "Comparer",
+    "tryInSquad": "Essayer dans l'effectif"
+  },
+  "trial": {
+    "title": "Essai de <link>{name}</link> dans votre effectif",
+    "starts": "Serait titulaire en {spot} ({position}).",
+    "covers": "Pas titulaire : remplaçant en {spot} ({position}).",
+    "neither": "N'entrerait dans aucun des deux onze.",
+    "age": "{age} ans",
+    "fee": "Indemnité",
+    "wage": "Salaire",
+    "unknown": "inconnu",
+    "undo": "Annuler",
+    "averages": "Note moyenne (1–20)",
+    "firstXi": "Onze titulaire",
+    "secondXi": "Deuxième onze",
+    "noChange": "Aucun des deux onze ne change.",
+    "columns": {
+      "eleven": "Onze",
+      "pos": "Poste",
+      "before": "Actuel",
+      "after": "Avec la recrue"
+    },
+    "empty": "Personne",
+    "signing": "Nouveau",
+    "dropped": "Sort du onze titulaire : {names}.",
+    "footnote": "Même schéma, mêmes rôles et même base de notation que ci-dessous ; l'analyse ci-dessous reste votre effectif actuel. Vérifiez dans FM l'indemnité, le salaire, le permis de travail et si le joueur viendrait."
+  }
+}

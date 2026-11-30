@@ -228,5 +228,9 @@
     },
     "times": "×{count}",
     "none": "Ningún refuerzo en tu importación para {positions}."
+  },
+  "trialMissing": {
+    "title": "Ese jugador no está en tu importación de ojeo.",
+    "body": "Probar en la plantilla funciona con jugadores de la importación de Jugadores que no estén ya en tu plantilla. Carga los datos de los que viene y vuelve a intentarlo."
   }
 }

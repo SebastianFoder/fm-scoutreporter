@@ -1,0 +1,206 @@
+{
+  "source": {
+    "label": "Datakilde",
+    "kind": {
+      "sample": "Eksempeldata",
+      "csv": "CSV-import",
+      "scanSample": "Eksempelskanning",
+      "scanSearch": "Skanning: FM-søkeresultat",
+      "scanFull": "Skanning: hele lagringen",
+      "scanSubset": "Skanning: innlest del av lagringen",
+      "unknown": "CSV-import"
+    },
+    "coverage": {
+      "all": "{loaded} spillere",
+      "subset": "{loaded} av {total} spillere lest inn",
+      "search": "{loaded} spillere ({search, number} i FM-søket, pluss klubben din)"
+    },
+    "scope": {
+      "sample": "i eksempeldataene",
+      "csv": "i denne CSV-filen",
+      "scanSample": "i eksempelskanningen",
+      "scanSearch": "i FM-søkeresultatet",
+      "scanFull": "i hele skanningen",
+      "scanSubset": "bare i den innleste delen av skanningen",
+      "unknown": "i denne CSV-filen"
+    },
+    "scanned": "Skannet {when}",
+    "imported": "Importert {when}",
+    "career": "Karriere: <b>{name}</b>",
+    "careerLabel": "Karrierens navn",
+    "careerTitle": "Lister lagres per karriere, fordi FMs spiller-ID-er går igjen mellom lagringer. Gi den nytt navn når du importerer en CSV fra en annen lagring.",
+    "unverified": "Spillversjonen er ikke bekreftet: verdiene kan være feil",
+    "change": "Bytt kilde",
+    "hideImport": "Skjul import",
+    "changeScan": "Bytt skanning",
+    "outfieldSample": "Eksempel med utespillere (overgangssummer, lønn)"
+  },
+  "list": {
+    "label": "Spillersøk",
+    "basis": "Sortert etter <b>rollepoeng</b> med <link>{profile}</link>.",
+    "scale": "Poengsummen er en indeks: et vektet snitt på 13/20 gir 100.",
+    "nameChip": "Navn: {query}",
+    "noMatch": "Ingen spillere oppfyller kriteriene. Fjern et kriterium, eller ta med ukjente overgangssummer.",
+    "delta": "± startspiller",
+    "deltaTitle": "Vektet snitt minus {name}s, i samme rolle (skala 1–20)",
+    "wageTitle": "Ukelønn i eksporten",
+    "unknown": "Ukjent",
+    "shortlistColumn": "Liste",
+    "compareWithStarter": "Sammenlign med startspiller ({count})"
+  },
+  "filters": {
+    "position": {
+      "any": "Alle posisjoner",
+      "some": "{count, plural, one {# posisjon} other {# posisjoner}}",
+      "legend": "Naturlige posisjoner (kolonnen Posisjon)"
+    },
+    "age": {
+      "label": "Alder",
+      "min": "Fra",
+      "max": "Til"
+    },
+    "fee": {
+      "label": "Overgangssum",
+      "max": "Maks. overgangssum ({currency})",
+      "hint": "Sammenlignes med midten av FMs verdiintervall. Ikke til salgs passer aldri.",
+      "includeUnknown": "Ta med ukjente overgangssummer ({count, number})",
+      "unknownHint": "FM eksporterer €0 eller ingenting når det ikke har en verdivurdering. Det er ikke en gratis overgang."
+    },
+    "wage": {
+      "label": "Lønn",
+      "max": "Maks. lønn per uke ({currency})",
+      "includeUnknown": "Ta med ukjent lønn ({count, number})"
+    },
+    "noLimit": "Ingen grense",
+    "views": {
+      "label": "Lagrede visninger ({count, number})",
+      "empty": "Ingen lagrede visninger ennå. Velg kriterier, og gi dem navn og lagre dem her.",
+      "delete": "Slett visningen {name}",
+      "namePlaceholder": "U21-backer under 2M",
+      "nameLabel": "Visningens navn",
+      "save": "Lagre",
+      "hint": "En visning lagrer kriterier, sortering, navnesøk og poengsetting, og kjøres på nytt på dataene som er lest inn."
+    },
+    "count": "{shown, plural, one {# spiller} other {# spillere}} av {total, number}",
+    "remove": "Fjern {criterion}",
+    "clearAll": "Fjern alle",
+    "chips": {
+      "positions": "Spiller {positions}",
+      "age": "{range, select, both {Alder {min, number}–{max, number}} min {Alder {min, number}+} other {Alder opptil {max, number}}}",
+      "fee": "Overgangssum opptil {amount}{unknown, select, yes { eller ukjent} other {}}",
+      "wage": "Lønn opptil {amount} per uke{unknown, select, yes { eller ukjent} other {}}"
+    }
+  },
+  "fee": {
+    "free": "Kontraktløs",
+    "freeTitle": "Ingen klubb i skanningen: kan signere gratis",
+    "unknown": "Ukjent",
+    "unknownTitle": "Eksporten oppgir ingen overgangssum for denne spilleren"
+  },
+  "context": {
+    "label": "Søk fra troppen din",
+    "findingFor": "Finner mål til {slot}",
+    "finding": "Finner mål",
+    "scoredAs": "Poengsatt som {role}",
+    "starter": "Startspiller <b>{name}</b> ({score} på 1–20)",
+    "starterMissing": "Startspilleren er ikke i de innleste dataene",
+    "backToSquad": "Tilbake til troppen",
+    "chip": "Plass i troppen: {role}",
+    "clear": "Slutt å søke fra plassen i troppen"
+  },
+  "shortlist": {
+    "title": "Ønskelister",
+    "scopeNote": "Lagret i denne nettleseren for {scope}.",
+    "sampleScope": "eksempeldataene ({name})",
+    "defaultName": "Ønskeliste",
+    "slotTargets": "Mål til {slot}",
+    "chooseList": "Liste som vises og legges til i",
+    "listOption": "{name} ({count, number})",
+    "listName": "Listens navn",
+    "new": "Ny liste",
+    "create": "Opprett",
+    "rename": "Gi nytt navn",
+    "cancel": "Avbryt",
+    "renameList": "Gi {name} nytt navn",
+    "deleteList": "Slett {name}",
+    "confirmDelete": "Slette {name} og {count, plural, one {dens # spiller} other {dens # spillere}}?",
+    "compare": "Sammenlign ({count, number})",
+    "compareWithStarter": "Sammenlign med startspiller ({count, number})",
+    "empty": "Ingen liste for disse dataene ennå. Trykk på bokmerket ved en spiller for å starte en.",
+    "emptyList": "Listen er tom. Trykk på bokmerket ved en spiller for å legge ham til.",
+    "addTo": "Legg {name} til i {list}",
+    "addNew": "Legg {name} til i en ny liste",
+    "removeFrom": "Fjern {name} fra {list}",
+    "columns": {
+      "player": "Spiller",
+      "position": "Pos",
+      "age": "Alder",
+      "fee": "Overgangssum",
+      "wage": "Lønn",
+      "status": "Status",
+      "note": "Notat",
+      "remove": "Fjern"
+    },
+    "status": {
+      "watching": "Følges",
+      "compare": "Klar til sammenligning",
+      "passed": "Valgt bort"
+    },
+    "statusFor": "Status for {name}",
+    "noteFor": "Notat om {name}",
+    "notePlaceholder": "Legg til et notat",
+    "missing": "Ikke i de innleste dataene. Sist sett {date}.",
+    "unknownDate": "på et ukjent tidspunkt",
+    "unknown": "Ukjent",
+    "tryInSquad": "Prøv i troppen",
+    "otherScopes": "{count, plural, one {# liste} other {# lister}} fra andre data",
+    "otherScopeLine": "({scope}, {count, plural, one {# spiller} other {# spillere}})",
+    "otherScopesHint": "Les inn de dataene (eller gi CSV-en samme karrierenavn) for å jobbe med disse listene."
+  },
+  "compare": {
+    "basis": "Rollepoeng med {profile}, som indeks (13/20 = 100).",
+    "roleAttributes": "Egenskaper: de rollen vekter mest.",
+    "roleScore": "Rollepoeng",
+    "vsStarter": "± startspiller (1–20)",
+    "starter": "Startspiller",
+    "naturalAt": "Naturlig på {slot}",
+    "yes": "Ja",
+    "no": "Nei",
+    "unknown": "Ukjent",
+    "contract": "Kontrakten utløper",
+    "differencesOnly": "Bare forskjeller",
+    "showAll": "Vis alle ({count, number} skjult)",
+    "missing": "{count, plural, one {# valgt spiller er} other {# valgte spillere er}} ikke i de innleste dataene."
+  },
+  "squad": {
+    "findTargets": "Finn mål",
+    "noneScouted": "Ingen forsterkning i speiderimporten din ennå.",
+    "compare": "Sammenlign",
+    "tryInSquad": "Prøv i troppen"
+  },
+  "trial": {
+    "title": "Prøver <link>{name}</link> i troppen din",
+    "starts": "Ville startet på {spot} ({position}).",
+    "covers": "Ville ikke startet: reserve på {spot} ({position}).",
+    "neither": "Ville ikke kommet med på noen av de to lagene.",
+    "age": "{age} år",
+    "fee": "Overgangssum",
+    "wage": "Lønn",
+    "unknown": "ukjent",
+    "undo": "Angre",
+    "averages": "Gjennomsnittlig poengsum (1–20)",
+    "firstXi": "Førstelag",
+    "secondXi": "Andrelag",
+    "noChange": "Ingen av de to lagene endres.",
+    "columns": {
+      "eleven": "Lag",
+      "pos": "Pos",
+      "before": "Nå",
+      "after": "Med nysigneringen"
+    },
+    "empty": "Ingen",
+    "signing": "Ny",
+    "dropped": "Ut av førstelaget: {names}.",
+    "footnote": "Samme formasjon, roller og poenggrunnlag som nedenfor; analysen nedenfor er fortsatt den nåværende troppen. Sjekk overgangssum, lønn, arbeidstillatelse og om spilleren vil komme i FM."
+  }
+}

@@ -228,5 +228,9 @@
     },
     "times": "×{count}",
     "none": "Keine Verstärkung in Ihrem Import für {positions}."
+  },
+  "trialMissing": {
+    "title": "Dieser Spieler ist nicht in deinem Scouting-Import.",
+    "body": "Im Kader testen geht mit Spielern aus dem Spieler-Import, die nicht schon im Kader sind. Lade die Daten, aus denen er stammt, und versuche es erneut."
   }
 }

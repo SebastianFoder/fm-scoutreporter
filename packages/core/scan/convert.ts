@@ -103,6 +103,7 @@ export function scanPlayerToAttributes(p: ScanPlayer): PlayerAttributes {
     expires: fmDate(p.contractExpires),
     wage: p.wage === null ? null : `${exactMoney(p.wage)} p/w`,
     transferValueRange: p.value === null ? null : formatMoney(p.value, GBP),
+    ...(p.club === null && { freeAgent: true }),
     rightFoot: footWord(p.foot.right),
     leftFoot: footWord(p.foot.left),
     professionalism: p.personality.professionalism,
