@@ -66,7 +66,7 @@
     "excludeTitle": "Excluir y volver a elegir",
     "total": "Total",
     "perWeek": "{amount} p/sem",
-    "unknownFees": "{count, plural, one {# elegido tiene traspaso desconocido:} other {# elegidos tienen traspaso desconocido:}} el coste no los cuenta, así que el total real es mayor.",
+    "unknownFees": "{count, plural, one {# elegido tiene traspaso desconocido:} other {# elegidos tienen traspaso desconocido:}} el coste no los cuenta, así que el total real puede ser mayor.",
     "feeUnknown": "Desconocido",
     "feeUnknownTitle": "La exportación no da traspaso para este jugador; cuenta como 0",
     "freeAgentTitle": "Agente libre: sin club en el escaneo"

@@ -66,7 +66,7 @@
     "excludeTitle": "Escludi e scegli di nuovo",
     "total": "Totale",
     "perWeek": "{amount} p/s",
-    "unknownFees": "{count, plural, one {# scelto ha un costo sconosciuto:} other {# scelti hanno un costo sconosciuto:}} il costo non li conta, quindi il totale reale è più alto.",
+    "unknownFees": "{count, plural, one {# scelto ha un costo sconosciuto:} other {# scelti hanno un costo sconosciuto:}} il costo non li conta, quindi il totale reale può essere più alto.",
     "feeUnknown": "Sconosciuto",
     "feeUnknownTitle": "L'esportazione non indica un costo per questo giocatore; conta 0",
     "freeAgentTitle": "Svincolato: senza club nella scansione"

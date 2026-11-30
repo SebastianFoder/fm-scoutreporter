@@ -66,7 +66,7 @@
     "excludeTitle": "Ausschließen und neu aufstellen",
     "total": "Gesamt",
     "perWeek": "{amount} p/W",
-    "unknownFees": "{count, plural, one {# Spieler der Elf hat eine unbekannte Ablöse:} other {# Spieler der Elf haben eine unbekannte Ablöse:}} die Kosten zählen sie nicht, die echte Summe ist also höher.",
+    "unknownFees": "{count, plural, one {# Spieler der Elf hat eine unbekannte Ablöse:} other {# Spieler der Elf haben eine unbekannte Ablöse:}} die Kosten zählen sie nicht, die tatsächliche Summe kann also höher sein.",
     "feeUnknown": "Unbekannt",
     "feeUnknownTitle": "Der Export nennt keine Ablöse für diesen Spieler; mit 0 gezählt",
     "freeAgentTitle": "Vereinslos: kein Verein im Scan"

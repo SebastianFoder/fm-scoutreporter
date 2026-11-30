@@ -17,7 +17,7 @@ starter and a one-signing trial.
   `packages/core/scouting/fee.ts`.
 - **Best XI strict budget repaired.** With a budget set, unknown fees are left out by default.
   An explicit option includes them at 0, marks each such pick **Unknown**, and warns that the real
-  total is higher. Without a budget nothing changes.
+  total may be higher. Without a budget nothing changes.
 - **Criteria on Players** (in the URL, applied before paging): natural positions, age, max fee
   (middle of the value range) with an explicit unknown-fee option, max weekly wage with an unknown-wage
   option. Removable chips, a result count with its scope, **Clear all**.
@@ -25,8 +25,8 @@ starter and a one-signing trial.
   scoring) and run again on whatever is loaded.
 - **Shortlists**: named, local lists with status (Watching, Ready to compare, Passed) and a note.
   Lists belong to a dataset scope: a CSV career name (editable on the source bar; a new CSV keeps
-  it), each sample, or a scan's game + database + manager. The same FM ID in two careers never
-  collides. Entries keep a snapshot and last-seen time, so a player missing from new data still shows.
+  it), each sample, or a scan's game + database + manager. Entries with the same FM ID stay separate across different scopes. Use a distinct CSV career
+  name per save. Desktop saves with the same game, database and manager share a scope. Entries keep a snapshot and last-seen time, so a player missing from new data still shows.
   Lists of other scopes are listed read-only.
 - **Compare** leads with role score on the same basis, ± starter (1–20), natural at the slot, fee,
   wage, contract and age, then the attributes the role weighs most. **Differences only** hides rows

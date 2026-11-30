@@ -36,6 +36,7 @@ test("a CSV's €0 or blank fee is unknown, not free; a scan's clubless player i
   assert.equal(feeStatus(contracted).kind, "unknown");
   assert.ok(rows.every((p) => feeStatus(p).kind !== "free"), "a CSV never confirms a free agent");
 
+  assert.equal(feeStatus(player({ transferValueRange: " n/a " })).kind, "unknown");
   assert.equal(feeStatus(player({ transferValueRange: "Not for Sale" })).kind, "notForSale");
   assert.deepEqual(feeStatus(player({ transferValueRange: "€0 - €75K" })), { kind: "range", low: 0, high: 75_000 });
 

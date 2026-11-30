@@ -66,7 +66,7 @@
     "excludeTitle": "Udeluk og vælg igen",
     "total": "I alt",
     "perWeek": "{amount} pr. uge",
-    "unknownFees": "{count, plural, one {# valgt spiller har ukendt pris:} other {# valgte spillere har ukendt pris:}} prisen tæller dem ikke med, så den reelle sum er højere.",
+    "unknownFees": "{count, plural, one {# valgt spiller har ukendt pris:} other {# valgte spillere har ukendt pris:}} prisen tæller dem ikke med, så den reelle sum kan være højere.",
     "feeUnknown": "Ukendt",
     "feeUnknownTitle": "Eksporten angiver ingen pris for denne spiller; tæller 0",
     "freeAgentTitle": "Kontraktløs: ingen klub i scannet"

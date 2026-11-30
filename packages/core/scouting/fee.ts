@@ -21,7 +21,7 @@ export function feeStatus(p: Pick<PlayerAttributes, "transferValueRange" | "free
   if (p.freeAgent) return { kind: "free" };
   const v = parseTransferValue(p.transferValueRange);
   if (v.kind === "range") return v;
-  if (v.kind === "unavailable") return { kind: "notForSale" };
+  if (v.kind === "unavailable" && p.transferValueRange?.trim().toUpperCase() !== "N/A") return { kind: "notForSale" };
   return { kind: "unknown" };
 }
 

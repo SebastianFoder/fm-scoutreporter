@@ -66,7 +66,7 @@
     "excludeTitle": "Exclude and pick again",
     "total": "Total",
     "perWeek": "{amount} p/w",
-    "unknownFees": "{count, plural, one {# pick has an unknown fee:} other {# picks have an unknown fee:}} the cost leaves them out, so the real total is higher.",
+    "unknownFees": "{count, plural, one {# pick has an unknown fee:} other {# picks have an unknown fee:}} the cost leaves them out, so the real total may be higher.",
     "feeUnknown": "Unknown",
     "feeUnknownTitle": "The export gives no fee for this player; counted as 0",
     "freeAgentTitle": "Free agent: no club in the scan"

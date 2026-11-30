@@ -66,7 +66,7 @@
     "excludeTitle": "Exkludera och välj igen",
     "total": "Totalt",
     "perWeek": "{amount} p/v",
-    "unknownFees": "{count, plural, one {# vald spelare har okänd avgift:} other {# valda spelare har okänd avgift:}} kostnaden räknar inte med dem, så den verkliga summan är högre.",
+    "unknownFees": "{count, plural, one {# vald spelare har okänd avgift:} other {# valda spelare har okänd avgift:}} kostnaden räknar inte med dem, så den verkliga summan kan vara högre.",
     "feeUnknown": "Okänd",
     "feeUnknownTitle": "Exporten anger ingen avgift för den här spelaren; räknas som 0",
     "freeAgentTitle": "Kontraktslös: ingen klubb i skanningen"
