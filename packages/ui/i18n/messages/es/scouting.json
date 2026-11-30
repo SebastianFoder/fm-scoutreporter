@@ -73,13 +73,13 @@
     },
     "noLimit": "Sin límite",
     "views": {
-      "label": "Vistas guardadas ({count, number})",
-      "empty": "Aún no hay vistas guardadas. Define criterios y luego ponles nombre y guárdalos aquí.",
-      "delete": "Eliminar la vista {name}",
+      "label": "Filtros guardados ({count, number})",
+      "empty": "Aún no hay filtros guardados. Define los filtros y guárdalos aquí con un nombre.",
+      "delete": "Eliminar filtro {name}",
       "namePlaceholder": "Laterales sub-21 por menos de 2M",
-      "nameLabel": "Nombre de la vista",
-      "save": "Guardar",
-      "hint": "Una vista guarda los criterios, el orden, la búsqueda por nombre y la puntuación, y se vuelve a aplicar a los datos que haya cargados."
+      "nameLabel": "Nombre del filtro",
+      "save": "Guardar filtros",
+      "hint": "Los filtros guardados conservan los criterios, el orden, la búsqueda por nombre y la puntuación, y se aplican a los datos cargados."
     },
     "count": "{shown, plural, one {# jugador} other {# jugadores}} de {total, number}",
     "remove": "Quitar {criterion}",

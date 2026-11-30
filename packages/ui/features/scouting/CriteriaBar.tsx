@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { Bookmark, ChevronDown, Trash2, X } from "lucide-react";
 import { parseBudgetInput } from "@scoutreporter/core/best-xi/money";
 import { SLOT_LABEL } from "@scoutreporter/core/best-xi/formations";
+import { SLOT_XY } from "@scoutreporter/core/position-slots";
 import {
   ALL_SLOTS,
   activeCriteria,
@@ -13,6 +14,7 @@ import {
   type PlayerCriteria,
 } from "@scoutreporter/core/scouting/criteria";
 import { deleteView, saveView } from "@scoutreporter/core/scouting/shortlists";
+import { Pitch } from "../best-xi/PitchLineup";
 import { useScoutingStore } from "./store";
 
 /** A small dropdown: a button that opens a panel below it, closed by Escape or a click outside. */
@@ -166,32 +168,33 @@ export function CriteriaBar({
           label={criteria.positions.length ? t("position.some", { count: criteria.positions.length }) : t("position.any")}
         >
           {() => (
-            <fieldset>
+            <fieldset className="w-56">
               <legend className="mb-2 text-[12px] text-muted">{t("position.legend")}</legend>
-              <div className="grid grid-cols-3 gap-1">
-                {ALL_SLOTS.map((s) => {
-                  const on = criteria.positions.includes(s);
+              <Pitch>
+                {ALL_SLOTS.map((slot) => {
+                  const selected = criteria.positions.includes(slot);
+                  const [x, y] = SLOT_XY[slot];
                   return (
-                    <label
-                      key={s}
-                      className={`flex cursor-pointer items-center gap-1.5 rounded px-1.5 py-1 text-[13px] ${on ? "bg-series-1/12 font-semibold" : "hover:bg-paper"}`}
+                    <button
+                      key={slot}
+                      type="button"
+                      aria-pressed={selected}
+                      style={{ left: `${(x / 68) * 100}%`, top: `${y}%` }}
+                      className={`absolute h-7 w-[22%] -translate-x-1/2 -translate-y-1/2 cursor-pointer whitespace-nowrap rounded-sm border text-xs font-semibold ${
+                        selected ? "border-white bg-accent text-on-accent ring-1 ring-white" : "border-line bg-surface text-ink hover:border-accent"
+                      }`}
+                      onClick={() =>
+                        onChange({
+                          ...criteria,
+                          positions: selected ? criteria.positions.filter((position) => position !== slot) : [...criteria.positions, slot],
+                        })
+                      }
                     >
-                      <input
-                        type="checkbox"
-                        className="h-3.5 w-3.5"
-                        checked={on}
-                        onChange={() =>
-                          onChange({
-                            ...criteria,
-                            positions: on ? criteria.positions.filter((x) => x !== s) : [...criteria.positions, s],
-                          })
-                        }
-                      />
-                      {SLOT_LABEL[s]}
-                    </label>
+                      {SLOT_LABEL[slot]}
+                    </button>
                   );
                 })}
-              </div>
+              </Pitch>
             </fieldset>
           )}
         </Dropdown>
@@ -319,7 +322,7 @@ export function CriteriaBar({
                 }}
               >
                 <input
-                  className={fieldClass}
+                  className={`${fieldClass} min-w-0`}
                   value={viewName}
                   onChange={(e) => setViewName(e.target.value)}
                   placeholder={t("views.namePlaceholder")}

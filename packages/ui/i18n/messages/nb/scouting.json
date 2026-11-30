@@ -73,13 +73,13 @@
     },
     "noLimit": "Ingen grense",
     "views": {
-      "label": "Lagrede visninger ({count, number})",
-      "empty": "Ingen lagrede visninger ennå. Velg kriterier, og gi dem navn og lagre dem her.",
-      "delete": "Slett visningen {name}",
+      "label": "Lagrede filtre ({count, number})",
+      "empty": "Ingen lagrede filtre ennå. Velg kriterier og lagre dem her med et navn.",
+      "delete": "Slett filteret {name}",
       "namePlaceholder": "U21-backer under 2M",
-      "nameLabel": "Visningens navn",
-      "save": "Lagre",
-      "hint": "En visning lagrer kriterier, sortering, navnesøk og poengsetting, og kjøres på nytt på dataene som er lest inn."
+      "nameLabel": "Filternavn",
+      "save": "Lagre filtre",
+      "hint": "Lagrede filtre beholder kriterier, sortering, navnesøk og poenginnstillinger og brukes på dataene som er lest inn."
     },
     "count": "{shown, plural, one {# spiller} other {# spillere}} av {total, number}",
     "remove": "Fjern {criterion}",

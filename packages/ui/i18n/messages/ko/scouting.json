@@ -73,13 +73,13 @@
     },
     "noLimit": "제한 없음",
     "views": {
-      "label": "저장한 보기 ({count, number})",
-      "empty": "저장한 보기가 없습니다. 조건을 정한 뒤 여기에서 이름을 붙여 저장하세요.",
-      "delete": "{name} 보기 삭제",
+      "label": "저장한 필터 ({count, number})",
+      "empty": "저장한 필터가 없습니다. 조건을 정한 뒤 여기에서 이름을 붙여 저장하세요.",
+      "delete": "필터 {name} 삭제",
       "namePlaceholder": "2M 이하 U21 풀백",
-      "nameLabel": "보기 이름",
-      "save": "저장",
-      "hint": "보기는 조건, 정렬, 이름 검색, 점수 기준을 저장하고, 불러온 데이터에 다시 적용됩니다."
+      "nameLabel": "필터 이름",
+      "save": "필터 저장",
+      "hint": "저장한 필터는 조건, 정렬, 이름 검색, 점수 기준을 기억하며 현재 불러온 데이터에 적용됩니다."
     },
     "count": "{total, number}명 중 {shown, plural, other {#명}}",
     "remove": "{criterion} 제거",

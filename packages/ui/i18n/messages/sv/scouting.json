@@ -73,13 +73,13 @@
     },
     "noLimit": "Ingen gräns",
     "views": {
-      "label": "Sparade vyer ({count, number})",
-      "empty": "Inga sparade vyer än. Välj kriterier och namnge och spara dem här.",
-      "delete": "Ta bort vyn {name}",
+      "label": "Sparade filter ({count, number})",
+      "empty": "Inga sparade filter än. Välj kriterier och spara dem här med ett namn.",
+      "delete": "Ta bort filtret {name}",
       "namePlaceholder": "U21-ytterbackar under 2M",
-      "nameLabel": "Vyns namn",
-      "save": "Spara",
-      "hint": "En vy sparar kriterier, sortering, namnsökning och poängsättning och körs igen på den data som är inläst."
+      "nameLabel": "Filternamn",
+      "save": "Spara filter",
+      "hint": "Sparade filter behåller kriterier, sortering, namnsökning och poänginställningar och används på inlästa data."
     },
     "count": "{shown, plural, one {# spelare} other {# spelare}} av {total, number}",
     "remove": "Ta bort {criterion}",

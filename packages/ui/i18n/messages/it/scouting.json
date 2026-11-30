@@ -73,13 +73,13 @@
     },
     "noLimit": "Nessun limite",
     "views": {
-      "label": "Viste salvate ({count, number})",
-      "empty": "Ancora nessuna vista salvata. Imposta i criteri, poi dagli un nome e salvali qui.",
-      "delete": "Elimina la vista {name}",
+      "label": "Filtri salvati ({count, number})",
+      "empty": "Nessun filtro salvato. Imposta i filtri e salvali qui con un nome.",
+      "delete": "Elimina il filtro {name}",
       "namePlaceholder": "Terzini U21 sotto i 2M",
-      "nameLabel": "Nome della vista",
-      "save": "Salva",
-      "hint": "Una vista salva criteri, ordinamento, ricerca per nome e punteggio, e si riapplica ai dati caricati, quali che siano."
+      "nameLabel": "Nome del filtro",
+      "save": "Salva filtri",
+      "hint": "I filtri salvati mantengono criteri, ordinamento, ricerca per nome e impostazioni del punteggio e si applicano ai dati caricati."
     },
     "count": "{shown, plural, one {# giocatore} other {# giocatori}} su {total, number}",
     "remove": "Rimuovi {criterion}",

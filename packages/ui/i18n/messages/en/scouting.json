@@ -73,13 +73,13 @@
     },
     "noLimit": "No limit",
     "views": {
-      "label": "Saved views ({count, number})",
-      "empty": "No saved views yet. Set criteria, then name and save them here.",
-      "delete": "Delete view {name}",
+      "label": "Saved filters ({count, number})",
+      "empty": "No saved filters yet. Set your filters, then give them a name and save them here.",
+      "delete": "Delete filter {name}",
       "namePlaceholder": "U21 full-backs under 2M",
-      "nameLabel": "View name",
-      "save": "Save",
-      "hint": "A view keeps the criteria, sort, name search and scoring, and runs again on whatever data is loaded."
+      "nameLabel": "Filter name",
+      "save": "Save filters",
+      "hint": "Saved filters also keep your sort, name search and scoring settings. Apply them to any loaded data."
     },
     "count": "{shown, plural, one {# player} other {# players}} of {total, number}",
     "remove": "Remove {criterion}",

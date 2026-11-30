@@ -297,7 +297,7 @@ export default function SquadClient() {
               </div>
             </section>
 
-            <div className="flex min-w-0 flex-col gap-4">
+            <div id="squad-trial-anchor" className="flex min-w-0 scroll-mt-20 flex-col gap-4">
               {analysis.firstXi.filled < settings.slots.length && (
                 <Notice title={t("cannotFill.title")}>
                   {t("cannotFill.body", {
@@ -308,7 +308,6 @@ export default function SquadClient() {
                 </Notice>
               )}
 
-              <div id="squad-trial-anchor" className="scroll-mt-20" />
               {trialPlayer && trial && (
                 <SquadTrial player={trialPlayer} trial={trial} slots={settings.slots} name={name} onUndo={() => setTrial(null)} />
               )}

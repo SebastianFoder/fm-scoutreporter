@@ -73,13 +73,13 @@
     },
     "noLimit": "Keine Grenze",
     "views": {
-      "label": "Gespeicherte Ansichten ({count, number})",
-      "empty": "Noch keine gespeicherten Ansichten. Setze Kriterien, dann benenne und speichere sie hier.",
-      "delete": "Ansicht {name} löschen",
+      "label": "Gespeicherte Filter ({count, number})",
+      "empty": "Noch keine gespeicherten Filter. Lege Kriterien fest und speichere sie hier unter einem Namen.",
+      "delete": "Filter {name} löschen",
       "namePlaceholder": "U21-Außenverteidiger unter 2 Mio.",
-      "nameLabel": "Name der Ansicht",
-      "save": "Speichern",
-      "hint": "Eine Ansicht speichert Kriterien, Sortierung, Namenssuche und Bewertung und läuft erneut auf den gerade geladenen Daten."
+      "nameLabel": "Filtername",
+      "save": "Filter speichern",
+      "hint": "Gespeicherte Filter behalten Kriterien, Sortierung, Namenssuche und Bewertung bei und werden auf die geladenen Daten angewendet."
     },
     "count": "{shown, plural, one {# Spieler} other {# Spieler}} von {total, number}",
     "remove": "{criterion} entfernen",

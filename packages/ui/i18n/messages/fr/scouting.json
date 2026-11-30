@@ -73,13 +73,13 @@
     },
     "noLimit": "Sans limite",
     "views": {
-      "label": "Vues enregistrées ({count, number})",
-      "empty": "Aucune vue enregistrée. Choisissez des critères, puis nommez-les et enregistrez-les ici.",
-      "delete": "Supprimer la vue {name}",
+      "label": "Filtres enregistrés ({count, number})",
+      "empty": "Aucun filtre enregistré. Choisissez vos filtres, puis enregistrez-les ici sous un nom.",
+      "delete": "Supprimer le filtre {name}",
       "namePlaceholder": "Latéraux U21 à moins de 2M",
-      "nameLabel": "Nom de la vue",
-      "save": "Enregistrer",
-      "hint": "Une vue garde les critères, le tri, la recherche par nom et la notation, et s'applique aux données chargées, quelles qu'elles soient."
+      "nameLabel": "Nom du filtre",
+      "save": "Enregistrer les filtres",
+      "hint": "Les filtres enregistrés conservent les critères, le tri, la recherche par nom et la notation, et s’appliquent aux données chargées."
     },
     "count": "{shown, plural, one {# joueur} other {# joueurs}} sur {total, number}",
     "remove": "Retirer {criterion}",

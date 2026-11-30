@@ -18,10 +18,10 @@ starter and a one-signing trial.
 - **Best XI strict budget repaired.** With a budget set, unknown fees are left out by default.
   An explicit option includes them at 0, marks each such pick **Unknown**, and warns that the real
   total may be higher. Without a budget nothing changes.
-- **Criteria on Players** (in the URL, applied before paging): natural positions, age, max fee
+- **Criteria on Players** (in the URL, applied before paging): natural positions on a pitch, age, max fee
   (middle of the value range) with an explicit unknown-fee option, max weekly wage with an unknown-wage
   option. Removable chips, a result count with its scope, **Clear all**.
-- **Saved views**: named, local, store the whole query (criteria, sort, name search, squad-slot
+- **Saved filters**: named, local, store the whole query (criteria, sort, name search, squad-slot
   scoring) and run again on whatever is loaded.
 - **Shortlists**: named, local lists with status (Watching, Ready to compare, Passed) and a note.
   Lists belong to a dataset scope: a CSV career name (editable on the source bar; a new CSV keeps
@@ -52,7 +52,7 @@ bun run dev            # http://localhost:3000
 3. **Squad** → in "Upgrades from your scouting import", **Find targets** on D (R).
 4. Players opens filtered to natural right-backs, scored on the slot's role, with a ± starter column.
    Open **Fee**, set 1M: unknown fees drop out; tick **Include unknown fees** to bring them back.
-5. Bookmark two players (a "D (R) targets" list is created), save the search under **Saved views**,
+5. Bookmark two players (a "D (R) targets" list is created), save the search under **Saved filters**,
    reload: both are still there.
 6. In Shortlists, **Compare with starter**; tick **Differences only**.
 7. Back on Squad, **Try in squad** on Luke Brooke-Smith (AM (C)): he starts, Daniel Hirschle drops
@@ -75,4 +75,4 @@ Scans loaded before this change lack game/manager metadata until they are loaded
   needs checking against the game first.
 - A score range for partly scouted players instead of a midpoint.
 - Multi-signing scenarios, budgets in the trial, macOS, and tactical models beyond role weights.
-- Saved views do not store highlighted columns (those stay a global setting).
+- Highlighted columns remain a global setting.
