@@ -183,8 +183,10 @@ function PlayersWorkspace() {
       )}
 
       <section aria-label={tScout("list.label")} className="panel">
-        <div className="flex flex-col gap-3 border-b border-line px-4 py-3 md:flex-row md:items-center md:justify-between">
-          <p className="text-sm">
+        {/* The basis text takes the leftover width and wraps inside itself, so a long role name never
+            pushes the "Show my players" toggle or the buttons onto extra rows. */}
+        <div className="flex flex-col gap-3 border-b border-line px-4 py-3 lg:flex-row lg:items-center lg:gap-5">
+          <p className="min-w-0 text-sm lg:flex-1">
             {tScout.rich("list.basis", {
               profile: scoring.name,
               b: (chunks) => <span className="font-semibold">{chunks}</span>,
@@ -196,17 +198,17 @@ function PlayersWorkspace() {
                     {chunks}
                   </button>
                 ),
-            })}{" "}
-            <span className="text-[13px] text-muted">{tScout("list.scale")}</span>
+            })}
             {selectedIds.length > 0 && (
               <>
                 {" "}
                 · <span className="font-semibold text-ink">{t("selectedCount", { count: selectedIds.length })}</span>
               </>
             )}
+            <span className="mt-0.5 block text-[13px] text-muted">{tScout("list.scale")}</span>
           </p>
           {canHideMine && (
-            <label className="flex items-center gap-2 text-sm md:mr-auto md:ml-4" title={t("home.myPlayersTitle")}>
+            <label className="flex shrink-0 items-center gap-2 whitespace-nowrap text-sm" title={t("home.myPlayersTitle")}>
               <input
                 type="checkbox"
                 checked={showMine}
@@ -216,7 +218,7 @@ function PlayersWorkspace() {
               {t("home.showMyPlayers", { count: mine })}
             </label>
           )}
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2 lg:shrink-0 lg:flex-nowrap">
             <Button
               color="alt"
               variant="outline"
