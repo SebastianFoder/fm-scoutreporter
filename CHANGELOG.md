@@ -1,3 +1,10 @@
+## [1.30.1](https://github.com/SebastianFoder/fm-scoutreporter/compare/v1.30.0...v1.30.1) (2026-12-01)
+
+
+### Bug Fixes
+
+* **desktop:** keep the Players toolbar on one row with long role names ([#25](https://github.com/SebastianFoder/fm-scoutreporter/issues/25)) ([74330c5](https://github.com/SebastianFoder/fm-scoutreporter/commit/74330c5a57bf8d808b1639fbbf4388f7e6c247a7))
+
 # [1.30.0](https://github.com/SebastianFoder/fm-scoutreporter/compare/v1.29.2...v1.30.0) (2026-11-30)
 
 
