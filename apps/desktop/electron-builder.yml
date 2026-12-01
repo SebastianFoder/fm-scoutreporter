@@ -20,6 +20,11 @@ extraResources:
     to: reader/ScoutReporter.Reader.exe
   - from: ../../reader/LICENSE-FMSuperScout
     to: reader/LICENSE-FMSuperScout
+  # The app's own licence and the licences of the projects it builds on.
+  - from: ../../LICENSE
+    to: LICENSE
+  - from: ../../THIRD_PARTY_NOTICES.md
+    to: THIRD_PARTY_NOTICES.md
   # "Load sample scan".
   - from: ../../packages/core/fixtures/scan-sample.json
     to: sample/scan-sample.json

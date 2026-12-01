@@ -102,3 +102,12 @@ attribute value by position), checked against Purity's
 [FM-Arena position test](https://fm-arena.com/threads/attribute-importance-by-position-in-fm27-a-test-on-my-own-tactic.125/).
 The age benchmarks, CA costs, staff weights and training research, and the role weights up to v1.23, come from
 [jamiebolden/fm-scoring](https://github.com/jamiebolden/fm-scoring).
+Their licences are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+## Licence
+
+[MIT](LICENSE). If you publish a fork, please make it clear that it isn't the official Scout
+Reporter, link back to this repo, and use your own analytics, update and download addresses.
+
+Scout Reporter is a fan-made tool and isn't affiliated with or endorsed by Sports Interactive or
+SEGA. Football Manager is a trademark of Sports Interactive and SEGA.
