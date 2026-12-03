@@ -1,0 +1,68 @@
+{
+  "site": {
+    "title": "Scout Reporter：FM27 和 FM26 球员球探工具",
+    "description": "免费的 FM27 和 FM26 球探工具。导入球员 CSV，为球员评分、评级和对比，用 CA 和 PA 发掘天才新星，在预算内选出最佳十一人。浏览器内运行。"
+  },
+  "pages": {
+    "players": {
+      "title": "球员：FM 球员评分排名，发掘天才新星",
+      "description": "导入 FM27 或 FM26 球员 CSV，按加权属性为球员排名，用 CA 和 PA 算出潜力得分发掘天才新星。含 FM27 角色基准、字母等级、同龄对比和球员对比。"
+    },
+    "player": {
+      "title": "球员",
+      "description": "你导入的 Football Manager 球员：得分、属性、FM27 角色和培养计划。"
+    },
+    "playersCompare": {
+      "title": "球员对比",
+      "description": "对比所选 Football Manager 球员的重点属性，每项属性评出金、银、铜牌。"
+    },
+    "bestXi": {
+      "title": "FM27 和 FM26 最佳阵容（最佳十一人）挑选",
+      "description": "从 FM 球员导出中选出得分最高的十一人，支持 4-2-3-1、4-3-3、4-4-2、3-5-2 等阵型，可设最低和最高转会总预算。"
+    },
+    "squad": {
+      "title": "FM27 和 FM26 阵容分析",
+      "description": "导入你的 FM 阵容并选择阵型，查看首发和替补十一人、薄弱位置、渐老的主力、可顶上的年轻球员，以及球探名单中的升级人选。"
+    },
+    "staff": {
+      "title": "职员球探：FM26 教练、球探和总监排名",
+      "description": "导入 FM26 职员搜索导出，按每个职员角色为教练、球探、分析师和总监排名，FM26 的文字评级换算回 1 到 20 分。"
+    },
+    "backroom": {
+      "title": "最佳教练组：组建你的 FM26 职员团队",
+      "description": "选择你需要的职员角色，Scout Reporter 从 FM26 职员导出中聘请最佳教练组：各训练组教练、球探、分析师和医疗人员，每人只用一次。"
+    },
+    "howToUse": {
+      "title": "如何将 FM27 和 FM26 球员导出为 CSV",
+      "description": "分步指南：用 FM View Exporter 或 BepInEx 将 FM27 或 FM26 球员列表导出为 CSV，安装 Scout Reporter 视图并导入文件。"
+    },
+    "howToPlayers": {
+      "title": "Scout Reporter 如何为 FM 球员评分",
+      "description": "Scout Reporter 如何为 FM 球员评分：属性加权平均、FM27 角色基准、同龄对比、潜力，以及 S++ 到 F 的等级。"
+    },
+    "howToWonderkids": {
+      "title": "Scout Reporter 如何估算天才新星的潜力",
+      "description": "Scout Reporter 如何把 FM27 或 FM26 球员的属性推算到 PA：CA 消耗拟合、基于 FM27 训练数据的位置成长，以及如何解读当前、潜力和巅峰对比。"
+    },
+    "faq": {
+      "title": "常见问题：FM27 和 FM26 球探、导出与评分",
+      "description": "关于 Scout Reporter 的解答：导出 FM 球员 CSV、该用哪个视图、隐私、得分等级和同龄对比、用 CA 和 PA 找天才新星、最佳十一人和职员球探。"
+    },
+    "download": {
+      "title": "Windows 桌面版",
+      "description": "下载 Windows 版 Scout Reporter：直接从游戏读取 FM27 或 FM26 球员搜索中的球员，含真实 CA、PA 和隐藏属性，并在各界面评分。无需视图文件和 CSV。"
+    },
+    "compare": {
+      "title": "FM27 和 FM26 球探工具对比",
+      "description": "对比 Scout Reporter、Genie Scout、FMRTE 和 FM 自带球探：支持平台、价格、数据来源、是否修改存档，以及该选哪个。"
+    },
+    "compareGenie": {
+      "title": "Scout Reporter 与 Genie Scout 对比（FM27/FM26）",
+      "description": "对比 Scout Reporter 和 Genie Scout：免费的 Genie Scout 26g、需付费激活的 27g、Windows 实时扫描，以及 Mac 或 Linux 上的 CSV 球探。"
+    },
+    "compareFmrte": {
+      "title": "Scout Reporter 与 FMRTE：不改存档的球探工具",
+      "description": "对比 FM27 和 FM26 的 Scout Reporter 与 FMRTE：免费只读的球探和组队工具对比实时修改器。平台、价格、数据来源和各自优势。"
+    }
+  }
+}

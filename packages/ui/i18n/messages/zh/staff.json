@@ -1,0 +1,138 @@
+{
+  "roles": {
+    "names": {
+      "coach-attacking-tactical": "教练：进攻战术",
+      "coach-attacking-technical": "教练：进攻技术",
+      "coach-defending-tactical": "教练：防守战术",
+      "coach-defending-technical": "教练：防守技术",
+      "coach-possession-tactical": "教练：控球战术",
+      "coach-possession-technical": "教练：持球技术"
+    },
+    "summaries": {
+      "manager": "判断球员能力、激励、人员管理和战术知识，其次是执教属性。",
+      "assistant-manager": "判断球员能力、激励和人员管理，用于报告、赛前训话和比赛建议。",
+      "director-of-football": "判断球员能力和潜力。商业（也会用到）是隐藏属性，因此不计分。",
+      "head-of-youth": "判断球员潜力和与年轻球员共事决定青年队转入球员的质量（FM24 代码）。判断球员能力只会让青训预览更准确。其隐藏的职业属性会影响新人的职业属性：请手动检查。",
+      "coach-attacking-tactical": "训练镇定、才华和无球跑动。",
+      "coach-attacking-technical": "训练传中、射门和远射。",
+      "coach-defending-tactical": "训练侵略性、集中和防守站位。",
+      "coach-defending-technical": "训练盯人和抢断。",
+      "coach-possession-tactical": "训练预判、决断、团队合作和视野。",
+      "coach-possession-technical": "训练盘带、停球、头球、传球和技术。",
+      "coach-goalkeeping": "训练所有守门属性，包括门将会用到的那些与场上球员同名的属性。",
+      "coach-fitness": "训练身体属性和工作投入，它们在每个位置的权重中占比最大。",
+      "coach-set-pieces": "训练角球、任意球、界外球和罚点球。",
+      "scout": "判断球员能力和潜力，其次是战术知识。",
+      "performance-analyst": "分析数据，其次是判断球员能力和战术知识。",
+      "physio": "医疗能力，辅以运动科学和精神属性。",
+      "sports-scientist": "运动科学，辅以体能、医疗能力和精神属性。"
+    },
+    "groups": {
+      "management": "管理层",
+      "recruitmentAndAnalysis": "招募与分析"
+    }
+  },
+  "freeAgent": "自由职员",
+  "preferredJob": "偏好工作",
+  "bestRole": "最佳角色",
+  "rating": {
+    "word": "{word}（{range}）",
+    "exact": "{value}（{word}）"
+  },
+  "score": {
+    "title": "{role}：{score}（{word}）",
+    "partial": "{role}：{score}（{word}）。导出文件包含此角色 {percent, number, percent} 的权重"
+  },
+  "noImport": {
+    "desktop": "还没有职员。在 FM 中打开职员搜索，然后按 <kbd>F9</kbd> 或点击扫描搜索。"
+  },
+  "list": {
+    "title": "职员",
+    "bestBackroom": "最佳教练组",
+    "intro": "根据 FM26 职员搜索导出文件，为教练、球探、分析师和总监排名。FM26 的文字评级会换算回 1–20 分制，每名职员都会按每个职员角色评分。",
+    "noImport": "尚未导入职员。在 FM 中打开职员搜索，导入 Staff 视图，选中职员并导出 CSV，然后在上方导入。",
+    "filters": "筛选",
+    "rankBy": "排名依据",
+    "allJobs": "所有工作",
+    "search": "搜索",
+    "searchPlaceholder": "姓名或俱乐部",
+    "freeAgentsOnly": "仅自由职员",
+    "myClubTitle": "{club} 的职员",
+    "showMine": "显示我的职员（{count, number}）",
+    "ratingsAs": "评分显示",
+    "words": "文字",
+    "numbers": "1–20",
+    "count": "<b>{shown, number}</b> / {total, number} 名职员",
+    "jobScoredAsOne": "<b>{job}：</b>按{role}评分。",
+    "jobScoredAsBest": "<b>{job}：</b>按{roles}中的最佳角色评分。",
+    "jobShowingWeighted": "显示 fm-scoring 为此工作设定权重的 {count, plural, one {# 项属性} other {# 项属性}}。",
+    "jobBoldWeighted": "粗体列是 fm-scoring 为此工作设定权重的 {count, plural, one {# 项属性} other {# 项属性}}。",
+    "jobNoWeights": "<b>{job}：</b>fm-scoring 没有为此工作设定权重，因此显示所有属性，偏好工作也没有得分。",
+    "showAllAttributes": "显示所有属性",
+    "rankRole": "<b>{role}：</b>{summary}计入权重的属性以粗体显示。",
+    "name": "姓名",
+    "job": "工作",
+    "scoreTitle": "1–20 分制的加权角色得分。* = 缺少该角色的部分属性。",
+    "attributeWeight": "{label}（权重 {weight, number}）",
+    "method": {
+      "title": "职员如何评分",
+      "words": "FM26 以文字显示职员属性。每个文字对应旧版 1–20 分制中的一个固定区间，并按区间中点计分（导出文件中有确切数字时则使用数字）：",
+      "roles": "角色得分是该角色所用属性的加权平均值，17 个职员角色及其权重来自 <link>fm-scoring</link>：这是一个社区职员评分表，已按 FM27 重新标注，并与 FM27 在职员资料中突出显示的关键属性核对过。教练按 FM 的九个执教组划分，每组按其两项执教属性，加上纪律、意志力、激励、人员管理和与年轻球员共事来评分。普通教练按其最佳的场上球员执教组评分。适应性、判断职员能力和谈判能力在任何角色中都不计权重。按偏好工作筛选时，只显示该工作计入权重的属性。最佳角色只考虑导出文件包含大部分加权属性的角色。角色得分与球员得分使用相同的 S++ 到 F 评级标记，采用同样的 1–20 分档。"
+    }
+  },
+  "detail": {
+    "preferredJob": "偏好工作：{job}",
+    "age": "{age, number} 岁",
+    "preferredScore": "偏好工作：{role} {score}",
+    "bestScore": "最佳角色：{role} {score}",
+    "preferred": "（偏好）",
+    "barsNote": "条形范围为 0 到 20。* 表示导出文件中缺少该角色的部分属性。",
+    "notInExport": "不在导出文件中"
+  },
+  "backroom": {
+    "title": "最佳教练组",
+    "staffList": "职员列表",
+    "intro": "选择你需要的角色以及每个角色的人数。Scout Reporter 会挑选总角色得分最高的职员组合，且同一个人不会重复使用。锁定你已签下的职员，移除拒绝你的人，即可为该位置换上下一个最佳人选。",
+    "noImport": "尚未导入职员。在上方选择职员 CSV，或加载测试数据先看看。",
+    "reset": "重置",
+    "preset": "预设",
+    "custom": "自定义",
+    "oneFewer": "减少一名{role}",
+    "oneMore": "增加一名{role}",
+    "roleCount": "{role}：{count, number}",
+    "preferredJobOnly": "仅限偏好工作为该角色的职员",
+    "preferredJobOnlyHint": "在 FM 中，职员可能会拒绝其他工作。",
+    "empty": {
+      "title": "未选择角色。",
+      "body": "在左侧至少添加一个角色，或选择一个预设。"
+    },
+    "short": {
+      "title": "职员不足以填满每个角色。",
+      "role": "{role}：需要 {wanted, number} 人，{eligible, plural, one {# 人符合条件} other {# 人符合条件}}。",
+      "explain": "{filtered, select, yes {职员符合条件的前提是：导出文件包含该角色的大部分属性、通过筛选且未被排除，并且一个人只能担任一个角色。} other {职员符合条件的前提是：导出文件包含该角色的大部分属性，并且一个人只能担任一个角色。}}"
+    },
+    "excluded": "已排除：",
+    "allowAgainTitle": "重新允许此人",
+    "allowAgain": "（重新允许）",
+    "clearAll": "全部清除",
+    "footer": "每个角色都按 fm-scoring 的职员权重评分（见<link>职员</link>）。显示的教练组是用不同人选填满各角色的所有方式中总分最高的一种，因此全能型强人会被安排到贡献最大的位置，而不是第一个需要他的角色。缺少某角色大部分属性的职员不会被考虑担任该角色。",
+    "result": {
+      "title": "你的教练组",
+      "summary": "{count, plural, one {# 名职员} other {# 名职员}} · 平均得分",
+      "averageLabel": "教练组平均得分",
+      "offJob": "· {count, plural, one {# 人担任的角色不是其偏好工作} other {# 人担任的角色不是其偏好工作}}（工作以灰色显示）",
+      "locked": "· {count, plural, one {已锁定 # 人} other {已锁定 # 人}}",
+      "unlockAll": "全部解锁",
+      "score": "得分",
+      "scoreTitle": "FM 1–20 分制的角色得分",
+      "lockOrRemove": "锁定或移除",
+      "offJobTitle": "不是其偏好工作：他可能会拒绝这个角色",
+      "unlock": "解锁 {name}",
+      "lockIn": "锁定 {name}",
+      "lockedTitle": "已锁定：重新挑选其余人选时保留在此位置。点击解锁。",
+      "lockTitle": "锁定：重新挑选其余人选时保留在此位置（例如已签下）",
+      "exclude": "排除 {name} 并重新挑选",
+      "excludeTitle": "移除并重新挑选（例如合同谈判失败）"
+    }
+  }
+}

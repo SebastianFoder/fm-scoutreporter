@@ -1,0 +1,17 @@
+{
+  "players": {
+    "title": "你会把哪位门将列入候选名单？",
+    "body": "选择“{testData}”，使用 {role} 权重方案。两名 18 岁门将中，{currentLeader} 当前得分 {currentScore}，{prospect} 得分 {prospectScore}。按潜力排序后，{prospect} 以 {prospectPotential} 对 {leaderPotential} 反超。把 {currentLeader} 列入候选名单立即首发，并将 {prospect} 作为长期选择继续考察。潜力是完全成长后的估算值。",
+    "guide": "天才新星潜力如何估算"
+  },
+  "bestXi": {
+    "title": "在预算内组建最佳十一人",
+    "body": "选择“{testData}”，保留默认的 4-2-3-1 阵型，使用当前得分和转会身价中间值。最强的十一人估计花费 {unlimitedCost}，平均 {unlimitedScore} 分（满分 20）。设置 {budget} 的上限后，工具找到一套花费 {cappedCost}、平均 {cappedScore} 分的十一人。在该上限下考察 {leftWinger} 担任左边锋，并把 {rightWinger} 移到右路。",
+    "guide": "角色得分如何计算"
+  },
+  "squad": {
+    "title": "阵容哪里需要补强？",
+    "body": "选择“{testData}”，保留默认的 4-2-3-1 阵型。阵容概览提示左中卫位置替补薄弱。主力 {starter} 得分 {starterScore}（满分 20），替补 {backup} 得分 {backupScore}。去考察一名能补上这个位置的轮换中卫。",
+    "guide": "如何导出你的阵容"
+  }
+}

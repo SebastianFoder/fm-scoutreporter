@@ -1,0 +1,17 @@
+{
+  "setup": {
+    "title": "设置指南",
+    "description": "按照以下步骤从 Football Manager 27 或 26 导出球员列表，并导入本应用。",
+    "link": "前往导入"
+  },
+  "players": {
+    "title": "球员",
+    "description": "按属性加权平均值为球员评分和排名。无需基准数据：导入即可使用。",
+    "link": "前往球员页"
+  },
+  "wonderkids": {
+    "title": "天才新星",
+    "description": "根据隐藏属性视图的导出（CA、PA、职业）估算完全成长后的属性，并按经过基准测试的 FM27 角色为新星排名。",
+    "link": "前往球员页"
+  }
+}

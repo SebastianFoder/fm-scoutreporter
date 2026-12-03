@@ -1,0 +1,115 @@
+{
+  "intro": "根据所选阵型，从你的导入数据中选出评分最高的十一人，可选设定这十一人的总花费下限和上限。",
+  "noImport": {
+    "desktop": "还没有球员。在 FM 中打开球员搜索，然后按 <kbd>F9</kbd> 或“扫描搜索”。",
+    "web": "还没有导入 CSV。在上方选择一个 CSV 文件，或加载测试数据先看看。"
+  },
+  "setup": {
+    "title": "设置",
+    "reset": "重置",
+    "minBudget": "最低预算（{currency}）",
+    "maxBudget": "最高预算（{currency}）",
+    "noMinimum": "无下限",
+    "noLimit": "不限",
+    "budgetInvalid": "请输入类似 15M、750K 或 2500000 的金额。无法识别的预算会被忽略。",
+    "budgetHint": "十一人的总额。可输入 15M 或 750K 这样的金额。",
+    "valuation": "球员身价取",
+    "valuations": {
+      "low": "区间下限",
+      "mid": "区间中值",
+      "high": "区间上限"
+    },
+    "includeUnknownFee": "包含转会费未知的球员（{count, number}）",
+    "includeUnknownFeeHint": "仅在设定预算时有效。FM 没有估价时会导出 €0 或空值，这并不代表自由转会，因此除非你选择包含，否则这些球员不会进入有预算的十一人。包含后，他们按 {amount} 计算，并标记为未知。"
+  },
+  "notices": {
+    "budgetsCross": {
+      "title": "最低预算高于最高预算。",
+      "body": "不可能有花费至少 {min} 且最多 {max} 的十一人。"
+    },
+    "slots": {
+      "title": "球员不足，无法填满这个阵型。",
+      "body": "以下位置没有可用球员：{positions}。只计算导出数据中的擅长位置。",
+      "leftOut": "已排除的球员，以及设定预算时转会费未知的球员，不会被选入。"
+    },
+    "budget": {
+      "title": "没有符合此预算的十一人。",
+      "range": "在当前设置下，最便宜的十一人花费 {min}，最贵的花费 {max}。",
+      "wider": "请尝试放宽预算。"
+    }
+  },
+  "excluded": {
+    "label": "已排除：",
+    "allowAgain": "重新允许此球员",
+    "allowAgainHidden": "（重新允许）",
+    "clearAll": "全部清除"
+  },
+  "footnote": "每个位置选一名将其列为擅长位置的球员，按该位置的角色评分（1–20）。显示的十一人是所有符合预算的组合中总评分最高的。",
+  "unpriced": "{count, plural, one {# 名球员} other {# 名球员}}因导出数据没有价格（例如“非卖品”）而未被选入。",
+  "unknownFeeLeftOut": "{count, plural, one {# 名转会费未知的球员} other {# 名转会费未知的球员}}未被选入这套有预算的十一人。",
+  "unknownFeeIncluded": "{count, plural, one {# 名转会费未知的球员} other {# 名转会费未知的球员}}按 0 计入预算。",
+  "result": {
+    "title": "最佳十一人",
+    "summary": "平均评分 <b>{average}</b>{basis, select, potential {（潜力上限）} other {}} · 花费 <b>{cost}</b>{budget, select, range {（预算 {min} 至 {max}）} max {（上限 {max}）} min {（至少 {min}）} other {}} · 工资 <b>{wages}/周</b>{unknownWages, plural, =0 {} one {（# 人无合同）} other {（# 人无合同）}}",
+    "notOptimal": "搜索在证明这是最佳十一人之前超时了。更好的组合最多能让总评分 {total} 再提高 {gap}。",
+    "pitchLabel": "场上的十一人",
+    "columns": {
+      "pos": "位置",
+      "score": "评分",
+      "scoreTitle": "FM 1–20 分制的角色评分",
+      "valueTitle": "导出数据中的转会身价",
+      "counted": "计入",
+      "countedTitle": "计入预算：{valuation, select, low {区间下限} high {区间上限} other {区间中值}}",
+      "exclude": "排除"
+    },
+    "excludeLabel": "排除 {name} 并重新选择",
+    "excludeTitle": "排除并重新选择",
+    "total": "合计",
+    "perWeek": "{amount}/周",
+    "unknownFees": "{count, plural, one {# 名入选球员转会费未知：} other {# 名入选球员转会费未知：}}花费未计入他们，实际总额可能更高。",
+    "feeUnknown": "未知",
+    "feeUnknownTitle": "导出数据未给出该球员的转会费；按 0 计算",
+    "freeAgentTitle": "自由球员：扫描中无所属俱乐部"
+  },
+  "formation": {
+    "custom": "自定义",
+    "yours": "你的阵型",
+    "presets": "FM 预设",
+    "moveTo": "将 {from} 移到 {spot}（{position}）",
+    "emptySpot": "空位 {spot}（{position}）",
+    "moveHere": "将 {from} 移到这里",
+    "goalkeeperFixed": "门将（固定）",
+    "selected": "已选中 {spot}（{position}）：选择要移动到的位置，或再次点击取消",
+    "dragOrSelect": "{spot}（{position}）：拖动，或选中后移动",
+    "keeperStays": "门将固定在球门",
+    "dragTitle": "{position}：拖到另一个位置，或拖到某个位置上与其交换",
+    "hint": {
+      "dropSwap": "松开以交换 {from} 和 {to}。",
+      "dropMove": "松开以将 {from} 移到 {to}。",
+      "dropCancel": "松开到某个位置上，或松开到其他地方取消。",
+      "moving": "正在移动 {spot}：点击一个位置（或另一个位置以交换），或再次点击 {spot} 取消。",
+      "idle": "将一个位置拖到另一个点位，或拖到某个位置上与其交换。"
+    },
+    "delete": "删除“{name}”",
+    "namePlaceholder": "为此阵型命名",
+    "myPlaceholder": "我的 {formation}",
+    "nameLabel": "阵型名称",
+    "save": "保存",
+    "scoredAs": "评分角色",
+    "roleFor": "{spot}（{position}）的角色",
+    "auto": "自动：{role}",
+    "rolesFrom": "角色即你在<link>球员</link>中的权重方案。"
+  },
+  "basis": {
+    "label": "球员评分依据",
+    "potential": "潜力上限",
+    "potentialTitle": "按潜在能力推算的属性",
+    "needsTitle": "需要当前能力和潜在能力：请使用 {view} 视图导出",
+    "needs": "潜力上限需要 {view} 视图。"
+  },
+  "pitch": {
+    "nobody": "无人",
+    "nobodyTitle": "{spot}：阵容中没有人能踢 {position}",
+    "entryTitle": "{name}，{spot}（{position}），{score}"
+  }
+}

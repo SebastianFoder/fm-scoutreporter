@@ -1,0 +1,208 @@
+{
+  "source": {
+    "label": "数据来源",
+    "kind": {
+      "sample": "示例数据",
+      "csv": "CSV 导入",
+      "scanSample": "示例扫描",
+      "scanSearch": "扫描：FM 搜索结果",
+      "scanClub": "扫描：仅我的俱乐部",
+      "scanFull": "扫描：整个存档",
+      "scanSubset": "扫描：存档的已加载部分",
+      "unknown": "CSV 导入"
+    },
+    "coverage": {
+      "all": "{loaded} 名球员",
+      "subset": "已加载 {loaded} / {total} 名球员",
+      "search": "{loaded} 名球员（FM 搜索中的 {search, number} 名，另加你的俱乐部）"
+    },
+    "scope": {
+      "sample": "示例数据中",
+      "csv": "此 CSV 中",
+      "scanSample": "示例扫描中",
+      "scanSearch": "FM 搜索结果中",
+      "scanClub": "你的俱乐部中（含租借）",
+      "scanFull": "整个扫描中",
+      "scanSubset": "仅扫描的已加载部分中",
+      "unknown": "此 CSV 中"
+    },
+    "scanned": "扫描于 {when}",
+    "imported": "导入于 {when}",
+    "career": "生涯：<b>{name}</b>",
+    "careerLabel": "生涯名称",
+    "careerTitle": "候选名单按生涯分别保存，因为不同存档的 FM 球员 ID 会重复。从其他存档导入 CSV 时，请修改此名称。",
+    "unverified": "游戏版本未验证：数值可能有误",
+    "change": "更换来源",
+    "hideImport": "隐藏导入",
+    "changeScan": "更换扫描",
+    "outfieldSample": "场上球员示例（转会费、工资）"
+  },
+  "list": {
+    "label": "球员搜索",
+    "basis": "按 <link>{profile}</link> 的<b>角色评分</b>排序。",
+    "scale": "评分为指数：加权平均 13/20 记为 100。",
+    "nameChip": "姓名：{query}",
+    "noMatch": "没有符合这些条件的球员。请移除一个条件，或包含未知转会费。",
+    "delta": "± 主力",
+    "deltaTitle": "同一角色下的加权平均减去 {name} 的加权平均（1–20 分制）",
+    "wageTitle": "导出数据中的周薪",
+    "unknown": "未知",
+    "shortlistColumn": "候选名单",
+    "compareWithStarter": "与主力比较（{count}）"
+  },
+  "filters": {
+    "position": {
+      "any": "任意位置",
+      "some": "{count, plural, one {# 个位置} other {# 个位置}}",
+      "legend": "擅长位置（来自位置列）"
+    },
+    "age": {
+      "label": "年龄",
+      "min": "从",
+      "max": "到"
+    },
+    "fee": {
+      "label": "转会费",
+      "max": "最高转会费（{currency}）",
+      "hint": "与 FM 身价区间的中间值比较。非卖品永远不符合。",
+      "includeUnknown": "包含未知转会费（{count, number}）",
+      "unknownHint": "FM 没有估价时会导出 €0 或空值。这并不代表自由转会。"
+    },
+    "wage": {
+      "label": "工资",
+      "max": "最高周薪（{currency}）",
+      "includeUnknown": "包含未知工资（{count, number}）"
+    },
+    "noLimit": "不限",
+    "views": {
+      "label": "已保存的筛选（{count, number}）",
+      "empty": "还没有保存的筛选。设置好筛选条件后，在这里命名并保存。",
+      "delete": "删除筛选 {name}",
+      "namePlaceholder": "200 万以下的 U21 边后卫",
+      "nameLabel": "筛选名称",
+      "save": "保存筛选",
+      "hint": "保存的筛选还会记住排序、姓名搜索和评分设置。可用于任何已加载的数据。"
+    },
+    "count": "{shown, plural, one {# 名球员} other {# 名球员}}，共 {total, number} 名",
+    "remove": "移除 {criterion}",
+    "clearAll": "全部清除",
+    "chips": {
+      "positions": "可踢 {positions}",
+      "age": "{range, select, both {年龄 {min, number}–{max, number}} min {年龄 {min, number}+} other {年龄不超过 {max, number}}}",
+      "fee": "转会费不超过 {amount}{unknown, select, yes {或未知} other {}}",
+      "wage": "周薪不超过 {amount}{unknown, select, yes {或未知} other {}}"
+    }
+  },
+  "fee": {
+    "free": "自由球员",
+    "freeTitle": "扫描中无所属俱乐部：可免费签下",
+    "unknown": "未知",
+    "unknownTitle": "导出数据未给出该球员的转会费"
+  },
+  "context": {
+    "label": "从你的阵容出发搜索",
+    "findingFor": "正在为 {slot} 寻找目标",
+    "finding": "正在寻找目标",
+    "scoredAs": "按 {role} 评分",
+    "starter": "主力 <b>{name}</b>（1–20 分制 {score}）",
+    "starterMissing": "主力不在已加载的数据中",
+    "backToSquad": "返回阵容",
+    "chip": "阵容位置：{role}",
+    "clear": "停止从阵容位置搜索"
+  },
+  "shortlist": {
+    "title": "候选名单",
+    "scopeNote": "保存在此浏览器中，适用于{scope}。",
+    "sampleScope": "示例数据（{name}）",
+    "defaultName": "候选名单",
+    "slotTargets": "{slot} 目标",
+    "chooseList": "要显示和添加的候选名单",
+    "listOption": "{name}（{count, number}）",
+    "listName": "候选名单名称",
+    "new": "新建名单",
+    "create": "创建",
+    "rename": "重命名",
+    "cancel": "取消",
+    "renameList": "重命名 {name}",
+    "deleteList": "删除 {name}",
+    "confirmDelete": "删除 {name} 及其中的 {count, plural, one {# 名球员} other {# 名球员}}？",
+    "compare": "比较（{count, number}）",
+    "compareWithStarter": "与主力比较（{count, number}）",
+    "empty": "此数据还没有候选名单。点击球员的书签即可开始。",
+    "emptyList": "此名单为空。点击球员的书签即可添加。",
+    "addTo": "将 {name} 加入 {list}",
+    "addNew": "将 {name} 加入新的候选名单",
+    "removeFrom": "将 {name} 从 {list} 中移除",
+    "columns": {
+      "player": "球员",
+      "position": "位置",
+      "age": "年龄",
+      "fee": "转会费",
+      "wage": "工资",
+      "status": "状态",
+      "note": "备注",
+      "remove": "移除"
+    },
+    "status": {
+      "watching": "关注中",
+      "compare": "待比较",
+      "passed": "已放弃"
+    },
+    "statusFor": "{name} 的状态",
+    "noteFor": "{name} 的备注",
+    "notePlaceholder": "添加备注",
+    "missing": "不在已加载的数据中。最后出现于 {date}。",
+    "unknownDate": "未知时间",
+    "unknown": "未知",
+    "tryInSquad": "放入阵容试试",
+    "otherScopes": "来自其他数据的 {count, plural, one {# 份名单} other {# 份名单}}",
+    "otherScopeLine": "（{scope}，{count, plural, one {# 名球员} other {# 名球员}}）",
+    "otherScopesHint": "加载对应的数据（或把 CSV 的生涯改成相同名称），即可使用这些名单。"
+  },
+  "compare": {
+    "basis": "基于 {profile} 的角色评分，以指数表示（13/20 = 100）。",
+    "roleAttributes": "属性：该角色权重最高的几项。",
+    "roleScore": "角色评分",
+    "vsStarter": "± 主力（1–20）",
+    "starter": "主力",
+    "naturalAt": "擅长 {slot}",
+    "yes": "是",
+    "no": "否",
+    "unknown": "未知",
+    "contract": "合同到期",
+    "differencesOnly": "仅显示差异",
+    "showAll": "显示全部（已隐藏 {count, number} 项）",
+    "missing": "{count, plural, one {# 名所选球员} other {# 名所选球员}}不在已加载的数据中。"
+  },
+  "squad": {
+    "findTargets": "寻找目标",
+    "noneScouted": "你的球探导入中还没有更好的人选。",
+    "compare": "比较",
+    "tryInSquad": "放入阵容试试"
+  },
+  "trial": {
+    "title": "将 <link>{name}</link> 放入你的阵容试试",
+    "starts": "将在 {spot}（{position}）首发。",
+    "covers": "不会首发：在 {spot}（{position}）替补。",
+    "neither": "进不了任何一套十一人。",
+    "age": "{age}岁",
+    "fee": "转会费",
+    "wage": "工资",
+    "unknown": "未知",
+    "undo": "撤销",
+    "averages": "平均评分（1–20）",
+    "firstXi": "第一套十一人",
+    "secondXi": "第二套十一人",
+    "noChange": "两套十一人都没有变化。",
+    "columns": {
+      "eleven": "十一人",
+      "pos": "位置",
+      "before": "现在",
+      "after": "签下后"
+    },
+    "empty": "无人",
+    "signing": "新援",
+    "dropped": "被挤出第一套十一人：{names}。",
+    "footnote": "阵型、角色和评分依据与下方相同；下方的分析仍是你当前的阵容。请在 FM 中确认转会费、工资、工作许可证，以及球员是否愿意加盟。"
+  }
+}

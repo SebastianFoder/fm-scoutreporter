@@ -1,0 +1,178 @@
+{
+  "scanLabel": {
+    "sample": "示例扫描",
+    "dated": "{date} 的扫描"
+  },
+  "scanButton": {
+    "group": "扫描 Football Manager",
+    "scanning": "扫描中 {progress, number, percent}",
+    "search": "扫描搜索",
+    "club": "扫描俱乐部",
+    "clubTitle": "扫描你执教的俱乐部，包括俱乐部职员以及租入或租出的球员",
+    "searchTitle": "保留 FM 球员搜索或职员搜索中的人员，以及你的俱乐部（F9）",
+    "save": "扫描存档",
+    "saveTitle": "保留存档中的所有球员和职员"
+  },
+  "counts": {
+    "players": "{count, plural, one {# 名球员} other {# 名球员}}",
+    "staff": "{count, plural, one {# 名职员} other {# 名职员}}",
+    "playersAndStaff": "{players, plural, one {# 名球员} other {# 名球员}}和{staff, plural, one {# 名职员} other {# 名职员}}"
+  },
+  "home": {
+    "notDesktop": {
+      "title": "桌面版",
+      "body": "此页面属于 Scout Reporter 桌面版，它会直接读取你的 Football Manager 存档。在网站上请改为导入 CSV 导出文件：参见<link>设置指南</link>。"
+    },
+    "title": "扫描 Football Manager",
+    "intro": "扫描俱乐部会保留你的俱乐部，包括租入和租出的球员。<b>扫描搜索</b>{hotkey, select, on {（或按 F9，在 FM 内也可用）} other {（开启热键后也可按 F9，在 FM 内也可用）}}：在 Football Manager 中打开球员搜索或职员搜索，设置筛选条件，应用就会保留 FM 找到的人员以及你自己的俱乐部。<b>扫描存档</b>：保留存档中的所有球员和职员，无需搜索。所有页面（球员、最佳十一人、阵容、职员）都可使用扫描数据。不会更改你游戏中的任何内容。F9 键、隐藏属性和更新选项位于<settings>设置</settings>中。",
+    "phase": "{phase, select, importing {正在保存扫描…} writing {正在写入扫描…} clubs {正在读取俱乐部…} people {正在读取人员…} other {正在读取内存…}}",
+    "errors": {
+      "notRunning": "Football Manager 未运行",
+      "noAccess": "Football Manager 正以管理员身份运行",
+      "notLoaded": "尚未加载存档",
+      "nothingFound": "未找到球员",
+      "tooMuchUnread": "扫描不完整",
+      "noClub": "未找到执教俱乐部的记录",
+      "noSearch": "在 Football Manager 中未找到搜索",
+      "busy": "已有扫描正在进行",
+      "missingReader": "缺少读取器",
+      "failed": "扫描失败"
+    },
+    "scanWholeSave": "或改为<link>扫描整个存档</link>。",
+    "doneSearch": "已保留 <b>{players, plural, one {# 名球员} other {# 名球员}}</b>和{staff, plural, one {# 名职员} other {# 名职员}}：你的 FM 搜索（{search}）以及你的俱乐部{hasClub, select, yes {（{club}）} other {}}。打开<playersLink>球员</playersLink>、<squadLink>阵容</squadLink>或<growthLink>成长</growthLink>。",
+    "doneFull": "已扫描 <b>{players, plural, one {# 名球员} other {# 名球员}}</b>和{staff, plural, one {# 名职员} other {# 名职员}}{hasClub, select, yes {，你的俱乐部：{club}} other {}}。打开<playersLink>球员</playersLink>、<squadLink>阵容</squadLink>或<growthLink>成长</growthLink>。",
+    "loading": "正在将扫描载入各页面…",
+    "clubLoaded": "已加载{club}，包括双向租借球员和俱乐部职员。",
+    "partial": "为保持页面流畅，各页面载入了本次扫描 {totalPlayers, plural, one {# 名球员} other {# 名球员}}中的 {players, number} 名，以及 {totalStaff, plural, one {# 名职员} other {# 名职员}}中的 {staff, number} 名：你的俱乐部加上{loadedFrom}，按 CA 从高到低。成长页面始终会对比两次扫描中的所有球员。",
+    "loadedFrom": {
+      "playersSearch": "FM 球员搜索中的球员（找到 {count, number} 名）",
+      "playersBest": "值得考察的球员",
+      "staffSearch": "FM 职员搜索中的职员（找到 {count, number} 名）",
+      "staffBest": "值得聘用的职员"
+    },
+    "version": {
+      "title": "无法识别的 Football Manager 版本",
+      "body": "此扫描来自 FM {version}，但读取器是为 {game} 制作的。请先对照游戏核对几名球员，再信任这些数字，并留意 Scout Reporter 的更新。",
+      "unknown": "（未知版本）"
+    },
+    "loadError": "无法加载扫描",
+    "stored": {
+      "title": "已保存的扫描",
+      "kept": "会保留最新的 {retention} 次扫描以及加星标的扫描，以便<link>成长</link>页面进行对比。",
+      "disk": "占用磁盘空间 {size}。",
+      "openFolder": "打开文件夹",
+      "loadSample": "加载示例扫描",
+      "empty": "还没有扫描。点击“扫描搜索”或“扫描存档”，或加载示例扫描先看看。"
+    },
+    "details": {
+      "noClub": "无俱乐部",
+      "scanned": "扫描于 {time}",
+      "search": "你的 FM 搜索（{search}）和你的俱乐部",
+      "wholeSave": "整个存档",
+      "fmSearch": "FM 搜索：{search}"
+    },
+    "about": {
+      "title": "关于",
+      "version": "Scout Reporter 桌面版 {version}。支持 Windows 上的 Football Manager 27（27.0）和 26（26.3），适用于 Steam、Epic 或 Game Pass。",
+      "reader": "读取器只读取 Football Manager 的内存，绝不会更改你的游戏或存档。它改编自 mavarobli 的 <link>FMSuperScout</link>（MIT 许可证）。感谢！",
+      "credits": "FM27 角色权重来自 <matchLab>FM Match Lab</matchLab>；年龄基准、CA 消耗和职员权重来自 <scoring>jamiebolden/fm-scoring</scoring>；训练研究由 harvestgreen22 提供。"
+    }
+  },
+  "scanRow": {
+    "star": "为 {label} 加星标",
+    "unstar": "取消 {label} 的星标",
+    "starredTitle": "已加星标：不会为腾出空间而被删除",
+    "starTitle": "加星标：不会为新扫描腾出空间而删除此扫描",
+    "rename": "重命名 {label}",
+    "renameTitle": "重命名",
+    "inUse": "使用中",
+    "inUseClub": "仅我的俱乐部",
+    "versionDiffers": "版本不同",
+    "nameFor": "{label} 的名称",
+    "useClub": "仅加载我的俱乐部",
+    "use": "使用",
+    "delete": "删除 {label}"
+  },
+  "settings": {
+    "loading": "正在加载设置…",
+    "scanning": "扫描",
+    "hidden": {
+      "title": "使用 CA、PA 和隐藏属性",
+      "body": "开启：各页面会获得每名球员的当前能力、潜在能力和职业，潜力得分需要这些数据。关闭：这些数据会被排除，与普通 FM 导出一样，成长页面只显示属性变化。"
+    },
+    "hotkey": {
+      "title": "在任何地方按 F9 扫描你的搜索",
+      "body": "应用运行时，按 F9 会执行“扫描搜索”，在 FM 内也可用。在此期间，其他应用无法使用 F9。"
+    },
+    "database": "数据库",
+    "databases": {
+      "men": "男足",
+      "women": "女足",
+      "both": "两者"
+    },
+    "keep": "保留",
+    "keepSuffix": "次扫描",
+    "retentionNote": "加星标的扫描不计入此数量，也绝不会为腾出空间而被删除。一次搜索扫描约占几 MB，整个存档约 140 MB。",
+    "updates": "更新",
+    "checkUpdates": {
+      "title": "检查更新",
+      "body": "应用启动时及每隔几小时向 GitHub 查询最新版本。不会发送任何关于你或你存档的信息。更新会保留你的设置、扫描、权重和阵型。"
+    },
+    "checking": "检查中…",
+    "checkNow": "立即检查",
+    "updateAvailable": "版本 {latest} 已发布（你的版本为 {current}）：请查看顶部提示栏。",
+    "upToDate": "你使用的是最新版本（{current}）。",
+    "version": "版本 {current}。",
+    "privacy": "隐私",
+    "usageStats": {
+      "title": "发送匿名使用统计",
+      "body": "统计打开了哪些页面，以了解哪些功能被使用。数据发送到开发者自己的统计服务器，不设置 Cookie，也绝不包含你的存档、扫描、球员或任何可识别你身份的信息。"
+    }
+  },
+  "update": {
+    "installing": "正在安装 Scout Reporter {version}。应用将关闭并很快重新打开。",
+    "downloading": "正在下载 Scout Reporter {version}… {progress, number, percent}",
+    "available": "Scout Reporter {version} 已发布",
+    "availableDetail": "（你的版本为 {current}）。更新会保留你的设置、扫描、权重和阵型。",
+    "updateNow": "立即更新",
+    "whatsNew": "更新内容",
+    "downloadYourself": "手动下载",
+    "hide": "隐藏，直到有比 {version} 更新的版本"
+  },
+  "growth": {
+    "title": "成长",
+    "notDesktop": "成长页面用于对比已保存的扫描，是 Scout Reporter 桌面版的功能。",
+    "intro": "查看存档中每名球员在两次扫描之间的进步幅度。定期扫描（每隔几个游戏内月份），跟踪你的年轻球员，发现全球范围内的爆发型球员。",
+    "twoNeeded": {
+      "title": "需要两次扫描",
+      "body": "成长页面需要对比两次扫描。你目前有 {count, number} 次。请在存档后期再<link>扫描</link>一次。"
+    },
+    "from": "从",
+    "to": "到",
+    "option": "{label}（{count, plural, one {# 名球员} other {# 名球员}}）",
+    "gainedAtLeast": "至少提升",
+    "ca": "CA",
+    "any": "不限",
+    "maxAge": "最大年龄",
+    "search": "搜索",
+    "searchPlaceholder": "球员或俱乐部",
+    "clubScans": "俱乐部扫描只包含执教的俱乐部及其租借球员。成长页面对比两次扫描中都有的球员。要跟踪整个存档，请在<link>扫描页面</link>使用“扫描存档”。",
+    "searchScans": "FM 搜索扫描包含该搜索中的球员以及你自己的俱乐部，因此成长页面只涵盖两次扫描中都有的球员。你自己的俱乐部在每次扫描中都有。要跟踪存档中的所有球员，请在<link>扫描页面</link>使用“扫描存档”。",
+    "sameScan": {
+      "title": "选择了同一次扫描",
+      "body": "请选择两次不同的扫描。"
+    },
+    "compareError": "无法对比扫描",
+    "comparing": "正在对比扫描…",
+    "summary": "{total, plural, one {# 名球员} other {# 名球员}}{hasDays, select, yes {，历时{days, plural, one {游戏内 # 天} other {游戏内 # 天}}} other {}}{newPlayers, select, search {，另有{newCount, plural, one {# 名仅出现在较新扫描中的球员} other {# 名仅出现在较新扫描中的球员}}} full {，另有{newCount, plural, one {# 名新球员（青训新人或新加载的联赛），没有更早的扫描} other {# 名新球员（青训新人或新加载的联赛），没有更早的扫描}}} other {}}。",
+    "updating": "更新中…",
+    "columns": {
+      "ca": "CA",
+      "caChange": "CA 变化",
+      "paChange": "PA 变化",
+      "biggestChanges": "最大变化"
+    },
+    "firstOnly": "仅显示前 {max, number} 名：缩小筛选范围以查看其他球员",
+    "showMore": "再显示 {count, number} 名"
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "selectedCount": "{count, plural, one {已选 # 名} other {已选 # 名}}",
+  "home": {
+    "intro": "为球员评分、排名和对比。有了 CA 和 PA（扫描数据或 Hidden Attributes 导出文件），潜力和年龄对比就能找出天才新星：按潜力排序，看看谁可能成为最好的球员。FM27 角色模板（以 FM Match Lab 的位置研究为基准）位于权重中。",
+    "scoredWith": "评分依据：<link>{profile}</link>",
+    "myPlayersTitle": "你的球员即阵容导入中的球员",
+    "showMyPlayers": "显示我的球员（{count}）",
+    "weights": "权重",
+    "columns": "列",
+    "compareSelected": "对比所选（{count}）",
+    "emptyDesktop": "还没有球员。在 FM 中打开球员搜索，然后按 <kbd>F9</kbd> 或点击扫描搜索。",
+    "empty": "尚未导入 CSV。在上方选择一个 CSV 文件，或加载测试数据先看看。"
+  },
+  "list": {
+    "searchLabel": "按姓名搜索球员",
+    "searchPlaceholder": "搜索姓名：名、中间名或姓",
+    "clearSearch": "清除搜索",
+    "noMatch": "没有与“{query}”匹配的球员",
+    "select": "选择",
+    "selectPlayer": "选择 {name}",
+    "openInNewTab": "在新标签页中打开",
+    "openPlayerInNewTab": "在新标签页中打开 {name}",
+    "loading": "正在加载表格…",
+    "columns": {
+      "position": "位置",
+      "score": "得分",
+      "vsAge": "年龄对比",
+      "vsAgeTitle": "加权平均分与该年龄 FM27 基准的对比",
+      "potentialTitle": "属性按 PA 预测后的得分（Hidden Attributes 导出文件）",
+      "valueTitle": "FM 的转会身价区间（按中间值排序）"
+    }
+  },
+  "profile": {
+    "subtitle": "{position} · {age, plural, one {# 岁} other {# 岁}} · {eu, select, yes {欧盟国籍} other {非欧盟}}",
+    "grades": "评级",
+    "now": "当前",
+    "noValuation": "无估值",
+    "noWage": "无工资数据",
+    "contractExpires": "合同到期",
+    "id": "ID",
+    "attributeView": "属性视图",
+    "current": "当前",
+    "fullPotential": "潜力完全兑现",
+    "estimated": "按 PA {pa}（由 CA {ca}）估算的属性，使用 FM27 的 CA 消耗。",
+    "capped": "所有可训练属性在达到 PA 之前都已达到上限。"
+  },
+  "attributes": {
+    "deltaTitle": "比当前 +{delta}"
+  },
+  "positionMap": {
+    "label": "位置：{position}"
+  },
+  "panel": {
+    "fullPage": "完整页面",
+    "close": "关闭球员面板",
+    "closeTitle": "关闭（Esc）"
+  },
+  "notFound": {
+    "title": "未找到球员",
+    "body": "该球员不在当前导入的数据中。在<link>球员页面</link>导入 CSV 后重试。"
+  },
+  "compare": {
+    "title": "对比球员",
+    "intro": "选择要对比的球员。金、银、铜牌按每一行在所选球员中的排名颁发。",
+    "clearSelection": "清除选择",
+    "selectFirst": "选择前 {count} 名",
+    "choosePlayers": "选择球员",
+    "searchLabel": "搜索球员",
+    "searchPlaceholder": "按姓名、位置或 ID 搜索…",
+    "noMatch": "没有与该搜索匹配的球员。",
+    "range": "{from}–{to} / {total}",
+    "prev": "上一页",
+    "next": "下一页",
+    "removePlayer": "移除 {name}",
+    "comparison": "对比",
+    "comparisonTitle": "对比 <muted>（{count}）</muted>",
+    "summary": "得分 + {count, plural, one {# 项属性} other {# 项属性}}",
+    "metric": "指标",
+    "weightedScore": "加权得分",
+    "legend": "图例",
+    "best": "最佳",
+    "medals": {
+      "gold": "第 1",
+      "silver": "第 2",
+      "bronze": "第 3"
+    },
+    "empty": "至少选择 2 名球员开始对比。"
+  }
+}
