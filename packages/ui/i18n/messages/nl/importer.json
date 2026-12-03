@@ -1,0 +1,26 @@
+{
+  "panel": {
+    "label": "Importeren",
+    "clear": "Import wissen",
+    "loadTestData": "Testgegevens laden",
+    "chooseFile": "CSV-bestand kiezen"
+  },
+  "messages": {
+    "storageFull": "Import alleen in dit tabblad geladen: de browseropslag is vol of geblokkeerd. Maak ruimte vrij of sta opslag toe om gegevens tussen tabbladen en bezoeken te bewaren.",
+    "testDataFailed": "Kon de testgegevens niet laden.",
+    "parseFailed": "Kon de CSV niet lezen. Controleer het bestandsformaat.",
+    "noStaffColumns": "Geen stafeigenschappen gevonden in dit bestand. Exporteer het vanuit Staf zoeken met de Scout Reporter Staff-weergave (spelersexports horen bij Spelers).",
+    "noSquadPlayers": "Geen spelers met posities gevonden in dit bestand. Exporteer je selectie met de Scout Reporter Standard- of Hidden Attributes-weergave.",
+    "noScanSquad": "Er zijn geen spelers van je club gevonden in deze scan."
+  },
+  "players": {
+    "title": "Speler-CSV importeren",
+    "imported": "{count, plural, one {# speler} other {# spelers}} geïmporteerd",
+    "description": "FM26- (<code>;</code>) of FM27-export (<code>,</code>) van de Scout Reporter-weergave. Kolommen worden op naam herkend. Weergavebestand: <standard>Standard</standard> of <hidden>Hidden Attributes</hidden> (voegt {professionalism}, HN en PN toe)."
+  },
+  "staff": {
+    "title": "Staf-CSV importeren",
+    "imported": "{count, plural, one {# stafmedewerker} other {# stafleden}} geïmporteerd",
+    "description": "Exporteer een stafzoekopdracht met de <link>Scout Reporter Staff-weergave</link>. Kolommen worden op naam herkend; FM26-woorden en cijfers van 1–20 werken allebei. Los van je spelersimport bewaard."
+  }
+}

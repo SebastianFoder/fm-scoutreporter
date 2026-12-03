@@ -1,0 +1,138 @@
+{
+  "roles": {
+    "names": {
+      "coach-attacking-tactical": "Trainer: tactisch aanvallen",
+      "coach-attacking-technical": "Trainer: technisch aanvallen",
+      "coach-defending-tactical": "Trainer: tactisch verdedigen",
+      "coach-defending-technical": "Trainer: technisch verdedigen",
+      "coach-possession-tactical": "Trainer: balbezit tactisch",
+      "coach-possession-technical": "Trainer: techniek in balbezit"
+    },
+    "summaries": {
+      "manager": "Spelerskwaliteiten beoordelen, Motiveren, People-management en Tactische kennis, daarna de trainingseigenschappen.",
+      "assistant-manager": "Spelerskwaliteiten beoordelen, Motiveren en People-management voor rapporten, toespraken en wedstrijdadvies.",
+      "director-of-football": "Spelerskwaliteiten en spelerspotentieel beoordelen. Zaken doen (ook gebruikt) is verborgen en wordt dus niet meegeteld.",
+      "head-of-youth": "Spelerspotentieel beoordelen en Werken met jonge spelers bepalen de kwaliteit van de jeugdlichting (code van FM24). Spelerskwaliteiten beoordelen maakt alleen de voorbeschouwing op de lichting nauwkeuriger. Zijn verborgen Professionalisme beïnvloedt dat van de lichting: controleer dat zelf.",
+      "coach-attacking-tactical": "Traint Kalmte, Flair en Zonder bal.",
+      "coach-attacking-technical": "Traint Voorzetten, Afwerken en Afstandsschoten.",
+      "coach-defending-tactical": "Traint Felheid, Concentratie en Positie kiezen.",
+      "coach-defending-technical": "Traint Mandekking en Tackelen.",
+      "coach-possession-tactical": "Traint Anticiperen, Beslissingen, Teamgeest en Inzicht.",
+      "coach-possession-technical": "Traint Dribbelen, Eerste balcontact, Koppen, Passing en Techniek.",
+      "coach-goalkeeping": "Traint elke keeperseigenschap, ook die met een veldspelersnaam die keepers gebruiken.",
+      "coach-fitness": "Traint de fysieke eigenschappen en Inzet, het grootste deel van het gewicht van elke positie.",
+      "coach-set-pieces": "Traint Hoekschoppen, Vrije trappen, Verre inworpen en Strafschoppen.",
+      "scout": "Spelerskwaliteiten en spelerspotentieel beoordelen, daarna Tactische kennis.",
+      "performance-analyst": "Gegevens analyseren, daarna Spelerskwaliteiten beoordelen en Tactische kennis.",
+      "physio": "Fysiotherapie, aangevuld met Sportwetenschap en de mentale eigenschappen.",
+      "sports-scientist": "Sportwetenschap, aangevuld met Conditie, Fysiotherapie en de mentale eigenschappen."
+    },
+    "groups": {
+      "management": "Management",
+      "recruitmentAndAnalysis": "Werving en analyse"
+    }
+  },
+  "freeAgent": "Transfervrij",
+  "preferredJob": "Voorkeursbaan",
+  "bestRole": "Beste rol",
+  "rating": {
+    "word": "{word} ({range})",
+    "exact": "{value} ({word})"
+  },
+  "score": {
+    "title": "{role}: {score} ({word})",
+    "partial": "{role}: {score} ({word}). {percent, number, percent} van het gewicht van deze rol zat in de export"
+  },
+  "noImport": {
+    "desktop": "Nog geen stafleden. Open in FM Staf zoeken en druk op <kbd>F9</kbd> of Zoekopdracht scannen."
+  },
+  "list": {
+    "title": "Staf",
+    "bestBackroom": "Beste technische staf",
+    "intro": "Rangschik trainers, scouts, analisten en directeuren uit een export van Staf zoeken in FM26. De woordbeoordelingen van FM26 worden terugvertaald naar de schaal van 1–20 en elk staflid wordt op elke stafrol beoordeeld.",
+    "noImport": "Nog geen staf geïmporteerd. Open in FM Staf zoeken, importeer de Staff-weergave, selecteer de stafleden, exporteer een CSV en importeer die hierboven.",
+    "filters": "Filters",
+    "rankBy": "Rangschikken op",
+    "allJobs": "Alle banen",
+    "search": "Zoeken",
+    "searchPlaceholder": "Naam of club",
+    "freeAgentsOnly": "Alleen transfervrij",
+    "myClubTitle": "Staf bij {club}",
+    "showMine": "Mijn staf tonen ({count, number})",
+    "ratingsAs": "Beoordelingen als",
+    "words": "Woorden",
+    "numbers": "1–20",
+    "count": "<b>{shown, number}</b> van {total, number} stafleden",
+    "jobScoredAsOne": "<b>{job}:</b> beoordeeld als {role}.",
+    "jobScoredAsBest": "<b>{job}:</b> beoordeeld op de beste van {roles}.",
+    "jobShowingWeighted": "{count, plural, one {De # eigenschap} other {De # eigenschappen}} die fm-scoring voor deze baan weegt, worden getoond.",
+    "jobBoldWeighted": "Vetgedrukte kolommen zijn {count, plural, one {de # eigenschap} other {de # eigenschappen}} die fm-scoring voor deze baan weegt.",
+    "jobNoWeights": "<b>{job}:</b> fm-scoring heeft geen gewichten voor deze baan, dus elke eigenschap wordt getoond en Voorkeursbaan heeft geen score.",
+    "showAllAttributes": "Alle eigenschappen tonen",
+    "rankRole": "<b>{role}:</b> {summary} Gewogen eigenschappen zijn vetgedrukt.",
+    "name": "Naam",
+    "job": "Baan",
+    "scoreTitle": "Gewogen rolscore op de schaal van 1–20. * = sommige eigenschappen van de rol ontbraken.",
+    "attributeWeight": "{label} (gewicht {weight, number})",
+    "method": {
+      "title": "Hoe staf wordt beoordeeld",
+      "words": "FM26 toont stafeigenschappen als woorden. Elk woord dekt een vast bereik van de oude schaal van 1–20 en wordt op het midden daarvan beoordeeld (exacte getallen worden gebruikt als een export die heeft):",
+      "roles": "Een rolscore is het gewogen gemiddelde van de eigenschappen die de rol gebruikt, met de 17 stafrollen en gewichten van <link>fm-scoring</link>: een beoordelingstabel voor staf uit de community, aangepast voor FM27 en gecontroleerd aan de hand van de kerneigenschappen die FM27 op stafprofielen uitlicht. Trainers worden verdeeld over de negen trainingsgroepen van FM, elk beoordeeld op de twee bijbehorende trainingseigenschappen plus Discipline, Vastberadenheid, Motiveren, People-management en Werken met jonge spelers. Een algemene trainer wordt beoordeeld op zijn beste groep voor veldspelers. Aanpassingsvermogen, Bekwaamheid staf en Onderhandelen tellen in geen enkele rol mee. Filteren op voorkeursbaan toont alleen de eigenschappen waarop die baan gewogen wordt. Beste rol telt alleen rollen waarvan de meeste gewogen eigenschappen in de export stonden. Rolscores krijgen dezelfde cijferstempels van S++ tot F als spelersscores, met dezelfde stappen op de schaal van 1–20."
+    }
+  },
+  "detail": {
+    "preferredJob": "Voorkeursbaan: {job}",
+    "age": "Leeftijd {age, number}",
+    "preferredScore": "Voorkeursbaan: {role} {score}",
+    "bestScore": "Beste rol: {role} {score}",
+    "preferred": "(voorkeur)",
+    "barsNote": "Balken lopen van 0 tot 20. * betekent dat sommige eigenschappen van de rol in de export ontbraken.",
+    "notInExport": "Niet in export"
+  },
+  "backroom": {
+    "title": "Beste technische staf",
+    "staffList": "Staflijst",
+    "intro": "Kies de rollen die je nodig hebt en hoeveel van elk. Scout Reporter neemt de combinatie van stafleden aan met de hoogste totale rolscore, zonder iemand twee keer te gebruiken. Zet stafleden vast die je hebt aangenomen, en verwijder iedereen die je afwijst om de op een na beste keuze voor die plek te krijgen.",
+    "noImport": "Nog geen staf geïmporteerd. Kies hierboven een staf-CSV of laad de testgegevens om rond te kijken.",
+    "reset": "Herstellen",
+    "preset": "Voorinstelling",
+    "custom": "Aangepast",
+    "oneFewer": "Eén {role} minder",
+    "oneMore": "Eén {role} meer",
+    "roleCount": "{role}: {count, number}",
+    "preferredJobOnly": "Alleen stafleden van wie de voorkeursbaan de rol is",
+    "preferredJobOnlyHint": "Stafleden kunnen in FM andere banen weigeren.",
+    "empty": {
+      "title": "Geen rollen gekozen.",
+      "body": "Voeg links minstens één rol toe, of kies een voorinstelling."
+    },
+    "short": {
+      "title": "Niet genoeg stafleden voor elke rol.",
+      "role": "{role}: {wanted, number} gewenst, {eligible, plural, one {# komt in aanmerking} other {# komen in aanmerking}}.",
+      "explain": "{filtered, select, yes {Stafleden komen in aanmerking als de meeste eigenschappen van de rol in de export staan, ze door de filters komen en niet zijn uitgesloten, en één persoon kan maar één rol vervullen.} other {Stafleden komen in aanmerking als de meeste eigenschappen van de rol in de export staan, en één persoon kan maar één rol vervullen.}}"
+    },
+    "excluded": "Uitgesloten:",
+    "allowAgainTitle": "Deze persoon weer toestaan",
+    "allowAgain": "(weer toestaan)",
+    "clearAll": "Alles wissen",
+    "footer": "Elke rol wordt beoordeeld met de stafgewichten van fm-scoring (zie <link>Staf</link>). De getoonde technische staf heeft de hoogste totaalscore van alle manieren om de rollen met verschillende mensen te vullen, dus een sterke allrounder komt waar hij het meest toevoegt in plaats van bij de eerste rol die hem wil. Stafleden bij wie de meeste eigenschappen van een rol ontbreken, worden daarvoor niet overwogen.",
+    "result": {
+      "title": "Jouw technische staf",
+      "summary": "{count, plural, one {# staflid} other {# stafleden}} · Gemiddelde score",
+      "averageLabel": "Gemiddelde score technische staf",
+      "offJob": "· {count, plural, one {# in een rol die niet zijn voorkeursbaan is} other {# in een rol die niet hun voorkeursbaan is}} (baan in grijs)",
+      "locked": "· {count, plural, one {# vastgezet} other {# vastgezet}}",
+      "unlockAll": "Alles losmaken",
+      "score": "Score",
+      "scoreTitle": "Rolscore op de schaal van 1–20 van FM",
+      "lockOrRemove": "Vastzetten of verwijderen",
+      "offJobTitle": "Niet de voorkeursbaan: deze rol kan worden geweigerd",
+      "unlock": "{name} losmaken",
+      "lockIn": "{name} vastzetten",
+      "lockedTitle": "Vastgezet: blijft op deze plek als de rest opnieuw wordt gekozen. Klik om los te maken.",
+      "lockTitle": "Vastzetten: op deze plek houden (bijv. na het tekenen) als de rest opnieuw wordt gekozen",
+      "exclude": "{name} uitsluiten en opnieuw kiezen",
+      "excludeTitle": "Verwijderen en opnieuw kiezen (bijv. als contractgesprekken mislukten)"
+    }
+  }
+}

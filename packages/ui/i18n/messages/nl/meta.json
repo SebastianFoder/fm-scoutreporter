@@ -1,0 +1,68 @@
+{
+  "site": {
+    "title": "Scout Reporter: scoutingtool voor spelers in FM27 en FM26",
+    "description": "Gratis scoutingtool voor Football Manager 27 en 26. Importeer een CSV-export van spelers om spelers te beoordelen, cijfers te geven en te vergelijken, wonderkinderen te vinden op HN en PN en een Beste elf binnen budget te kiezen. Werkt in je browser."
+  },
+  "pages": {
+    "players": {
+      "title": "Spelers: beoordeel, rangschik en vind FM-wonderkinderen",
+      "description": "Importeer een CSV-export van spelers uit Football Manager 27 of 26 en rangschik elke speler op gewogen eigenschappen, met een Potentieel-score op basis van HN en PN om wonderkinderen te vinden. FM27-benchmarkrolprofielen, lettercijfers, t.o.v. leeftijd en vergelijking naast elkaar."
+    },
+    "player": {
+      "title": "Speler",
+      "description": "Een Football Manager-speler uit je import: scores, eigenschappen, FM27-rollen en een ontwikkelplan."
+    },
+    "playersCompare": {
+      "title": "Spelers vergelijken",
+      "description": "Vergelijk geselecteerde Football Manager-spelers op uitgelichte eigenschappen, met goud, zilver en brons per eigenschap."
+    },
+    "bestXi": {
+      "title": "Beste elf kiezen voor FM27 en FM26",
+      "description": "Kies de best scorende elf uit een spelersexport van Football Manager voor 4-2-3-1, 4-3-3, 4-4-2, 3-5-2 en meer, binnen een minimaal en maximaal totaal transferbudget."
+    },
+    "squad": {
+      "title": "Selectieanalyse voor FM27 en FM26",
+      "description": "Importeer je Football Manager-selectie, kies je formatie en zie je eerste en tweede elftal, dunne of zwakke posities, ouder wordende basisspelers, talenten die klaar zijn voor de volgende stap en versterkingen uit je scoutinglijst."
+    },
+    "staff": {
+      "title": "Stafscout: rangschik trainers, scouts en directeuren in FM26",
+      "description": "Importeer een export van Staf zoeken uit FM26 en rangschik elke trainer, scout, analist en directeur op elke stafrol, met de woordbeoordelingen van FM26 terugvertaald naar de schaal van 1 tot 20."
+    },
+    "backroom": {
+      "title": "Beste technische staf: kies je stafteam in FM26",
+      "description": "Kies de stafrollen die je nodig hebt en Scout Reporter stelt de beste technische staf samen uit je FM26-stafexport: trainers voor elke trainingsgroep, scouts, analisten en medische staf, niemand twee keer."
+    },
+    "howToUse": {
+      "title": "Spelers uit FM27 en FM26 naar CSV exporteren",
+      "description": "Stapsgewijze gids om een spelerslijst uit Football Manager 27 of 26 naar CSV te exporteren met FM View Exporter of BepInEx, de Scout Reporter-weergave te installeren en het bestand te importeren."
+    },
+    "howToPlayers": {
+      "title": "Hoe Scout Reporter FM-spelers beoordeelt",
+      "description": "Hoe Scout Reporter Football Manager-spelers beoordeelt: gewogen gemiddelden van eigenschappen, de FM27-benchmarkrolprofielen, t.o.v. leeftijd, Potentieel en de cijferschaal van S++ tot F."
+    },
+    "howToWonderkids": {
+      "title": "Hoe Scout Reporter het potentieel van wonderkinderen schat",
+      "description": "Hoe Scout Reporter de eigenschappen van een speler in FM27 of FM26 doorrekent naar zijn PN: de HN-kostenfit, groei per positie uit trainingsgegevens van FM27, en hoe je Nu, Potentieel en t.o.v. topleeftijd leest."
+    },
+    "faq": {
+      "title": "FAQ: scouting, exports en scores in FM27 en FM26",
+      "description": "Antwoorden over Scout Reporter: spelers uit Football Manager 27 en 26 naar CSV exporteren, welke weergave je gebruikt, privacy, hoe scores, cijfers en t.o.v. leeftijd werken, wonderkinderen vinden op HN en PN, Beste elf en stafscouting."
+    },
+    "download": {
+      "title": "Desktop-app voor Windows",
+      "description": "Download Scout Reporter voor Windows: hij leest de spelers in je spelerszoekopdracht in Football Manager 27 of 26 rechtstreeks uit het spel, met echte HN, PN en verborgen eigenschappen, en beoordeelt ze in elk scherm van Scout Reporter. Geen weergavebestanden, geen CSV-export."
+    },
+    "compare": {
+      "title": "Scoutingtools voor FM27 en FM26 vergeleken",
+      "description": "Scout Reporter, Genie Scout, FMRTE en de eigen scouting van FM vergeleken voor Football Manager 27 en 26: platforms, prijs, waar de gegevens vandaan komen, of je save wordt aangepast en welke je moet gebruiken."
+    },
+    "compareGenie": {
+      "title": "Scout Reporter vs Genie Scout voor FM27 en FM26",
+      "description": "Vergelijk Scout Reporter en Genie Scout voor FM27 en FM26, inclusief het gratis Genie Scout 26g, betaalde activering voor 27g, live scannen op Windows en CSV-scouting op Mac of Linux."
+    },
+    "compareFmrte": {
+      "title": "Scout Reporter vs FMRTE: scouten zonder je save aan te passen",
+      "description": "Scout Reporter en FMRTE vergeleken voor Football Manager 27 en 26: een gratis scouting- en teambouwtool die alleen leest, naast een realtime editor. Platforms, prijs, gegevensbron en waar elk sterker is."
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "setup": {
+    "title": "Installatiegids",
+    "description": "Volg deze stappen om een spelerslijst uit Football Manager 27 of 26 te exporteren en in deze app te importeren.",
+    "link": "Naar de import"
+  },
+  "players": {
+    "title": "Spelers",
+    "description": "Beoordeel en rangschik spelers op een gewogen gemiddelde van hun eigenschappen. Geen referentie nodig: importeren en klaar.",
+    "link": "Naar Spelers"
+  },
+  "wonderkids": {
+    "title": "Wonderkinderen",
+    "description": "Schat eigenschappen bij volledig potentieel in vanuit een export van de Hidden Attributes-weergave (HN, PN, Professionalisme) en rangschik talenten op gebenchmarkte FM27-rollen.",
+    "link": "Naar Spelers"
+  }
+}

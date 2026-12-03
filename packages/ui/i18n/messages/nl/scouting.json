@@ -1,0 +1,208 @@
+{
+  "source": {
+    "label": "Gegevensbron",
+    "kind": {
+      "sample": "Voorbeeldgegevens",
+      "csv": "CSV-import",
+      "scanSample": "Voorbeeldscan",
+      "scanSearch": "Scan: zoekresultaat in FM",
+      "scanClub": "Scan: alleen mijn club",
+      "scanFull": "Scan: hele save",
+      "scanSubset": "Scan: geladen deel van de save",
+      "unknown": "CSV-import"
+    },
+    "coverage": {
+      "all": "{loaded} spelers",
+      "subset": "{loaded} van {total} spelers geladen",
+      "search": "{loaded} spelers ({search, number} in de zoekopdracht van FM, plus je club)"
+    },
+    "scope": {
+      "sample": "in de voorbeeldgegevens",
+      "csv": "in deze CSV",
+      "scanSample": "in de voorbeeldscan",
+      "scanSearch": "in het zoekresultaat van FM",
+      "scanClub": "in je club, inclusief huurspelers",
+      "scanFull": "in de hele scan",
+      "scanSubset": "alleen in het geladen deel van de scan",
+      "unknown": "in deze CSV"
+    },
+    "scanned": "Gescand {when}",
+    "imported": "Geïmporteerd {when}",
+    "career": "Carrière: <b>{name}</b>",
+    "careerLabel": "Naam van de carrière",
+    "careerTitle": "Shortlists worden per carrière bewaard, omdat speler-ID's in FM in verschillende saves terugkomen. Geef hem een andere naam als je een CSV uit een andere save importeert.",
+    "unverified": "Spelversie niet gecontroleerd: waarden kunnen fout zijn",
+    "change": "Bron wijzigen",
+    "hideImport": "Import verbergen",
+    "changeScan": "Scan wijzigen",
+    "outfieldSample": "Voorbeeld veldspelers (transfersommen, salarissen)"
+  },
+  "list": {
+    "label": "Spelers zoeken",
+    "basis": "Gerangschikt op <b>rolscore</b> volgens <link>{profile}</link>.",
+    "scale": "De score is een index: een gewogen gemiddelde van 13/20 scoort 100.",
+    "nameChip": "Naam: {query}",
+    "noMatch": "Geen spelers voldoen aan deze criteria. Verwijder een criterium of neem onbekende transfersommen mee.",
+    "delta": "± basisspeler",
+    "deltaTitle": "Gewogen gemiddelde min dat van {name}, voor dezelfde rol (schaal 1–20)",
+    "wageTitle": "Weeksalaris in de export",
+    "unknown": "Onbekend",
+    "shortlistColumn": "Shortlist",
+    "compareWithStarter": "Vergelijken met basisspeler ({count})"
+  },
+  "filters": {
+    "position": {
+      "any": "Elke positie",
+      "some": "{count, plural, one {# positie} other {# posities}}",
+      "legend": "Natuurlijke posities (uit de kolom Positie)"
+    },
+    "age": {
+      "label": "Leeftijd",
+      "min": "Van",
+      "max": "Tot"
+    },
+    "fee": {
+      "label": "Transfersom",
+      "max": "Max. transfersom ({currency})",
+      "hint": "Vergeleken met het midden van het waardebereik van FM. Niet te koop past nooit.",
+      "includeUnknown": "Onbekende transfersommen meenemen ({count, number})",
+      "unknownHint": "FM exporteert €0 of niets als er geen waardering is. Dat is geen vrije transfer."
+    },
+    "wage": {
+      "label": "Salaris",
+      "max": "Max. salaris per week ({currency})",
+      "includeUnknown": "Onbekende salarissen meenemen ({count, number})"
+    },
+    "noLimit": "Geen limiet",
+    "views": {
+      "label": "Opgeslagen filters ({count, number})",
+      "empty": "Nog geen opgeslagen filters. Stel je filters in, geef ze een naam en sla ze hier op.",
+      "delete": "Filter {name} verwijderen",
+      "namePlaceholder": "Backs O21 onder 2M",
+      "nameLabel": "Filternaam",
+      "save": "Filters opslaan",
+      "hint": "Opgeslagen filters bewaren ook je sortering, zoekopdracht op naam en beoordelingsinstellingen. Pas ze toe op alle geladen gegevens."
+    },
+    "count": "{shown, plural, one {# speler} other {# spelers}} van {total, number}",
+    "remove": "{criterion} verwijderen",
+    "clearAll": "Alles wissen",
+    "chips": {
+      "positions": "Speelt {positions}",
+      "age": "{range, select, both {Leeftijd {min, number}–{max, number}} min {Leeftijd {min, number}+} other {Leeftijd tot {max, number}}}",
+      "fee": "Transfersom tot {amount}{unknown, select, yes { of onbekend} other {}}",
+      "wage": "Salaris tot {amount} p/w{unknown, select, yes { of onbekend} other {}}"
+    }
+  },
+  "fee": {
+    "free": "Transfervrij",
+    "freeTitle": "Geen club in de scan: vrij te contracteren",
+    "unknown": "Onbekend",
+    "unknownTitle": "De export geeft geen transfersom voor deze speler"
+  },
+  "context": {
+    "label": "Zoeken vanuit je selectie",
+    "findingFor": "Doelwitten zoeken voor {slot}",
+    "finding": "Doelwitten zoeken",
+    "scoredAs": "Beoordeeld als {role}",
+    "starter": "Basisspeler <b>{name}</b> ({score} op 1–20)",
+    "starterMissing": "Basisspeler niet in de geladen gegevens",
+    "backToSquad": "Terug naar Selectie",
+    "chip": "Plek in selectie: {role}",
+    "clear": "Stoppen met zoeken vanuit de plek in de selectie"
+  },
+  "shortlist": {
+    "title": "Shortlists",
+    "scopeNote": "Bewaard in deze browser voor {scope}.",
+    "sampleScope": "de voorbeeldgegevens ({name})",
+    "defaultName": "Shortlist",
+    "slotTargets": "Doelwitten {slot}",
+    "chooseList": "Shortlist om te tonen en aan toe te voegen",
+    "listOption": "{name} ({count, number})",
+    "listName": "Naam van de shortlist",
+    "new": "Nieuwe lijst",
+    "create": "Maken",
+    "rename": "Hernoemen",
+    "cancel": "Annuleren",
+    "renameList": "{name} hernoemen",
+    "deleteList": "{name} verwijderen",
+    "confirmDelete": "{name} en {count, plural, one {de # speler} other {de # spelers}} erop verwijderen?",
+    "compare": "Vergelijken ({count, number})",
+    "compareWithStarter": "Vergelijken met basisspeler ({count, number})",
+    "empty": "Nog geen shortlist voor deze gegevens. Klik op de bladwijzer bij een speler om er een te beginnen.",
+    "emptyList": "Deze lijst is leeg. Klik op de bladwijzer bij een speler om hem toe te voegen.",
+    "addTo": "{name} toevoegen aan {list}",
+    "addNew": "{name} toevoegen aan een nieuwe shortlist",
+    "removeFrom": "{name} verwijderen uit {list}",
+    "columns": {
+      "player": "Speler",
+      "position": "Pos",
+      "age": "Lft",
+      "fee": "Transfersom",
+      "wage": "Salaris",
+      "status": "Status",
+      "note": "Notitie",
+      "remove": "Verwijderen"
+    },
+    "status": {
+      "watching": "Volgen",
+      "compare": "Klaar om te vergelijken",
+      "passed": "Afgewezen"
+    },
+    "statusFor": "Status van {name}",
+    "noteFor": "Notitie bij {name}",
+    "notePlaceholder": "Notitie toevoegen",
+    "missing": "Niet in de geladen gegevens. Laatst gezien op {date}.",
+    "unknownDate": "op een onbekend moment",
+    "unknown": "Onbekend",
+    "tryInSquad": "Probeer in selectie",
+    "otherScopes": "{count, plural, one {# lijst} other {# lijsten}} uit andere gegevens",
+    "otherScopeLine": "({scope}, {count, plural, one {# speler} other {# spelers}})",
+    "otherScopesHint": "Laad die gegevens (of geef de carrière van je CSV dezelfde naam) om met deze lijsten te werken."
+  },
+  "compare": {
+    "basis": "Rolscore volgens {profile}, als index (13/20 = 100).",
+    "roleAttributes": "Eigenschappen: de eigenschappen die voor deze rol het zwaarst wegen.",
+    "roleScore": "Rolscore",
+    "vsStarter": "± basisspeler (1–20)",
+    "starter": "Basisspeler",
+    "naturalAt": "Natuurlijk op {slot}",
+    "yes": "Ja",
+    "no": "Nee",
+    "unknown": "Onbekend",
+    "contract": "Contract eindigt",
+    "differencesOnly": "Alleen verschillen",
+    "showAll": "Alles tonen ({count, number} verborgen)",
+    "missing": "{count, plural, one {# geselecteerde speler zit} other {# geselecteerde spelers zitten}} niet in de geladen gegevens."
+  },
+  "squad": {
+    "findTargets": "Doelwitten zoeken",
+    "noneScouted": "Nog geen versterking in je scoutingimport.",
+    "compare": "Vergelijken",
+    "tryInSquad": "Probeer in selectie"
+  },
+  "trial": {
+    "title": "<link>{name}</link> uitproberen in je selectie",
+    "starts": "Zou starten op {spot} ({position}).",
+    "covers": "Zou niet starten: reserve op {spot} ({position}).",
+    "neither": "Zou in geen van beide elftallen komen.",
+    "age": "{age} jr",
+    "fee": "Transfersom",
+    "wage": "Salaris",
+    "unknown": "onbekend",
+    "undo": "Ongedaan maken",
+    "averages": "Gemiddelde score (1–20)",
+    "firstXi": "Eerste elftal",
+    "secondXi": "Tweede elftal",
+    "noChange": "Geen van beide elftallen verandert.",
+    "columns": {
+      "eleven": "Elftal",
+      "pos": "Pos",
+      "before": "Nu",
+      "after": "Met aanwinst"
+    },
+    "empty": "Niemand",
+    "signing": "Nieuw",
+    "dropped": "Uit het eerste elftal: {names}.",
+    "footnote": "Dezelfde formatie, rollen en beoordelingsbasis als hieronder; de analyse hieronder gaat nog over je huidige selectie. Controleer in FM de transfersom, het salaris, de werkvergunning en of de speler zou willen komen."
+  }
+}

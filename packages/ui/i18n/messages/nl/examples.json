@@ -1,0 +1,17 @@
+{
+  "players": {
+    "title": "Welke keeper zet jij op je shortlist?",
+    "body": "Kies “{testData}” en gebruik het gewichtsprofiel {role}. Van twee keepers van 18 scoort {currentLeader} vandaag {currentScore} en {prospect} {prospectScore}. Sorteer op Potentieel en {prospect} gaat voor, {prospectPotential} tegen {leaderPotential}. Zet {currentLeader} op je shortlist om direct te spelen en scout {prospect} als optie voor de langere termijn. Potentieel is een schatting bij volledige ontwikkeling.",
+    "guide": "Hoe het potentieel van wonderkinderen wordt geschat"
+  },
+  "bestXi": {
+    "title": "Stel een Beste elf samen met een budget",
+    "body": "Kies “{testData}” en houd de standaard 4-2-3-1 met huidige scores en de middelste transferwaarden. De sterkste elf kost naar schatting {unlimitedCost} en scoort gemiddeld {unlimitedScore} op 20. Met een plafond van {budget} vindt de tool een elf van {cappedCost} met gemiddeld {cappedScore}. Scout {leftWinger} voor de linkervleugel binnen dat plafond en zet {rightWinger} op rechts.",
+    "guide": "Hoe rolscores worden berekend"
+  },
+  "squad": {
+    "title": "Waar heeft de selectie versterking nodig?",
+    "body": "Kies “{testData}” en houd de standaard 4-2-3-1. Het selectieoverzicht toont te weinig dekking op linker centrale verdediger. Basisspeler {starter} scoort {starterScore} op 20 en reserve {backup} {backupScore}. Scout een centrale verdediger voor de rotatie die die plek kan opvangen.",
+    "guide": "Zo exporteer je je selectie"
+  }
+}

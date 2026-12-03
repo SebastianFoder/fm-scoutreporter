@@ -1,0 +1,178 @@
+{
+  "scanLabel": {
+    "sample": "Voorbeeldscan",
+    "dated": "Scan van {date}"
+  },
+  "scanButton": {
+    "group": "Football Manager scannen",
+    "scanning": "Scannen {progress, number, percent}",
+    "search": "Zoekopdracht scannen",
+    "club": "Club scannen",
+    "clubTitle": "Scan de club die je leidt, inclusief stafleden en verhuurde en gehuurde spelers",
+    "searchTitle": "Bewaar de mensen uit Spelers zoeken of Staf zoeken in FM, plus je club (F9)",
+    "save": "Save scannen",
+    "saveTitle": "Bewaar elke speler en elk staflid in de save"
+  },
+  "counts": {
+    "players": "{count, plural, one {# speler} other {# spelers}}",
+    "staff": "{count, plural, one {# staflid} other {# stafleden}}",
+    "playersAndStaff": "{players, plural, one {# speler} other {# spelers}} en {staff, plural, one {# staflid} other {# stafleden}}"
+  },
+  "home": {
+    "notDesktop": {
+      "title": "Desktop-app",
+      "body": "Deze pagina hoort bij de desktop-app van Scout Reporter, die je Football Manager-save rechtstreeks uitleest. Importeer op de website in plaats daarvan een CSV-export: zie de <link>installatiegids</link>."
+    },
+    "title": "Football Manager scannen",
+    "intro": "Club scannen bewaart je club, inclusief huurdeals in beide richtingen. <b>Zoekopdracht scannen</b> {hotkey, select, on {(of F9, ook in FM)} other {(of F9 zodra de sneltoets aan staat, ook in FM)}}: open Spelers zoeken of Staf zoeken in Football Manager, stel je filters in en de app neemt de mensen die FM vond plus je eigen club. <b>Save scannen</b>: elke speler en elk staflid in de save, zonder zoekopdracht. Elk scherm (Spelers, Beste elf, Selectie, Staf) werkt met de scan. Er verandert niets in je spel. De F9-toets, verborgen eigenschappen en updates vind je onder <settings>Instellingen</settings>.",
+    "phase": "{phase, select, importing {Scan opslaan…} writing {Scan wegschrijven…} clubs {Clubs lezen…} people {Personen lezen…} other {Geheugen lezen…}}",
+    "errors": {
+      "notRunning": "Football Manager draait niet",
+      "noAccess": "Football Manager draait als administrator",
+      "notLoaded": "Nog geen save geladen",
+      "nothingFound": "Geen spelers gevonden",
+      "tooMuchUnread": "Scan onvolledig",
+      "noClub": "Geen gegevens van een geleide club gevonden",
+      "noSearch": "Geen zoekopdracht gevonden in Football Manager",
+      "busy": "Er loopt al een scan",
+      "missingReader": "Lezer ontbreekt",
+      "failed": "De scan is mislukt"
+    },
+    "scanWholeSave": "Of <link>scan de hele save</link>.",
+    "doneSearch": "<b>{players, plural, one {# speler} other {# spelers}}</b> en {staff, plural, one {# staflid} other {# stafleden}} bewaard: je zoekopdracht in FM ({search}) plus je club{hasClub, select, yes {, {club}} other {}}. Open <playersLink>Spelers</playersLink>, <squadLink>Selectie</squadLink> of <growthLink>Groei</growthLink>.",
+    "doneFull": "<b>{players, plural, one {# speler} other {# spelers}}</b> en {staff, plural, one {# staflid} other {# stafleden}} gescand{hasClub, select, yes {, je club: {club}} other {}}. Open <playersLink>Spelers</playersLink>, <squadLink>Selectie</squadLink> of <growthLink>Groei</growthLink>.",
+    "loading": "Scan laden in de schermen…",
+    "clubLoaded": "{club} geladen, inclusief huurdeals in beide richtingen en stafleden.",
+    "partial": "De schermen bevatten {players, number} van {totalPlayers, plural, one {# speler} other {# spelers}} en {staff, number} van {totalStaff, plural, one {# staflid} other {# stafleden}} uit deze scan: je club plus {loadedFrom}, hoogste HN eerst, zodat de schermen snel blijven. Groei vergelijkt altijd elke speler in beide scans.",
+    "loadedFrom": {
+      "playersSearch": "spelers uit Spelers zoeken in FM ({count, number} gevonden)",
+      "playersBest": "de spelers die het scouten waard zijn",
+      "staffSearch": "stafleden uit Staf zoeken in FM ({count, number} gevonden)",
+      "staffBest": "de stafleden die het aannemen waard zijn"
+    },
+    "version": {
+      "title": "Onbekende versie van Football Manager",
+      "body": "Deze scan komt uit FM {version}, maar de lezer is gemaakt voor {game}. Vergelijk een paar spelers met het spel voordat je de cijfers vertrouwt, en kijk of er een update van Scout Reporter is.",
+      "unknown": "(onbekende versie)"
+    },
+    "loadError": "Kan de scan niet laden",
+    "stored": {
+      "title": "Opgeslagen scans",
+      "kept": "De nieuwste {retention} worden bewaard, plus scans met een ster, zodat <link>Groei</link> ze kan vergelijken.",
+      "disk": "Ze nemen {size} schijfruimte in.",
+      "openFolder": "Map openen",
+      "loadSample": "Voorbeeldscan laden",
+      "empty": "Nog geen scans. Druk op Zoekopdracht scannen of Save scannen, of laad de voorbeeldscan om rond te kijken."
+    },
+    "details": {
+      "noClub": "geen club",
+      "scanned": "gescand {time}",
+      "search": "je zoekopdracht in FM ({search}) en je club",
+      "wholeSave": "hele save",
+      "fmSearch": "Zoekopdracht in FM: {search}"
+    },
+    "about": {
+      "title": "Over",
+      "version": "Scout Reporter desktop {version}. Ondersteunt Football Manager 27 (27.0) en 26 (26.3) op Windows, via Steam, Epic of Game Pass.",
+      "reader": "De lezer leest alleen het geheugen van Football Manager; hij verandert nooit je spel of je save. Hij is gebaseerd op <link>FMSuperScout</link> van mavarobli (MIT-licentie). Bedankt!",
+      "credits": "FM27-rolgewichten van <matchLab>FM Match Lab</matchLab>; leeftijdsbenchmarks, HN-kosten en stafgewichten van <scoring>jamiebolden/fm-scoring</scoring>; trainingsonderzoek door harvestgreen22."
+    }
+  },
+  "scanRow": {
+    "star": "Ster geven aan {label}",
+    "unstar": "Ster weghalen bij {label}",
+    "starredTitle": "Met ster: wordt nooit verwijderd om ruimte te maken voor nieuwe scans",
+    "starTitle": "Ster: deze scan nooit verwijderen om ruimte te maken voor nieuwe",
+    "rename": "{label} hernoemen",
+    "renameTitle": "Hernoemen",
+    "inUse": "In gebruik",
+    "inUseClub": "Alleen mijn club",
+    "versionDiffers": "andere versie",
+    "nameFor": "Naam voor {label}",
+    "useClub": "Alleen mijn club laden",
+    "use": "Gebruiken",
+    "delete": "{label} verwijderen"
+  },
+  "settings": {
+    "loading": "Instellingen laden…",
+    "scanning": "Scannen",
+    "hidden": {
+      "title": "HN, PN en verborgen eigenschappen gebruiken",
+      "body": "Aan: de schermen krijgen het huidige en potentiële niveau en de Professionalisme van elke speler, die de Potentieel-scores nodig hebben. Uit: die worden weggelaten, zoals in een normale FM-export, en Groei toont alleen veranderingen in eigenschappen."
+    },
+    "hotkey": {
+      "title": "F9 scant je zoekopdracht vanuit elk venster",
+      "body": "Zolang de app draait, doet F9 Zoekopdracht scannen, ook in FM. Andere apps krijgen F9 in die tijd niet."
+    },
+    "database": "Database",
+    "databases": {
+      "men": "Mannen",
+      "women": "Vrouwen",
+      "both": "Beide"
+    },
+    "keep": "Bewaar",
+    "keepSuffix": "scans",
+    "retentionNote": "Scans met een ster worden daarnaast bewaard en nooit verwijderd om ruimte te maken. Een zoekscan neemt een paar MB in, een hele save ongeveer 140 MB.",
+    "updates": "Updates",
+    "checkUpdates": {
+      "title": "Op updates controleren",
+      "body": "Vraagt GitHub naar de nieuwste versie wanneer de app start en om de paar uur. Er wordt niets over jou of je save verstuurd. Bijwerken behoudt je instellingen, scans, gewichten en formaties."
+    },
+    "checking": "Controleren…",
+    "checkNow": "Nu controleren",
+    "updateAvailable": "Versie {latest} is uit (jij hebt {current}): zie de balk bovenaan.",
+    "upToDate": "Je hebt de nieuwste versie ({current}).",
+    "version": "Versie {current}.",
+    "privacy": "Privacy",
+    "usageStats": {
+      "title": "Anonieme gebruiksstatistieken versturen",
+      "body": "Telt welke schermen worden geopend, om te zien wat er gebruikt wordt. Het gaat naar de eigen statistiekenserver van de ontwikkelaar, plaatst geen cookies en bevat nooit je save, scans, spelers of iets waarmee jij te herkennen bent."
+    }
+  },
+  "update": {
+    "installing": "Scout Reporter {version} wordt geïnstalleerd. De app sluit en opent zo meteen opnieuw.",
+    "downloading": "Scout Reporter {version} downloaden… {progress, number, percent}",
+    "available": "Scout Reporter {version} is uit",
+    "availableDetail": "(jij hebt {current}). Bijwerken behoudt je instellingen, scans, gewichten en formaties.",
+    "updateNow": "Nu bijwerken",
+    "whatsNew": "Wat is er nieuw",
+    "downloadYourself": "Zelf downloaden",
+    "hide": "Verbergen tot er een versie nieuwer dan {version} is"
+  },
+  "growth": {
+    "title": "Groei",
+    "notDesktop": "Groei vergelijkt opgeslagen scans en hoort bij de desktop-app van Scout Reporter.",
+    "intro": "Hoeveel elke speler vooruitging tussen twee scans van je save. Scan regelmatig (elke paar maanden in het spel) om je talenten te volgen en doorbrekende spelers wereldwijd te ontdekken.",
+    "twoNeeded": {
+      "title": "Twee scans nodig",
+      "body": "Groei vergelijkt twee scans. Je hebt er {count, number}. <link>Scan</link> later in je save opnieuw."
+    },
+    "from": "Van",
+    "to": "Tot",
+    "option": "{label} ({count, plural, one {# speler} other {# spelers}})",
+    "gainedAtLeast": "Minstens gestegen",
+    "ca": "HN",
+    "any": "alle",
+    "maxAge": "Max. leeftijd",
+    "search": "Zoeken",
+    "searchPlaceholder": "Speler of club",
+    "clubScans": "Een clubscan bevat alleen de geleide club, inclusief verhuurde en gehuurde spelers. Groei vergelijkt de spelers die in beide scans staan. Gebruik Save scannen op de <link>pagina Scans</link> om de hele save te volgen.",
+    "searchScans": "Een scan van je zoekopdracht in FM bevat de spelers uit die zoekopdracht en je eigen club, dus Groei behandelt de spelers die in beide scans staan. Je eigen club staat in elke scan. Gebruik Save scannen op de <link>pagina Scans</link> om elke speler in de save te volgen.",
+    "sameScan": {
+      "title": "Twee keer dezelfde scan",
+      "body": "Kies twee verschillende scans."
+    },
+    "compareError": "Kan de scans niet vergelijken",
+    "comparing": "Scans vergelijken…",
+    "summary": "{total, plural, one {# speler} other {# spelers}}{hasDays, select, yes { over {days, plural, one {# dag in het spel} other {# dagen in het spel}}} other {}}{newPlayers, select, search {, plus {newCount, plural, one {# speler die alleen in de latere scan staat} other {# spelers die alleen in de latere scan staan}}} full {, plus {newCount, plural, one {# nieuwe speler (jeugdlichting of nieuw geladen competitie)} other {# nieuwe spelers (jeugdlichtingen of nieuw geladen competities)}} zonder eerdere scan} other {}}.",
+    "updating": "Bijwerken…",
+    "columns": {
+      "ca": "HN",
+      "caChange": "HN-verschil",
+      "paChange": "PN-verschil",
+      "biggestChanges": "Grootste veranderingen"
+    },
+    "firstOnly": "De eerste {max, number} worden getoond: verfijn de filters om andere te zien",
+    "showMore": "Nog {count, number} tonen"
+  }
+}
