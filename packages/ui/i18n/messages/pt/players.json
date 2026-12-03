@@ -1,0 +1,89 @@
+{
+  "selectedCount": "{count, plural, one {# selecionado} other {# selecionados}}",
+  "home": {
+    "intro": "Pontue, ordene e compare jogadores. Com CA e PA (uma leitura, ou uma exportação Hidden Attributes), o Potencial e o vs Idade encontram os prodígios: ordene por Potencial para ver quem pode vir a ser o melhor. Os perfis de papéis do FM27 (aferidos no estudo de posições do FM Match Lab) estão incluídos em Pesos.",
+    "scoredWith": "Pontuado com <link>{profile}</link>",
+    "myPlayersTitle": "Os seus jogadores são os da sua importação do plantel",
+    "showMyPlayers": "Mostrar os meus jogadores ({count})",
+    "weights": "Pesos",
+    "columns": "Colunas",
+    "compareSelected": "Comparar selecionados ({count})",
+    "emptyDesktop": "Ainda não há jogadores. No FM, abra uma Pesquisa de jogadores e prima <kbd>F9</kbd> ou Ler pesquisa.",
+    "empty": "Ainda não importou nenhum CSV. Escolha um ficheiro CSV acima ou carregue os dados de teste para explorar."
+  },
+  "list": {
+    "searchLabel": "Pesquisar jogadores por nome",
+    "searchPlaceholder": "Pesquisar nome: primeiro, do meio ou apelido",
+    "clearSearch": "Limpar pesquisa",
+    "noMatch": "Nenhum jogador corresponde a “{query}”",
+    "select": "Selecionar",
+    "selectPlayer": "Selecionar {name}",
+    "openInNewTab": "Abrir num novo separador",
+    "openPlayerInNewTab": "Abrir {name} num novo separador",
+    "loading": "A carregar tabela…",
+    "columns": {
+      "position": "Pos",
+      "score": "Pontuação",
+      "vsAge": "vs Idade",
+      "vsAgeTitle": "Média ponderada face à referência do FM27 para a idade do jogador",
+      "potentialTitle": "Pontuação com os atributos projetados até ao PA (exportação Hidden Attributes)",
+      "valueTitle": "Intervalo de valor de transferência do FM (ordenado pelo ponto médio)"
+    }
+  },
+  "profile": {
+    "subtitle": "{position} · {age, plural, one {# ano} other {# anos}} · {eu, select, yes {Cidadão da UE} other {Não comunitário}}",
+    "grades": "Notas",
+    "now": "Agora",
+    "noValuation": "Sem avaliação",
+    "noWage": "Sem dados de ordenado",
+    "contractExpires": "Contrato expira",
+    "id": "ID",
+    "attributeView": "Vista de atributos",
+    "current": "Atual",
+    "fullPotential": "Potencial máximo",
+    "estimated": "Atributos estimados no PA {pa} (a partir do CA {ca}), com os custos de CA do FM27.",
+    "capped": "Todos os atributos treináveis chegam ao máximo antes de atingir o PA."
+  },
+  "attributes": {
+    "deltaTitle": "+{delta} face ao atual"
+  },
+  "positionMap": {
+    "label": "Posições: {position}"
+  },
+  "panel": {
+    "fullPage": "Página inteira",
+    "close": "Fechar painel do jogador",
+    "closeTitle": "Fechar (Esc)"
+  },
+  "notFound": {
+    "title": "Jogador não encontrado",
+    "body": "Este jogador não está nos dados importados atualmente. Importe um CSV na <link>página Jogadores</link> e tente novamente."
+  },
+  "compare": {
+    "title": "Comparar jogadores",
+    "intro": "Escolha jogadores para comparar. Ouro, prata e bronze são atribuídos por linha, relativamente aos jogadores selecionados.",
+    "clearSelection": "Limpar seleção",
+    "selectFirst": "Selecionar os primeiros {count}",
+    "choosePlayers": "Escolher jogadores",
+    "searchLabel": "Pesquisar jogadores",
+    "searchPlaceholder": "Pesquisar por nome, posição ou ID…",
+    "noMatch": "Nenhum jogador corresponde a essa pesquisa.",
+    "range": "{from}–{to} de {total}",
+    "prev": "Anterior",
+    "next": "Seguinte",
+    "removePlayer": "Remover {name}",
+    "comparison": "Comparação",
+    "comparisonTitle": "Comparação <muted>({count})</muted>",
+    "summary": "Pontuação + {count, plural, one {# atributo} other {# atributos}}",
+    "metric": "Métrica",
+    "weightedScore": "Pontuação ponderada",
+    "legend": "Legenda",
+    "best": "Melhor",
+    "medals": {
+      "gold": "1.º",
+      "silver": "2.º",
+      "bronze": "3.º"
+    },
+    "empty": "Selecione pelo menos 2 jogadores para começar a comparar."
+  }
+}

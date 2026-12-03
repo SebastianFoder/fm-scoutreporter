@@ -1,0 +1,68 @@
+{
+  "site": {
+    "title": "Scout Reporter: ferramenta de observação de jogadores para o FM27 e FM26",
+    "description": "Ferramenta de observação grátis para o Football Manager 27 e 26. Importe uma exportação CSV de jogadores para pontuar, classificar e comparar jogadores, encontrar prodígios a partir do CA e do PA e escolher um Melhor 11 dentro do orçamento. Corre no seu navegador."
+  },
+  "pages": {
+    "players": {
+      "title": "Jogadores: pontue, ordene e encontre prodígios do FM",
+      "description": "Importe uma exportação CSV de jogadores do Football Manager 27 ou 26 e ordene todos os jogadores por atributos ponderados, com uma pontuação de Potencial a partir do CA e do PA para encontrar prodígios. Perfis de papéis aferidos do FM27, notas por letra, vs Idade e comparação lado a lado."
+    },
+    "player": {
+      "title": "Jogador",
+      "description": "Um jogador do Football Manager da sua importação: pontuações, atributos, papéis do FM27 e um plano de desenvolvimento."
+    },
+    "playersCompare": {
+      "title": "Comparar jogadores",
+      "description": "Compare jogadores do Football Manager selecionados nos atributos em destaque, com ouro, prata e bronze por atributo."
+    },
+    "bestXi": {
+      "title": "Escolha do Melhor 11 para o FM27 e FM26",
+      "description": "Escolha o onze com a pontuação mais alta de uma exportação de jogadores do Football Manager para 4-2-3-1, 4-3-3, 4-4-2, 3-5-2 e mais, dentro de um orçamento total de transferências mínimo e máximo."
+    },
+    "squad": {
+      "title": "Análise do plantel para o FM27 e FM26",
+      "description": "Importe o seu plantel do Football Manager, escolha a sua formação e veja o primeiro e o segundo onze, posições curtas ou fracas, titulares a envelhecer, jovens prontos a subir e reforços da sua lista de observação."
+    },
+    "staff": {
+      "title": "Observar equipa técnica: ordene treinadores, olheiros e diretores do FM26",
+      "description": "Importe uma exportação de uma pesquisa de equipa técnica do FM26 e ordene cada treinador, olheiro, analista e diretor em cada papel da equipa técnica, com as classificações em palavras do FM26 convertidas para a escala de 1 a 20."
+    },
+    "backroom": {
+      "title": "Melhor equipa técnica: monte a sua equipa técnica do FM26",
+      "description": "Escolha os papéis de que precisa e o Scout Reporter contrata a melhor equipa técnica a partir da sua exportação de equipa técnica do FM26: preparadores para cada grupo de treino, olheiros, analistas e equipa médica, sem repetir ninguém."
+    },
+    "howToUse": {
+      "title": "Como exportar jogadores do FM27 e FM26 para CSV",
+      "description": "Guia passo a passo para exportar uma lista de jogadores do Football Manager 27 ou 26 para CSV com o FM View Exporter ou o BepInEx, instalar a vista Scout Reporter e importar o ficheiro."
+    },
+    "howToPlayers": {
+      "title": "Como o Scout Reporter pontua jogadores do FM",
+      "description": "Como o Scout Reporter pontua jogadores do Football Manager: médias ponderadas de atributos, os perfis de papéis aferidos do FM27, vs Idade, Potencial e a escala de notas de S++ a F."
+    },
+    "howToWonderkids": {
+      "title": "Como o Scout Reporter estima o potencial dos prodígios",
+      "description": "Como o Scout Reporter projeta os atributos de um jogador do FM27 ou FM26 até ao seu PA: o ajuste pelo custo de CA, a evolução por posição a partir de dados de treino do FM27 e como ler Agora, Potencial e vs Auge."
+    },
+    "faq": {
+      "title": "Perguntas frequentes: observação, exportações e pontuações no FM27 e FM26",
+      "description": "Respostas sobre o Scout Reporter: exportar jogadores do Football Manager 27 e 26 para CSV, que vista usar, privacidade, como funcionam as pontuações, as notas e o vs Idade, encontrar prodígios a partir do CA e do PA, Melhor 11 e observação de equipa técnica."
+    },
+    "download": {
+      "title": "App para PC com Windows",
+      "description": "Transfira o Scout Reporter para Windows: lê os jogadores da sua pesquisa de jogadores do Football Manager 27 ou 26 diretamente do jogo, com CA, PA e atributos ocultos reais, e pontua-os em todos os ecrãs do Scout Reporter. Sem ficheiros de vista, sem exportação CSV."
+    },
+    "compare": {
+      "title": "Ferramentas de observação para o FM27 e FM26 comparadas",
+      "description": "Scout Reporter, Genie Scout, FMRTE e a observação do próprio FM comparados para o Football Manager 27 e 26: plataformas, preço, de onde vêm os dados, se alteram o seu jogo guardado e qual usar."
+    },
+    "compareGenie": {
+      "title": "Scout Reporter vs Genie Scout para o FM27 e FM26",
+      "description": "Compare o Scout Reporter e o Genie Scout para o FM27 e FM26, incluindo o Genie Scout 26g grátis, a ativação paga do 27g, a leitura em direto no Windows e a observação por CSV em Mac ou Linux."
+    },
+    "compareFmrte": {
+      "title": "Scout Reporter vs FMRTE: observar sem editar o seu jogo",
+      "description": "Scout Reporter e FMRTE comparados para o Football Manager 27 e 26: uma ferramenta grátis de observação e construção de equipa, só de leitura, ao lado de um editor em tempo real. Plataformas, preço, origem dos dados e onde cada um é mais forte."
+    }
+  }
+}

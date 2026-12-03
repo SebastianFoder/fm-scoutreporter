@@ -1,0 +1,236 @@
+{
+  "title": "Análise do plantel",
+  "intro": "Importe o seu plantel, escolha a formação com que joga e veja o primeiro e o segundo onze, onde o plantel está curto ou fraco, quem está a envelhecer e que jovens podem subir.",
+  "import": {
+    "title": "Importar o seu plantel",
+    "titleCount": "{count, plural, one {# jogador no seu plantel} other {# jogadores no seu plantel}}",
+    "description": "Exporte o ecrã do seu plantel com a vista <squad>Squad</squad> ou <hidden>Squad Hidden Attributes</hidden> (acrescenta o potencial). Fica separado da sua importação de observação.",
+    "noColumns": "Esta importação não tem colunas de plantel, por isso empréstimos, lesões, estatuto no plantel e ficha de jogo não são verificados."
+  },
+  "noImport": {
+    "desktop": "Ainda não há plantel. Cada leitura também lê os jogadores do seu clube.",
+    "web": "Ainda não importou nenhum plantel. Escolha o CSV do seu plantel acima ou carregue os dados de teste para explorar.",
+    "usePlayerImportPrompt": "Já exportou o seu plantel como importação de jogadores?",
+    "usePlayerImport": "Usar a importação de jogadores ({count, plural, one {# jogador} other {# jogadores}}) como plantel"
+  },
+  "setup": {
+    "title": "Configuração",
+    "reset": "Repor",
+    "availability": "Disponibilidade",
+    "includeLoans": "Contar jogadores emprestados",
+    "loanHint": "{count} emprestados a outros clubes.",
+    "excludeInjured": "Deixar de fora os lesionados",
+    "injuredHint": "{count} lesionados agora. Ligado: os onzes que pode escolher hoje."
+  },
+  "cannotFill": {
+    "title": "O seu plantel não consegue preencher esta formação.",
+    "body": "Ninguém tem {positions} como posição natural, por isso falta gente no onze. Só contam as posições naturais da exportação."
+  },
+  "footnote": "Cada posição é pontuada no seu papel (1–20, com a nota de S++ a F) e só conta jogadores que a têm como posição natural. O primeiro onze tem a pontuação total mais alta; o segundo onze é o melhor onze com todos os restantes, por isso cada jogador cobre uma só posição.",
+  "unknownPlayer": "Desconhecido",
+  "ageShort": "{age} anos",
+  "nobody": "Ninguém",
+  "injured": "Lesionado",
+  "ability": "Capacidade",
+  "stars": {
+    "label": "{hasLabel, select, yes {{label}: {value} de 5 estrelas} other {{value} de 5 estrelas}}",
+    "title": "{hasLabel, select, yes {{label}: {value} estrelas} other {{value} estrelas}}"
+  },
+  "days": {
+    "weeks": "{count} sem",
+    "days": "{count} d"
+  },
+  "overview": {
+    "title": "Resumo do plantel",
+    "firstXi": "Primeiro onze",
+    "firstXiAtPotential": "Primeiro onze no potencial",
+    "firstXiAverage": "Média do primeiro onze",
+    "secondXi": "Segundo onze",
+    "secondXiAverage": "Média do segundo onze",
+    "averageAge": "idade {age}",
+    "unfilled": "{count} por preencher",
+    "squadSize": "<num>{count}</num><text>{count, plural, one {jogador} other {jogadores}}, idade {age}{unavailable, plural, =0 {} other {, # indisponíveis}}</text>",
+    "teamSheet": "Ficha de jogo do FM",
+    "teamSheetMatch": "<num>{matching}</num><text>de {count} coincidem com este onze</text>",
+    "pitchChoice": "Onze em campo",
+    "legend": {
+      "high": "A corrigir",
+      "medium": "A vigiar",
+      "click": "Clique numa posição para ver as notas."
+    },
+    "notesAtPosition": "{count, plural, =0 {Nada a assinalar nesta posição.} one {# nota nesta posição} other {# notas nesta posição}}",
+    "showAll": "Mostrar tudo",
+    "nothingToFix": "Nada a corrigir: todos os titulares estão perto da média do onze e têm uma alternativa a menos de 1,5 atrás.",
+    "groups": {
+      "fix": {
+        "title": "Corrigir",
+        "blurb": "Posições que já lhe custam: buracos, pontos fracos e alternativas curtas."
+      },
+      "manage": {
+        "title": "Gerir",
+        "blurb": "Estatuto no plantel que não bate certo com o onze. Resolva-o na próxima negociação de contrato."
+      },
+      "develop": {
+        "title": "Desenvolver",
+        "blurb": "Jovens que vão superar um titular e sucessores prontos a entrar."
+      }
+    },
+    "pitchEntry": "{spot}: {hasPlayer, select, yes {{name}, {score}} other {ninguém}}{replacing, select, none {} other {, entra para o lugar de {replacing}}}{issue, select, high {, a corrigir} medium {, a vigiar} other {}}",
+    "stampLabel": "{name} a {spot}",
+    "injuredBadge": "LES",
+    "inBadge": "ENT"
+  },
+  "findings": {
+    "headline": {
+      "empty": "Ninguém joga aqui",
+      "weak": "Ponto fraco",
+      "no-cover": "Sem alternativa",
+      "drop-off": "Alternativa curta",
+      "ageing": "Titular a envelhecer",
+      "successor": "Sucessor pronto",
+      "prospect": "Promessa",
+      "status-benched": "Prometido lugar de titular",
+      "status-starting": "Titular com estatuto baixo"
+    },
+    "severity": {
+      "high": "Alta",
+      "medium": "Média"
+    },
+    "empty": {
+      "evidence": "Nenhum {position} natural no plantel{count, plural, one {} other {, # lugares por preencher}}.",
+      "advice": "Contrate um, ou treine um jogador para a posição."
+    },
+    "weak": {
+      "evidence": "<delta></delta> face à média do onze",
+      "advice": "O primeiro lugar a reforçar."
+    },
+    "noCover": {
+      "evidence": "sem alternativa natural",
+      "advice": "Uma lesão ou um castigo obriga a pôr alguém fora de posição."
+    },
+    "dropOff": {
+      "advice": "A alternativa está um nível abaixo. Vale a pena uma contratação para dar profundidade."
+    },
+    "ageing": {
+      "atPotential": "{score} no potencial",
+      "adviceSuccessor": "{name} tem {age} anos; o sucessor já está perto.",
+      "adviceNone": "{name} tem {age} anos e ninguém com 23 ou menos está perto. Planeie um sucessor."
+    },
+    "prospect": {
+      "vs": "vs",
+      "starsAdvice": "O preparador avalia o potencial dele acima da capacidade ({ability}★) e do potencial ({potential}★) de {starter}. Dê-lhe minutos.",
+      "projectedLabel": "Projetado no potencial máximo",
+      "atPotentialVs": "no potencial, vs",
+      "starterAtPotential": "Titular no seu potencial",
+      "starterToday": "Titular hoje",
+      "projectedAdvice": "Projetado {gap} acima de {starter}{own, select, yes { no potencial deste} other {}}. Dê-lhe minutos."
+    },
+    "statusBenched": {
+      "secondOnly": "só no segundo onze",
+      "neither": "em nenhum dos onzes",
+      "advice": "O seu estatuto no plantel, {status}, promete um lugar de titular. Dê-lhe mais jogos ou baixe o estatuto."
+    },
+    "statusStarting": {
+      "advice": "É titular aqui com um estatuto baixo. Suba-o na próxima negociação de contrato."
+    }
+  },
+  "teamSheet": {
+    "title": "Alterações à sua ficha de jogo do FM",
+    "summary": "{matching} dos seus titulares no FM mantêm o lugar{moves, plural, =0 {} other {, # noutra posição}}.",
+    "columns": {
+      "out": "Sai: titular no FM agora",
+      "in": "Entra: este onze",
+      "gain": "Ganho nesta posição"
+    },
+    "out": "Sai",
+    "in": "Entra",
+    "outDetail": "{picked, select, yes {{pickedAt} no FM} other {Titular no FM}}{natural, select, no {, sem {position} natural} other {}}",
+    "extraStarter": "Ninguém: um titular a mais",
+    "replacedBy": "substituído por",
+    "nobodyPlaysThere": "Ninguém neste onze joga ali",
+    "newPosition": "nova posição",
+    "alsoMoves": "Também muda:",
+    "to": "para"
+  },
+  "depth": {
+    "title": "Profundidade do plantel",
+    "intro": "Titular e alternativa em cada posição{potential, select, yes {, no potencial máximo} other {}}. A alternativa vem do segundo onze, por isso ninguém cobre dois lugares.",
+    "columns": {
+      "pos": "Pos",
+      "starter": "Titular",
+      "cover": "Alternativa",
+      "drop": "Queda",
+      "dropTitle": "Pontuação da alternativa menos a do titular",
+      "alsoPlays": "Também joga aqui",
+      "alsoPlaysTitle": "Outros jogadores naturais, os melhores primeiro. 11: titular noutra posição. 2.º: alternativa noutra posição."
+    },
+    "starterAt": "Titular a {spot}",
+    "coverAt": "Alternativa a {spot}",
+    "otherTitle": "{name}, {score}{xi, select, first {, titular noutra posição} second {, alternativa noutra posição} other {}}",
+    "firstBadge": "11",
+    "secondBadge": "2.º",
+    "more": "+{count}"
+  },
+  "rest": {
+    "title": "Resto do plantel",
+    "intro": "{count, plural, one {# jogador} other {# jogadores}} em nenhum dos onzes, na posição em que ficam mais perto do titular.",
+    "columns": {
+      "bestFit": "Melhor encaixe",
+      "score": "Pontuação",
+      "vsStarter": "vs titular",
+      "vsStarterTitle": "Pontuação menos a do titular nessa posição",
+      "potentialTitle": "Pontuação nessa posição no potencial máximo",
+      "coachRating": "Avaliação do preparador",
+      "coachRatingTitle": "Relatório de preparador: capacidade atual e potencial, em relação ao seu plantel",
+      "happiness": "Satisfação",
+      "missed": "Ausência",
+      "missedTitle": "Tempo de ausência por lesão"
+    },
+    "groups": {
+      "prospect": {
+        "title": "Promessas",
+        "blurb": "Vão superar um titular. Dê-lhes minutos."
+      },
+      "young": {
+        "title": "Em desenvolvimento",
+        "blurb": "21 anos ou menos. Emprestar ou manter para treinar."
+      },
+      "surplus": {
+        "title": "Excedentários",
+        "blurb": "Já passaram a idade de desenvolvimento e não estão em nenhum dos onzes. Vender ou manter como profundidade."
+      },
+      "no-fit": {
+        "title": "Sem posição aqui",
+        "blurb": "Sem posição natural nesta formação."
+      },
+      "away": {
+        "title": "Indisponíveis",
+        "blurb": "Lesionados ou emprestados."
+      }
+    },
+    "showAll": "Mostrar os {count}",
+    "showFewer": "Mostrar menos",
+    "onLoan": "Emprestado",
+    "scoreAt": "Pontuação a {spot}",
+    "score": "Pontuação",
+    "atFullPotential": "No potencial máximo"
+  },
+  "upgrades": {
+    "title": "Reforços da sua importação de observação",
+    "intro": "Jogadores observados pelo menos 0,5 melhores do que o seu titular mais fraco em cada posição, no mesmo papel.",
+    "allInSquad": "Todos os jogadores da sua importação já estão no plantel.",
+    "teaser": "Quem da sua lista de observação melhoraria o onze.",
+    "importHint": "Importe uma exportação de observação (uma pesquisa de jogadores) em <link>Jogadores</link> para ver quem melhoraria cada posição.",
+    "columns": {
+      "pos": "Pos",
+      "starter": "O seu titular",
+      "best": "Melhores reforços observados"
+    },
+    "times": "×{count}",
+    "none": "Nenhum reforço na sua importação para {positions}."
+  },
+  "trialMissing": {
+    "title": "Esse jogador não está na sua importação de observação.",
+    "body": "Testar no plantel funciona com jogadores da importação de Jogadores que ainda não estão no seu plantel. Carregue os dados de onde vieram e tente novamente."
+  }
+}

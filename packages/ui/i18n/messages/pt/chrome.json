@@ -1,0 +1,27 @@
+{
+  "homeLabel": "Página inicial do Scout Reporter",
+  "mainNav": "Principal",
+  "nav": {
+    "players": "Jogadores",
+    "squad": "Plantel",
+    "staff": "Equipa Técnica",
+    "howToUse": "Como usar",
+    "desktopApp": "App para PC",
+    "scans": "Leituras",
+    "growth": "Evolução"
+  },
+  "playerCount": {
+    "title": "Jogadores importados, partilhados pelos dois modos",
+    "imported": "{hasTotal, select, yes {{shown} de {total}} other {{shown}}} {count, plural, one {jogador importado} other {jogadores importados}}",
+    "scanned": "{hasTotal, select, yes {{shown} de {total}} other {{shown}}} {count, plural, one {jogador lido} other {jogadores lidos}}"
+  },
+  "language": {
+    "title": "Idioma",
+    "label": "Idioma: {language}"
+  },
+  "footer": {
+    "setupGuide": "Guia de configuração",
+    "faq": "Perguntas frequentes",
+    "compare": "Comparar ferramentas"
+  }
+}
