@@ -1,0 +1,27 @@
+{
+  "homeLabel": "Beranda Scout Reporter",
+  "mainNav": "Utama",
+  "nav": {
+    "players": "Pemain",
+    "squad": "Skuad",
+    "staff": "Staf",
+    "howToUse": "Cara pakai",
+    "desktopApp": "Aplikasi desktop",
+    "scans": "Pindaian",
+    "growth": "Perkembangan"
+  },
+  "playerCount": {
+    "title": "Pemain yang diimpor, dipakai bersama oleh kedua mode",
+    "imported": "{hasTotal, select, yes {{shown} dari {total}} other {{shown}}} {count, plural, one {pemain} other {pemain}} diimpor",
+    "scanned": "{hasTotal, select, yes {{shown} dari {total}} other {{shown}}} {count, plural, one {pemain} other {pemain}} dipindai"
+  },
+  "language": {
+    "title": "Bahasa",
+    "label": "Bahasa: {language}"
+  },
+  "footer": {
+    "setupGuide": "Panduan penyiapan",
+    "faq": "FAQ",
+    "compare": "Bandingkan alat"
+  }
+}

@@ -1,0 +1,236 @@
+{
+  "title": "Analisis skuad",
+  "intro": "Impor skuadmu, pilih formasi yang kamu mainkan, lalu lihat kesebelasan pertama dan kedua, di mana skuad tipis atau lemah, siapa yang mulai menua dan pemain muda mana yang siap naik.",
+  "import": {
+    "title": "Impor skuadmu",
+    "titleCount": "{count, plural, one {# pemain di skuadmu} other {# pemain di skuadmu}}",
+    "description": "Ekspor layar skuadmu dengan tampilan <squad>Squad</squad> atau <hidden>Squad Hidden Attributes</hidden> (menambah potensi). Disimpan terpisah dari impor pemanduan bakatmu.",
+    "noColumns": "Impor ini tidak punya kolom skuad, jadi pinjaman, cedera, status skuad dan susunan tim tidak diperiksa."
+  },
+  "noImport": {
+    "desktop": "Belum ada skuad. Setiap pindaian juga membaca pemain klubmu sendiri.",
+    "web": "Belum ada skuad yang diimpor. Pilih CSV skuadmu di atas, atau muat data uji untuk melihat-lihat.",
+    "usePlayerImportPrompt": "Sudah mengekspor skuadmu sebagai impor pemain?",
+    "usePlayerImport": "Pakai impor pemain ({count, plural, one {# pemain} other {# pemain}}) sebagai skuadmu"
+  },
+  "setup": {
+    "title": "Pengaturan",
+    "reset": "Atur ulang",
+    "availability": "Ketersediaan",
+    "includeLoans": "Hitung pemain yang dipinjamkan",
+    "loanHint": "{count} dipinjamkan ke klub lain.",
+    "excludeInjured": "Abaikan pemain cedera",
+    "injuredHint": "{count} cedera saat ini. Aktif: kesebelasan yang bisa kamu pilih hari ini."
+  },
+  "cannotFill": {
+    "title": "Skuadmu tidak bisa mengisi formasi ini.",
+    "body": "Tidak ada yang bermain sebagai {positions} di posisi natural, jadi kesebelasannya kurang. Hanya posisi natural dari ekspor yang dihitung."
+  },
+  "footnote": "Setiap posisi dinilai berdasarkan perannya (1–20, dengan nilai S++ sampai F) dan hanya menghitung pemain yang memiliki posisi itu sebagai posisi natural. Kesebelasan pertama memiliki total skor tertinggi; kesebelasan kedua adalah kesebelasan terbaik dari sisa pemain, jadi setiap pemain hanya mengisi satu posisi.",
+  "unknownPlayer": "Tidak diketahui",
+  "ageShort": "{age} th",
+  "nobody": "Tidak ada",
+  "injured": "Cedera",
+  "ability": "Kemampuan",
+  "stars": {
+    "label": "{hasLabel, select, yes {{label}: {value} dari 5 bintang} other {{value} dari 5 bintang}}",
+    "title": "{hasLabel, select, yes {{label}: {value} bintang} other {{value} bintang}}"
+  },
+  "days": {
+    "weeks": "{count} mgg",
+    "days": "{count} hr"
+  },
+  "overview": {
+    "title": "Ringkasan skuad",
+    "firstXi": "Kesebelasan pertama",
+    "firstXiAtPotential": "Kesebelasan pertama pada potensi",
+    "firstXiAverage": "Rata-rata kesebelasan pertama",
+    "secondXi": "Kesebelasan kedua",
+    "secondXiAverage": "Rata-rata kesebelasan kedua",
+    "averageAge": "usia {age}",
+    "unfilled": "{count} kosong",
+    "squadSize": "<num>{count}</num><text>{count, plural, one {pemain} other {pemain}}, usia {age}{unavailable, plural, =0 {} other {, # tidak tersedia}}</text>",
+    "teamSheet": "Susunan tim FM",
+    "teamSheetMatch": "<num>{matching}</num><text>dari {count} sesuai kesebelasan ini</text>",
+    "pitchChoice": "Kesebelasan di lapangan",
+    "legend": {
+      "high": "Perlu dibenahi",
+      "medium": "Perlu dipantau",
+      "click": "Klik sebuah posisi untuk melihat catatannya."
+    },
+    "notesAtPosition": "{count, plural, =0 {Tidak ada catatan di posisi ini.} one {# catatan di posisi ini} other {# catatan di posisi ini}}",
+    "showAll": "Tampilkan semua",
+    "nothingToFix": "Tidak ada yang perlu dibenahi: setiap pemain inti dekat dengan rata-rata kesebelasan dan punya pelapis dengan selisih kurang dari 1,5.",
+    "groups": {
+      "fix": {
+        "title": "Benahi",
+        "blurb": "Posisi yang merugikanmu sekarang: kekosongan, mata rantai lemah dan pelapis tipis."
+      },
+      "manage": {
+        "title": "Kelola",
+        "blurb": "Status skuad yang tidak sesuai dengan kesebelasan. Bereskan saat pembicaraan kontrak berikutnya."
+      },
+      "develop": {
+        "title": "Kembangkan",
+        "blurb": "Pemain muda yang akan melampaui pemain inti, dan penerus yang siap masuk."
+      }
+    },
+    "pitchEntry": "{spot}: {hasPlayer, select, yes {{name}, {score}} other {tidak ada}}{replacing, select, none {} other { menggantikan {replacing}}}{issue, select, high { perlu dibenahi} medium { perlu dipantau} other {}}",
+    "stampLabel": "{name} di {spot}",
+    "injuredBadge": "CDR",
+    "inBadge": "MASUK"
+  },
+  "findings": {
+    "headline": {
+      "empty": "Tidak ada yang bermain di sini",
+      "weak": "Mata rantai lemah",
+      "no-cover": "Tanpa pelapis",
+      "drop-off": "Pelapis tipis",
+      "ageing": "Pemain inti menua",
+      "successor": "Penerus siap",
+      "prospect": "Prospek",
+      "status-benched": "Dijanjikan tempat utama",
+      "status-starting": "Main dengan status rendah"
+    },
+    "severity": {
+      "high": "Tinggi",
+      "medium": "Sedang"
+    },
+    "empty": {
+      "evidence": "Tidak ada {position} natural di skuad{count, plural, one {} other {, # tempat harus diisi}}.",
+      "advice": "Rekrut satu, atau latih ulang seorang pemain untuk posisi itu."
+    },
+    "weak": {
+      "evidence": "<delta></delta> dari rata-rata kesebelasan",
+      "advice": "Tempat pertama untuk ditingkatkan."
+    },
+    "noCover": {
+      "evidence": "tidak ada pelapis natural",
+      "advice": "Cedera atau larangan bermain berarti memainkan seseorang di luar posisinya."
+    },
+    "dropOff": {
+      "advice": "Pelapis selevel di bawahnya. Layak dicarikan rekrutan untuk kedalaman skuad."
+    },
+    "ageing": {
+      "atPotential": "{score} pada potensi",
+      "adviceSuccessor": "{name} berusia {age}; penerusnya sudah mendekati.",
+      "adviceNone": "{name} berusia {age} dan tidak ada pemain berusia 23 atau lebih muda yang mendekati. Siapkan penerus."
+    },
+    "prospect": {
+      "vs": "vs",
+      "starsAdvice": "Pelatih menilai potensinya di atas kemampuan ({ability}★) dan potensi ({potential}★) {starter}. Beri dia menit bermain.",
+      "projectedLabel": "Proyeksi pada potensi penuh",
+      "atPotentialVs": "pada potensi, vs",
+      "starterAtPotential": "Pemain inti pada potensinya",
+      "starterToday": "Pemain inti saat ini",
+      "projectedAdvice": "Diproyeksikan {gap} di atas {starter}{own, select, yes { pada potensinya sendiri} other {}}. Beri dia menit bermain."
+    },
+    "statusBenched": {
+      "secondOnly": "hanya di kesebelasan kedua",
+      "neither": "tidak di kedua kesebelasan",
+      "advice": "Status skuadnya, {status}, menjanjikan tempat utama. Mainkan dia lebih sering, atau turunkan statusnya."
+    },
+    "statusStarting": {
+      "advice": "Main di sini dengan status rendah. Naikkan saat pembicaraan kontrak berikutnya."
+    }
+  },
+  "teamSheet": {
+    "title": "Perubahan pada susunan tim FM-mu",
+    "summary": "{matching} pemain inti FM-mu tetap di tempatnya{moves, plural, =0 {} other {, # di posisi lain}}.",
+    "columns": {
+      "out": "Keluar: main di FM sekarang",
+      "in": "Masuk: kesebelasan ini",
+      "gain": "Peningkatan di posisi ini"
+    },
+    "out": "Keluar",
+    "in": "Masuk",
+    "outDetail": "{picked, select, yes {{pickedAt} di FM} other {Main di FM}}{natural, select, no {, bukan {position} natural} other {}}",
+    "extraStarter": "Tidak ada: pemain inti tambahan",
+    "replacedBy": "digantikan oleh",
+    "nobodyPlaysThere": "Tidak ada pemain di kesebelasan ini yang bermain di sana",
+    "newPosition": "posisi baru",
+    "alsoMoves": "Juga pindah:",
+    "to": "ke"
+  },
+  "depth": {
+    "title": "Bagan kedalaman",
+    "intro": "Pemain inti dan pelapis di setiap posisi{potential, select, yes {, pada potensi penuh} other {}}. Pelapis berasal dari kesebelasan kedua, jadi tidak ada yang melapis dua tempat.",
+    "columns": {
+      "pos": "Pos",
+      "starter": "Inti",
+      "cover": "Pelapis",
+      "drop": "Selisih",
+      "dropTitle": "Skor pelapis dikurangi skor pemain inti",
+      "alsoPlays": "Juga main di sini",
+      "alsoPlaysTitle": "Pemain natural lain, terbaik lebih dulu. XI: inti di posisi lain. Ke-2: pelapis di posisi lain."
+    },
+    "starterAt": "Pemain inti di {spot}",
+    "coverAt": "Pelapis di {spot}",
+    "otherTitle": "{name}, {score}{xi, select, first {, inti di posisi lain} second {, pelapis di posisi lain} other {}}",
+    "firstBadge": "XI",
+    "secondBadge": "Ke-2",
+    "more": "+{count}"
+  },
+  "rest": {
+    "title": "Sisa skuad",
+    "intro": "{count, plural, one {# pemain} other {# pemain}} yang tidak ada di kedua kesebelasan, di posisi yang paling mendekati pemain inti.",
+    "columns": {
+      "bestFit": "Paling cocok",
+      "score": "Skor",
+      "vsStarter": "vs inti",
+      "vsStarterTitle": "Skor dikurangi skor pemain inti di posisi itu",
+      "potentialTitle": "Skor di posisi itu pada potensi penuh",
+      "coachRating": "Nilai pelatih",
+      "coachRatingTitle": "Laporan Pelatih: kemampuan saat ini dan potensi, dibandingkan skuadmu",
+      "happiness": "Kebahagiaan",
+      "missed": "Absen",
+      "missedTitle": "Waktu absen karena cedera"
+    },
+    "groups": {
+      "prospect": {
+        "title": "Prospek",
+        "blurb": "Akan melampaui pemain inti. Beri mereka menit bermain."
+      },
+      "young": {
+        "title": "Berkembang",
+        "blurb": "21 tahun atau lebih muda. Pinjamkan atau simpan untuk latihan."
+      },
+      "surplus": {
+        "title": "Kelebihan",
+        "blurb": "Lewat usia perkembangan dan tidak di kedua kesebelasan. Jual atau simpan sebagai kedalaman."
+      },
+      "no-fit": {
+        "title": "Tanpa posisi di sini",
+        "blurb": "Tidak punya posisi natural di formasi ini."
+      },
+      "away": {
+        "title": "Tidak tersedia",
+        "blurb": "Cedera atau sedang dipinjamkan."
+      }
+    },
+    "showAll": "Tampilkan semua {count}",
+    "showFewer": "Tampilkan lebih sedikit",
+    "onLoan": "Dipinjamkan",
+    "scoreAt": "Skor di {spot}",
+    "score": "Skor",
+    "atFullPotential": "Pada potensi penuh"
+  },
+  "upgrades": {
+    "title": "Peningkatan dari impor pemanduan bakatmu",
+    "intro": "Pemain yang dipantau dengan skor minimal 0,5 lebih baik dari pemain inti terlemahmu di setiap posisi, pada peran yang sama.",
+    "allInSquad": "Semua pemain di impor pemainmu sudah ada di skuad.",
+    "teaser": "Siapa di daftar pantauanmu yang akan memperkuat kesebelasan.",
+    "importHint": "Impor ekspor pemanduan bakat (pencarian pemain) di <link>Pemain</link> untuk melihat siapa yang akan memperkuat setiap posisi.",
+    "columns": {
+      "pos": "Pos",
+      "starter": "Pemain intimu",
+      "best": "Peningkatan terbaik yang dipantau"
+    },
+    "times": "×{count}",
+    "none": "Tidak ada peningkatan di impormu untuk {positions}."
+  },
+  "trialMissing": {
+    "title": "Pemain itu tidak ada di impor pemanduan bakatmu.",
+    "body": "Coba di skuad berlaku untuk pemain dari impor Pemain yang belum ada di skuadmu. Muat data asal mereka lalu coba lagi."
+  }
+}

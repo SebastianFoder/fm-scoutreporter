@@ -1,0 +1,35 @@
+{
+  "close": "Tutup",
+  "cancel": "Batal",
+  "save": "Simpan",
+  "reset": "Atur ulang",
+  "delete": "Hapus",
+  "duplicate": "Duplikat",
+  "import": "Impor",
+  "export": "Ekspor",
+  "loading": "Memuat…",
+  "modal": {
+    "close": "Tutup jendela"
+  },
+  "pagination": {
+    "range": "<b>{from, number}–{to, number}</b> dari {total, number}",
+    "rows": "Baris",
+    "all": "Semua",
+    "goTo": "Ke halaman",
+    "go": "Buka",
+    "first": "Pertama",
+    "prev": "Sebelumnya",
+    "next": "Berikutnya",
+    "last": "Terakhir"
+  },
+  "grade": {
+    "label": "Nilai {grade}",
+    "title": "Nilai {grade} ({score} pada skala 1–20)",
+    "titleWithLabel": "{label}: nilai {grade} ({score} pada skala 1–20)"
+  },
+  "estimated": {
+    "ranged": "Skor perkiraan: {ranged, number} dari rentang pemanduan bakat (nilai tengah dipakai)",
+    "unknown": "Skor perkiraan: {unknown, number} tidak diketahui (dihitung 0)",
+    "both": "Skor perkiraan: {ranged, number} dari rentang pemanduan bakat (nilai tengah dipakai), {unknown, number} tidak diketahui (dihitung 0)"
+  }
+}

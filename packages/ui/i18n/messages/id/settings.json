@@ -1,0 +1,70 @@
+{
+  "title": "Pengaturan",
+  "tabs": {
+    "weights": "Bobot",
+    "columns": "Kolom",
+    "look": "Tampilan",
+    "app": "Aplikasi"
+  },
+  "look": {
+    "theme": "Tema",
+    "attributeColours": "Warna atribut"
+  },
+  "theme": {
+    "label": "Tema",
+    "light": "Terang",
+    "dark": "Gelap",
+    "system": "Sistem"
+  },
+  "profiles": {
+    "profile": "Profil",
+    "name": "Nama",
+    "namePlaceholder": "Nama profil",
+    "createNew": "Buat Baru",
+    "default": "Bawaan",
+    "newName": "Profil Baru",
+    "copyName": "Salinan {name}"
+  },
+  "weights": {
+    "intro": "Seberapa besar setiap atribut dihitung dalam skor pemain. Skor diperbarui saat kamu mengetik. Profil peran FM27 diukur dengan studi posisi FM Match Lab (13b).",
+    "weighted": "{count, number} berbobot",
+    "weighting": "Pembobotan",
+    "linear": "Linear (tolok ukur FM27)",
+    "emphasized": "Ditekankan (bobot dikuadratkan)",
+    "benchmark": "Bobot peran FM27 yang sudah diukur (FM Match Lab <link>Study 13b</link>).",
+    "profileDescriptions": {
+      "fm27-cb": "Tolok ukur FM27 FM Match Lab (<link>Study 13b</link>): bek tengah.",
+      "fm27-wb": "Tolok ukur FM27 FM Match Lab (<link>Study 13b</link>): bek sayap dan wing-back.",
+      "fm27-dm": "Tolok ukur FM27 FM Match Lab (<link>Study 13b</link>): gelandang bertahan, juga dipakai untuk gelandang tengah.",
+      "fm27-10": "Tolok ukur FM27 FM Match Lab (<link>Study 13b</link>): gelandang serang dan pemain sayap.",
+      "fm27-9": "Tolok ukur FM27 FM Match Lab (<link>Study 13b</link>): striker.",
+      "fm27-gk": "Tolok ukur FM27 FM Match Lab (<link>Study 13b</link>): kiper."
+    },
+    "resetToBenchmark": "Kembalikan ke tolok ukur",
+    "linearNote": "Linear sesuai dengan cara tolok ukur FM27 dan “vs Usia” dikalibrasi.",
+    "json": {
+      "title": "Impor / ekspor JSON",
+      "label": "JSON profil",
+      "placeholder": "JSON profil yang diekspor akan muncul di sini. Tempel JSON di sini untuk mengimpor.",
+      "invalid": "JSON profil tidak valid"
+    }
+  },
+  "columns": {
+    "intro": "Atribut yang ditampilkan sebagai kolom di daftar pemain dan perbandingan. Simpan set berbeda sebagai profil.",
+    "shown": "{count, number} ditampilkan"
+  },
+  "colours": {
+    "intro": "Nilai yang dibutuhkan atribut (1 sampai 20) untuk setiap warna. Warna mengikuti tema terang atau gelap.",
+    "band": "Tingkat",
+    "minValue": "Nilai min",
+    "preview": "Pratinjau, 1 sampai 20",
+    "bands": {
+      "excellent": "Atribut gemilang",
+      "good": "Atribut bagus",
+      "average": "Atribut rata-rata",
+      "low": "Atribut rendah"
+    },
+    "minValueLabel": "Nilai minimum {band}",
+    "below": "Di bawah <b>{value, number}</b>"
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "roles": {
+    "title": "Peran FM27",
+    "scale": "skor 0–20",
+    "barTitle": "{hasPotential, select, yes {{role}: sekarang {current}, potensi {potential}} other {{role}: sekarang {current}}}",
+    "legend": "Keterangan",
+    "now": "Sekarang",
+    "ageBenchmark": "Tolok ukur usia {age}: {value}",
+    "prime": "Masa puncak {value}",
+    "vsAge": "vs Usia",
+    "potentialVsPrime": "Potensi vs masa puncak"
+  },
+  "plan": {
+    "title": "Rencana pengembangan",
+    "builtFor": "{atPa, select, yes {Disusun untuk peran terbaik pada PA: {role} ({score})} other {Disusun untuk peran terbaik: {role} ({score})}}",
+    "focusLabel": "Fokus Latihan Individu",
+    "focus": {
+      "quickness": "Kecepatan",
+      "goalkeeperReason": "Kelincahan dan Refleks punya bobot terbesar untuk kiper. Seorang penguji kode latihan FM27 menemukan fokus gabungan ini paling baik untuk kiper yang memprioritaskan keduanya.",
+      "quicknessReason": "Laju dan Akselerasi termasuk bobot terberat di setiap peran pemain lapangan. Dalam uji harvestgreen22, fokus ini menaikkannya dari sekitar +1,6 menjadi +2,7 per musim. Laju saat ini {pace}, Akselerasi {acceleration}.",
+      "attributeReason": "Laju dan Akselerasi sudah {pace} dan {acceleration}, jadi Kecepatan tidak banyak menambah lagi. {attribute} adalah atribut yang paling bisa menaikkan skor {role}.",
+      "quicknessFallbackReason": "Laju dan Akselerasi termasuk bobot terberat di setiap peran pemain lapangan."
+    },
+    "trainingRoleLabel": "Peran latihan",
+    "trainingRole": {
+      "goalkeeper": "Biarkan kedua peran latihan kosong",
+      "goalkeeperReason": "Seorang penguji kode latihan FM27 mendapat perkembangan terbesar untuk kiper tanpa peran dan dengan fokus gabungan di atas.",
+      "outfield": "{role, select, defensive {Gelandang Bertahan saat tidak menguasai bola, kosong saat menguasai bola} other {Gelandang Serang saat tidak menguasai bola, kosong saat menguasai bola}}",
+      "outfieldReason": "Seorang penguji kode latihan FM27 mendapat pertumbuhan CA terkuat untuk pemain lapangan muda hanya dari peran saat tidak menguasai bola, dengan Kecepatan: Gelandang Bertahan untuk bek, bek sayap dan DM, Gelandang Serang untuk yang lainnya. Antisipasi tumbuh paling banyak. Ini berasal dari uji terkontrol satu penguji."
+    },
+    "sessions": {
+      "title": "Sesi pengembangan untuk skor {role}",
+      "more": "lebih banyak {attributes}",
+      "nothingExtra": "tidak ada tambahan",
+      "barLabel": "{session}: {percent} dari sesi terbaik",
+      "note": "Pertumbuhan skor peran dari setiap sesi dalam uji FM27 harvestgreen22, diterapkan ke atribut pemain ini, sebagai porsi dari sesi terbaik. \"Lebih banyak\" mencantumkan apa yang dibangun sebuah sesi melebihi sesi pengembangan rata-rata.",
+      "goalkeeper": "Kiper tidak termasuk dalam uji sesi. Pelatih kiper melatih sebagian besar kebutuhan kiper, jadi tugaskan yang terbaik."
+    },
+    "coaching": {
+      "title": "Kepelatihan yang paling penting",
+      "subtitle": "Porsi sisa pertumbuhan {role} yang dilatih setiap kelompok kepelatihan",
+      "coach": "pelatih: {attributes}",
+      "barLabel": "{group}: {percent}"
+    },
+    "notes": "Catatan",
+    "items": {
+      "role": {
+        "title": "Kembangkan sebagai {role}",
+        "detail": "Peran terbaik saat ini adalah {bestRole} ({bestScore}), tetapi atribut pada PA lebih cocok untuk {potentialRole} ({potentialScore})."
+      },
+      "gapClose": {
+        "title": "Dekat dengan batas atas",
+        "detail": "Hanya {gap} CA antara CA {ca} dan PA {pa}. Latihan sekarang sebagian besar menentukan ke mana CA mengalir, bukan berapa banyak, jadi arahkan ke atribut yang dibutuhkan peran."
+      },
+      "gapUnlikely": {
+        "title": "Kecil kemungkinan mencapai PA",
+        "detail": "Masih ada {gap} CA di usia {age}, dan atribut hanya tumbuh sedikit setelah {endAge}. Nilai pemain ini lebih dekat ke kemampuan saat ini."
+      },
+      "gapLeft": {
+        "title": "{gap} CA tersisa untuk berkembang",
+        "detail": "{goalkeeper, select, yes {CA {ca} menuju PA {pa}, dengan sekitar {seasons, plural, one {# musim} other {# musim}} perkembangan nyata tersisa (pertumbuhan melambat tajam setelah {endAge} untuk kiper).} other {CA {ca} menuju PA {pa}, dengan sekitar {seasons, plural, one {# musim} other {# musim}} perkembangan nyata tersisa (pertumbuhan melambat tajam setelah {endAge}).}}"
+      },
+      "minutesPeak": {
+        "title": "Tahun puncak perkembangan",
+        "detail": "Usia 16 sampai 18 adalah masa atribut tumbuh paling cepat. Menit bermain dan kualitas lawan sama-sama mendorong pertumbuhan CA, jadi menit di tim senior atau saat dipinjamkan lebih baik daripada sepak bola junior begitu pemain bisa mempertahankan tempat. Untuk U18, penulis fm-scoring memakai jadwal minimal (tanpa sesi taktik)."
+      },
+      "minutesSenior": {
+        "title": "Butuh menit di tim senior",
+        "detail": "Menit bermain dan kualitas lawan menentukan seberapa banyak CA yang didapat pemain. Jika tidak ada tempat utama baginya di klubmu, pinjamkan ke klub terkuat yang mau menurunkannya sebagai pemain inti."
+      },
+      "minutesPast": {
+        "title": "Lewat masa perkembangan",
+        "detail": "Atribut hanya tumbuh sedikit setelah {endAge}. Latihan mulai sekarang sebagian besar membentuk ulang yang sudah ada."
+      },
+      "profHigh": {
+        "title": "{attribute} {value}",
+        "detail": "Catatan fm-scoring menunjuk Profesionalisme sebagai atribut tersembunyi yang paling penting untuk pertumbuhan. Level ini membantu pemain memaksimalkan PA-nya."
+      },
+      "profLow": {
+        "title": "{level, select, low {{attribute} rendah ({value})} other {{attribute} rata-rata ({value})}}",
+        "detail": "Catatan fm-scoring menunjuk Profesionalisme sebagai atribut tersembunyi yang paling penting untuk pertumbuhan. Mentoring adalah cara FM mengubah kepribadian: masukkan pemain ke grup mentoring bersama pemain senior dengan Profesionalisme tinggi (fm-scoring menyertakan filter pencarian pemain untuk mentor)."
+      },
+      "det": {
+        "title": "{attribute} {value}",
+        "detail": "Latihan tidak pernah mengubah Tekad. Mentoring adalah cara mengubah kepribadian. Ekspor dengan tampilan Hidden Attributes untuk melihat Profesionalisme."
+      },
+      "schedule": {
+        "title": "Taruh sesi pengembangan dalam satu hari",
+        "detail": "Hanya Latihan Penguasaan Bola, Latihan Bola Menyerang dan Bertahan, Pengondisian Fisik, Pengondisian Fisik Berat dan Pengembangan Individu yang menumbuhkan atribut. Sesi lain tidak menumbuhkan CA lebih dari istirahat, dan mengulang sesi hanya menambah sedikit. Seorang penguji mengumpulkan sesi pengembangan dalam satu hari agar tetap ada hari Istirahat penuh, yang tidak punya pemeriksaan cedera latihan. Itu memangkas risiko cedera latihan dari 13,8% menjadi 4,0% dengan pertumbuhan yang hampir sama."
+      }
+    },
+    "source": "Dari riset latihan FM27 yang dikumpulkan di <link>fm-scoring</link>: uji latihan harvestgreen22, uji jadwal penulis fm-scoring sendiri, dan seorang penguji yang menelusuri kode latihan FM27.",
+    "younger": "Sebagian besar berlaku untuk pemain yang lebih muda.",
+    "odds": "Pertumbuhan acak dari bulan ke bulan, jadi anggap ini sebagai peluang, bukan janji."
+  }
+}

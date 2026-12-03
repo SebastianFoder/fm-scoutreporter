@@ -1,0 +1,138 @@
+{
+  "roles": {
+    "names": {
+      "coach-attacking-tactical": "Pelatih: taktik menyerang",
+      "coach-attacking-technical": "Pelatih: teknis menyerang",
+      "coach-defending-tactical": "Pelatih: taktik bertahan",
+      "coach-defending-technical": "Pelatih: teknis bertahan",
+      "coach-possession-tactical": "Pelatih: taktik penguasaan bola",
+      "coach-possession-technical": "Pelatih: teknik penguasaan bola"
+    },
+    "summaries": {
+      "manager": "Menilai kemampuan, memotivasi, manajemen SDM dan pengetahuan taktik, lalu atribut kepelatihan.",
+      "assistant-manager": "Menilai kemampuan, memotivasi dan manajemen SDM untuk laporan, arahan tim dan saran pertandingan.",
+      "director-of-football": "Menilai kemampuan dan potensi. Bisnis (juga dipakai) tersembunyi, jadi tidak dinilai.",
+      "head-of-youth": "Menilai potensi dan melatih pemain muda menentukan kualitas penerimaan pemain muda (kode FM24). Menilai kemampuan hanya membuat pratinjau penerimaan lebih akurat. Profesionalisme tersembunyinya memengaruhi profesionalisme pemain muda yang masuk: periksa secara manual.",
+      "coach-attacking-tactical": "Melatih Ketenangan, Kreativitas dan Tanpa Bola.",
+      "coach-attacking-technical": "Melatih Umpan Silang, Penyelesaian dan Tembakan Jauh.",
+      "coach-defending-tactical": "Melatih Agresivitas, Konsentrasi dan Posisi.",
+      "coach-defending-technical": "Melatih Penjagaan dan Tekel.",
+      "coach-possession-tactical": "Melatih Antisipasi, Pengambilan Keputusan, Kerja Sama Tim dan Visi.",
+      "coach-possession-technical": "Melatih Dribel, Sentuhan Pertama, Sundulan, Operan dan Teknik.",
+      "coach-goalkeeping": "Melatih semua atribut kiper, termasuk atribut bernama pemain lapangan yang dipakai kiper.",
+      "coach-fitness": "Melatih atribut fisik dan Tingkat Kerja, porsi terbesar bobot setiap posisi.",
+      "coach-set-pieces": "Melatih Sepak Pojok, Tendangan Bebas, Lemparan Jauh dan Tendangan Penalti.",
+      "scout": "Menilai kemampuan saat ini dan potensial, lalu pengetahuan taktik.",
+      "performance-analyst": "Analisis data, lalu menilai kemampuan dan pengetahuan taktik.",
+      "physio": "Fisioterapi, didukung ilmu olahraga dan atribut mental.",
+      "sports-scientist": "Ilmu olahraga, didukung kebugaran, fisioterapi dan atribut mental."
+    },
+    "groups": {
+      "management": "Manajemen",
+      "recruitmentAndAnalysis": "Rekrutmen dan analisis"
+    }
+  },
+  "freeAgent": "Agen bebas",
+  "preferredJob": "Pekerjaan pilihan",
+  "bestRole": "Peran terbaik",
+  "rating": {
+    "word": "{word} ({range})",
+    "exact": "{value} ({word})"
+  },
+  "score": {
+    "title": "{role}: {score} ({word})",
+    "partial": "{role}: {score} ({word}). {percent, number, percent} dari bobot peran ini ada di ekspor"
+  },
+  "noImport": {
+    "desktop": "Belum ada staf. Di FM, buka Pencarian Staf lalu tekan <kbd>F9</kbd> atau Pindai pencarian."
+  },
+  "list": {
+    "title": "Staf",
+    "bestBackroom": "Staf pendukung terbaik",
+    "intro": "Urutkan pelatih, pemandu bakat, analis dan direktur dari ekspor pencarian staf FM26. Penilaian kata FM26 dipetakan kembali ke skala 1–20 dan setiap staf dinilai pada setiap peran staf.",
+    "noImport": "Belum ada staf yang diimpor. Di FM, buka pencarian staf, impor tampilan Staff, pilih stafnya dan ekspor CSV, lalu impor di atas.",
+    "filters": "Filter",
+    "rankBy": "Urutkan menurut",
+    "allJobs": "Semua pekerjaan",
+    "search": "Cari",
+    "searchPlaceholder": "Nama atau klub",
+    "freeAgentsOnly": "Hanya agen bebas",
+    "myClubTitle": "Staf di {club}",
+    "showMine": "Tampilkan stafku ({count, number})",
+    "ratingsAs": "Penilaian sebagai",
+    "words": "Kata",
+    "numbers": "1–20",
+    "count": "<b>{shown, number}</b> dari {total, number} staf",
+    "jobScoredAsOne": "<b>{job}:</b> dinilai sebagai {role}.",
+    "jobScoredAsBest": "<b>{job}:</b> dinilai dengan yang terbaik dari {roles}.",
+    "jobShowingWeighted": "Menampilkan {count, plural, one {# atribut} other {# atribut}} yang diberi bobot fm-scoring untuk pekerjaan ini.",
+    "jobBoldWeighted": "Kolom tebal adalah {count, plural, one {# atribut} other {# atribut}} yang diberi bobot fm-scoring untuk pekerjaan ini.",
+    "jobNoWeights": "<b>{job}:</b> fm-scoring tidak punya bobot untuk pekerjaan ini, jadi semua atribut ditampilkan dan Pekerjaan pilihan tidak punya skor.",
+    "showAllAttributes": "Tampilkan semua atribut",
+    "rankRole": "<b>{role}:</b> {summary} Atribut berbobot dicetak tebal.",
+    "name": "Nama",
+    "job": "Pekerjaan",
+    "scoreTitle": "Skor peran berbobot pada skala 1–20. * = sebagian atribut peran ini tidak ada.",
+    "attributeWeight": "{label} (bobot {weight, number})",
+    "method": {
+      "title": "Cara staf dinilai",
+      "words": "FM26 menampilkan atribut staf sebagai kata. Setiap kata mencakup rentang tetap dari skala lama 1–20, dan dinilai di tengahnya (angka pasti dipakai jika ekspor memilikinya):",
+      "roles": "Skor peran adalah rata-rata berbobot dari atribut yang dipakai peran itu, dengan 17 peran staf dan bobot dari <link>fm-scoring</link>: tabel penilaian staf dari komunitas, diberi label ulang untuk FM27 dan dicocokkan dengan atribut kunci yang disorot FM27 di profil staf. Pelatih dibagi ke dalam sembilan kelompok kepelatihan FM, masing-masing dinilai dari dua atribut kepelatihannya ditambah disiplin, tekad, memotivasi, manajemen SDM dan melatih pemain muda. Pelatih umum dinilai dari kelompok pemain lapangan terbaiknya. Adaptabilitas, Menilai Kemampuan Staf dan Negosiasi tidak punya bobot di peran mana pun. Memfilter berdasarkan pekerjaan pilihan hanya menampilkan atribut yang diberi bobot untuk pekerjaan itu. Peran terbaik hanya menghitung peran yang sebagian besar atribut berbobotnya ada di ekspor. Skor peran mendapat cap nilai S++ sampai F yang sama dengan skor pemain, pada tingkatan 1–20 yang sama."
+    }
+  },
+  "detail": {
+    "preferredJob": "Pekerjaan pilihan: {job}",
+    "age": "Usia {age, number}",
+    "preferredScore": "Pekerjaan pilihan: {role} {score}",
+    "bestScore": "Peran terbaik: {role} {score}",
+    "preferred": "(pilihan)",
+    "barsNote": "Batang berkisar dari 0 sampai 20. * berarti sebagian atribut peran ini tidak ada di ekspor.",
+    "notInExport": "Tidak ada di ekspor"
+  },
+  "backroom": {
+    "title": "Staf pendukung terbaik",
+    "staffList": "Daftar staf",
+    "intro": "Pilih peran yang kamu butuhkan dan berapa banyak untuk masing-masing. Scout Reporter merekrut kombinasi staf dengan total skor peran tertinggi, tanpa memakai satu orang dua kali. Kunci staf yang sudah kamu kontrak, dan hapus siapa pun yang menolakmu untuk mendapat pilihan terbaik berikutnya untuk tempat itu.",
+    "noImport": "Belum ada staf yang diimpor. Pilih CSV staf di atas, atau muat data uji untuk melihat-lihat.",
+    "reset": "Atur ulang",
+    "preset": "Preset",
+    "custom": "Kustom",
+    "oneFewer": "Kurangi satu {role}",
+    "oneMore": "Tambah satu {role}",
+    "roleCount": "{role}: {count, number}",
+    "preferredJobOnly": "Hanya staf yang pekerjaan pilihannya adalah peran itu",
+    "preferredJobOnlyHint": "Staf bisa menolak pekerjaan lain di FM.",
+    "empty": {
+      "title": "Belum ada peran yang dipilih.",
+      "body": "Tambahkan minimal satu peran di sebelah kiri, atau pilih preset."
+    },
+    "short": {
+      "title": "Staf tidak cukup untuk setiap peran.",
+      "role": "{role}: {wanted, number} dibutuhkan, {eligible, plural, one {# memenuhi syarat} other {# memenuhi syarat}}.",
+      "explain": "{filtered, select, yes {Staf memenuhi syarat jika sebagian besar atribut peran ada di ekspor, lolos filter dan tidak dikecualikan, dan satu orang hanya bisa mengisi satu peran.} other {Staf memenuhi syarat jika sebagian besar atribut peran ada di ekspor, dan satu orang hanya bisa mengisi satu peran.}}"
+    },
+    "excluded": "Dikecualikan:",
+    "allowAgainTitle": "Izinkan orang ini lagi",
+    "allowAgain": "(izinkan lagi)",
+    "clearAll": "Hapus semua",
+    "footer": "Setiap peran dinilai dengan bobot staf fm-scoring (lihat <link>Staf</link>). Staf pendukung yang ditampilkan memiliki total skor tertinggi dari semua cara mengisi peran dengan orang berbeda, jadi staf serba bisa ditempatkan di mana dia paling berguna, bukan di peran pertama yang membutuhkannya. Staf yang tidak punya sebagian besar atribut sebuah peran tidak dipertimbangkan untuk peran itu.",
+    "result": {
+      "title": "Staf pendukungmu",
+      "summary": "{count, plural, one {# staf} other {# staf}} · Skor rata-rata",
+      "averageLabel": "Skor rata-rata staf pendukung",
+      "offJob": "· {count, plural, one {# di peran yang bukan pekerjaan pilihannya} other {# di peran yang bukan pekerjaan pilihannya}} (pekerjaan berwarna abu-abu)",
+      "locked": "· {count, plural, one {# dikunci} other {# dikunci}}",
+      "unlockAll": "Buka semua kunci",
+      "score": "Skor",
+      "scoreTitle": "Skor peran pada skala 1–20 FM",
+      "lockOrRemove": "Kunci atau hapus",
+      "offJobTitle": "Bukan pekerjaan pilihannya: dia mungkin menolak peran ini",
+      "unlock": "Buka kunci {name}",
+      "lockIn": "Kunci {name}",
+      "lockedTitle": "Dikunci: tetap di tempat ini saat sisanya dipilih ulang. Klik untuk membuka kunci.",
+      "lockTitle": "Kunci: tetap di tempat ini (misalnya setelah dikontrak) saat sisanya dipilih ulang",
+      "exclude": "Kecualikan {name} dan pilih ulang",
+      "excludeTitle": "Hapus dan pilih ulang (misalnya negosiasi kontrak gagal)"
+    }
+  }
+}

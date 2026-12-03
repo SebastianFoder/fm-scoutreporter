@@ -1,0 +1,17 @@
+{
+  "players": {
+    "title": "Kiper mana yang akan kamu masukkan ke daftar pantauan?",
+    "body": "Pilih “{testData}” dan pakai profil bobot {role}. Dari dua kiper berusia 18 tahun, {currentLeader} mendapat skor {currentScore} saat ini dan {prospect} mendapat {prospectScore}. Urutkan berdasarkan Potensi dan {prospect} unggul, {prospectPotential} lawan {leaderPotential}. Masukkan {currentLeader} ke daftar pantauan untuk langsung bermain dan pantau {prospect} sebagai pilihan jangka panjang. Potensi adalah perkiraan saat perkembangan penuh.",
+    "guide": "Cara potensi wonderkid diperkirakan"
+  },
+  "bestXi": {
+    "title": "Susun XI Terbaik dengan anggaran terbatas",
+    "body": "Pilih “{testData}” dan biarkan formasi bawaan 4-2-3-1 dengan skor saat ini dan nilai transfer tengah. XI terkuat diperkirakan seharga {unlimitedCost} dengan rata-rata {unlimitedScore} dari 20. Dengan batas {budget}, alat ini menemukan XI seharga {cappedCost} dengan rata-rata {cappedScore}. Pantau {leftWinger} untuk sayap kiri dalam batas itu, dan pindahkan {rightWinger} ke kanan.",
+    "guide": "Cara skor peran dihitung"
+  },
+  "squad": {
+    "title": "Di mana skuad butuh pelapis?",
+    "body": "Pilih “{testData}” dan biarkan formasi bawaan 4-2-3-1. Ringkasan skuad menandai pelapis yang tipis di bek tengah kiri. Pemain inti {starter} mendapat skor {starterScore} dari 20 dan cadangan {backup} mendapat {backupScore}. Cari bek tengah rotasi yang bisa mengisi posisi itu.",
+    "guide": "Cara mengekspor skuadmu"
+  }
+}

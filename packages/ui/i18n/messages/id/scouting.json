@@ -1,0 +1,208 @@
+{
+  "source": {
+    "label": "Sumber data",
+    "kind": {
+      "sample": "Data contoh",
+      "csv": "Impor CSV",
+      "scanSample": "Pindaian contoh",
+      "scanSearch": "Pindaian: hasil pencarian FM",
+      "scanClub": "Pindaian: hanya klubku",
+      "scanFull": "Pindaian: seluruh save",
+      "scanSubset": "Pindaian: bagian save yang dimuat",
+      "unknown": "Impor CSV"
+    },
+    "coverage": {
+      "all": "{loaded} pemain",
+      "subset": "{loaded} dari {total} pemain dimuat",
+      "search": "{loaded} pemain ({search, number} di pencarian FM, ditambah klubmu)"
+    },
+    "scope": {
+      "sample": "di data contoh",
+      "csv": "di CSV ini",
+      "scanSample": "di pindaian contoh",
+      "scanSearch": "di hasil pencarian FM",
+      "scanClub": "di klubmu, termasuk pinjaman",
+      "scanFull": "di seluruh pindaian",
+      "scanSubset": "hanya di bagian pindaian yang dimuat",
+      "unknown": "di CSV ini"
+    },
+    "scanned": "Dipindai {when}",
+    "imported": "Diimpor {when}",
+    "career": "Karier: <b>{name}</b>",
+    "careerLabel": "Nama karier",
+    "careerTitle": "Daftar pantauan disimpan per karier, karena ID pemain FM berulang di save berbeda. Ganti namanya saat kamu mengimpor CSV dari save lain.",
+    "unverified": "Versi game belum diverifikasi: nilai mungkin salah",
+    "change": "Ganti sumber",
+    "hideImport": "Sembunyikan impor",
+    "changeScan": "Ganti pindaian",
+    "outfieldSample": "Contoh pemain lapangan (biaya, gaji)"
+  },
+  "list": {
+    "label": "Pencarian Pemain",
+    "basis": "Diurutkan menurut <b>skor peran</b> pada <link>{profile}</link>.",
+    "scale": "Skor adalah indeks: rata-rata berbobot 13/20 bernilai 100.",
+    "nameChip": "Nama: {query}",
+    "noMatch": "Tidak ada pemain yang cocok dengan kriteria ini. Hapus satu kriteria, atau sertakan biaya tidak diketahui.",
+    "delta": "± inti",
+    "deltaTitle": "Rata-rata berbobot dikurangi milik {name}, pada peran yang sama (skala 1–20)",
+    "wageTitle": "Gaji mingguan di ekspor",
+    "unknown": "Tidak diketahui",
+    "shortlistColumn": "Daftar Pantauan",
+    "compareWithStarter": "Bandingkan dengan inti ({count})"
+  },
+  "filters": {
+    "position": {
+      "any": "Semua posisi",
+      "some": "{count, plural, one {# posisi} other {# posisi}}",
+      "legend": "Posisi natural (dari kolom Posisi)"
+    },
+    "age": {
+      "label": "Usia",
+      "min": "Dari",
+      "max": "Sampai"
+    },
+    "fee": {
+      "label": "Biaya",
+      "max": "Biaya maks ({currency})",
+      "hint": "Dibandingkan dengan nilai tengah rentang nilai FM. Tidak Dijual tidak pernah cocok.",
+      "includeUnknown": "Sertakan biaya tidak diketahui ({count, number})",
+      "unknownHint": "FM mengekspor €0 atau kosong saat tidak punya valuasi. Itu bukan transfer bebas."
+    },
+    "wage": {
+      "label": "Gaji",
+      "max": "Gaji maks per minggu ({currency})",
+      "includeUnknown": "Sertakan gaji tidak diketahui ({count, number})"
+    },
+    "noLimit": "Tanpa batas",
+    "views": {
+      "label": "Filter tersimpan ({count, number})",
+      "empty": "Belum ada filter tersimpan. Atur filtermu, lalu beri nama dan simpan di sini.",
+      "delete": "Hapus filter {name}",
+      "namePlaceholder": "Bek sayap U21 di bawah 2M",
+      "nameLabel": "Nama filter",
+      "save": "Simpan filter",
+      "hint": "Filter tersimpan juga menyimpan urutan, pencarian nama dan pengaturan skormu. Terapkan ke data apa pun yang dimuat."
+    },
+    "count": "{shown, plural, one {# pemain} other {# pemain}} dari {total, number}",
+    "remove": "Hapus {criterion}",
+    "clearAll": "Hapus semua",
+    "chips": {
+      "positions": "Main sebagai {positions}",
+      "age": "{range, select, both {Usia {min, number}–{max, number}} min {Usia {min, number}+} other {Usia hingga {max, number}}}",
+      "fee": "Biaya hingga {amount}{unknown, select, yes { atau tidak diketahui} other {}}",
+      "wage": "Gaji hingga {amount} p/mgg{unknown, select, yes { atau tidak diketahui} other {}}"
+    }
+  },
+  "fee": {
+    "free": "Agen bebas",
+    "freeTitle": "Tanpa klub di pindaian: bebas direkrut",
+    "unknown": "Tidak diketahui",
+    "unknownTitle": "Ekspor tidak mencantumkan biaya untuk pemain ini"
+  },
+  "context": {
+    "label": "Cari dari skuadmu",
+    "findingFor": "Mencari target untuk {slot}",
+    "finding": "Mencari target",
+    "scoredAs": "Dinilai sebagai {role}",
+    "starter": "Pemain inti <b>{name}</b> ({score} pada 1–20)",
+    "starterMissing": "Pemain inti tidak ada di data yang dimuat",
+    "backToSquad": "Kembali ke Skuad",
+    "chip": "Posisi skuad: {role}",
+    "clear": "Berhenti mencari dari posisi skuad"
+  },
+  "shortlist": {
+    "title": "Daftar Pantauan",
+    "scopeNote": "Disimpan di browser ini untuk {scope}.",
+    "sampleScope": "data contoh ({name})",
+    "defaultName": "Daftar Pantauan",
+    "slotTargets": "Target {slot}",
+    "chooseList": "Daftar pantauan yang ditampilkan dan ditambahi",
+    "listOption": "{name} ({count, number})",
+    "listName": "Nama daftar pantauan",
+    "new": "Daftar baru",
+    "create": "Buat",
+    "rename": "Ganti nama",
+    "cancel": "Batal",
+    "renameList": "Ganti nama {name}",
+    "deleteList": "Hapus {name}",
+    "confirmDelete": "Hapus {name} beserta {count, plural, one {# pemain} other {# pemain}} di dalamnya?",
+    "compare": "Bandingkan ({count, number})",
+    "compareWithStarter": "Bandingkan dengan inti ({count, number})",
+    "empty": "Belum ada daftar pantauan untuk data ini. Tekan penanda pada pemain untuk memulai.",
+    "emptyList": "Daftar ini kosong. Tekan penanda pada pemain untuk menambahkannya.",
+    "addTo": "Tambahkan {name} ke {list}",
+    "addNew": "Tambahkan {name} ke daftar pantauan baru",
+    "removeFrom": "Hapus {name} dari {list}",
+    "columns": {
+      "player": "Pemain",
+      "position": "Pos",
+      "age": "Usia",
+      "fee": "Biaya",
+      "wage": "Gaji",
+      "status": "Status",
+      "note": "Catatan",
+      "remove": "Hapus"
+    },
+    "status": {
+      "watching": "Dipantau",
+      "compare": "Siap dibandingkan",
+      "passed": "Dilewati"
+    },
+    "statusFor": "Status {name}",
+    "noteFor": "Catatan untuk {name}",
+    "notePlaceholder": "Tambah catatan",
+    "missing": "Tidak ada di data yang dimuat. Terakhir terlihat {date}.",
+    "unknownDate": "pada waktu yang tidak diketahui",
+    "unknown": "Tidak diketahui",
+    "tryInSquad": "Coba di skuad",
+    "otherScopes": "{count, plural, one {# daftar} other {# daftar}} dari data lain",
+    "otherScopeLine": "({scope}, {count, plural, one {# pemain} other {# pemain}})",
+    "otherScopesHint": "Muat data itu (atau beri nama karier CSV-mu yang sama) untuk memakai daftar ini."
+  },
+  "compare": {
+    "basis": "Skor peran pada {profile}, sebagai indeks (13/20 = 100).",
+    "roleAttributes": "Atribut: yang paling diberi bobot oleh peran ini.",
+    "roleScore": "Skor peran",
+    "vsStarter": "± inti (1–20)",
+    "starter": "Inti",
+    "naturalAt": "Natural di {slot}",
+    "yes": "Ya",
+    "no": "Tidak",
+    "unknown": "Tidak diketahui",
+    "contract": "Kontrak berakhir",
+    "differencesOnly": "Hanya perbedaan",
+    "showAll": "Tampilkan semua ({count, number} tersembunyi)",
+    "missing": "{count, plural, one {# pemain yang dipilih} other {# pemain yang dipilih}} tidak ada di data yang dimuat."
+  },
+  "squad": {
+    "findTargets": "Cari target",
+    "noneScouted": "Belum ada peningkatan di impor pemanduan bakatmu.",
+    "compare": "Bandingkan",
+    "tryInSquad": "Coba di skuad"
+  },
+  "trial": {
+    "title": "Mencoba <link>{name}</link> di skuadmu",
+    "starts": "Akan jadi inti di {spot} ({position}).",
+    "covers": "Tidak jadi inti: pelapis di {spot} ({position}).",
+    "neither": "Tidak masuk kesebelasan mana pun.",
+    "age": "{age} th",
+    "fee": "Biaya",
+    "wage": "Gaji",
+    "unknown": "tidak diketahui",
+    "undo": "Urungkan",
+    "averages": "Skor rata-rata (1–20)",
+    "firstXi": "XI Pertama",
+    "secondXi": "XI Kedua",
+    "noChange": "Kedua kesebelasan tidak berubah.",
+    "columns": {
+      "eleven": "Kesebelasan",
+      "pos": "Pos",
+      "before": "Sekarang",
+      "after": "Dengan rekrutan"
+    },
+    "empty": "Tidak ada",
+    "signing": "Baru",
+    "dropped": "Keluar dari kesebelasan pertama: {names}.",
+    "footnote": "Formasi, peran dan dasar skor sama seperti di bawah; analisis di bawah tetap skuadmu saat ini. Periksa biaya, gaji, izin kerja dan apakah pemain itu mau bergabung di FM."
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "panel": {
+    "label": "Impor",
+    "clear": "Hapus impor",
+    "loadTestData": "Muat data uji",
+    "chooseFile": "Pilih file CSV"
+  },
+  "messages": {
+    "storageFull": "Impor hanya dimuat di tab ini: penyimpanan browser penuh atau diblokir. Kosongkan ruang atau izinkan penyimpanan agar data tetap ada di tab dan kunjungan lain.",
+    "testDataFailed": "Tidak dapat memuat data uji.",
+    "parseFailed": "Tidak dapat membaca CSV. Periksa format file.",
+    "noStaffColumns": "Tidak ada atribut staf di file ini. Ekspor dari pencarian staf dengan tampilan Scout Reporter Staff (ekspor pemain masuk ke Pemain).",
+    "noSquadPlayers": "Tidak ada pemain dengan posisi di file ini. Ekspor skuadmu dengan tampilan Scout Reporter Standard atau Hidden Attributes.",
+    "noScanSquad": "Tidak ada pemain klubmu yang ditemukan di pindaian ini."
+  },
+  "players": {
+    "title": "Impor CSV pemain",
+    "imported": "{count, plural, one {# pemain} other {# pemain}} diimpor",
+    "description": "Ekspor tampilan Scout Reporter dari FM26 (<code>;</code>) atau FM27 (<code>,</code>). Kolom dicocokkan berdasarkan nama. File tampilan: <standard>Standard</standard> atau <hidden>Hidden Attributes</hidden> (menambah {professionalism}, CA, PA)."
+  },
+  "staff": {
+    "title": "Impor CSV staf",
+    "imported": "{count, plural, one {# staf} other {# staf}} diimpor",
+    "description": "Ekspor pencarian staf dengan <link>tampilan Scout Reporter Staff</link>. Kolom dicocokkan berdasarkan nama; kata FM26 dan angka 1–20 sama-sama bisa. Disimpan terpisah dari impor pemainmu."
+  }
+}
