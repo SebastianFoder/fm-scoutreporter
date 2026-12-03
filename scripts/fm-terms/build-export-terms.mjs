@@ -25,7 +25,7 @@ const OUT = path.join(ROOT, "packages", "core", "parser", "export-terms.json");
 
 const EN = "English";
 /** Folders in fixtures/ with exports from FM in that language, by FM's name for the language. */
-const LOCAL_FIXTURES = { de: "Deutsch", fr: "Français", it: "Italiano", da: "Dansk", sv: "Svenska", nb: "Norsk", ko: "한국어", es: "Español" };
+const LOCAL_FIXTURES = { de: "Deutsch", fr: "Français", it: "Italiano", da: "Dansk", sv: "Svenska", nb: "Norsk", ko: "한국어", es: "Español", zh: "简体中文", ja: "日本語", ru: "Русский", el: "Ελληνικά", tr: "Türkçe", pt: "Português", pl: "Polski", nl: "Nederlands", "es-419": "Español latinoamericano", id: "Bahasa Indonesia", ar: "اَلْعَرَبِيَّةُ" };
 /** Views exported in English (fixtures/) and in the languages above (fixtures/<folder>/). */
 const ANCHORED_EXPORTS = ["attribute-fm27-hidden.csv", "staff.csv"];
 /** English exports whose extra headers have no local export to pin them yet. */
@@ -69,7 +69,7 @@ const UNITS = { K: { Deutsch: "K", Français: "K" }, M: { Deutsch: "Mio.", Fran�
  * Korean, Chinese and Japanese count money in ten thousands ("€14만" is €140K) and hundred millions.
  * FM's English for these strings is "TT" and "HM"; they become a multiplier, not a K/M/B suffix.
  */
-const MULTIPLIERS = { TT: ["10000", { 한국어: "만" }], HM: ["100000000", { 한국어: "억" }] };
+const MULTIPLIERS = { TT: ["10000", { 한국어: "만", 简体中文: "万", 日本語: "万" }], HM: ["100000000", { 한국어: "억", 简体中文: "亿", 日本語: "億" }] };
 /** Only these count that way; other languages' texts for "TT" ("MM" in Spanish) are not money units. */
 const MULTIPLIER_LANGUAGES = new Set(["한국어", "简体中文", "日本語"]);
 /** Wage periods, as FM's "[%cash#1] p/w" templates. */
@@ -81,41 +81,59 @@ const PERIODS = {
 const NA = ["N/A", { Deutsch: "n.a." }];
 /**
  * The Squad view's headers and squad statuses as FM shows them in each language (screenshots of the
- * same squad in every language; cut-off ones left out). No Squad export pins them yet, so these do.
+ * same squad in every language; cut-off ones left out), and for Chinese, Japanese, Arabic, Russian,
+ * Greek, Turkish, Portuguese, Polish, Dutch,
+ * Latin American Spanish and Indonesian from exports of FM's default Squad view (fixtures/<code>/squad-overview.csv).
  */
 const SQUAD_HEADERS = {
-  Picked: { Dansk: "Valgt som", Deutsch: "Aufgestellt", Español: "Elegido", Italiano: "Selezionato", Norsk: "Valgt", Svenska: "Vald", 한국어: "선발됨" },
-  Inf: { Dansk: "Info", Deutsch: "Info", Español: "Inf", Français: "Sta", Italiano: "Inf", Norsk: "Inf", Svenska: "Info", 한국어: "상태" },
-  "Best Pos": { Dansk: "Bed pos", Deutsch: "Idealpos", Español: "Mejor pos.", Français: "M. poste", Italiano: "Pos Migl", Norsk: "Beste pos" },
-  "Best Role": { Deutsch: "Beste Rolle", Español: "Mejor rol", Français: "M. rôle", Italiano: "Ruolo Migl", Norsk: "Beste rolle", Svenska: "Bästa roll", 한국어: "최적 역할" },
-  Ability: { Dansk: "Evne", Deutsch: "Fähigkeit", Español: "Calidad", Français: "Niveau", Italiano: "Abilità", Norsk: "Ferdigheter", Svenska: "Förmåga", 한국어: "능력" },
-  Potential: { Dansk: "Potentiale", Deutsch: "Potenzial", Español: "Potencial", Français: "Potentiel", Italiano: "Potenziale", Norsk: "Potensial", Svenska: "Potential", 한국어: "잠재력" },
-  "Playing Time": { Dansk: "Spilletid", Deutsch: "Einsatzzeiten", Español: "Tiempo de juego", Français: "Temps de jeu", Italiano: "Minutaggio", Norsk: "Spilletid", Svenska: "Speltid", 한국어: "출전 시간" },
-  Nation: { Español: "País", Italiano: "Nazione", Norsk: "Land", 한국어: "국가" },
+  Picked: { Dansk: "Valgt som", Deutsch: "Aufgestellt", Español: "Elegido", Italiano: "Selezionato", Norsk: "Valgt", Svenska: "Vald", 한국어: "선발됨", 简体中文: "已选", 日本語: "選択", "اَلْعَرَبِيَّةُ": "تم اختيار", Русский: "Выбран", Ελληνικά: "Επιλεγμένος", Türkçe: "Seçildi", Português: "Escolhido", Polski: "Wybrany", Nederlands: "Opgesteld", "Español latinoamericano": "Elegido", "Bahasa Indonesia": "Dipilih" },
+  Inf: { Dansk: "Info", Deutsch: "Info", Español: "Inf", Français: "Sta", Italiano: "Inf", Norsk: "Inf", Svenska: "Info", 한국어: "상태", 简体中文: "现状", 日本語: "情報", "اَلْعَرَبِيَّةُ": "نبذة", Русский: "Инф", Ελληνικά: "Πλρ", Türkçe: "Bil", Português: "Inf", Polski: "Inf", Nederlands: "Inf", "Español latinoamericano": "Inf", "Bahasa Indonesia": "Inf" },
+  "Best Pos": { Dansk: "Bed pos", Deutsch: "Idealpos", Español: "Mejor pos.", Français: "M. poste", Italiano: "Pos Migl", Norsk: "Beste pos", 简体中文: "最佳位置", 日本語: "最適なポジション", "اَلْعَرَبِيَّةُ": "المركز الأفضل", Русский: "Лучш. поз", Ελληνικά: "Καλύτερη Θέση", Türkçe: "En İyi Mev", Português: "Melhor Pos", Polski: "Opt poz", Nederlands: "Beste pos", "Español latinoamericano": "Mejor posición", "Bahasa Indonesia": "Pos Terbaik" },
+  "Best Role": { Deutsch: "Beste Rolle", Español: "Mejor rol", Français: "M. rôle", Italiano: "Ruolo Migl", Norsk: "Beste rolle", Svenska: "Bästa roll", 한국어: "최적 역할", 简体中文: "最佳角色", 日本語: "最適な役割", "اَلْعَرَبِيَّةُ": "الدور الأفضل", Русский: "Лучшая роль", Ελληνικά: "Καλύτερος Ρόλος", Türkçe: "En İyi Rol", Português: "Melhor Papel", Polski: "Opt rola", Nederlands: "Beste rol", "Español latinoamericano": "Mejor rol", "Bahasa Indonesia": "Peran Terbaik" },
+  Ability: { Dansk: "Evne", Deutsch: "Fähigkeit", Español: "Calidad", Français: "Niveau", Italiano: "Abilità", Norsk: "Ferdigheter", Svenska: "Förmåga", 한국어: "능력", 简体中文: "能力", 日本語: "能力", "اَلْعَرَبِيَّةُ": "القدرة", Русский: "Способности", Ελληνικά: "Ικανότητα", Türkçe: "Yetenek", Português: "Capacidade", Polski: "Umiejętności", Nederlands: "Niveau", "Español latinoamericano": "Calidad", "Bahasa Indonesia": "Kemampuan" },
+  Potential: { Dansk: "Potentiale", Deutsch: "Potenzial", Español: "Potencial", Français: "Potentiel", Italiano: "Potenziale", Norsk: "Potensial", Svenska: "Potential", 한국어: "잠재력", 简体中文: "潜力", 日本語: "潜在能力", "اَلْعَرَبِيَّةُ": "الإمكانية", Русский: "Потенциал", Ελληνικά: "Δυνατότητες", Türkçe: "Potansiyel", Português: "Potencial", Polski: "Potencjał", Nederlands: "Potentieel", "Español latinoamericano": "Potencial", "Bahasa Indonesia": "Potensi" },
+  "Playing Time": { Dansk: "Spilletid", Deutsch: "Einsatzzeiten", Español: "Tiempo de juego", Français: "Temps de jeu", Italiano: "Minutaggio", Norsk: "Spilletid", Svenska: "Speltid", 한국어: "출전 시간", 简体中文: "上场时间", 日本語: "出場時間", "اَلْعَرَبِيَّةُ": "وقت اللعب", Русский: "Игровое время", Ελληνικά: "Χρόνος Συμμετοχής", Türkçe: "Forma Süresi", Português: "Tempo de Jogo", Polski: "Częstość występów", Nederlands: "Speeltijd", "Español latinoamericano": "Tiempo de juego", "Bahasa Indonesia": "Waktu Bermain" },
+  Nation: { Español: "País", Italiano: "Nazione", Norsk: "Land", 한국어: "국가", 简体中文: "国家或地区", 日本語: "国", "اَلْعَرَبِيَّةُ": "البلد", Русский: "Страна", Ελληνικά: "Χώρα", Türkçe: "Ülke", Português: "Nação", Polski: "Kraj", Nederlands: "Land", "Español latinoamericano": "País", "Bahasa Indonesia": "Negara" },
 };
 /** Squad statuses (the Playing Time column) the squad analysis reads, pinned like SQUAD_HEADERS. */
 const STATUSES = {
-  "Important Player": { Dansk: "Vigtig spiller", Deutsch: "Schlüsselspieler", Español: "Jugador importante", Français: "Joueur important", Italiano: "Giocatore importante", Norsk: "Viktig spiller", Svenska: "Viktig spelare", 한국어: "중요 선수" },
-  "Star Player": { Dansk: "Stjernespiller", Deutsch: "Starspieler", Español: "Jugador estrella", Français: "Joueur Vedette", Italiano: "Stella", Norsk: "Stjernespiller", Svenska: "Stjärnspelare", 한국어: "인기 선수" },
-  "Fringe Player": { Dansk: "Udkantsspiller", Deutsch: "Ergänzungsspieler", Español: "Jugador secundario", Français: "Joueur secondaire", Italiano: "Giocatore marginale", Norsk: "Perifer spiller", Svenska: "Rotationsspelare", 한국어: "비주전 선수" },
-  "Breakthrough Prospect": { Dansk: "Banebrydende talent", Deutsch: "Talent vor Durchbruch", Italiano: "Potenziale campione", Norsk: "Gjennombruddstalent", Svenska: "Genombrottslöfte", 한국어: "눈부신 유망주" },
+  "Important Player": { Dansk: "Vigtig spiller", Deutsch: "Schlüsselspieler", Español: "Jugador importante", Français: "Joueur important", Italiano: "Giocatore importante", Norsk: "Viktig spiller", Svenska: "Viktig spelare", 한국어: "중요 선수", 简体中文: "重要球员", 日本語: "重要な選手" },
+  "Star Player": { Dansk: "Stjernespiller", Deutsch: "Starspieler", Español: "Jugador estrella", Français: "Joueur Vedette", Italiano: "Stella", Norsk: "Stjernespiller", Svenska: "Stjärnspelare", 한국어: "인기 선수", 简体中文: "明星球员", 日本語: "スター選手", Ελληνικά: "Πρωτοκλασάτος" },
+  "Fringe Player": { Dansk: "Udkantsspiller", Deutsch: "Ergänzungsspieler", Español: "Jugador secundario", Français: "Joueur secondaire", Italiano: "Giocatore marginale", Norsk: "Perifer spiller", Svenska: "Rotationsspelare", 한국어: "비주전 선수", 简体中文: "边缘球员", 日本語: "当落線上の選手", Русский: "Игрок ротации", Ελληνικά: "Συμπληρωματικός", Português: "Jogador Secundário", Polski: "Zawodnik szerokiego składu", Nederlands: "Clubspeler" },
+  "Breakthrough Prospect": { Dansk: "Banebrydende talent", Deutsch: "Talent vor Durchbruch", Italiano: "Potenziale campione", Norsk: "Gjennombruddstalent", Svenska: "Genombrottslöfte", 한국어: "눈부신 유망주", 简体中文: "突破新星", 日本語: "トップチーム目前の有望選手", Português: "Promessa em Ascensão", Polski: "Zawodnik walczący o miejsce w pierwszym zespole", "Español latinoamericano": "Promesa casi en el primer equipo" },
   "Cup Goalkeeper": { Dansk: "Pokalmålmand", Deutsch: "Pokaltorhüter", Français: "Gardien en coupe", Italiano: "Portiere di coppa", Norsk: "Cupkeeper", Svenska: "Cupmålvakt", 한국어: "컵 골키퍼" },
-  "Squad Player": { Dansk: "Trupspiller", Deutsch: "Rotationsspieler", Español: "Jugador de plantilla", Français: "Joueur de rotation", Italiano: "Elemento della rosa", Norsk: "Stallspiller", Svenska: "Truppmedlem", 한국어: "선수단 선수" },
-  "Future Prospect": { Dansk: "Fremtidigt talent", Deutsch: "Perspektivspieler", Español: "Futura promesa", Français: "Joueur prometteur", Italiano: "Giovane promessa", Norsk: "Framtidstalent", Svenska: "Framtidslöfte", 한국어: "미래의 유망주" },
-  "Out On Loan": { Deutsch: "Verliehen", Italiano: "Fuori in prestito", Norsk: "På utlån", Svenska: "Utlånad", 한국어: "임대 중" },
+  "Squad Player": { Dansk: "Trupspiller", Deutsch: "Rotationsspieler", Español: "Jugador de plantilla", Français: "Joueur de rotation", Italiano: "Elemento della rosa", Norsk: "Stallspiller", Svenska: "Truppmedlem", 한국어: "선수단 선수", 简体中文: "有用一员", 日本語: "バックアッパー", Ελληνικά: "Χρήσιμος Παίκτης", Português: "Jogador de Plantel" },
+  "Future Prospect": { Dansk: "Fremtidigt talent", Deutsch: "Perspektivspieler", Español: "Futura promesa", Français: "Joueur prometteur", Italiano: "Giovane promessa", Norsk: "Framtidstalent", Svenska: "Framtidslöfte", 한국어: "미래의 유망주", 简体中文: "未来之星", 日本語: "将来性の高い選手", Português: "Promessa de Futuro", Polski: "Zawodnik będący nadzieją na przyszłość" },
+  "Out On Loan": { Deutsch: "Verliehen", Italiano: "Fuori in prestito", Norsk: "På utlån", Svenska: "Utlånad", 한국어: "임대 중", 简体中文: "外租中", 日本語: "期限付移籍で放出中", Ελληνικά: "Έχει Παραχωρηθεί ως Δανεικός", "Español latinoamericano": "Cedido a otro club", "Bahasa Indonesia": "Sedang Dipinjamkan" },
+  "Domestic Cup Goalkeeper": { 简体中文: "国内杯赛门将", 日本語: "国内カップ戦要員ゴールキーパー", "اَلْعَرَبِيَّةُ": "حارس منافسات الكؤوس المحلية", Русский: "Кубковый вратарь (Национальные кубки)", Português: "Guarda-redes de Taças Nacionais", Nederlands: "Binnenlandse bekerkeeper", "Español latinoamericano": "Portero de copa nacional" },
+  "Emergency Backup": { 简体中文: "应急替补", 日本語: "緊急時の控え", "اَلْعَرَبِيَّةُ": "لاعب احتياطي للطوارئ", Русский: "Игрок запаса", Ελληνικά: "Αναπληρωματικός Έκτακτης Ανάγκης", Polski: "Awaryjny rezerwowy", Nederlands: "Noodreserve" },
+  Youngster: { 简体中文: "年轻球员", 日本語: "若手", "اَلْعَرَبِيَّةُ": "ناشئ", Русский: "Молодой игрок", Ελληνικά: "Νεαρός", Türkçe: "Genç Oyuncu", Português: "Jogador Jovem", Nederlands: "Jongere" },
+  "First-Choice Goalkeeper": { 简体中文: "首选门将", 日本語: "正ゴールキーパー", "اَلْعَرَبِيَّةُ": "الحارس الأساسي", Русский: "Основной вратарь", Ελληνικά: "Βασικός Τερματοφύλακας", Türkçe: "Birinci Kaleci", Português: "Guarda-redes Titular", Polski: "Pierwszy bramkarz", Nederlands: "Eerste keeper" },
 };
 /** Statuses no screenshot showed: matched by English text only. */
 const OTHER_STATUSES = [
   "Regular Starter",
-  "First-Choice Goalkeeper",
   "Impact Sub",
   "Not Needed",
-  "Domestic Cup Goalkeeper",
   "Hot Prospect",
   "Hot Prospect for the Future",
   "Decent Young Player",
-  "Youngster",
 ];
+/**
+ * A language's whole vocabulary for a kind of value, read off its real exports, used instead of
+ * FM's strings. Chinese has many words for each rating across FM's screens (平均, 一般, 普通 are all
+ * "Average"), and pinning them like RATINGS would also narrow every other language's words.
+ */
+const EXACT = {
+  简体中文: {
+    ratings: { 极差: "Unsuited", 勉强: "Reasonable", 合格: "Competent", 普通: "Average", 良好: "Good", 精通: "Very Good", 卓越: "Outstanding", 顶尖: "Elite" },
+    yesNo: { 是: "Yes", 否: "No" },
+  },
+  日本語: {
+    ratings: { 不適格: "Unsuited", まずまず: "Reasonable", 能力あり: "Competent", 標準: "Average", 高い: "Good", 非常に高い: "Very Good", 卓越: "Outstanding", エリート級: "Elite" },
+    yesNo: { はい: "Yes", いいえ: "No" },
+  },
+};
 /** The Info column's injury code ("Inj"; German "Ver"): FM has one string for it. */
 const INFO_CODES = ["Inj"];
 
@@ -126,7 +144,8 @@ const languages = Object.keys(fm).filter((name) => name !== EN);
 /** Same as packages/core/parser/export-locale.ts: letters and digits of any script, lower case. */
 const norm = (h) => h.normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
 /** FM marks grammar on some strings ("~3~Prises de balle"); the game, and the exports, drop the marks. */
-const clean = (s) => (typeof s === "string" ? s.replace(/~\d+~/g, "") : s);
+/** FM's grammar marks ("~3~") and the zero-width spaces its Chinese uses as line-break hints. */
+const clean = (s) => (typeof s === "string" ? s.replace(/~\d+~/g, "").replace(/\u200B/g, "") : s);
 const isPlain = (s) => typeof s === "string" && s.trim() !== "" && !/[[\]{}~]/.test(s);
 
 /** Every FM string with this English text (exact, else ignoring case). */
@@ -160,7 +179,7 @@ function readHeader(file) {
   if (!fs.existsSync(full)) return null;
   const first = fs.readFileSync(full, "utf8").replace(/^﻿/, "").split(/\r?\n/)[0];
   const delimiter = [";", ",", "\t"].sort((a, b) => first.split(b).length - first.split(a).length)[0];
-  return first.split(delimiter).map((h) => h.replace(/^"|"$/g, "").trim());
+  return first.split(delimiter).map((h) => clean(h.replace(/^"|"$/g, "")).trim());
 }
 
 const report = { unpinned: [], notFound: [], shared: [], partial: [] };
@@ -342,6 +361,7 @@ for (const language of languages) {
     info: info[language],
     money: money[language] ?? { units: [], periods: [] },
   };
+  Object.assign(entry, EXACT[language]);
   // Only what differs from English is useful.
   for (const k of ["headers", "ratings", "yesNo", "roles", "sides", "statuses", "info"]) {
     entry[k] = Object.fromEntries(Object.entries(entry[k]).filter(([local, english]) => local !== english));

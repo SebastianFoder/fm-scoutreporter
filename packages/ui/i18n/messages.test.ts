@@ -82,11 +82,21 @@ for (const ns of NAMESPACES) {
 test("negotiateLocale picks the best supported language", () => {
   assert.equal(negotiateLocale("fr-FR,fr;q=0.9,en;q=0.8"), "fr");
   assert.equal(negotiateLocale("ko-KR"), "ko");
+  assert.equal(negotiateLocale("zh-CN,zh;q=0.9"), "zh");
+  assert.equal(negotiateLocale("zh-Hans"), "zh");
   assert.equal(negotiateLocale("nb-NO,no;q=0.9"), "nb");
   assert.equal(negotiateLocale("nn"), "nb");
-  assert.equal(negotiateLocale("pt-BR,de;q=0.5"), "de");
+  assert.equal(negotiateLocale("th-TH,de;q=0.5"), "de");
   assert.equal(negotiateLocale("en;q=0.2,da;q=0.9"), "da");
-  assert.equal(negotiateLocale("ja"), "en");
+  assert.equal(negotiateLocale("ja"), "ja");
+  assert.equal(negotiateLocale("th"), "en");
+  assert.equal(negotiateLocale("es-ES,es;q=0.9"), "es");
+  assert.equal(negotiateLocale("es"), "es");
+  assert.equal(negotiateLocale("es-MX,es;q=0.9"), "es-419");
+  assert.equal(negotiateLocale("es-419"), "es-419");
+  assert.equal(negotiateLocale("pt-BR"), "pt");
+  assert.equal(negotiateLocale("ar-SA"), "ar");
+  assert.equal(negotiateLocale("in-ID"), "id");
   assert.equal(negotiateLocale(""), "en");
   assert.equal(negotiateLocale(null), "en");
 });

@@ -235,6 +235,11 @@ const SQUAD_SCREEN: Record<string, { positions: [string, string][]; bench: strin
     bench: ["S1"],
     statuses: [["중요 선수", "Important Player"], ["인기 선수", "Star Player"], ["비주전 선수", "Fringe Player"], ["눈부신 유망주", "Breakthrough Prospect"], ["컵 골키퍼", "Cup Goalkeeper"], ["선수단 선수", "Squad Player"], ["미래의 유망주", "Future Prospect"], ["임대 중", "Out On Loan"]],
   },
+  简体中文: {
+    positions: [["门将", "GK"], ["后卫/翼卫 (右)", "D/WB (R)"], ["后卫 (左中)", "D (LC)"], ["前腰 (右)", "AM (R)"], ["前锋 (中)", "ST (C)"], ["中场/前腰 (右左)", "M/AM (RL)"], ["后腰, 中场 (中)", "DM, M (C)"]],
+    bench: ["补1", "补12"],
+    statuses: [["重要球员", "Important Player"], ["明星球员", "Star Player"], ["边缘球员", "Fringe Player"], ["突破新星", "Breakthrough Prospect"], ["有用一员", "Squad Player"], ["未来之星", "Future Prospect"], ["外租中", "Out On Loan"], ["首选门将", "First-Choice Goalkeeper"], ["年轻球员", "Youngster"]],
+  },
 };
 
 for (const [language, screen] of Object.entries(SQUAD_SCREEN)) {
@@ -297,3 +302,209 @@ for (const language of Object.keys(LANGUAGES)) {
     }
   });
 }
+
+/**
+ * Exports from a Chinese FM (fixtures/zh): FM27 Hidden Attributes, Staff, and FM's default Squad view.
+ * Another save than the other languages' fixtures, so they are checked on their own. FM's Chinese
+ * puts zero-width spaces (U+200B) inside words, in headers and values alike.
+ */
+test("a Chinese player export (FM27, Hidden Attributes view) reads like an English one", () => {
+  const csv = fixture("zh/attribute-fm27-hidden.csv");
+  assert.ok(csv.includes("​"), "the fixture keeps FM's zero-width spaces");
+  const players = parsePlayersCsv(csv);
+  assert.equal(players.length, 730);
+  for (const p of players) {
+    assert.ok(p.player, "name");
+    assert.ok(p.currentAbility && p.potentialAbility, `${p.player} CA/PA`);
+    assert.ok(p.finishing > 0 && p.pace > 0 && p.decisions > 0 && p.handling > 0, `${p.player} attributes`);
+    assert.ok(parsePositionSlots(p.position).length > 0, `${p.player} position "${p.position}"`);
+  }
+  const nazim = players.find((p) => p.uniqueId === "2002476838")!;
+  assert.equal(nazim.position, "DM, AM (C)");
+  assert.equal(nazim.currentAbility, 91);
+  assert.equal(nazim.potentialAbility, 102);
+  assert.equal(nazim.professionalism, 13);
+  assert.equal(nazim.euNational, true);
+  assert.equal(parseWeeklyWage(nazim.wage), 120);
+  assert.deepEqual(parseTransferValue(nazim.transferValueRange), { kind: "range", low: 150_000, high: 1_500_000 });
+});
+
+test("a Chinese staff export reads its rating words and headers", () => {
+  const { staff, isStaffExport, columns } = parseStaffCsv(fixture("zh/staff.csv"));
+  assert.equal(isStaffExport, true);
+  assert.equal(columns.length, 22);
+  assert.equal(staff.length, 3);
+  const ross = staff.find((s) => s.uniqueId === "2002259880")!;
+  assert.equal(ross.euNational, false);
+  assert.equal(ross.attributes.judgingStaffAbility?.band?.word, "Competent");
+  assert.equal(ross.attributes.judgingPotentialAbility?.band?.word, "Average");
+  assert.equal(ross.attributes.judgingCurrentAbility?.band?.word, "Outstanding");
+  assert.equal(ross.attributes.analysingData?.band?.word, "Elite");
+  assert.equal(ross.attributes.determination?.band?.word, "Good");
+  assert.equal(ross.attributes.adaptability?.band?.word, "Competent");
+  assert.equal(ross.attributes.physiotherapy?.band?.word, "Unsuited");
+  assert.equal(ross.attributes.goalkeeping?.band?.word, "Reasonable");
+  assert.equal(ross.attributes.tacticalKnowledge?.band?.word, "Very Good");
+  for (const s of staff) {
+    for (const key of columns) assert.notEqual(s.attributes[key], null, `${s.name} ${key}`);
+  }
+});
+
+test("a Chinese Squad view export: headers, picked, injuries, statuses and money", () => {
+  const csv = englishExport(fixture("zh/squad-overview.csv"));
+  const [header, ...rows] = csvLines(csv).map((l) => splitCsvLine(l, ","));
+  assert.deepEqual(header, ["picked", "inf", "player", "position", "bestpos", "transfervalue", "bestrole", "age", "ability", "potential", "playingtime", "nation", "salary", "expires"]);
+  const col = (name: string) => rows.map((r) => r[header.indexOf(name)]);
+  // The Info column's injury code is "受伤" (7 injured players in this save).
+  assert.equal(col("inf").filter((c) => c === "Inj").length, 7);
+  // Bench spots "补1" to "补12".
+  assert.equal(col("picked").filter((c) => /^S\d+$/.test(c)).length, 12);
+  assert.ok(col("picked").includes("D (R)"));
+  assert.ok(col("playingtime").includes("First-Choice Goalkeeper"));
+  const sindik = rows.find((r) => r[2] === "马科斯·辛迪克")!;
+  assert.equal(sindik[header.indexOf("transfervalue")], "€95M - €105M");
+  assert.equal(parseWeeklyWage(sindik[header.indexOf("salary")]), 22_000);
+});
+
+/**
+ * Exports from a Japanese and an Arabic FM (fixtures/ja, fixtures/ar), of the same save as the
+ * Chinese ones a few minutes apart: the same players, staff and squad must read the same. Japanese
+ * writes bench spots with a space ("交 1"), Arabic as a word ("بديل 1"); Japanese, like Chinese,
+ * counts money in 万 and 億 (with "千" for thousands), Arabic in ألف and مليون.
+ */
+const SAME_SAVE = { ja: "Japanese", ar: "Arabic", ru: "Russian", el: "Greek" };
+for (const [folder, language] of Object.entries(SAME_SAVE)) {
+  test(`a ${language} player export reads like the Chinese one of the same save`, () => {
+    const players = parsePlayersCsv(fixture(`${folder}/attribute-fm27-hidden.csv`));
+    assert.equal(players.length, 99);
+    const chinese = new Map(parsePlayersCsv(fixture("zh/attribute-fm27-hidden.csv")).map((p) => [p.uniqueId, p]));
+    const display = (p: ReturnType<typeof parsePlayersCsv>[number]) => ({ ...p, player: "", rightFoot: "", leftFoot: "", expires: "", wage: null, transferValueRange: null });
+    let compared = 0;
+    for (const p of players) {
+      assert.ok(parsePositionSlots(p.position).length > 0, `${p.player} position "${p.position}"`);
+      const other = chinese.get(p.uniqueId);
+      if (!other) continue;
+      compared++;
+      assert.deepEqual(display(p), display(other), p.player);
+      // Within 1%: Chinese rounds "€10.25K" to "€1.02万" (€10,200).
+      const [wage, chineseWage] = [parseWeeklyWage(p.wage), parseWeeklyWage(other.wage)];
+      if (wage === null || chineseWage === null) assert.equal(wage, chineseWage, `${p.player} wage`);
+      else assert.ok(Math.abs(wage - chineseWage) <= chineseWage * 0.01, `${p.player} wage ${p.wage} / ${other.wage}`);
+      assert.deepEqual(parseTransferValue(p.transferValueRange), parseTransferValue(other.transferValueRange), `${p.player} value`);
+    }
+    assert.ok(compared >= 90, `compared ${compared}`);
+  });
+
+  test(`a ${language} staff export reads the same ratings as the Chinese one`, () => {
+    const { staff, isStaffExport, columns } = parseStaffCsv(fixture(`${folder}/staff.csv`));
+    assert.equal(isStaffExport, true);
+    assert.equal(columns.length, 22);
+    assert.equal(staff.length, 3);
+    const chinese = new Map(parseStaffCsv(fixture("zh/staff.csv")).staff.map((s) => [s.uniqueId, s]));
+    for (const s of staff) {
+      assert.equal(s.euNational, chinese.get(s.uniqueId)!.euNational, `${s.name} EU`);
+      for (const key of columns) {
+        assert.notEqual(s.attributes[key], null, `${s.name} ${key}`);
+        // Russian FM writes Outstanding and Elite both as "Превосходно": read as Outstanding (as French).
+      const word = chinese.get(s.uniqueId)!.attributes[key]?.band?.word;
+      assert.equal(s.attributes[key]?.band?.word, folder === "ru" && word === "Elite" ? "Outstanding" : word, `${s.name} ${key}`);
+      }
+    }
+  });
+}
+
+/** Turkish, Portuguese, Polish, Dutch, Latin American Spanish and Indonesian player and staff exports are of another save than the others. */
+const TURKISH_SAVE = { pt: "Portuguese", pl: "Polish", nl: "Dutch", "es-419": "Latin American Spanish", id: "Indonesian" };
+
+// Their Squad exports are of the same save as the Chinese one.
+for (const [folder, language] of Object.entries({ ...SAME_SAVE, tr: "Turkish", ...TURKISH_SAVE })) {
+  test(`a ${language} Squad view export reads the same as the Chinese one`, () => {
+    const read = (file: string) => {
+      const [header, ...rows] = csvLines(englishExport(fixture(file))).map((l) => splitCsvLine(l, ","));
+      // FM26's "Wage" and FM27's "Salary" are one column to the parsers; languages use either.
+      return { header: header.map(headerKey).map((h) => (h === "salary" ? "wage" : h)), rows };
+    };
+    const local = read(`${folder}/squad-overview.csv`);
+    const zh = read("zh/squad-overview.csv");
+    assert.deepEqual(local.header, zh.header);
+    assert.equal(local.rows.length, zh.rows.length);
+    const at = (name: string) => local.header.indexOf(name);
+    for (const [i, row] of local.rows.entries()) {
+      for (const name of ["picked", "position", "bestpos", "playingtime", "age", "ability", "potential"]) {
+        assert.equal(row[at(name)], zh.rows[i][at(name)], `row ${i} ${name}`);
+      }
+      assert.equal(row[at("inf")] === "Inj", zh.rows[i][at("inf")] === "Inj", `row ${i} injured`);
+      assert.deepEqual(parseTransferValue(row[at("transfervalue")]), parseTransferValue(zh.rows[i][at("transfervalue")]), `row ${i} value`);
+      const [wage, chineseWage] = [parseWeeklyWage(row[at("wage")]), parseWeeklyWage(zh.rows[i][at("wage")])];
+      if (wage === null || chineseWage === null) assert.equal(wage, chineseWage, `row ${i} wage`);
+      else assert.ok(Math.abs(wage - chineseWage) <= chineseWage * 0.01, `row ${i} wage`);
+    }
+    assert.equal(local.rows.filter((r) => /^S\d+$/.test(r[at("picked")])).length, 12, "twelve bench spots");
+  });
+}
+
+/** A Turkish FM writes sides with up to two letters: "SğSlM" is RLC. */
+test("a Turkish player export reads its positions, sides and money", () => {
+  const players = parsePlayersCsv(fixture("tr/attribute-fm27-hidden.csv"));
+  assert.equal(players.length, 50);
+  for (const p of players) {
+    assert.ok(p.currentAbility && p.potentialAbility, `${p.player} CA/PA`);
+    assert.ok(p.finishing > 0 && p.pace > 0 && p.decisions > 0, `${p.player} attributes`);
+    assert.match(p.position, /^[A-Z/]+( \([RLC]+\))?(, [A-Z/]+( \([RLC]+\))?)*$/, `${p.player} position "${p.position}"`);
+    assert.ok(parsePositionSlots(p.position).length > 0, `${p.player} position "${p.position}"`);
+  }
+  const abdullah = players.find((p) => p.uniqueId === "2002490413")!;
+  assert.equal(abdullah.position, "M/AM (L)");
+  assert.equal(parseWeeklyWage(abdullah.wage), 480);
+  assert.deepEqual(parseTransferValue(abdullah.transferValueRange), { kind: "range", low: 450_000, high: 1_200_000 });
+  assert.equal(englishPosition("D/OS (SğSlM)", LANGUAGES["Türkçe"]), "D/M (RLC)");
+});
+
+test("a Turkish staff export reads every rating word", () => {
+  const { staff, isStaffExport, columns } = parseStaffCsv(fixture("tr/staff.csv"));
+  assert.equal(isStaffExport, true);
+  assert.equal(columns.length, 22);
+  assert.equal(staff.length, 31);
+  for (const s of staff) {
+    for (const key of columns) assert.notEqual(s.attributes[key], null, `${s.name} ${key}`);
+  }
+  const words = new Set(staff.flatMap((s) => columns.map((key) => s.attributes[key]?.band?.word)));
+  assert.deepEqual([...words].sort(), ["Average", "Competent", "Elite", "Good", "Outstanding", "Reasonable", "Unsuited", "Very Good"]);
+});
+
+/** Portuguese, Polish, Dutch, Latin American Spanish and Indonesian player and staff exports of the same players and staff as the Turkish ones. */
+for (const [folder, language] of Object.entries(TURKISH_SAVE)) {
+  test(`a ${language} player export reads like the Turkish one of the same save`, () => {
+    const players = parsePlayersCsv(fixture(`${folder}/attribute-fm27-hidden.csv`));
+    assert.equal(players.length, 50);
+    const turkish = new Map(parsePlayersCsv(fixture("tr/attribute-fm27-hidden.csv")).map((p) => [p.uniqueId, p]));
+    const display = (p: ReturnType<typeof parsePlayersCsv>[number]) => ({ ...p, rightFoot: "", leftFoot: "", expires: "", wage: null, transferValueRange: null });
+    for (const p of players) {
+      const other = turkish.get(p.uniqueId)!;
+      assert.ok(other, p.player);
+      assert.deepEqual(display(p), display(other), p.player);
+      assert.equal(parseWeeklyWage(p.wage), parseWeeklyWage(other.wage), `${p.player} wage ${p.wage} / ${other.wage}`);
+      assert.deepEqual(parseTransferValue(p.transferValueRange), parseTransferValue(other.transferValueRange), `${p.player} value`);
+    }
+  });
+
+  test(`a ${language} staff export reads the same ratings as the Turkish one`, () => {
+    const { staff, columns } = parseStaffCsv(fixture(`${folder}/staff.csv`));
+    assert.equal(staff.length, 31);
+    const turkish = new Map(parseStaffCsv(fixture("tr/staff.csv")).staff.map((s) => [s.uniqueId, s]));
+    for (const s of staff) {
+      assert.equal(s.euNational, turkish.get(s.uniqueId)!.euNational, `${s.name} EU`);
+      for (const key of columns) {
+        assert.notEqual(s.attributes[key], null, `${s.name} ${key}`);
+        assert.equal(s.attributes[key]?.band?.word, turkish.get(s.uniqueId)!.attributes[key]?.band?.word, `${s.name} ${key}`);
+      }
+    }
+  });
+}
+
+test("money units are translated once: Indonesian Jt is M (million), its M is B (miliar)", () => {
+  const id = (LANGUAGES["Bahasa Indonesia"] as unknown as { money: Parameters<typeof englishMoney>[1] }).money;
+  assert.equal(englishMoney("€450Rb - €1.2Jt", id), "€450K - €1.2M");
+  assert.equal(englishMoney("€1.5M", id), "€1.5B");
+  assert.equal(englishMoney("€22Rb p/mgg", id), "€22K p/w");
+});

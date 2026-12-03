@@ -4,7 +4,9 @@
  * pick which URL an unprefixed visit is sent to. In the desktop app it is the cookie the app sends,
  * else the OS language, else English.
  */
-export const LOCALES = ["en", "fr", "de", "es", "it", "da", "sv", "nb", "ko"] as const;
+export const LOCALES = [
+  "en", "fr", "de", "es", "es-419", "pt", "it", "nl", "da", "sv", "nb", "pl", "tr", "el", "ru", "ar", "id", "ja", "ko", "zh",
+] as const;
 export type Locale = (typeof LOCALES)[number];
 
 export const DEFAULT_LOCALE: Locale = "en";
@@ -13,18 +15,34 @@ export const DEFAULT_LOCALE: Locale = "en";
 export const LOCALE_COOKIE = "NEXT_LOCALE";
 
 /** Flags drawn by components/Flag.tsx. A language is not a country: these are the usual picks. */
-export type FlagCode = "gb" | "fr" | "de" | "es" | "it" | "dk" | "se" | "no" | "kr";
+export type FlagCode =
+  | "gb" | "fr" | "de" | "es" | "mx" | "pt" | "it" | "nl" | "dk" | "se" | "no" | "pl" | "tr" | "gr" | "ru" | "sa" | "id" | "jp" | "kr" | "cn";
 
-export const LOCALE_INFO: Record<Locale, { name: string; flag: FlagCode; intl: string }> = {
+/**
+ * Each language's name in itself, flag and Intl tag. `dir` is the text direction: Arabic reads right
+ * to left. Arabic numbers stay Western ("nu-latn"), as FM and its exports write them.
+ */
+export const LOCALE_INFO: Record<Locale, { name: string; flag: FlagCode; intl: string; dir?: "rtl" }> = {
   en: { name: "English", flag: "gb", intl: "en-GB" },
   fr: { name: "Français", flag: "fr", intl: "fr-FR" },
   de: { name: "Deutsch", flag: "de", intl: "de-DE" },
   es: { name: "Español", flag: "es", intl: "es-ES" },
+  "es-419": { name: "Español (Latinoamérica)", flag: "mx", intl: "es-419" },
+  pt: { name: "Português", flag: "pt", intl: "pt-PT" },
   it: { name: "Italiano", flag: "it", intl: "it-IT" },
+  nl: { name: "Nederlands", flag: "nl", intl: "nl-NL" },
   da: { name: "Dansk", flag: "dk", intl: "da-DK" },
   sv: { name: "Svenska", flag: "se", intl: "sv-SE" },
   nb: { name: "Norsk", flag: "no", intl: "nb-NO" },
+  pl: { name: "Polski", flag: "pl", intl: "pl-PL" },
+  tr: { name: "Türkçe", flag: "tr", intl: "tr-TR" },
+  el: { name: "Ελληνικά", flag: "gr", intl: "el-GR" },
+  ru: { name: "Русский", flag: "ru", intl: "ru-RU" },
+  ar: { name: "العربية", flag: "sa", intl: "ar-u-nu-latn", dir: "rtl" },
+  id: { name: "Bahasa Indonesia", flag: "id", intl: "id-ID" },
+  ja: { name: "日本語", flag: "jp", intl: "ja-JP" },
   ko: { name: "한국어", flag: "kr", intl: "ko-KR" },
+  zh: { name: "简体中文", flag: "cn", intl: "zh-CN" },
 };
 
 export function isLocale(value: unknown): value is Locale {
@@ -37,7 +55,23 @@ export function intlTag(locale: string): string {
 }
 
 /** Language subtags that mean one of our locales. Norwegian: "no" and Nynorsk read Bokmål fine. */
-const ALIASES: Record<string, Locale> = { no: "nb", nn: "nb" };
+const ALIASES: Record<string, Locale> = { no: "nb", nn: "nb", in: "id" };
+
+/** The text direction of `locale`'s pages. */
+export function localeDir(locale: string): "ltr" | "rtl" {
+  return isLocale(locale) && LOCALE_INFO[locale].dir === "rtl" ? "rtl" : "ltr";
+}
+
+/**
+ * The locale for one Accept-Language tag: "es-MX" is Latin American Spanish (FM's "Español
+ * latinoamericano"), "es-ES" and plain "es" Spain's. Other regions don't change the language.
+ */
+function localeForTag(tag: string): Locale | null {
+  const [language, region] = tag.split("-");
+  if (language === "es" && region && (region === "419" || /^[a-z]{2}$/.test(region)) && region !== "es") return "es-419";
+  const locale = ALIASES[language] ?? language;
+  return isLocale(locale) ? locale : null;
+}
 
 /** The best of our locales for an Accept-Language header, else English. */
 export function negotiateLocale(acceptLanguage: string | null | undefined): Locale {
@@ -52,9 +86,8 @@ export function negotiateLocale(acceptLanguage: string | null | undefined): Loca
     .filter((r) => r.tag && r.q > 0)
     .sort((a, b) => b.q - a.q || a.i - b.i);
   for (const { tag } of ranked) {
-    const language = tag.split("-")[0];
-    const locale = ALIASES[language] ?? language;
-    if (isLocale(locale)) return locale;
+    const locale = localeForTag(tag);
+    if (locale) return locale;
   }
   return DEFAULT_LOCALE;
 }

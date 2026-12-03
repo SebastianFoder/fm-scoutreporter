@@ -110,7 +110,7 @@
       "weights": "Évalue chaque joueur selon les pondérations de référence des rôles FM27, mesurées sur 50 000 matchs FM27, ou selon vos propres pondérations, avec des notes de S++ à F et vs âge pour les jeunes joueurs.",
       "potential": "Projette chaque attribut à son plein potentiel à partir de CA et PA, plutôt que de donner un seul chiffre de potentiel.",
       "team": "Meilleur 11 dans les limites d’un budget transferts, analyse de votre effectif et Meilleur staff.",
-      "open": "Gratuit, sans publicité ni édition payante, avec un code public sur GitHub et disponible en 9 langues."
+      "open": "Gratuit, sans publicité ni édition payante, avec un code public sur GitHub et disponible en 20 langues."
     },
     "both": "Les deux fonctionnent bien ensemble : trouvez des joueurs dans Genie Scout ou avec la recherche de joueurs de FM, puis classez la liste de présélection dans Scout Reporter.",
     "faq": {

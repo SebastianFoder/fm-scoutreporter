@@ -48,6 +48,18 @@ import esStaffLight from "../public/screenshots/es/staff-light.png";
 import esStaffDark from "../public/screenshots/es/staff-dark.png";
 import esBackroomLight from "../public/screenshots/es/backroom-light.png";
 import esBackroomDark from "../public/screenshots/es/backroom-dark.png";
+import ptPlayersLight from "../public/screenshots/pt/players-light.png";
+import ptPlayersDark from "../public/screenshots/pt/players-dark.png";
+import ptPlayerLight from "../public/screenshots/pt/player-light.png";
+import ptPlayerDark from "../public/screenshots/pt/player-dark.png";
+import ptBestXiLight from "../public/screenshots/pt/best-xi-light.png";
+import ptBestXiDark from "../public/screenshots/pt/best-xi-dark.png";
+import ptSquadLight from "../public/screenshots/pt/squad-light.png";
+import ptSquadDark from "../public/screenshots/pt/squad-dark.png";
+import ptStaffLight from "../public/screenshots/pt/staff-light.png";
+import ptStaffDark from "../public/screenshots/pt/staff-dark.png";
+import ptBackroomLight from "../public/screenshots/pt/backroom-light.png";
+import ptBackroomDark from "../public/screenshots/pt/backroom-dark.png";
 import itPlayersLight from "../public/screenshots/it/players-light.png";
 import itPlayersDark from "../public/screenshots/it/players-dark.png";
 import itPlayerLight from "../public/screenshots/it/player-light.png";
@@ -60,6 +72,18 @@ import itStaffLight from "../public/screenshots/it/staff-light.png";
 import itStaffDark from "../public/screenshots/it/staff-dark.png";
 import itBackroomLight from "../public/screenshots/it/backroom-light.png";
 import itBackroomDark from "../public/screenshots/it/backroom-dark.png";
+import nlPlayersLight from "../public/screenshots/nl/players-light.png";
+import nlPlayersDark from "../public/screenshots/nl/players-dark.png";
+import nlPlayerLight from "../public/screenshots/nl/player-light.png";
+import nlPlayerDark from "../public/screenshots/nl/player-dark.png";
+import nlBestXiLight from "../public/screenshots/nl/best-xi-light.png";
+import nlBestXiDark from "../public/screenshots/nl/best-xi-dark.png";
+import nlSquadLight from "../public/screenshots/nl/squad-light.png";
+import nlSquadDark from "../public/screenshots/nl/squad-dark.png";
+import nlStaffLight from "../public/screenshots/nl/staff-light.png";
+import nlStaffDark from "../public/screenshots/nl/staff-dark.png";
+import nlBackroomLight from "../public/screenshots/nl/backroom-light.png";
+import nlBackroomDark from "../public/screenshots/nl/backroom-dark.png";
 import daPlayersLight from "../public/screenshots/da/players-light.png";
 import daPlayersDark from "../public/screenshots/da/players-dark.png";
 import daPlayerLight from "../public/screenshots/da/player-light.png";
@@ -96,6 +120,90 @@ import nbStaffLight from "../public/screenshots/nb/staff-light.png";
 import nbStaffDark from "../public/screenshots/nb/staff-dark.png";
 import nbBackroomLight from "../public/screenshots/nb/backroom-light.png";
 import nbBackroomDark from "../public/screenshots/nb/backroom-dark.png";
+import plPlayersLight from "../public/screenshots/pl/players-light.png";
+import plPlayersDark from "../public/screenshots/pl/players-dark.png";
+import plPlayerLight from "../public/screenshots/pl/player-light.png";
+import plPlayerDark from "../public/screenshots/pl/player-dark.png";
+import plBestXiLight from "../public/screenshots/pl/best-xi-light.png";
+import plBestXiDark from "../public/screenshots/pl/best-xi-dark.png";
+import plSquadLight from "../public/screenshots/pl/squad-light.png";
+import plSquadDark from "../public/screenshots/pl/squad-dark.png";
+import plStaffLight from "../public/screenshots/pl/staff-light.png";
+import plStaffDark from "../public/screenshots/pl/staff-dark.png";
+import plBackroomLight from "../public/screenshots/pl/backroom-light.png";
+import plBackroomDark from "../public/screenshots/pl/backroom-dark.png";
+import trPlayersLight from "../public/screenshots/tr/players-light.png";
+import trPlayersDark from "../public/screenshots/tr/players-dark.png";
+import trPlayerLight from "../public/screenshots/tr/player-light.png";
+import trPlayerDark from "../public/screenshots/tr/player-dark.png";
+import trBestXiLight from "../public/screenshots/tr/best-xi-light.png";
+import trBestXiDark from "../public/screenshots/tr/best-xi-dark.png";
+import trSquadLight from "../public/screenshots/tr/squad-light.png";
+import trSquadDark from "../public/screenshots/tr/squad-dark.png";
+import trStaffLight from "../public/screenshots/tr/staff-light.png";
+import trStaffDark from "../public/screenshots/tr/staff-dark.png";
+import trBackroomLight from "../public/screenshots/tr/backroom-light.png";
+import trBackroomDark from "../public/screenshots/tr/backroom-dark.png";
+import elPlayersLight from "../public/screenshots/el/players-light.png";
+import elPlayersDark from "../public/screenshots/el/players-dark.png";
+import elPlayerLight from "../public/screenshots/el/player-light.png";
+import elPlayerDark from "../public/screenshots/el/player-dark.png";
+import elBestXiLight from "../public/screenshots/el/best-xi-light.png";
+import elBestXiDark from "../public/screenshots/el/best-xi-dark.png";
+import elSquadLight from "../public/screenshots/el/squad-light.png";
+import elSquadDark from "../public/screenshots/el/squad-dark.png";
+import elStaffLight from "../public/screenshots/el/staff-light.png";
+import elStaffDark from "../public/screenshots/el/staff-dark.png";
+import elBackroomLight from "../public/screenshots/el/backroom-light.png";
+import elBackroomDark from "../public/screenshots/el/backroom-dark.png";
+import ruPlayersLight from "../public/screenshots/ru/players-light.png";
+import ruPlayersDark from "../public/screenshots/ru/players-dark.png";
+import ruPlayerLight from "../public/screenshots/ru/player-light.png";
+import ruPlayerDark from "../public/screenshots/ru/player-dark.png";
+import ruBestXiLight from "../public/screenshots/ru/best-xi-light.png";
+import ruBestXiDark from "../public/screenshots/ru/best-xi-dark.png";
+import ruSquadLight from "../public/screenshots/ru/squad-light.png";
+import ruSquadDark from "../public/screenshots/ru/squad-dark.png";
+import ruStaffLight from "../public/screenshots/ru/staff-light.png";
+import ruStaffDark from "../public/screenshots/ru/staff-dark.png";
+import ruBackroomLight from "../public/screenshots/ru/backroom-light.png";
+import ruBackroomDark from "../public/screenshots/ru/backroom-dark.png";
+import arPlayersLight from "../public/screenshots/ar/players-light.png";
+import arPlayersDark from "../public/screenshots/ar/players-dark.png";
+import arPlayerLight from "../public/screenshots/ar/player-light.png";
+import arPlayerDark from "../public/screenshots/ar/player-dark.png";
+import arBestXiLight from "../public/screenshots/ar/best-xi-light.png";
+import arBestXiDark from "../public/screenshots/ar/best-xi-dark.png";
+import arSquadLight from "../public/screenshots/ar/squad-light.png";
+import arSquadDark from "../public/screenshots/ar/squad-dark.png";
+import arStaffLight from "../public/screenshots/ar/staff-light.png";
+import arStaffDark from "../public/screenshots/ar/staff-dark.png";
+import arBackroomLight from "../public/screenshots/ar/backroom-light.png";
+import arBackroomDark from "../public/screenshots/ar/backroom-dark.png";
+import idPlayersLight from "../public/screenshots/id/players-light.png";
+import idPlayersDark from "../public/screenshots/id/players-dark.png";
+import idPlayerLight from "../public/screenshots/id/player-light.png";
+import idPlayerDark from "../public/screenshots/id/player-dark.png";
+import idBestXiLight from "../public/screenshots/id/best-xi-light.png";
+import idBestXiDark from "../public/screenshots/id/best-xi-dark.png";
+import idSquadLight from "../public/screenshots/id/squad-light.png";
+import idSquadDark from "../public/screenshots/id/squad-dark.png";
+import idStaffLight from "../public/screenshots/id/staff-light.png";
+import idStaffDark from "../public/screenshots/id/staff-dark.png";
+import idBackroomLight from "../public/screenshots/id/backroom-light.png";
+import idBackroomDark from "../public/screenshots/id/backroom-dark.png";
+import jaPlayersLight from "../public/screenshots/ja/players-light.png";
+import jaPlayersDark from "../public/screenshots/ja/players-dark.png";
+import jaPlayerLight from "../public/screenshots/ja/player-light.png";
+import jaPlayerDark from "../public/screenshots/ja/player-dark.png";
+import jaBestXiLight from "../public/screenshots/ja/best-xi-light.png";
+import jaBestXiDark from "../public/screenshots/ja/best-xi-dark.png";
+import jaSquadLight from "../public/screenshots/ja/squad-light.png";
+import jaSquadDark from "../public/screenshots/ja/squad-dark.png";
+import jaStaffLight from "../public/screenshots/ja/staff-light.png";
+import jaStaffDark from "../public/screenshots/ja/staff-dark.png";
+import jaBackroomLight from "../public/screenshots/ja/backroom-light.png";
+import jaBackroomDark from "../public/screenshots/ja/backroom-dark.png";
 import koPlayersLight from "../public/screenshots/ko/players-light.png";
 import koPlayersDark from "../public/screenshots/ko/players-dark.png";
 import koPlayerLight from "../public/screenshots/ko/player-light.png";
@@ -108,6 +216,18 @@ import koStaffLight from "../public/screenshots/ko/staff-light.png";
 import koStaffDark from "../public/screenshots/ko/staff-dark.png";
 import koBackroomLight from "../public/screenshots/ko/backroom-light.png";
 import koBackroomDark from "../public/screenshots/ko/backroom-dark.png";
+import zhPlayersLight from "../public/screenshots/zh/players-light.png";
+import zhPlayersDark from "../public/screenshots/zh/players-dark.png";
+import zhPlayerLight from "../public/screenshots/zh/player-light.png";
+import zhPlayerDark from "../public/screenshots/zh/player-dark.png";
+import zhBestXiLight from "../public/screenshots/zh/best-xi-light.png";
+import zhBestXiDark from "../public/screenshots/zh/best-xi-dark.png";
+import zhSquadLight from "../public/screenshots/zh/squad-light.png";
+import zhSquadDark from "../public/screenshots/zh/squad-dark.png";
+import zhStaffLight from "../public/screenshots/zh/staff-light.png";
+import zhStaffDark from "../public/screenshots/zh/staff-dark.png";
+import zhBackroomLight from "../public/screenshots/zh/backroom-light.png";
+import zhBackroomDark from "../public/screenshots/zh/backroom-dark.png";
 
 /** Screenshots by language, then screen name: the light and the dark picture. */
 export const SCREENSHOT_IMAGES: Partial<Record<string, Record<string, { light: StaticImageData; dark: StaticImageData }>>> = {
@@ -143,6 +263,14 @@ export const SCREENSHOT_IMAGES: Partial<Record<string, Record<string, { light: S
     "staff": { light: esStaffLight, dark: esStaffDark },
     "backroom": { light: esBackroomLight, dark: esBackroomDark },
   },
+  pt: {
+    "players": { light: ptPlayersLight, dark: ptPlayersDark },
+    "player": { light: ptPlayerLight, dark: ptPlayerDark },
+    "best-xi": { light: ptBestXiLight, dark: ptBestXiDark },
+    "squad": { light: ptSquadLight, dark: ptSquadDark },
+    "staff": { light: ptStaffLight, dark: ptStaffDark },
+    "backroom": { light: ptBackroomLight, dark: ptBackroomDark },
+  },
   it: {
     "players": { light: itPlayersLight, dark: itPlayersDark },
     "player": { light: itPlayerLight, dark: itPlayerDark },
@@ -150,6 +278,14 @@ export const SCREENSHOT_IMAGES: Partial<Record<string, Record<string, { light: S
     "squad": { light: itSquadLight, dark: itSquadDark },
     "staff": { light: itStaffLight, dark: itStaffDark },
     "backroom": { light: itBackroomLight, dark: itBackroomDark },
+  },
+  nl: {
+    "players": { light: nlPlayersLight, dark: nlPlayersDark },
+    "player": { light: nlPlayerLight, dark: nlPlayerDark },
+    "best-xi": { light: nlBestXiLight, dark: nlBestXiDark },
+    "squad": { light: nlSquadLight, dark: nlSquadDark },
+    "staff": { light: nlStaffLight, dark: nlStaffDark },
+    "backroom": { light: nlBackroomLight, dark: nlBackroomDark },
   },
   da: {
     "players": { light: daPlayersLight, dark: daPlayersDark },
@@ -175,6 +311,62 @@ export const SCREENSHOT_IMAGES: Partial<Record<string, Record<string, { light: S
     "staff": { light: nbStaffLight, dark: nbStaffDark },
     "backroom": { light: nbBackroomLight, dark: nbBackroomDark },
   },
+  pl: {
+    "players": { light: plPlayersLight, dark: plPlayersDark },
+    "player": { light: plPlayerLight, dark: plPlayerDark },
+    "best-xi": { light: plBestXiLight, dark: plBestXiDark },
+    "squad": { light: plSquadLight, dark: plSquadDark },
+    "staff": { light: plStaffLight, dark: plStaffDark },
+    "backroom": { light: plBackroomLight, dark: plBackroomDark },
+  },
+  tr: {
+    "players": { light: trPlayersLight, dark: trPlayersDark },
+    "player": { light: trPlayerLight, dark: trPlayerDark },
+    "best-xi": { light: trBestXiLight, dark: trBestXiDark },
+    "squad": { light: trSquadLight, dark: trSquadDark },
+    "staff": { light: trStaffLight, dark: trStaffDark },
+    "backroom": { light: trBackroomLight, dark: trBackroomDark },
+  },
+  el: {
+    "players": { light: elPlayersLight, dark: elPlayersDark },
+    "player": { light: elPlayerLight, dark: elPlayerDark },
+    "best-xi": { light: elBestXiLight, dark: elBestXiDark },
+    "squad": { light: elSquadLight, dark: elSquadDark },
+    "staff": { light: elStaffLight, dark: elStaffDark },
+    "backroom": { light: elBackroomLight, dark: elBackroomDark },
+  },
+  ru: {
+    "players": { light: ruPlayersLight, dark: ruPlayersDark },
+    "player": { light: ruPlayerLight, dark: ruPlayerDark },
+    "best-xi": { light: ruBestXiLight, dark: ruBestXiDark },
+    "squad": { light: ruSquadLight, dark: ruSquadDark },
+    "staff": { light: ruStaffLight, dark: ruStaffDark },
+    "backroom": { light: ruBackroomLight, dark: ruBackroomDark },
+  },
+  ar: {
+    "players": { light: arPlayersLight, dark: arPlayersDark },
+    "player": { light: arPlayerLight, dark: arPlayerDark },
+    "best-xi": { light: arBestXiLight, dark: arBestXiDark },
+    "squad": { light: arSquadLight, dark: arSquadDark },
+    "staff": { light: arStaffLight, dark: arStaffDark },
+    "backroom": { light: arBackroomLight, dark: arBackroomDark },
+  },
+  id: {
+    "players": { light: idPlayersLight, dark: idPlayersDark },
+    "player": { light: idPlayerLight, dark: idPlayerDark },
+    "best-xi": { light: idBestXiLight, dark: idBestXiDark },
+    "squad": { light: idSquadLight, dark: idSquadDark },
+    "staff": { light: idStaffLight, dark: idStaffDark },
+    "backroom": { light: idBackroomLight, dark: idBackroomDark },
+  },
+  ja: {
+    "players": { light: jaPlayersLight, dark: jaPlayersDark },
+    "player": { light: jaPlayerLight, dark: jaPlayerDark },
+    "best-xi": { light: jaBestXiLight, dark: jaBestXiDark },
+    "squad": { light: jaSquadLight, dark: jaSquadDark },
+    "staff": { light: jaStaffLight, dark: jaStaffDark },
+    "backroom": { light: jaBackroomLight, dark: jaBackroomDark },
+  },
   ko: {
     "players": { light: koPlayersLight, dark: koPlayersDark },
     "player": { light: koPlayerLight, dark: koPlayerDark },
@@ -182,5 +374,13 @@ export const SCREENSHOT_IMAGES: Partial<Record<string, Record<string, { light: S
     "squad": { light: koSquadLight, dark: koSquadDark },
     "staff": { light: koStaffLight, dark: koStaffDark },
     "backroom": { light: koBackroomLight, dark: koBackroomDark },
+  },
+  zh: {
+    "players": { light: zhPlayersLight, dark: zhPlayersDark },
+    "player": { light: zhPlayerLight, dark: zhPlayerDark },
+    "best-xi": { light: zhBestXiLight, dark: zhBestXiDark },
+    "squad": { light: zhSquadLight, dark: zhSquadDark },
+    "staff": { light: zhStaffLight, dark: zhStaffDark },
+    "backroom": { light: zhBackroomLight, dark: zhBackroomDark },
   },
 };

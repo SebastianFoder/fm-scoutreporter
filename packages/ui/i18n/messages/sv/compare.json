@@ -110,7 +110,7 @@
       "weights": "Poängsätter varje spelare efter FM27:s riktmärkesvikter för roller, uppmätta över 50 000 FM27-matcher, eller dina egna vikter, med betyg från S++ till F och mot ålder för unga spelare.",
       "potential": "Beräknar varje egenskap vid full potential utifrån CA och PA, i stället för bara en enda potentialsiffra.",
       "team": "Bästa elva inom en transferbudget, truppanalys av ditt eget lag och Bästa ledarstab.",
-      "open": "Gratis utan annonser och utan betalutgåva, med offentlig kod på GitHub och på 9 språk."
+      "open": "Gratis utan annonser och utan betalutgåva, med offentlig kod på GitHub och på 20 språk."
     },
     "both": "De fungerar bra tillsammans: hitta spelare i Genie Scout eller via spelarsökningen i FM och rangordna sedan kortlistan i Scout Reporter.",
     "faq": {

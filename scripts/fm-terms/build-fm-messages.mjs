@@ -110,8 +110,8 @@ function firstFound(fm, candidates) {
 
 /** Same capitalisation style as our English: FM capitalises Every Word, we often don't. */
 function matchCase(english, fmEnglish, translated, locale) {
-  // German capitalises nouns; Korean has no case. Leave both as FM wrote them.
-  if (locale === "de" || locale === "ko" || !translated) return translated;
+  // German capitalises nouns; Korean, Chinese, Japanese and Arabic have no case. Leave them as FM wrote them.
+  if (["de", "ko", "zh", "ja", "ar"].includes(locale) || !translated) return translated;
   const sentenceCase = english.split(" ").slice(1).some((w) => /^[a-z]/.test(w));
   const fmTitleCase = fmEnglish.split(" ").slice(1).every((w) => !/^[a-z]/.test(w));
   if (sentenceCase && fmTitleCase) {
@@ -128,13 +128,13 @@ function matchCase(english, fmEnglish, translated, locale) {
  * French...) FM have the same columns, so the FM string whose English and local texts all match a
  * column's headers is the one FM prints there. { English abbreviation: { de: ..., fr: ... } }.
  */
-const LOCAL_FIXTURES = { de: "de", fr: "fr", it: "it", da: "da", sv: "sv", nb: "nb", ko: "ko", es: "es" };
+const LOCAL_FIXTURES = { de: "de", fr: "fr", it: "it", da: "da", sv: "sv", nb: "nb", ko: "ko", es: "es", zh: "zh", ja: "ja", ar: "ar", ru: "ru", el: "el", tr: "tr", pt: "pt", pl: "pl", nl: "nl", "es-419": "es-419", id: "id" };
 function staffViewAbbreviations() {
   const header = (file) => {
     const full = path.join(ROOT, "packages", "core", "fixtures", file);
     if (!fs.existsSync(full)) return null;
     const first = fs.readFileSync(full, "utf8").replace(/^﻿/, "").split(/\r?\n/)[0];
-    return first.split(first.includes(";") ? ";" : ",").map((h) => h.trim());
+    return first.split(first.includes(";") ? ";" : ",").map((h) => cleanFmText(h).trim());
   };
   const en = header("staff.csv");
   const locals = Object.entries(LOCAL_FIXTURES)
@@ -213,7 +213,7 @@ for (const locale of Object.keys(FM_LANGUAGE)) {
 
     // FM sometimes stores a term in lower case for use mid-sentence ("jeune prodige"); our values
     // are labels, so they start with a capital when the English does.
-    if (translated && locale !== "ko" && /^\p{Lu}/u.test(value)) {
+    if (translated && !["ko", "zh", "ja", "ar"].includes(locale) && /^\p{Lu}/u.test(value)) {
       translated = translated.charAt(0).toLocaleUpperCase(locale) + translated.slice(1);
     }
     if (translated) setPath(out, key, translated);
