@@ -1,0 +1,27 @@
+{
+  "homeLabel": "الصفحة الرئيسية لـ Scout Reporter",
+  "mainNav": "الرئيسية",
+  "nav": {
+    "players": "اللاعبون",
+    "squad": "التشكيلة",
+    "staff": "الطاقم",
+    "howToUse": "طريقة الاستخدام",
+    "desktopApp": "تطبيق سطح المكتب",
+    "scans": "عمليات الفحص",
+    "growth": "التطور"
+  },
+  "playerCount": {
+    "title": "اللاعبون المستوردون، مشتركون بين الوضعين",
+    "imported": "تم استيراد {hasTotal, select, yes {{shown} من {total}} other {{shown}}} {count, plural, zero {لاعب} one {لاعب} two {لاعبَين} few {لاعبين} many {لاعبًا} other {لاعب}}",
+    "scanned": "تم فحص {hasTotal, select, yes {{shown} من {total}} other {{shown}}} {count, plural, zero {لاعب} one {لاعب} two {لاعبَين} few {لاعبين} many {لاعبًا} other {لاعب}}"
+  },
+  "language": {
+    "title": "اللغة",
+    "label": "اللغة: {language}"
+  },
+  "footer": {
+    "setupGuide": "دليل الإعداد",
+    "faq": "الأسئلة الشائعة",
+    "compare": "مقارنة الأدوات"
+  }
+}

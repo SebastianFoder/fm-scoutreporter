@@ -1,0 +1,89 @@
+{
+  "selectedCount": "{count, plural, zero {لم يُحدَّد أحد} one {محدد واحد} two {محددان} few {# محددين} many {# محددًا} other {# محدد}}",
+  "home": {
+    "intro": "قيّم اللاعبين ورتّبهم وقارن بينهم. مع CA وPA (فحص، أو تصدير Hidden Attributes) يكشف عمودا الإمكانية ومقابل العمر المواهب الواعدة: رتّب حسب الإمكانية لترى من قد يصبح الأفضل. ملفات أدوار FM27 (المعايَرة على دراسة المراكز من FM Match Lab) متاحة ضمن الأوزان.",
+    "scoredWith": "مقيَّم بـ <link>{profile}</link>",
+    "myPlayersTitle": "لاعبوك هم الموجودون في استيراد تشكيلتك",
+    "showMyPlayers": "إظهار لاعبيّ ({count})",
+    "weights": "الأوزان",
+    "columns": "الأعمدة",
+    "compareSelected": "مقارنة المحددين ({count})",
+    "emptyDesktop": "لا يوجد لاعبون بعد. في FM، افتح بحث اللاعبين واضغط <kbd>F9</kbd> أو فحص البحث.",
+    "empty": "لم يُستورد أي ملف CSV بعد. اختر ملف CSV أعلاه، أو حمّل البيانات التجريبية لتلقي نظرة."
+  },
+  "list": {
+    "searchLabel": "البحث عن لاعبين بالاسم",
+    "searchPlaceholder": "ابحث بالاسم: الأول أو الأوسط أو الأخير",
+    "clearSearch": "مسح البحث",
+    "noMatch": "لا يوجد لاعبون يطابقون «{query}»",
+    "select": "تحديد",
+    "selectPlayer": "تحديد {name}",
+    "openInNewTab": "فتح في علامة تبويب جديدة",
+    "openPlayerInNewTab": "فتح {name} في علامة تبويب جديدة",
+    "loading": "جارٍ تحميل الجدول…",
+    "columns": {
+      "position": "المركز",
+      "score": "الدرجة",
+      "vsAge": "مقابل العمر",
+      "vsAgeTitle": "المتوسط الموزون مقارنةً بمعيار FM27 لعمر اللاعب",
+      "potentialTitle": "الدرجة مع إسقاط الخصائص حتى PA (تصدير Hidden Attributes)",
+      "valueTitle": "نطاق قيمة الانتقال في FM (مرتب حسب منتصفه)"
+    }
+  },
+  "profile": {
+    "subtitle": "{position} · {age, plural, zero {# سنة} one {سنة واحدة} two {سنتان} few {# سنوات} many {# سنة} other {# سنة}} · {eu, select, yes {مواطن من الاتحاد الأوروبي} other {من خارج الاتحاد الأوروبي}}",
+    "grades": "التقديرات",
+    "now": "الآن",
+    "noValuation": "بلا تقييم مالي",
+    "noWage": "لا بيانات عن الأجر",
+    "contractExpires": "ينتهي العقد",
+    "id": "المعرّف",
+    "attributeView": "عرض الخصائص",
+    "current": "الحالي",
+    "fullPotential": "الإمكانية الكاملة",
+    "estimated": "الخصائص المقدَّرة عند PA {pa} (من CA {ca})، باستخدام تكاليف CA في FM27.",
+    "capped": "كل خاصية قابلة للتدريب تبلغ حدها الأقصى قبل الوصول إلى PA."
+  },
+  "attributes": {
+    "deltaTitle": "+{delta} عن الحالي"
+  },
+  "positionMap": {
+    "label": "المراكز: {position}"
+  },
+  "panel": {
+    "fullPage": "صفحة كاملة",
+    "close": "إغلاق لوحة اللاعب",
+    "closeTitle": "إغلاق (Esc)"
+  },
+  "notFound": {
+    "title": "لم يُعثر على اللاعب",
+    "body": "هذا اللاعب غير موجود في البيانات المستوردة حاليًا. استورد ملف CSV في <link>صفحة اللاعبين</link> وحاول مرة أخرى."
+  },
+  "compare": {
+    "title": "مقارنة اللاعبين",
+    "intro": "اختر لاعبين للمقارنة. تُمنح الميداليات الذهبية والفضية والبرونزية في كل صف قياسًا باللاعبين المحددين.",
+    "clearSelection": "مسح التحديد",
+    "selectFirst": "تحديد أول {count}",
+    "choosePlayers": "اختر اللاعبين",
+    "searchLabel": "البحث عن لاعبين",
+    "searchPlaceholder": "ابحث بالاسم أو المركز أو المعرّف…",
+    "noMatch": "لا يوجد لاعبون يطابقون هذا البحث.",
+    "range": "{from}–{to} من {total}",
+    "prev": "السابق",
+    "next": "التالي",
+    "removePlayer": "إزالة {name}",
+    "comparison": "المقارنة",
+    "comparisonTitle": "المقارنة <muted>({count})</muted>",
+    "summary": "الدرجة + {count, plural, zero {لا خصائص} one {خاصية واحدة} two {خاصيتان} few {# خصائص} many {# خاصية} other {# خاصية}}",
+    "metric": "المقياس",
+    "weightedScore": "الدرجة الموزونة",
+    "legend": "دليل الألوان",
+    "best": "الأفضل",
+    "medals": {
+      "gold": "الأول",
+      "silver": "الثاني",
+      "bronze": "الثالث"
+    },
+    "empty": "حدّد لاعبَين على الأقل لبدء المقارنة."
+  }
+}

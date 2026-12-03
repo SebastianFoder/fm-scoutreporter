@@ -1,0 +1,208 @@
+{
+  "source": {
+    "label": "مصدر البيانات",
+    "kind": {
+      "sample": "بيانات تجريبية",
+      "csv": "استيراد CSV",
+      "scanSample": "فحص تجريبي",
+      "scanSearch": "فحص: نتيجة بحث FM",
+      "scanClub": "فحص: ناديّ فقط",
+      "scanFull": "فحص: الحفظ بأكمله",
+      "scanSubset": "فحص: الجزء المحمَّل من الحفظ",
+      "unknown": "استيراد CSV"
+    },
+    "coverage": {
+      "all": "{loaded} لاعب",
+      "subset": "تم تحميل {loaded} من {total} لاعب",
+      "search": "{loaded} لاعب ({search, number} في بحث FM، بالإضافة إلى ناديك)"
+    },
+    "scope": {
+      "sample": "في البيانات التجريبية",
+      "csv": "في ملف CSV هذا",
+      "scanSample": "في الفحص التجريبي",
+      "scanSearch": "في نتيجة بحث FM",
+      "scanClub": "في ناديك، بما في ذلك المعارون",
+      "scanFull": "في الفحص بأكمله",
+      "scanSubset": "في الجزء المحمَّل من الفحص فقط",
+      "unknown": "في ملف CSV هذا"
+    },
+    "scanned": "تم الفحص {when}",
+    "imported": "تم الاستيراد {when}",
+    "career": "المسيرة: <b>{name}</b>",
+    "careerLabel": "اسم المسيرة",
+    "careerTitle": "تُحفظ القوائم المختصرة لكل مسيرة على حدة، لأن معرّفات اللاعبين في FM تتكرر بين ملفات الحفظ. غيّر الاسم عند استيراد ملف CSV من حفظ آخر.",
+    "unverified": "إصدار اللعبة غير مُتحقَّق منه: قد تكون القيم خاطئة",
+    "change": "تغيير المصدر",
+    "hideImport": "إخفاء الاستيراد",
+    "changeScan": "تغيير الفحص",
+    "outfieldSample": "عينة لاعبي الملعب (الرسوم، الأجور)"
+  },
+  "list": {
+    "label": "بحث اللاعبين",
+    "basis": "مرتَّبون حسب <b>درجة الدور</b> على <link>{profile}</link>.",
+    "scale": "الدرجة مؤشر: متوسط موزون قدره 13/20 يساوي 100.",
+    "nameChip": "الاسم: {query}",
+    "noMatch": "لا يوجد لاعبون يطابقون هذه المعايير. أزل معيارًا، أو ضمّن الرسوم غير المعروفة.",
+    "delta": "± الأساسي",
+    "deltaTitle": "المتوسط الموزون ناقص متوسط {name}، على الدور نفسه (مقياس 1–20)",
+    "wageTitle": "الأجر الأسبوعي في التصدير",
+    "unknown": "غير معروف",
+    "shortlistColumn": "القائمة المختصرة",
+    "compareWithStarter": "مقارنة بالأساسي ({count})"
+  },
+  "filters": {
+    "position": {
+      "any": "أي مركز",
+      "some": "{count, plural, zero {لا مراكز} one {مركز واحد} two {مركزان} few {# مراكز} many {# مركزًا} other {# مركز}}",
+      "legend": "المراكز المثالية (من عمود المركز)"
+    },
+    "age": {
+      "label": "العمر",
+      "min": "من",
+      "max": "إلى"
+    },
+    "fee": {
+      "label": "الرسوم",
+      "max": "أقصى رسوم ({currency})",
+      "hint": "تُقارن بمنتصف نطاق القيمة في FM. «ليس للبيع» لا يناسب أبدًا.",
+      "includeUnknown": "تضمين الرسوم غير المعروفة ({count, number})",
+      "unknownHint": "يصدّر FM القيمة €0 أو لا شيء عندما لا يكون للاعب تقييم مالي. وهذا ليس انتقالًا حرًا."
+    },
+    "wage": {
+      "label": "الأجر",
+      "max": "أقصى أجر أسبوعي ({currency})",
+      "includeUnknown": "تضمين الأجور غير المعروفة ({count, number})"
+    },
+    "noLimit": "بلا حد",
+    "views": {
+      "label": "عوامل التصفية المحفوظة ({count, number})",
+      "empty": "لا توجد عوامل تصفية محفوظة بعد. اضبط عوامل التصفية، ثم سمِّها واحفظها هنا.",
+      "delete": "حذف عامل التصفية {name}",
+      "namePlaceholder": "أظهرة تحت 21 بأقل من 2M",
+      "nameLabel": "اسم عامل التصفية",
+      "save": "حفظ عوامل التصفية",
+      "hint": "تحتفظ عوامل التصفية المحفوظة أيضًا بالترتيب والبحث بالاسم وإعدادات التقييم. طبّقها على أي بيانات محمَّلة."
+    },
+    "count": "{shown, plural, zero {# لاعب} one {لاعب واحد} two {لاعبان} few {# لاعبين} many {# لاعبًا} other {# لاعب}} من {total, number}",
+    "remove": "إزالة {criterion}",
+    "clearAll": "مسح الكل",
+    "chips": {
+      "positions": "يلعب في {positions}",
+      "age": "{range, select, both {العمر {min, number}–{max, number}} min {العمر {min, number}+} other {العمر حتى {max, number}}}",
+      "fee": "الرسوم حتى {amount}{unknown, select, yes { أو غير معروفة} other {}}",
+      "wage": "الأجر حتى {amount} أسبوعيًا{unknown, select, yes { أو غير معروف} other {}}"
+    }
+  },
+  "fee": {
+    "free": "لاعب حر",
+    "freeTitle": "بلا نادٍ في الفحص: متاح للتعاقد مجانًا",
+    "unknown": "غير معروف",
+    "unknownTitle": "التصدير لا يذكر رسومًا لهذا اللاعب"
+  },
+  "context": {
+    "label": "البحث انطلاقًا من تشكيلتك",
+    "findingFor": "البحث عن أهداف لـ {slot}",
+    "finding": "البحث عن أهداف",
+    "scoredAs": "مقيَّم كـ {role}",
+    "starter": "الأساسي <b>{name}</b> ({score} على مقياس 1–20)",
+    "starterMissing": "الأساسي غير موجود في البيانات المحمَّلة",
+    "backToSquad": "العودة إلى التشكيلة",
+    "chip": "موضع في التشكيلة: {role}",
+    "clear": "إيقاف البحث انطلاقًا من موضع التشكيلة"
+  },
+  "shortlist": {
+    "title": "القوائم المختصرة",
+    "scopeNote": "محفوظة في هذا المتصفح لـ {scope}.",
+    "sampleScope": "البيانات التجريبية ({name})",
+    "defaultName": "القائمة المختصرة",
+    "slotTargets": "أهداف {slot}",
+    "chooseList": "القائمة المختصرة المعروضة والتي تُضاف إليها",
+    "listOption": "{name} ({count, number})",
+    "listName": "اسم القائمة المختصرة",
+    "new": "قائمة جديدة",
+    "create": "إنشاء",
+    "rename": "إعادة تسمية",
+    "cancel": "إلغاء",
+    "renameList": "إعادة تسمية {name}",
+    "deleteList": "حذف {name}",
+    "confirmDelete": "حذف {name} و{count, plural, zero {لا أحد فيها} one {لاعبها الوحيد} two {لاعبَيها} few {لاعبيها الـ #} many {لاعبيها الـ #} other {لاعبيها الـ #}}؟",
+    "compare": "مقارنة ({count, number})",
+    "compareWithStarter": "مقارنة بالأساسي ({count, number})",
+    "empty": "لا توجد قائمة مختصرة لهذه البيانات بعد. اضغط على الإشارة المرجعية بجانب لاعب لبدء قائمة.",
+    "emptyList": "هذه القائمة فارغة. اضغط على الإشارة المرجعية بجانب لاعب لإضافته.",
+    "addTo": "إضافة {name} إلى {list}",
+    "addNew": "إضافة {name} إلى قائمة مختصرة جديدة",
+    "removeFrom": "إزالة {name} من {list}",
+    "columns": {
+      "player": "اللاعب",
+      "position": "المركز",
+      "age": "العمر",
+      "fee": "الرسوم",
+      "wage": "الأجر",
+      "status": "الحالة",
+      "note": "ملاحظة",
+      "remove": "إزالة"
+    },
+    "status": {
+      "watching": "قيد المتابعة",
+      "compare": "جاهز للمقارنة",
+      "passed": "مستبعَد"
+    },
+    "statusFor": "حالة {name}",
+    "noteFor": "ملاحظة عن {name}",
+    "notePlaceholder": "أضف ملاحظة",
+    "missing": "غير موجود في البيانات المحمَّلة. آخر ظهور {date}.",
+    "unknownDate": "في وقت غير معروف",
+    "unknown": "غير معروف",
+    "tryInSquad": "جرّبه في التشكيلة",
+    "otherScopes": "{count, plural, zero {لا قوائم} one {قائمة واحدة} two {قائمتان} few {# قوائم} many {# قائمة} other {# قائمة}} من بيانات أخرى",
+    "otherScopeLine": "({scope}، {count, plural, zero {لا لاعبين} one {لاعب واحد} two {لاعبان} few {# لاعبين} many {# لاعبًا} other {# لاعب}})",
+    "otherScopesHint": "حمّل تلك البيانات (أو سمِّ مسيرة ملف CSV بالاسم نفسه) للعمل على هذه القوائم."
+  },
+  "compare": {
+    "basis": "درجة الدور على {profile}، كمؤشر (13/20 = 100).",
+    "roleAttributes": "الخصائص: الأثقل وزنًا في هذا الدور.",
+    "roleScore": "درجة الدور",
+    "vsStarter": "± الأساسي (1–20)",
+    "starter": "الأساسي",
+    "naturalAt": "مثالي في {slot}",
+    "yes": "نعم",
+    "no": "لا",
+    "unknown": "غير معروف",
+    "contract": "ينتهي العقد",
+    "differencesOnly": "الفروق فقط",
+    "showAll": "إظهار الكل ({count, number} مخفية)",
+    "missing": "{count, plural, zero {لا يوجد لاعب محدد غائب} one {لاعب محدد واحد غير موجود} two {لاعبان محددان غير موجودَين} few {# لاعبين محددين غير موجودين} many {# لاعبًا محددًا غير موجودين} other {# لاعب محدد غير موجودين}} في البيانات المحمَّلة."
+  },
+  "squad": {
+    "findTargets": "ابحث عن أهداف",
+    "noneScouted": "لا يوجد تعزيز في استيراد استكشافك بعد.",
+    "compare": "مقارنة",
+    "tryInSquad": "جرّبه في التشكيلة"
+  },
+  "trial": {
+    "title": "تجربة <link>{name}</link> في تشكيلتك",
+    "starts": "سيكون أساسيًا في {spot} ({position}).",
+    "covers": "لن يكون أساسيًا: بديل في {spot} ({position}).",
+    "neither": "لن يدخل أيًا من التشكيلتين.",
+    "age": "{age} سنة",
+    "fee": "الرسوم",
+    "wage": "الأجر",
+    "unknown": "غير معروف",
+    "undo": "تراجع",
+    "averages": "متوسط الدرجة (1–20)",
+    "firstXi": "التشكيلة الأولى",
+    "secondXi": "التشكيلة الثانية",
+    "noChange": "لا تتغير أي من التشكيلتين.",
+    "columns": {
+      "eleven": "التشكيلة",
+      "pos": "المركز",
+      "before": "الآن",
+      "after": "مع الصفقة"
+    },
+    "empty": "لا أحد",
+    "signing": "جديد",
+    "dropped": "خارج التشكيلة الأولى: {names}.",
+    "footnote": "نفس التشكيل والأدوار وأساس الدرجات كما في الأسفل، والتحليل أدناه لا يزال لتشكيلتك الحالية. تحقق من الرسوم والأجور وتصريح العمل وما إذا كان اللاعب سينضم إليك في FM."
+  }
+}
