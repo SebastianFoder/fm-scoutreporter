@@ -70,11 +70,11 @@ export function LanguagePicker() {
     } else {
       const { pathname, search, hash } = window.location;
       const href = `${localizePath(stripLocale(pathname), locale)}${search}${hash}`;
-      startTransition(() => {
-        // Update the router's URL before refreshing the shared layout's language and messages.
-        router.replace(href, { scroll: false });
-        router.refresh();
-      });
+      // A full page load, not router.replace + router.refresh: the refresh could still fetch the old
+      // URL (/fr/players), whose response sets the cookie back to French, so the next unprefixed link
+      // (/squad) was sent to /fr/squad. A load also gives the page its new lang and dir. Imports are
+      // kept in the browser's storage, so nothing is lost.
+      window.location.replace(href);
     }
   };
 
