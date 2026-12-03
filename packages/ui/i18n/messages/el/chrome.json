@@ -1,0 +1,27 @@
+{
+  "homeLabel": "Αρχική σελίδα Scout Reporter",
+  "mainNav": "Κύριο μενού",
+  "nav": {
+    "players": "Παίκτες",
+    "squad": "Ομάδα",
+    "staff": "Προσωπικό",
+    "howToUse": "Οδηγίες χρήσης",
+    "desktopApp": "Εφαρμογή υπολογιστή",
+    "scans": "Σαρώσεις",
+    "growth": "Εξέλιξη"
+  },
+  "playerCount": {
+    "title": "Εισαγμένοι παίκτες, κοινοί και για τις δύο λειτουργίες",
+    "imported": "{hasTotal, select, yes {{shown} από {total}} other {{shown}}} {count, plural, one {παίκτης εισήχθη} other {παίκτες εισήχθησαν}}",
+    "scanned": "{hasTotal, select, yes {{shown} από {total}} other {{shown}}} {count, plural, one {παίκτης σαρώθηκε} other {παίκτες σαρώθηκαν}}"
+  },
+  "language": {
+    "title": "Γλώσσα",
+    "label": "Γλώσσα: {language}"
+  },
+  "footer": {
+    "setupGuide": "Οδηγός ρύθμισης",
+    "faq": "Συχνές ερωτήσεις",
+    "compare": "Σύγκριση εργαλείων"
+  }
+}
