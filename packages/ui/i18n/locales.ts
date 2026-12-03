@@ -19,15 +19,16 @@ export type FlagCode =
   | "gb" | "fr" | "de" | "es" | "mx" | "pt" | "it" | "nl" | "dk" | "se" | "no" | "pl" | "tr" | "gr" | "ru" | "sa" | "id" | "jp" | "kr" | "cn";
 
 /**
- * Each language's name in itself, flag and Intl tag. `dir` is the text direction: Arabic reads right
- * to left. Arabic numbers stay Western ("nu-latn"), as FM and its exports write them.
+ * Each language's name in itself, flag and Intl tag. `short` is the name in the language picker's
+ * grid, where the full one doesn't fit. `dir` is the text direction: Arabic reads right to left.
+ * Arabic numbers stay Western ("nu-latn"), as FM and its exports write them.
  */
-export const LOCALE_INFO: Record<Locale, { name: string; flag: FlagCode; intl: string; dir?: "rtl" }> = {
+export const LOCALE_INFO: Record<Locale, { name: string; short?: string; flag: FlagCode; intl: string; dir?: "rtl" }> = {
   en: { name: "English", flag: "gb", intl: "en-GB" },
   fr: { name: "Français", flag: "fr", intl: "fr-FR" },
   de: { name: "Deutsch", flag: "de", intl: "de-DE" },
   es: { name: "Español", flag: "es", intl: "es-ES" },
-  "es-419": { name: "Español (Latinoamérica)", flag: "mx", intl: "es-419" },
+  "es-419": { name: "Español (Latinoamérica)", short: "Español (LatAm)", flag: "mx", intl: "es-419" },
   pt: { name: "Português", flag: "pt", intl: "pt-PT" },
   it: { name: "Italiano", flag: "it", intl: "it-IT" },
   nl: { name: "Nederlands", flag: "nl", intl: "nl-NL" },
