@@ -1,0 +1,27 @@
+{
+  "homeLabel": "Scout Reporter: strona główna",
+  "mainNav": "Główna",
+  "nav": {
+    "players": "Zawodnicy",
+    "squad": "Zespół",
+    "staff": "Sztab",
+    "howToUse": "Instrukcja",
+    "desktopApp": "Aplikacja",
+    "scans": "Skany",
+    "growth": "Rozwój"
+  },
+  "playerCount": {
+    "title": "Zaimportowani zawodnicy, wspólni dla obu trybów",
+    "imported": "{count, plural, one {Zaimportowany zawodnik} few {Zaimportowani zawodnicy} many {Zaimportowani zawodnicy} other {Zaimportowani zawodnicy}}: {hasTotal, select, yes {{shown} z {total}} other {{shown}}}",
+    "scanned": "{count, plural, one {Zeskanowany zawodnik} few {Zeskanowani zawodnicy} many {Zeskanowani zawodnicy} other {Zeskanowani zawodnicy}}: {hasTotal, select, yes {{shown} z {total}} other {{shown}}}"
+  },
+  "language": {
+    "title": "Język",
+    "label": "Język: {language}"
+  },
+  "footer": {
+    "setupGuide": "Przewodnik konfiguracji",
+    "faq": "FAQ",
+    "compare": "Porównanie narzędzi"
+  }
+}

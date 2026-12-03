@@ -1,0 +1,115 @@
+{
+  "intro": "Wybiera najwyżej ocenioną jedenastkę z twojego importu dla formacji, z opcjonalnym minimum i maksimum łącznego kosztu jedenastki.",
+  "noImport": {
+    "desktop": "Brak zawodników. W FM otwórz Wyszukiwanie zawodników i naciśnij <kbd>F9</kbd> lub Skanuj wyszukiwanie.",
+    "web": "Nie zaimportowano jeszcze pliku CSV. Wybierz plik CSV powyżej lub wczytaj dane testowe, aby się rozejrzeć."
+  },
+  "setup": {
+    "title": "Ustawienia",
+    "reset": "Resetuj",
+    "minBudget": "Min. budżet ({currency})",
+    "maxBudget": "Maks. budżet ({currency})",
+    "noMinimum": "Bez minimum",
+    "noLimit": "Bez limitu",
+    "budgetInvalid": "Wpisz kwotę, np. 15M, 750K lub 2500000. Nieczytelne budżety są ignorowane.",
+    "budgetHint": "Łącznie dla jedenastki. Wpisuj kwoty, np. 15M lub 750K.",
+    "valuation": "Koszt zawodnika",
+    "valuations": {
+      "low": "Dolna granica przedziału",
+      "mid": "Środek przedziału",
+      "high": "Górna granica przedziału"
+    },
+    "includeUnknownFee": "Uwzględnij zawodników o nieznanej kwocie ({count, number})",
+    "includeUnknownFeeHint": "Ma znaczenie tylko przy budżecie. FM eksportuje €0 lub nic, gdy nie ma wyceny, co nie oznacza wolnego transferu, więc tacy zawodnicy są pomijani w jedenastce z budżetem, chyba że ich uwzględnisz. Uwzględnieni liczą się jako {amount} i są oznaczeni jako Nieznana."
+  },
+  "notices": {
+    "budgetsCross": {
+      "title": "Minimalny budżet jest wyższy od maksymalnego.",
+      "body": "Żadna jedenastka nie może kosztować co najmniej {min} i co najwyżej {max}."
+    },
+    "slots": {
+      "title": "Za mało zawodników, by wypełnić tę formację.",
+      "body": "Brak dostępnego zawodnika dla: {positions}. Liczą się tylko naturalne pozycje z eksportu.",
+      "leftOut": "Wykluczeni zawodnicy oraz zawodnicy o nieznanej kwocie przy budżecie są pomijani."
+    },
+    "budget": {
+      "title": "Żadna jedenastka nie mieści się w tym budżecie.",
+      "range": "Przy tych ustawieniach najtańsza możliwa jedenastka kosztuje {min}, a najdroższa {max}.",
+      "wider": "Spróbuj szerszego budżetu."
+    }
+  },
+  "excluded": {
+    "label": "Wykluczeni:",
+    "allowAgain": "Ponownie dopuść tego zawodnika",
+    "allowAgainHidden": "(dopuść ponownie)",
+    "clearAll": "Wyczyść wszystko"
+  },
+  "footnote": "Na każdą pozycję trafia jeden zawodnik, dla którego jest ona naturalna, oceniony w roli tej pozycji (1–20). Pokazana jedenastka ma najwyższy łączny wynik ze wszystkich kombinacji mieszczących się w budżecie.",
+  "unpriced": "{count, plural, one {# zawodnik jest pominięty} few {# zawodników jest pominiętych} many {# zawodników jest pominiętych} other {# zawodnika jest pominiętego}}, bo eksport nie podaje ceny (na przykład „Nie na sprzedaż”).",
+  "unknownFeeLeftOut": "{count, plural, one {# zawodnik o nieznanej kwocie jest pominięty} few {# zawodników o nieznanej kwocie jest pominiętych} many {# zawodników o nieznanej kwocie jest pominiętych} other {# zawodnika o nieznanej kwocie jest pominiętego}} w tej jedenastce z budżetem.",
+  "unknownFeeIncluded": "{count, plural, one {# zawodnik o nieznanej kwocie liczy się} few {# zawodników o nieznanej kwocie liczy się} many {# zawodników o nieznanej kwocie liczy się} other {# zawodnika o nieznanej kwocie liczy się}} do budżetu jako 0.",
+  "result": {
+    "title": "Najlepsza jedenastka",
+    "summary": "Średni wynik <b>{average}</b>{basis, select, potential { przy pełnym potencjale} other {}} · Koszt <b>{cost}</b>{budget, select, range { (budżet od {min} do {max})} max { z {max}} min { (co najmniej {min})} other {}} · Płace <b>{wages} tyg.</b>{unknownWages, plural, =0 {} one { (# bez kontraktu)} few { (# bez kontraktu)} many { (# bez kontraktu)} other { (# bez kontraktu)}}",
+    "notOptimal": "Wyszukiwanie skończyło się przed udowodnieniem, że to najlepsza możliwa jedenastka. Lepsza mogłaby dodać co najwyżej {gap} do łącznego wyniku {total}.",
+    "pitchLabel": "Jedenastka na boisku",
+    "columns": {
+      "pos": "Poz",
+      "score": "Wynik",
+      "scoreTitle": "Wynik w roli w skali FM 1–20",
+      "valueTitle": "Wartość transferu w eksporcie",
+      "counted": "Liczone",
+      "countedTitle": "Liczone do budżetu: {valuation, select, low {dolna granica przedziału} high {górna granica przedziału} other {środek przedziału}}",
+      "exclude": "Wyklucz"
+    },
+    "excludeLabel": "Wyklucz {name} i wybierz ponownie",
+    "excludeTitle": "Wyklucz i wybierz ponownie",
+    "total": "Razem",
+    "perWeek": "{amount} tyg.",
+    "unknownFees": "{count, plural, one {# wybrany zawodnik ma nieznaną kwotę:} few {# wybranych zawodników ma nieznaną kwotę:} many {# wybranych zawodników ma nieznaną kwotę:} other {# wybranego zawodnika ma nieznaną kwotę:}} koszt ich nie obejmuje, więc prawdziwa suma może być wyższa.",
+    "feeUnknown": "Nieznana",
+    "feeUnknownTitle": "Eksport nie podaje kwoty dla tego zawodnika; liczona jako 0",
+    "freeAgentTitle": "Wolny agent: bez klubu w skanie"
+  },
+  "formation": {
+    "custom": "Własna",
+    "yours": "Twoje formacje",
+    "presets": "Formacje FM",
+    "moveTo": "Przesuń {from} na {spot} ({position})",
+    "emptySpot": "Puste miejsce {spot} ({position})",
+    "moveHere": "Przesuń {from} tutaj",
+    "goalkeeperFixed": "Bramkarz (stały)",
+    "selected": "Wybrano {spot} ({position}): wybierz miejsce, na które go przesunąć, lub naciśnij ponownie, aby anulować",
+    "dragOrSelect": "{spot} ({position}): przeciągnij lub wybierz, aby przesunąć",
+    "keeperStays": "Bramkarz zostaje w bramce",
+    "dragTitle": "{position}: przeciągnij na inne miejsce lub na pozycję, aby je zamienić",
+    "hint": {
+      "dropSwap": "Upuść, aby zamienić {from} i {to}.",
+      "dropMove": "Upuść, aby przesunąć {from} na {to}.",
+      "dropCancel": "Upuść na miejsce lub gdziekolwiek indziej, aby anulować.",
+      "moving": "Przesuwanie {spot}: kliknij miejsce (lub inną pozycję, aby zamienić) albo ponownie {spot}, aby anulować.",
+      "idle": "Przeciągnij pozycję na inne miejsce lub na inną pozycję, aby je zamienić."
+    },
+    "delete": "Usuń „{name}”",
+    "namePlaceholder": "Nazwij tę formację",
+    "myPlaceholder": "Moje {formation}",
+    "nameLabel": "Nazwa tej formacji",
+    "save": "Zapisz",
+    "scoredAs": "Oceniany jako",
+    "roleFor": "Rola dla {spot}, {position}",
+    "auto": "Auto: {role}",
+    "rolesFrom": "Role to twoje profile wag z <link>Zawodników</link>."
+  },
+  "basis": {
+    "label": "Oceniaj zawodników według",
+    "potential": "Pełny potencjał",
+    "potentialTitle": "Atrybuty rzutowane na PA",
+    "needsTitle": "Wymaga CA i PA: eksportuj z widokiem {view}",
+    "needs": "Pełny potencjał wymaga widoku {view}."
+  },
+  "pitch": {
+    "nobody": "Nikt",
+    "nobodyTitle": "{spot}: nikt w zespole nie gra na {position}",
+    "entryTitle": "{name}, {spot} ({position}), {score}"
+  }
+}

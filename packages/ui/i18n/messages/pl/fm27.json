@@ -1,0 +1,96 @@
+{
+  "roles": {
+    "title": "Role FM27",
+    "scale": "wynik 0–20",
+    "barTitle": "{hasPotential, select, yes {{role}: teraz {current}, potencjał {potential}} other {{role}: teraz {current}}}",
+    "legend": "Legenda",
+    "now": "Teraz",
+    "ageBenchmark": "Punkt odniesienia dla wieku {age}: {value}",
+    "prime": "Najlepszy wiek: {value}",
+    "vsAge": "vs wiek",
+    "potentialVsPrime": "Potencjał vs najlepszy wiek"
+  },
+  "plan": {
+    "title": "Plan rozwoju",
+    "builtFor": "{atPa, select, yes {Pod najlepszą rolę przy PA: {role} ({score})} other {Pod najlepszą rolę: {role} ({score})}}",
+    "focusLabel": "Indywidualny punkt ciężkości treningu",
+    "focus": {
+      "quickness": "Szybkość",
+      "goalkeeperReason": "Zwinność i Refleks mają największą wagę u bramkarzy. Tester kodu treningowego FM27 uznał ten łączony punkt ciężkości za najlepszy dla bramkarzy, u których są one priorytetem.",
+      "quicknessReason": "Szybkość i Przyspieszenie należą do najwyższych wag w każdej roli z pola. W teście harvestgreen22 ten punkt ciężkości podniósł ich przyrost z około +1,6 do +2,7 na sezon. Obecnie Szybkość {pace}, Przyspieszenie {acceleration}.",
+      "attributeReason": "Szybkość i Przyspieszenie mają już {pace} i {acceleration}, więc punkt ciężkości Szybkość niewiele już doda. Najwięcej wynik w roli {role} może zyskać na atrybucie {attribute}.",
+      "quicknessFallbackReason": "Szybkość i Przyspieszenie należą do najwyższych wag w każdej roli z pola."
+    },
+    "trainingRoleLabel": "Rola treningowa",
+    "trainingRole": {
+      "goalkeeper": "Zostaw obie role treningowe nieprzypisane",
+      "goalkeeperReason": "Tester kodu treningowego FM27 uzyskał największy rozwój bramkarzy bez roli i z łączonym punktem ciężkości powyżej.",
+      "outfield": "{role, select, defensive {Defensywny pomocnik bez piłki, nic przy piłce} other {Ofensywny pomocnik bez piłki, nic przy piłce}}",
+      "outfieldReason": "Tester kodu treningowego FM27 uzyskał najsilniejszy wzrost CA u młodych zawodników z pola przy samej roli bez piłki, z punktem ciężkości Szybkość: Defensywny pomocnik dla obrońców, bocznych wysuniętych obrońców i DM, Ofensywny pomocnik dla wszystkich pozostałych. Najbardziej rosło Przewidywanie. To wyniki kontrolowanych testów jednego testera."
+    },
+    "sessions": {
+      "title": "Zajęcia rozwojowe dla wyniku w roli {role}",
+      "more": "więcej: {attributes}",
+      "nothingExtra": "nic ponadto",
+      "barLabel": "{session}: {percent} najlepszych zajęć",
+      "note": "Wzrost wyniku w roli z każdych zajęć w teście FM27 harvestgreen22, zastosowany do atrybutów tego zawodnika, jako część najlepszych zajęć. „Więcej” pokazuje, co dane zajęcia rozwijają ponad przeciętne zajęcia rozwojowe.",
+      "goalkeeper": "Bramkarzy nie było w teście zajęć. Trener bramkarzy trenuje większość tego, czego potrzebuje bramkarz, więc przydziel najlepszego."
+    },
+    "coaching": {
+      "title": "Najważniejsze szkolenie",
+      "subtitle": "Część pozostałego wzrostu w roli {role}, którą trenuje każda grupa treningowa",
+      "coach": "trener: {attributes}",
+      "barLabel": "{group}: {percent}"
+    },
+    "notes": "Uwagi",
+    "items": {
+      "role": {
+        "title": "Rozwijaj w roli: {role}",
+        "detail": "Najlepsza rola dziś to {bestRole} ({bestScore}), ale atrybuty przy PA lepiej pasują do roli {potentialRole} ({potentialScore})."
+      },
+      "gapClose": {
+        "title": "Blisko sufitu",
+        "detail": "Tylko {gap} CA między CA {ca} a PA {pa}. Trening decyduje teraz głównie o tym, gdzie trafi CA, a nie ile go będzie, więc kieruj go na atrybuty potrzebne w roli."
+      },
+      "gapUnlikely": {
+        "title": "Raczej nie osiągnie PA",
+        "detail": "Wciąż {gap} CA do zdobycia w wieku {age} lat, a po {endAge} roku życia atrybuty rosną niewiele. Wyceniaj zawodnika bliżej obecnych umiejętności."
+      },
+      "gapLeft": {
+        "title": "{gap} CA do wykorzystania",
+        "detail": "{goalkeeper, select, yes {CA {ca} w kierunku PA {pa}, z realnym rozwojem przez mniej więcej {seasons, plural, one {# sezon} few {# sezony} many {# sezonów} other {# sezonu}} (u bramkarzy rozwój mocno zwalnia po {endAge} roku życia).} other {CA {ca} w kierunku PA {pa}, z realnym rozwojem przez mniej więcej {seasons, plural, one {# sezon} few {# sezony} many {# sezonów} other {# sezonu}} (rozwój mocno zwalnia po {endAge} roku życia).}}"
+      },
+      "minutesPeak": {
+        "title": "Najlepsze lata rozwoju",
+        "detail": "Od 16 do 18 lat atrybuty rosną najszybciej. Minuty i poziom rywali napędzają wzrost CA, więc minuty w seniorach lub na wypożyczeniu są lepsze niż futbol juniorski, gdy zawodnik jest w stanie utrzymać miejsce w składzie. Dla U-18 autor fm-scoring używa minimalnego planu (bez zajęć taktycznych)."
+      },
+      "minutesSenior": {
+        "title": "Potrzebuje minut w seniorach",
+        "detail": "Rozegrane minuty i poziom rywali decydują, ile CA zyska zawodnik. Jeśli w twoim klubie nie ma dla niego miejsca w podstawie, wypożycz go do najmocniejszego klubu, który da mu grać."
+      },
+      "minutesPast": {
+        "title": "Po okresie rozwoju",
+        "detail": "Po {endAge} roku życia atrybuty rosną niewiele. Trening od teraz głównie przekształca to, co już jest."
+      },
+      "profHigh": {
+        "title": "{attribute} {value}",
+        "detail": "Notatki fm-scoring wskazują Profesjonalizm jako ukryty atrybut najważniejszy dla rozwoju. Ten poziom pomaga zawodnikowi w pełni wykorzystać swoje PA."
+      },
+      "profLow": {
+        "title": "{level, select, low {Niski {attribute} ({value})} other {Przeciętny {attribute} ({value})}}",
+        "detail": "Notatki fm-scoring wskazują Profesjonalizm jako ukryty atrybut najważniejszy dla rozwoju. Mentoring to sposób, w jaki FM zmienia osobowość: umieść zawodnika w grupie mentoringowej z doświadczonymi zawodnikami o wysokim Profesjonalizmie (fm-scoring zawiera filtr wyszukiwania mentorów)."
+      },
+      "det": {
+        "title": "{attribute} {value}",
+        "detail": "Trening nigdy nie zmienia Determinacji. Osobowość zmienia się przez mentoring. Wyeksportuj z widokiem Hidden Attributes, aby zobaczyć Profesjonalizm."
+      },
+      "schedule": {
+        "title": "Umieść zajęcia rozwojowe w jednym dniu",
+        "detail": "Atrybuty rozwijają tylko Praca z piłką w posiadaniu, Ofensywna i Defensywna praca z piłką, Kondycja, Ciężki trening kondycyjny i Rozwój indywidualny. Każde inne zajęcia podnosiły CA nie bardziej niż odpoczynek, a powtarzanie zajęć dodaje niewiele. Jeden tester zebrał zajęcia rozwojowe w jednym dniu, aby zachować pełne dni Odpoczynku, w których nie ma losowań kontuzji treningowych. To obniżyło ryzyko kontuzji na treningu z 13,8% do 4,0% przy prawie takim samym rozwoju."
+      }
+    },
+    "source": "Na podstawie badań treningu FM27 zebranych w <link>fm-scoring</link>: testu treningu harvestgreen22, własnych testów planów autora fm-scoring i testera, który przeanalizował kod treningowy FM27.",
+    "younger": "Większość dotyczy młodszych zawodników.",
+    "odds": "Rozwój jest losowy z miesiąca na miesiąc, więc traktuj to jako szanse, a nie obietnicę."
+  }
+}

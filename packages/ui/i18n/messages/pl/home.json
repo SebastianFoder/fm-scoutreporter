@@ -1,0 +1,102 @@
+{
+  "intro": "Oceniaj, szereguj i porównuj zawodników z eksportu zawodników Football Managera 27 lub 26. Wszystko działa w przeglądarce; plik CSV nigdy nie opuszcza twojego komputera.",
+  "desktop": {
+    "title": "Aplikacja na komputer z Windows",
+    "body": "Bez eksportu: odczytuje zawodników z wyszukiwania zawodników FM prosto z gry, z prawdziwym CA i PA.",
+    "cta": "Pobierz"
+  },
+  "sections": {
+    "title": "Sekcje",
+    "section": "Sekcja",
+    "whatItDoes": "Co robi",
+    "needs": "Wymaga",
+    "open": "Otwórz"
+  },
+  "modes": {
+    "players": {
+      "name": "Zawodnicy",
+      "blurb": "Oceniaj i szereguj zawodników według własnych wag atrybutów lub ról FM27, porównuj ich i znajduj wielkie talenty: z CA i PA każdy zawodnik dostaje wynik Potencjału przy pełnym rozwoju. Najlepsza 11 wybiera najmocniejszą jedenastkę dla formacji w ramach budżetu.",
+      "needs": "Widok Standard lub Hidden Attributes",
+      "cta": "Otwórz Zawodników"
+    },
+    "squad": {
+      "name": "Analiza zespołu",
+      "blurb": "Zaimportuj swój zespół i wybierz formację, aby zobaczyć pierwszą i drugą jedenastkę, słabo obsadzone lub słabe pozycje, starzejących się podstawowych zawodników, juniorów gotowych na awans, problemy ze statusem w drużynie i wzmocnienia z importu scoutingu.",
+      "needs": "Widok Squad lub Squad Hidden Attributes",
+      "cta": "Otwórz Analizę zespołu"
+    },
+    "staff": {
+      "name": "Sztab",
+      "blurb": "Szereguj trenerów, scoutów, analityków i dyrektorów w każdej roli sztabu, z ocenami słownymi FM26 przeliczonymi na skalę 1–20. Najlepszy sztab wybiera najmocniejszy zestaw pracowników na potrzebne ci role, nikogo dwa razy.",
+      "needs": "Widok Staff",
+      "cta": "Otwórz Sztab"
+    }
+  },
+  "screens": {
+    "players": "Zawodnicy",
+    "bestXi": "Najlepsza 11",
+    "staff": "Sztab",
+    "backroom": "Najlepszy sztab"
+  },
+  "moreScreens": "Więcej ekranów",
+  "screenshots": {
+    "open": "Otwórz: {title}",
+    "alt": "{title}: {caption}",
+    "squad": {
+      "title": "Analiza zespołu",
+      "caption": "Twoja pierwsza i druga jedenastka, słabe zaplecze, słabe ogniwa i kto powinien grać od początku."
+    },
+    "players": {
+      "title": "Lista zawodników",
+      "caption": "Każdy zawodnik oceniony według twoich wag lub roli FM27, z ocenami, vs wiek i wartością."
+    },
+    "bestXi": {
+      "title": "Najlepsza 11",
+      "caption": "Najlepsza jedenastka dla każdej formacji, w ramach budżetu transferowego."
+    },
+    "player": {
+      "title": "Panel zawodnika",
+      "caption": "Kliknij dowolnego zawodnika, aby zobaczyć jego profil, CA, PA i atrybuty w panelu bocznym."
+    },
+    "staff": {
+      "title": "Sztab",
+      "caption": "Trenerzy, scouci i dyrektorzy oceniani w 17 rolach sztabu."
+    },
+    "backroom": {
+      "title": "Najlepszy sztab",
+      "caption": "Kogo zatrudnić na każdą rolę, nikogo dwa razy."
+    }
+  },
+  "start": {
+    "title": "Jak wyciągnąć zawodników z FM",
+    "exporter": "Zainstaluj eksporter: FM View Exporter dla FM27 albo BepInEx z wtyczką FM26 Player CSV Export.",
+    "view": "Zaimportuj widok Scout Reporter w bazie zawodników FM (kliknij prawym przyciskiem nagłówek kolumny, potem Importuj widok).",
+    "export": "Zaznacz zawodników i naciśnij <kbd>F9</kbd>, aby wyeksportować plik CSV.",
+    "import": "Zaimportuj ten plik CSV w Zawodnikach.",
+    "guide": "Pełny przewodnik konfiguracji",
+    "faq": "Najczęściej zadawane pytania"
+  },
+  "views": {
+    "title": "Pliki widoków (.fmf)",
+    "hidden": {
+      "name": "Widok Hidden Attributes",
+      "summary": "Widok Standard plus ukryte Profesjonalizm, CA i PA. Zalecany."
+    },
+    "standard": {
+      "name": "Widok Standard",
+      "summary": "Wszystkie widoczne atrybuty zawodnika."
+    },
+    "squadHidden": {
+      "name": "Widok Squad Hidden Attributes",
+      "summary": "Widok Squad plus ukryte Profesjonalizm, CA i PA."
+    },
+    "squad": {
+      "name": "Widok Squad",
+      "summary": "Twój ekran zespołu: każdy atrybut plus skład meczowy, status w drużynie, kontuzje i gwiazdki trenerów. Do Analizy zespołu."
+    },
+    "staff": {
+      "name": "Widok Staff",
+      "summary": "Każdy atrybut sztabu, preferowana posada, klub i osobowość. Do trybu Sztab."
+    }
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "title": "Ustawienia",
+  "tabs": {
+    "weights": "Wagi",
+    "columns": "Kolumny",
+    "look": "Wygląd",
+    "app": "Aplikacja"
+  },
+  "look": {
+    "theme": "Motyw",
+    "attributeColours": "Kolory atrybutów"
+  },
+  "theme": {
+    "label": "Motyw",
+    "light": "Jasny",
+    "dark": "Ciemny",
+    "system": "Systemowy"
+  },
+  "profiles": {
+    "profile": "Profil",
+    "name": "Nazwa",
+    "namePlaceholder": "Nazwa profilu",
+    "createNew": "Utwórz nowy",
+    "default": "Domyślny",
+    "newName": "Nowy profil",
+    "copyName": "{name} (kopia)"
+  },
+  "weights": {
+    "intro": "Ile każdy atrybut liczy się do wyniku zawodnika. Wyniki aktualizują się na bieżąco. Profile ról FM27 są zweryfikowane na badaniu pozycji FM Match Lab (13b).",
+    "weighted": "Z wagą: {count, number}",
+    "weighting": "Ważenie",
+    "linear": "Liniowe (punkt odniesienia FM27)",
+    "emphasized": "Wzmocnione (wagi do kwadratu)",
+    "benchmark": "Zweryfikowane wagi ról FM27 (FM Match Lab <link>Study 13b</link>).",
+    "profileDescriptions": {
+      "fm27-cb": "Punkt odniesienia FM27 od FM Match Lab (<link>Study 13b</link>): środkowi obrońcy.",
+      "fm27-wb": "Punkt odniesienia FM27 od FM Match Lab (<link>Study 13b</link>): boczni obrońcy i boczni wysunięci obrońcy.",
+      "fm27-dm": "Punkt odniesienia FM27 od FM Match Lab (<link>Study 13b</link>): defensywni pomocnicy, używany też dla środkowych pomocników.",
+      "fm27-10": "Punkt odniesienia FM27 od FM Match Lab (<link>Study 13b</link>): ofensywni pomocnicy i skrzydłowi.",
+      "fm27-9": "Punkt odniesienia FM27 od FM Match Lab (<link>Study 13b</link>): napastnicy.",
+      "fm27-gk": "Punkt odniesienia FM27 od FM Match Lab (<link>Study 13b</link>): bramkarze."
+    },
+    "resetToBenchmark": "Przywróć punkt odniesienia",
+    "linearNote": "Liniowe odpowiada temu, jak skalibrowane są punkty odniesienia FM27 i „vs wiek”.",
+    "json": {
+      "title": "Import / eksport JSON",
+      "label": "JSON profilu",
+      "placeholder": "Tu pojawi się wyeksportowany JSON profilu. Wklej tu JSON, aby go zaimportować.",
+      "invalid": "Nieprawidłowy JSON profilu"
+    }
+  },
+  "columns": {
+    "intro": "Atrybuty, które lista zawodników i porównanie pokazują jako kolumny. Zapisuj różne zestawy jako profile.",
+    "shown": "Widoczne: {count, number}"
+  },
+  "colours": {
+    "intro": "Wartość, jakiej atrybut (od 1 do 20) potrzebuje do każdego koloru. Kolory dopasowują się do jasnego lub ciemnego motywu.",
+    "band": "Zakres",
+    "minValue": "Min. wartość",
+    "preview": "Podgląd, od 1 do 20",
+    "bands": {
+      "excellent": "Doskonały atrybut",
+      "good": "Dobry atrybut",
+      "average": "Przeciętny atrybut",
+      "low": "Słaby atrybut"
+    },
+    "minValueLabel": "{band}: wartość minimalna",
+    "below": "Poniżej <b>{value, number}</b>"
+  }
+}

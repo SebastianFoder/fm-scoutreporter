@@ -1,0 +1,236 @@
+{
+  "title": "Analiza zespołu",
+  "intro": "Zaimportuj swój zespół, wybierz formację, w której grasz, i zobacz pierwszą i drugą jedenastkę, gdzie skład jest za wąski lub za słaby, kto się starzeje i którzy młodzi mogą wskoczyć do składu.",
+  "import": {
+    "title": "Zaimportuj zespół",
+    "titleCount": "{count, plural, one {# zawodnik w twoim zespole} few {# zawodników w twoim zespole} many {# zawodników w twoim zespole} other {# zawodnika w twoim zespole}}",
+    "description": "Wyeksportuj ekran zespołu widokiem <squad>Squad</squad> lub <hidden>Squad Hidden Attributes</hidden> (dodaje potencjał). Przechowywany osobno od importu scoutingowego.",
+    "noColumns": "Ten import nie ma kolumn zespołu, więc wypożyczenia, kontuzje, status w drużynie i skład meczowy nie są sprawdzane."
+  },
+  "noImport": {
+    "desktop": "Brak zespołu. Każdy skan odczytuje także zawodników twojego klubu.",
+    "web": "Nie zaimportowano jeszcze zespołu. Wybierz plik CSV zespołu powyżej lub wczytaj dane testowe, aby się rozejrzeć.",
+    "usePlayerImportPrompt": "Twój zespół jest już wyeksportowany jako import zawodników?",
+    "usePlayerImport": "Użyj importu zawodników ({count, plural, one {# zawodnik} few {# zawodnicy} many {# zawodników} other {# zawodnika}}) jako zespołu"
+  },
+  "setup": {
+    "title": "Ustawienia",
+    "reset": "Resetuj",
+    "availability": "Dostępność",
+    "includeLoans": "Uwzględnij wypożyczonych zawodników",
+    "loanHint": "Wypożyczeni do innych klubów: {count}.",
+    "excludeInjured": "Pomiń kontuzjowanych",
+    "injuredHint": "Obecnie kontuzjowani: {count}. Włączone: jedenastki, które możesz wystawić dziś."
+  },
+  "cannotFill": {
+    "title": "Twój zespół nie wypełni tej formacji.",
+    "body": "Nikt nie gra na pozycji {positions} jako naturalnej, więc jedenastka jest niepełna. Liczą się tylko naturalne pozycje z eksportu."
+  },
+  "footnote": "Każda pozycja jest oceniana według swojej roli (1–20, z oceną od S++ do F) i uwzględnia tylko zawodników, dla których jest naturalna. Pierwsza jedenastka ma najwyższy łączny wynik; druga to najlepsza jedenastka z pozostałych, więc każdy zawodnik obsadza jedną pozycję.",
+  "unknownPlayer": "Nieznany",
+  "ageShort": "{age} l.",
+  "nobody": "Nikt",
+  "injured": "Kontuzjowany",
+  "ability": "Umiejętności",
+  "stars": {
+    "label": "{hasLabel, select, yes {{label}: {value} z 5 gwiazdek} other {{value} z 5 gwiazdek}}",
+    "title": "{hasLabel, select, yes {{label}: gwiazdki: {value}} other {Gwiazdki: {value}}}"
+  },
+  "days": {
+    "weeks": "{count} tyg.",
+    "days": "{count} dni"
+  },
+  "overview": {
+    "title": "Przegląd zespołu",
+    "firstXi": "Pierwsza jedenastka",
+    "firstXiAtPotential": "Pierwsza jedenastka przy potencjale",
+    "firstXiAverage": "Średnia pierwszej jedenastki",
+    "secondXi": "Druga jedenastka",
+    "secondXiAverage": "Średnia drugiej jedenastki",
+    "averageAge": "wiek {age}",
+    "unfilled": "Nieobsadzone: {count}",
+    "squadSize": "<num>{count}</num><text>{count, plural, one {zawodnik} few {zawodników} many {zawodników} other {zawodnika}}, wiek {age}{unavailable, plural, =0 {} one {, niedostępni: #} few {, niedostępni: #} many {, niedostępni: #} other {, niedostępni: #}}</text>",
+    "teamSheet": "Skład meczowy FM",
+    "teamSheetMatch": "<num>{matching}</num><text>z {count} pasuje do tej jedenastki</text>",
+    "pitchChoice": "Jedenastka na boisku",
+    "legend": {
+      "high": "Do poprawy",
+      "medium": "Warto obserwować",
+      "click": "Kliknij pozycję, aby zobaczyć uwagi."
+    },
+    "notesAtPosition": "{count, plural, =0 {Brak uwag na tej pozycji.} one {# uwaga na tej pozycji} few {# uwagi na tej pozycji} many {# uwag na tej pozycji} other {# uwagi na tej pozycji}}",
+    "showAll": "Pokaż wszystko",
+    "nothingToFix": "Nic do poprawy: każdy podstawowy zawodnik jest blisko średniej jedenastki i ma zmiennika gorszego o mniej niż 1,5.",
+    "groups": {
+      "fix": {
+        "title": "Popraw",
+        "blurb": "Pozycje, które kosztują cię teraz: luki, słabe ogniwa i wąskie zaplecze."
+      },
+      "manage": {
+        "title": "Zarządzaj",
+        "blurb": "Status w drużynie, który nie pasuje do jedenastki. Ureguluj go przy najbliższych rozmowach kontraktowych."
+      },
+      "develop": {
+        "title": "Rozwijaj",
+        "blurb": "Młodzi zawodnicy, którzy przerosną podstawowego, i następcy gotowi wskoczyć."
+      }
+    },
+    "pitchEntry": "{spot}: {hasPlayer, select, yes {{name}, {score}} other {nikt}}{replacing, select, none {} other { za {replacing}}}{issue, select, high {, do poprawy} medium {, warto obserwować} other {}}",
+    "stampLabel": "{name} na pozycji {spot}",
+    "injuredBadge": "KTZ",
+    "inBadge": "NOWY"
+  },
+  "findings": {
+    "headline": {
+      "empty": "Nikt tu nie gra",
+      "weak": "Słabe ogniwo",
+      "no-cover": "Brak zmiennika",
+      "drop-off": "Słaby zmiennik",
+      "ageing": "Starzejący się zawodnik",
+      "successor": "Następca gotowy",
+      "prospect": "Talent",
+      "status-benched": "Obiecane miejsce w składzie",
+      "status-starting": "Gra w podstawie z niskim statusem"
+    },
+    "severity": {
+      "high": "Wysoki",
+      "medium": "Średni"
+    },
+    "empty": {
+      "evidence": "Brak w zespole zawodnika z naturalną pozycją {position}{count, plural, one {} few {, # miejsca do obsadzenia} many {, # miejsc do obsadzenia} other {, # miejsca do obsadzenia}}.",
+      "advice": "Kup takiego zawodnika albo przekwalifikuj kogoś na tę pozycję."
+    },
+    "weak": {
+      "evidence": "<delta></delta> względem średniej jedenastki",
+      "advice": "Pierwsze miejsce do wzmocnienia."
+    },
+    "noCover": {
+      "evidence": "brak naturalnego zmiennika",
+      "advice": "Kontuzja lub zawieszenie oznacza grę kimś spoza nominalnej pozycji."
+    },
+    "dropOff": {
+      "advice": "Zmiennik o poziom niżej. Warto kupić kogoś na zaplecze."
+    },
+    "ageing": {
+      "atPotential": "{score} przy potencjale",
+      "adviceSuccessor": "{name} ma {age} lat; następca jest już blisko.",
+      "adviceNone": "{name} ma {age} lat i nikt w wieku 23 lat lub młodszy nie jest blisko. Zaplanuj następcę."
+    },
+    "prospect": {
+      "vs": "vs",
+      "starsAdvice": "Trener ocenia jego potencjał wyżej niż umiejętności ({ability}★) i potencjał ({potential}★) zawodnika {starter}. Daj mu minuty.",
+      "projectedLabel": "Prognoza przy pełnym potencjale",
+      "atPotentialVs": "przy potencjale, vs",
+      "starterAtPotential": "Podstawowy przy swoim potencjale",
+      "starterToday": "Podstawowy dziś",
+      "projectedAdvice": "Prognoza o {gap} wyżej niż {starter}{own, select, yes { przy jego własnym potencjale} other {}}. Daj mu minuty."
+    },
+    "statusBenched": {
+      "secondOnly": "tylko druga jedenastka",
+      "neither": "w żadnej jedenastce",
+      "advice": "Jego status w drużynie, {status}, obiecuje miejsce w podstawowym składzie. Dawaj mu więcej grać albo obniż status."
+    },
+    "statusStarting": {
+      "advice": "Gra tu w podstawie z niskim statusem. Podnieś go przy najbliższych rozmowach kontraktowych."
+    }
+  },
+  "teamSheet": {
+    "title": "Zmiany w twoim składzie meczowym FM",
+    "summary": "Podstawowi zawodnicy z FM, którzy zachowują miejsce: {matching}{moves, plural, =0 {} one {, na innej pozycji: #} few {, na innej pozycji: #} many {, na innej pozycji: #} other {, na innej pozycji: #}}.",
+    "columns": {
+      "out": "Wypada: gra teraz w FM",
+      "in": "Wchodzi: ta jedenastka",
+      "gain": "Zysk na tej pozycji"
+    },
+    "out": "Wypada",
+    "in": "Wchodzi",
+    "outDetail": "{picked, select, yes {{pickedAt} w FM} other {Gra w podstawie w FM}}{natural, select, no {, {position} to nie jego naturalna pozycja} other {}}",
+    "extraStarter": "Nikt: dodatkowy podstawowy",
+    "replacedBy": "zastąpiony przez",
+    "nobodyPlaysThere": "Nikt z tej jedenastki tam nie gra",
+    "newPosition": "nowa pozycja",
+    "alsoMoves": "Przesunięci także:",
+    "to": "na"
+  },
+  "depth": {
+    "title": "Głębia składu",
+    "intro": "Podstawowy i zmiennik na każdej pozycji{potential, select, yes {, przy pełnym potencjale} other {}}. Zmiennicy pochodzą z drugiej jedenastki, więc nikt nie zabezpiecza dwóch miejsc.",
+    "columns": {
+      "pos": "Poz",
+      "starter": "Podstawowy",
+      "cover": "Zmiennik",
+      "drop": "Spadek",
+      "dropTitle": "Wynik zmiennika minus wynik podstawowego",
+      "alsoPlays": "Gra tu także",
+      "alsoPlaysTitle": "Inni zawodnicy z tą naturalną pozycją, od najlepszego. XI: gra w podstawie gdzie indziej. 2.: zmiennik gdzie indziej."
+    },
+    "starterAt": "Podstawowy na pozycji {spot}",
+    "coverAt": "Zmiennik na pozycji {spot}",
+    "otherTitle": "{name}, {score}{xi, select, first {, gra w podstawie gdzie indziej} second {, zmiennik gdzie indziej} other {}}",
+    "firstBadge": "XI",
+    "secondBadge": "2.",
+    "more": "+{count}"
+  },
+  "rest": {
+    "title": "Reszta zespołu",
+    "intro": "{count, plural, one {# zawodnik} few {# zawodników} many {# zawodników} other {# zawodnika}} poza obiema jedenastkami, na pozycji, na której są najbliżej podstawowego.",
+    "columns": {
+      "bestFit": "Najlepsza pozycja",
+      "score": "Wynik",
+      "vsStarter": "vs podstawowy",
+      "vsStarterTitle": "Wynik minus wynik podstawowego na tej pozycji",
+      "potentialTitle": "Wynik na tej pozycji przy pełnym potencjale",
+      "coachRating": "Ocena trenera",
+      "coachRatingTitle": "Raport trenera: obecne umiejętności i potencjał względem twojego zespołu",
+      "happiness": "Zadowolenie",
+      "missed": "Pauza",
+      "missedTitle": "Czas pauzy z powodu kontuzji"
+    },
+    "groups": {
+      "prospect": {
+        "title": "Talenty",
+        "blurb": "Przerosną podstawowego. Daj im minuty."
+      },
+      "young": {
+        "title": "W trakcie rozwoju",
+        "blurb": "21 lat lub mniej. Wypożycz albo zatrzymaj na treningach."
+      },
+      "surplus": {
+        "title": "Nadwyżka",
+        "blurb": "Po wieku rozwoju i poza obiema jedenastkami. Sprzedaj albo zatrzymaj na zaplecze."
+      },
+      "no-fit": {
+        "title": "Brak pozycji",
+        "blurb": "Brak naturalnej pozycji w tej formacji."
+      },
+      "away": {
+        "title": "Niedostępni",
+        "blurb": "Kontuzjowani lub wypożyczeni."
+      }
+    },
+    "showAll": "Pokaż wszystkich ({count})",
+    "showFewer": "Pokaż mniej",
+    "onLoan": "Wypożyczony",
+    "scoreAt": "Wynik na pozycji {spot}",
+    "score": "Wynik",
+    "atFullPotential": "Przy pełnym potencjale"
+  },
+  "upgrades": {
+    "title": "Wzmocnienia z twojego importu scoutingowego",
+    "intro": "Obserwowani zawodnicy co najmniej o 0,5 lepsi od twojego najsłabszego podstawowego na każdej pozycji, w tej samej roli.",
+    "allInSquad": "Wszyscy z twojego importu zawodników są już w zespole.",
+    "teaser": "Kto z twojej listy scoutingowej wzmocniłby jedenastkę.",
+    "importHint": "Zaimportuj eksport scoutingowy (wyszukiwanie zawodników) w <link>Zawodnikach</link>, aby zobaczyć, kto wzmocniłby każdą pozycję.",
+    "columns": {
+      "pos": "Poz",
+      "starter": "Twój podstawowy",
+      "best": "Najlepsze wzmocnienia"
+    },
+    "times": "×{count}",
+    "none": "Brak wzmocnień w imporcie dla: {positions}."
+  },
+  "trialMissing": {
+    "title": "Tego zawodnika nie ma w twoim imporcie scoutingowym.",
+    "body": "Sprawdź w zespole działa z zawodnikami z importu Zawodnicy, których nie ma jeszcze w twoim zespole. Wczytaj dane, z których pochodzą, i spróbuj ponownie."
+  }
+}

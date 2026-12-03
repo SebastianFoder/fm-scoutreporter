@@ -1,0 +1,89 @@
+{
+  "selectedCount": "{count, plural, one {Wybrano #} few {Wybrano #} many {Wybrano #} other {Wybrano #}}",
+  "home": {
+    "intro": "Oceniaj, szereguj i porównuj zawodników. Z CA i PA (ze skanu lub eksportu Hidden Attributes) Potencjał i vs wiek wyszukują wielkie talenty: posortuj według Potencjału, aby zobaczyć, kto może zostać najlepszy. Profile ról FM27 (zweryfikowane na badaniu pozycji FM Match Lab) znajdziesz w zakładce Wagi.",
+    "scoredWith": "Oceniono profilem <link>{profile}</link>",
+    "myPlayersTitle": "Twoi zawodnicy to ci z importu zespołu",
+    "showMyPlayers": "Pokaż moich zawodników ({count})",
+    "weights": "Wagi",
+    "columns": "Kolumny",
+    "compareSelected": "Porównaj wybranych ({count})",
+    "emptyDesktop": "Brak zawodników. W FM otwórz Wyszukiwanie zawodników i naciśnij <kbd>F9</kbd> lub Skanuj wyszukiwanie.",
+    "empty": "Nie zaimportowano jeszcze pliku CSV. Wybierz plik CSV powyżej lub wczytaj dane testowe, aby się rozejrzeć."
+  },
+  "list": {
+    "searchLabel": "Szukaj zawodników po nazwisku",
+    "searchPlaceholder": "Szukaj: imię, drugie imię lub nazwisko",
+    "clearSearch": "Wyczyść wyszukiwanie",
+    "noMatch": "Brak zawodników pasujących do „{query}”",
+    "select": "Wybierz",
+    "selectPlayer": "Wybierz: {name}",
+    "openInNewTab": "Otwórz w nowej karcie",
+    "openPlayerInNewTab": "Otwórz {name} w nowej karcie",
+    "loading": "Wczytywanie tabeli…",
+    "columns": {
+      "position": "Poz",
+      "score": "Wynik",
+      "vsAge": "vs wiek",
+      "vsAgeTitle": "Średnia ważona względem punktu odniesienia FM27 dla wieku zawodnika",
+      "potentialTitle": "Wynik z atrybutami rzutowanymi na PA (eksport Hidden Attributes)",
+      "valueTitle": "Przedział wartości transferu z FM (sortowany według środka)"
+    }
+  },
+  "profile": {
+    "subtitle": "{position} · {age, plural, one {# rok} few {# lata} many {# lat} other {# roku}} · {eu, select, yes {obywatel UE} other {spoza UE}}",
+    "grades": "Oceny",
+    "now": "Teraz",
+    "noValuation": "Brak wyceny",
+    "noWage": "Brak danych o płacy",
+    "contractExpires": "Kontrakt wygasa",
+    "id": "ID",
+    "attributeView": "Widok atrybutów",
+    "current": "Obecne",
+    "fullPotential": "Pełny potencjał",
+    "estimated": "Szacowane atrybuty przy PA {pa} (z CA {ca}), według kosztów CA z FM27.",
+    "capped": "Każdy trenowalny atrybut osiąga maksimum, zanim zostanie osiągnięte PA."
+  },
+  "attributes": {
+    "deltaTitle": "+{delta} względem obecnego"
+  },
+  "positionMap": {
+    "label": "Pozycje: {position}"
+  },
+  "panel": {
+    "fullPage": "Pełna strona",
+    "close": "Zamknij panel zawodnika",
+    "closeTitle": "Zamknij (Esc)"
+  },
+  "notFound": {
+    "title": "Nie znaleziono zawodnika",
+    "body": "Tego zawodnika nie ma w obecnie zaimportowanych danych. Zaimportuj plik CSV na <link>stronie Zawodnicy</link> i spróbuj ponownie."
+  },
+  "compare": {
+    "title": "Porównaj zawodników",
+    "intro": "Wybierz zawodników do porównania. Złoto, srebro i brąz są przyznawane w każdym wierszu względem wybranych zawodników.",
+    "clearSelection": "Wyczyść wybór",
+    "selectFirst": "Wybierz pierwszych {count}",
+    "choosePlayers": "Wybierz zawodników",
+    "searchLabel": "Szukaj zawodników",
+    "searchPlaceholder": "Szukaj po nazwisku, pozycji lub ID…",
+    "noMatch": "Brak zawodników pasujących do wyszukiwania.",
+    "range": "{from}–{to} z {total}",
+    "prev": "Poprz.",
+    "next": "Nast.",
+    "removePlayer": "Usuń: {name}",
+    "comparison": "Porównanie",
+    "comparisonTitle": "Porównanie <muted>({count})</muted>",
+    "summary": "Wynik + {count, plural, one {# atrybut} few {# atrybuty} many {# atrybutów} other {# atrybutu}}",
+    "metric": "Miara",
+    "weightedScore": "Wynik ważony",
+    "legend": "Legenda",
+    "best": "Najlepszy",
+    "medals": {
+      "gold": "1.",
+      "silver": "2.",
+      "bronze": "3."
+    },
+    "empty": "Wybierz co najmniej 2 zawodników, aby zacząć porównanie."
+  }
+}

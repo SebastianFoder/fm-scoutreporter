@@ -1,0 +1,79 @@
+﻿Wybrany,Inf,Piłkarz,Pozycja,Opt poz,Szacowana wartość,Opt rola,Wiek,Umiejętności,Potencjał,Częstość występów,Kraj,Płaca,Wygasa
+BR,ZKZ,Maks Šintić,BR,BR,€95 mln - €105 mln,BR,22,3.0,4.0,Pierwszy bramkarz,CRO,€22 tys. tyg.,30/6/2039
+O (P),ZKZ,Alfredinho,O/WO (P),O (P),€20 mln - €22 mln,BO,21,2.5,4.0,Ważny zawodnik,BRA,€22.5 tys. tyg.,30/6/2040
+O (Ś),,Víctor Avendaño,O (Ś),O (Ś),€45 mln - €52 mln,TŚO,20,2.5,4.0,Ważny zawodnik,CHI,€23.5 tys. tyg.,30/6/2040
+O (Ś),ZKZ,Messi Enow,O (LŚ),O (L),€112 mln - €142 mln,OBO,22,3.5,4.5,Ważny zawodnik,CMR,€20.5 tys. tyg.,30/6/2038
+O (L),,Iago,O/WO (L),WO (L),€73 mln - €97 mln,WBO,20,3.5,5.0,Ważny zawodnik,BRA,€41.5 tys. tyg.,30/6/2040
+DP,Jęz,Ronald Pico,"DP, P (Ś)",DP,€34 mln - €48 mln,PD,19,2.5,5.0,Zawodnik pierwszego zespołu,ECU,€21.5 tys. tyg.,30/6/2039
+OP (P),,Marko Causevic,OP (P),OP (P),€155 mln - €196 mln,BN,21,4.5,4.5,Gwiazda,BIH,€67 tys. tyg.,31/12/2039
+OP (Ś),Nzw,Masahiro Nagasawa,P/OP (Ś),OP (Ś),€7.4 mln - €10 mln,FN,21,2.0,4.0,Ważny zawodnik,JPN,€17 tys. tyg.,30/6/2040
+OP (L),RB,Timo Bachmann,P/OP (LŚ),OP (L),€26 mln - €30 mln,BN,20,2.5,4.0,Zawodnik pierwszego zespołu,DEN,€18.75 tys. tyg.,30/6/2040
+N (Ś),Int,Vlad Boca,N (Ś),N (Ś),€67 mln - €85 mln,ŚN,24,4.0,4.0,Ważny zawodnik,ROU,€115 tys. tyg.,30/6/2038
+N (Ś),Ktz,Jonathan Espínola,N (Ś),N (Ś),€70 mln - €88 mln,WN,21,3.5,4.0,Zawodnik pierwszego zespołu,PAR,€39.5 tys. tyg.,30/6/2038
+R1,ZKZ,Luka Kharatishvili,BR,BR,€5 mln - €6.2 mln,TBR,32,2.5,2.5,Bramkarz na krajowe puchary,GEO,€22 tys. tyg.,30/6/2036
+R2,,Niklas Varelmann,O/WO (L),O (L),€6.4 mln - €7 mln,BO,28,2.0,2.0,Zawodnik pierwszego zespołu,GER,€25 tys. tyg.,30/6/2037
+R3,,Tristan Spranger,"O (LŚ), WO (L)",O (L),€27 mln - €32 mln,OBO,27,3.0,3.0,Zawodnik pierwszego zespołu,GER,€77 tys. tyg.,30/6/2037
+R4,Ktz,Mathis Dind,O (P),O (P),€5.4 mln - €7.4 mln,WBO,26,2.5,2.5,Zawodnik szerokiego składu,SUI,€24.5 tys. tyg.,30/6/2039
+R5,ZKZ,Elie Mbavu,"O (Ś), DP",O (Ś),€37 mln - €45 mln,TŚO,25,3.5,3.5,Zawodnik pierwszego zespołu,BEL,€150 tys. tyg.,30/6/2039
+R6,ZKZ,Bara Sapoko Ndiaye,"DP, P/OP (Ś)",P (Ś),€25 mln - €27 mln,WP,27,3.0,3.0,Zawodnik pierwszego zespołu,SEN,€60 tys. tyg.,30/6/2038
+R7,Jęz,Reigan Heskey,"P (L), OP (PL)",OP (L),€9.2 mln - €11 mln,BN,27,3.0,3.0,Zawodnik szerokiego składu,ENG,€28 tys. tyg.,30/6/2038
+R8,Jęz,Alan Lembakoali,N (Ś),N (Ś),€39 mln - €47 mln,ŚN,25,3.5,3.5,Zawodnik pierwszego zespołu,SVK,€55 tys. tyg.,31/12/2039
+R9,ZKZ,Ibrahim Osman,"P/OP (PL), N (Ś)",OP (L),€28 mln - €31 mln,BN,30,3.0,3.0,Zawodnik pierwszego zespołu,GHA,€35 tys. tyg.,31/12/2037
+R10,,Mads Blåholm,O (LŚ),O (Ś),€425 tys. - €2.9 mln,OOŚ,17,2.0,5.0,Zawodnik walczący o miejsce w pierwszym zespole,DEN,€2.9 tys. tyg.,30/6/2038
+R11,,Alex Wileman,N (Ś),N (Ś),€21 mln - €24 mln,WN,21,2.5,3.0,Zawodnik walczący o miejsce w pierwszym zespole,USA,€10 tys. tyg.,30/6/2039
+R12,RB,Asmir Osmanović,BR,BR,€50 tys. - €85 tys.,TBR,24,1.5,2.0,Zawodnik będący nadzieją na przyszłość,DEN,€1.8 tys. tyg.,30/6/2037
+,,Elias Warming,O (PŚ),O (Ś),€800 tys. - €1.1 mln,TŚO,26,1.5,2.0,Awaryjny rezerwowy,DEN,€7 tys. tyg.,30/6/2037
+,Int,Kenn Ørbech,"DP, P/OP (Ś)",P (Ś),€650 tys. - €1 mln,WR,24,2.0,2.0,Zawodnik walczący o miejsce w pierwszym zespole,DEN,€4.7 tys. tyg.,30/6/2036
+,TSp,Matías García,"P/OP (P), N (Ś)",OP (P),€3.5 mln - €5.8 mln,S,22,2.0,3.0,Zawodnik walczący o miejsce w pierwszym zespole,ARG,€8.25 tys. tyg.,30/6/2037
+-,NR,Gönenç Mentese,BR,BR,€28 mln - €34 mln,BR,22,2.5,3.5,Ważny zawodnik,TUR,€13 tys. tyg.,30/6/2038
+-,NR,Emil Johannsen,BR,BR,€230 tys. - €375 tys.,BR,22,2.0,2.5,Zawodnik walczący o miejsce w pierwszym zespole,DEN,€3.1 tys. tyg.,30/6/2039
+-,,Jørgen Schultz,BR,BR,€13 mln - €15.5 mln,TBR,18,1.5,3.0,Zawodnik będący nadzieją na przyszłość,DEN,€6.25 tys. tyg.,30/6/2040
+-,NR,Rasmus Nielsen,BR,BR,€160 tys. - €7.6 mln,TBR,16,1.5,4.0,Zawodnik będący nadzieją na przyszłość,DEN,€3 tys. tyg.,30/6/2037
+-,NR,Christoffer Kirk,BR,BR,€400 tys. - €5.8 mln,TBR,16,1.5,4.0,Zawodnik będący nadzieją na przyszłość,DEN,€1.8 tys. tyg.,30/6/2037
+-,NR,Jeff Madsen,O (P),O (P),€6.6 mln - €7.6 mln,WBO,20,2.0,3.0,Wypożyczony,DEN,€4.7 tys. tyg.,30/6/2037
+-,Jun,Casper Calundan,O (P),O (P),€16 tys. - €35 tys.,WBO,16,1.0,3.0,Junior,DEN,€60 tyg.,30/6/2037
+-,Ktz,Morten Mortensen,O/WO (P),O (P),€13 mln - €17 mln,WBO,20,2.0,3.0,Wypożyczony,DEN,€2.7 tys. tyg.,30/6/2038
+-,,Lasse Pedersen,"O (PL), WO/P (P)",O (P),€750 tys. - €8 mln,BO,18,1.5,4.0,Zawodnik walczący o miejsce w pierwszym zespole,DEN,€2.8 tys. tyg.,30/6/2037
+-,NR,Ghennadie Graur,"O/WO (P), P (L)",O (P),€850 tys. - €8.6 mln,WBO,17,1.5,4.0,Wypożyczony,DEN,€2.4 tys. tyg.,31/12/2036
+-,NR,Svevo Morando,O (PŚ),O (Ś),€0,TŚO,25,0.5,1.0,Junior,ITA,N/D,N/D
+-,,Jacob Sørensen,O (PŚ),O (Ś),€275 tys. - €2.6 mln,TŚO,16,1.5,3.0,Zawodnik będący nadzieją na przyszłość,DEN,€2.3 tys. tyg.,31/12/2037
+-,NR,Jacob Juhl-Nielsen,O (Ś),O (Ś),€0,TŚO,25,0.5,1.0,Junior,DEN,N/D,N/D
+-,NR,Sebastian Blindbæk,O (Ś),O (Ś),€0,TŚO,25,0.5,1.0,Junior,DEN,N/D,N/D
+-,NR,Christian Drinkuth,O (Ś),O (Ś),€3.4 mln - €6.8 mln,TŚO,15,1.5,4.0,Zawodnik będący nadzieją na przyszłość,GER,€1.9 tys. tyg.,30/6/2038
+-,,Erling Obbekjær,"O (Ś), DP",O (Ś),€6.6 mln - €7.6 mln,TŚO,19,2.0,4.0,Zawodnik walczący o miejsce w pierwszym zespole,DEN,€1.5 tys. tyg.,30/6/2037
+-,,Kristian Knudsen,"O (Ś), DP",O (Ś),€45 tys. - €80 tys.,TŚO,20,1.5,3.0,Junior,DEN,€825 tyg.,30/6/2037
+-,Odp,Magnus Johansen,"O (LŚ), N (Ś)",O (Ś),€0 - €90 tys.,TŚO,16,1.0,3.0,Junior,DEN,€60 tyg.,30/6/2036
+-,NR,Frederik Bruun,"O (PL), P (L)",P (L),€90 tys. - €150 tys.,S,23,1.5,2.0,Wypożyczony,DEN,€1.8 tys. tyg.,30/6/2037
+-,NR,Gustav Knudsen,O/WO (L),O (L),€0,WBO,26,1.0,1.0,Junior,DEN,N/D,N/D
+-,NR,Morten Jørgensen,O/P/OP (L),P (L),€6 mln - €8 mln,OS,15,1.5,5.0,Zawodnik będący nadzieją na przyszłość,DEN,€2.6 tys. tyg.,30/6/2038
+-,NR,Jakob Gudemoos,"DP, P (Ś)",P (Ś),€0,BŚP,25,0.5,1.0,Junior,DEN,N/D,N/D
+-,NR,Kalle Hansen,"DP, P (Ś)",P (Ś),€0,ŚP,25,0.5,0.5,Junior,DEN,N/D,N/D
+-,,Mikkel Jørgensen,"DP, P (Ś)",DP,€16 mln - €22 mln,CR,19,2.0,5.0,Wypożyczony,DEN,€10 tys. tyg.,30/6/2039
+-,,Markus Durst,"DP, P (PŚ)",P (P),€475 tys. - €3 mln,S,17,1.5,4.0,Zawodnik walczący o miejsce w pierwszym zespole,DEN,€2.9 tys. tyg.,30/6/2037
+-,,Mads Nørbæk Stab,P/OP (P),OP (P),€26 tys. - €50 tys.,S,18,1.0,3.0,Junior,DEN,€480 tyg.,30/6/2037
+-,NR,Jonas Bladt,"O (P), DP, P (Ś)",P (Ś),€300 tys. - €3.9 mln,WP,16,1.5,4.0,Zawodnik będący nadzieją na przyszłość,DEN,€2.9 tys. tyg.,30/6/2038
+-,NR,Daniel Gleiber,"DP, P (Ś)",P (Ś),€20.5 mln,ŚP,30,3.0,3.0,Wypożyczony,GER,€40 tys. tyg.,30/6/2036
+-,,Rasmus Geipel,"DP, P/OP (Ś)",P (Ś),€1.1 mln - €3.1 mln,WP,20,1.5,3.0,Zawodnik walczący o miejsce w pierwszym zespole,DEN,€2.1 tys. tyg.,31/12/2038
+-,Nie,Đorđe Ohran,"P (Ś), OP (PŚ)",OP (P),€8 tys. - €80 tys.,S,15,1.0,3.0,Junior,DEN,€60 tyg.,30/6/2037
+-,,Carlos Jensen,"DP, P (LŚ)",P (L),€275 tys. - €3.9 mln,BP,16,1.5,4.0,Zawodnik walczący o miejsce w pierwszym zespole,DEN,€1.6 tys. tyg.,31/12/2036
+-,Int,Julio Ramón,P/OP (L),P (L),€1.5 mln - €2.4 mln,S,18,1.5,3.0,Zawodnik będący nadzieją na przyszłość,GER,€2.8 tys. tyg.,30/6/2038
+-,NR,Elias Hjort-Pedersen,P/OP (P),OP (P),€0,S,28,1.0,1.0,Zawodnik będący nadzieją na przyszłość,DEN,N/D,N/D
+-,,Michael Bay,P/OP (PL),OP (P),€10 tys. - €55 tys.,S,21,1.5,3.0,Zawodnik walczący o miejsce w pierwszym zespole,DEN,€1.4 tys. tyg.,31/12/2035
+-,,Salvador Bacardit,OP (P),OP (P),€1.2 mln - €2.1 mln,S,17,1.0,3.0,Wypożyczony,DEN,€2 tys. tyg.,31/12/2036
+-,NR,Henrik Jakobsen,P/OP (Ś),P (Ś),€9 mln - €12 mln,ŚP,16,1.5,5.0,Zawodnik walczący o miejsce w pierwszym zespole,DEN,€1.8 tys. tyg.,30/6/2037
+-,NR,Hussein Khalil,"P (L), OP (Ś)",P (L),€0,S,26,0.5,1.0,Junior,DEN,N/D,N/D
+-,Ktz,Martin Petersen,OP (Ś),OP (Ś),€2.8 mln - €4.9 mln,WR,18,2.0,4.0,Zawodnik walczący o miejsce w pierwszym zespole,DEN,€525 tyg.,30/6/2037
+-,NR,Daniel Hirschle,OP (LŚ),OP (L),€14 mln,SN,24,2.5,2.5,Wypożyczony,GER,€16.75 tys. tyg.,30/6/2037
+-,Ktz,Pelayo Reimóndez,OP (L),OP (L),€6.2 mln - €8.4 mln,S,19,2.0,3.0,Zawodnik szerokiego składu,ESP,€9.75 tys. tyg.,30/6/2038
+-,Wyp,Karsten Vig,"P/OP (Ś), N (Ś)",N (Ś),€2.1 mln - €9.4 mln,WN,19,2.0,4.0,Zawodnik walczący o miejsce w pierwszym zespole,DEN,€3.7 tys. tyg.,30/6/2037
+-,,Mads Berg,"P/OP (L), N (Ś)",OP (L),€8 mln - €9.4 mln,S,19,2.0,4.0,Wypożyczony,DEN,€8.75 tys. tyg.,30/6/2040
+-,NR,Mikkel Rasmussen,"P (Ś), N (Ś)",N (Ś),€8 tys. - €35 tys.,CN,22,1.5,2.5,Zawodnik będący nadzieją na przyszłość,DEN,€1.8 tys. tyg.,31/12/2035
+-,Ktz,Christian Sørensen,"P (Ś), N (Ś)",N (Ś),€9.2 mln - €15.5 mln,O,15,1.5,4.0,Zawodnik walczący o miejsce w pierwszym zespole,DEN,€3.3 tys. tyg.,31/12/2037
+-,NR,Magnus Iversen,"OP (P), N (Ś)",N (Ś),€0,WN,26,0.5,0.5,Junior,DEN,N/D,N/D
+-,NR,William Ørbech,"OP (P), N (Ś)",OP (P),€900 tys. - €4.7 mln,S,18,1.5,3.0,Zawodnik walczący o miejsce w pierwszym zespole,DEN,€2.9 tys. tyg.,31/12/2036
+-,,Andreas Egelund,"OP (Ś), N (Ś)",N (Ś),€550 tys. - €6 mln,CN,17,1.5,5.0,Zawodnik walczący o miejsce w pierwszym zespole,DEN,€7.25 tys. tyg.,30/6/2038
+-,Ktz,Nils Kraft,"OP (PLŚ), N (Ś)",OP (L),€3.1 mln - €5.6 mln,S,17,1.5,5.0,Zawodnik walczący o miejsce w pierwszym zespole,GER,€2.2 tys. tyg.,31/12/2036
+-,NR,Takumi Sakaguchi,N (Ś),N (Ś),€2.4 mln - €6 mln,LPK,21,2.0,3.0,Wypożyczony,JPN,€10 tys. tyg.,30/6/2040
+-,NR,Oliver Laursen,N (Ś),N (Ś),€0,ŚN,26,0.5,1.0,Junior,DEN,N/D,N/D
+-,NR,İlker Civelek,N (Ś),N (Ś),€1.3 mln - €4.4 mln,WN,19,1.5,3.0,Zawodnik walczący o miejsce w pierwszym zespole,NED,€1.5 tys. tyg.,30/6/2036
+-,NR,Lorenc Elezi,N (Ś),N (Ś),€6.8 mln - €9.4 mln,ŚN,20,2.0,3.0,Zawodnik pierwszego zespołu,KOS,€18 tys. tyg.,30/6/2037

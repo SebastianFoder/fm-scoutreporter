@@ -1,0 +1,208 @@
+{
+  "source": {
+    "label": "Źródło danych",
+    "kind": {
+      "sample": "Dane przykładowe",
+      "csv": "Import CSV",
+      "scanSample": "Przykładowy skan",
+      "scanSearch": "Skan: wynik wyszukiwania FM",
+      "scanClub": "Skan: tylko mój klub",
+      "scanFull": "Skan: cały zapis",
+      "scanSubset": "Skan: wczytana część zapisu",
+      "unknown": "Import CSV"
+    },
+    "coverage": {
+      "all": "Zawodnicy: {loaded}",
+      "subset": "Wczytano {loaded} z {total} zawodników",
+      "search": "Zawodnicy: {loaded} ({search, number} w wyszukiwaniu FM, plus twój klub)"
+    },
+    "scope": {
+      "sample": "w danych przykładowych",
+      "csv": "w tym pliku CSV",
+      "scanSample": "w przykładowym skanie",
+      "scanSearch": "w wyniku wyszukiwania FM",
+      "scanClub": "w twoim klubie, razem z wypożyczeniami",
+      "scanFull": "w całym skanie",
+      "scanSubset": "tylko we wczytanej części skanu",
+      "unknown": "w tym pliku CSV"
+    },
+    "scanned": "Zeskanowano {when}",
+    "imported": "Zaimportowano {when}",
+    "career": "Kariera: <b>{name}</b>",
+    "careerLabel": "Nazwa kariery",
+    "careerTitle": "Listy życzeń są przechowywane osobno dla każdej kariery, bo ID zawodników w FM powtarzają się między zapisami. Zmień nazwę, gdy importujesz plik CSV z innego zapisu.",
+    "unverified": "Wersja gry niezweryfikowana: wartości mogą być błędne",
+    "change": "Zmień źródło",
+    "hideImport": "Ukryj import",
+    "changeScan": "Zmień skan",
+    "outfieldSample": "Próbka z pola (kwoty, płace)"
+  },
+  "list": {
+    "label": "Wyszukiwanie zawodników",
+    "basis": "Uszeregowani według <b>wyniku w roli</b> na profilu <link>{profile}</link>.",
+    "scale": "Wynik to indeks: średnia ważona 13/20 daje 100.",
+    "nameChip": "Nazwisko: {query}",
+    "noMatch": "Żaden zawodnik nie spełnia tych kryteriów. Usuń kryterium lub uwzględnij nieznane kwoty.",
+    "delta": "± podstawowy",
+    "deltaTitle": "Średnia ważona minus średnia zawodnika {name} w tej samej roli (skala 1–20)",
+    "wageTitle": "Tygodniowa płaca w eksporcie",
+    "unknown": "Nieznana",
+    "shortlistColumn": "Lista życzeń",
+    "compareWithStarter": "Porównaj z podstawowym ({count})"
+  },
+  "filters": {
+    "position": {
+      "any": "Dowolna pozycja",
+      "some": "{count, plural, one {# pozycja} few {# pozycje} many {# pozycji} other {# pozycji}}",
+      "legend": "Naturalne pozycje (z kolumny Pozycja)"
+    },
+    "age": {
+      "label": "Wiek",
+      "min": "Od",
+      "max": "Do"
+    },
+    "fee": {
+      "label": "Kwota",
+      "max": "Maks. kwota ({currency})",
+      "hint": "Porównywana ze środkiem przedziału wartości z FM. „Nie na sprzedaż” nigdy nie pasuje.",
+      "includeUnknown": "Uwzględnij nieznane kwoty ({count, number})",
+      "unknownHint": "FM eksportuje €0 lub nic, gdy nie ma wyceny. To nie oznacza wolnego transferu."
+    },
+    "wage": {
+      "label": "Płaca",
+      "max": "Maks. płaca tygodniowa ({currency})",
+      "includeUnknown": "Uwzględnij nieznane płace ({count, number})"
+    },
+    "noLimit": "Bez limitu",
+    "views": {
+      "label": "Zapisane filtry ({count, number})",
+      "empty": "Brak zapisanych filtrów. Ustaw filtry, nadaj im nazwę i zapisz je tutaj.",
+      "delete": "Usuń filtr {name}",
+      "namePlaceholder": "Boczni obrońcy U21 do 2M",
+      "nameLabel": "Nazwa filtra",
+      "save": "Zapisz filtry",
+      "hint": "Zapisane filtry zachowują też sortowanie, wyszukiwanie po nazwisku i ustawienia oceniania. Zastosuj je do dowolnych wczytanych danych."
+    },
+    "count": "{shown, plural, one {# zawodnik} few {# zawodników} many {# zawodników} other {# zawodnika}} z {total, number}",
+    "remove": "Usuń: {criterion}",
+    "clearAll": "Wyczyść wszystko",
+    "chips": {
+      "positions": "Gra na: {positions}",
+      "age": "{range, select, both {Wiek {min, number}–{max, number}} min {Wiek {min, number}+} other {Wiek do {max, number}}}",
+      "fee": "Kwota do {amount}{unknown, select, yes { lub nieznana} other {}}",
+      "wage": "Płaca do {amount} tyg.{unknown, select, yes { lub nieznana} other {}}"
+    }
+  },
+  "fee": {
+    "free": "Wolny agent",
+    "freeTitle": "Bez klubu w skanie: można go podpisać za darmo",
+    "unknown": "Nieznana",
+    "unknownTitle": "Eksport nie podaje kwoty dla tego zawodnika"
+  },
+  "context": {
+    "label": "Szukaj od swojego zespołu",
+    "findingFor": "Szukanie celów na {slot}",
+    "finding": "Szukanie celów",
+    "scoredAs": "Oceniany jako {role}",
+    "starter": "Podstawowy <b>{name}</b> ({score} w skali 1–20)",
+    "starterMissing": "Podstawowego zawodnika nie ma we wczytanych danych",
+    "backToSquad": "Wróć do Zespołu",
+    "chip": "Miejsce w zespole: {role}",
+    "clear": "Przestań szukać od miejsca w zespole"
+  },
+  "shortlist": {
+    "title": "Listy życzeń",
+    "scopeNote": "Przechowywane w tej przeglądarce dla: {scope}.",
+    "sampleScope": "dane przykładowe ({name})",
+    "defaultName": "Lista życzeń",
+    "slotTargets": "Cele: {slot}",
+    "chooseList": "Lista życzeń do wyświetlania i dodawania",
+    "listOption": "{name} ({count, number})",
+    "listName": "Nazwa listy życzeń",
+    "new": "Nowa lista",
+    "create": "Utwórz",
+    "rename": "Zmień nazwę",
+    "cancel": "Anuluj",
+    "renameList": "Zmień nazwę: {name}",
+    "deleteList": "Usuń: {name}",
+    "confirmDelete": "Usunąć {name} i {count, plural, one {# zawodnika} few {# zawodników} many {# zawodników} other {# zawodnika}} z listy?",
+    "compare": "Porównaj ({count, number})",
+    "compareWithStarter": "Porównaj z podstawowym ({count, number})",
+    "empty": "Brak listy życzeń dla tych danych. Naciśnij zakładkę przy zawodniku, aby ją założyć.",
+    "emptyList": "Ta lista jest pusta. Naciśnij zakładkę przy zawodniku, aby go dodać.",
+    "addTo": "Dodaj {name} do listy {list}",
+    "addNew": "Dodaj {name} do nowej listy życzeń",
+    "removeFrom": "Usuń {name} z listy {list}",
+    "columns": {
+      "player": "Zawodnik",
+      "position": "Poz",
+      "age": "Wiek",
+      "fee": "Kwota",
+      "wage": "Płaca",
+      "status": "Status",
+      "note": "Notatka",
+      "remove": "Usuń"
+    },
+    "status": {
+      "watching": "Obserwowany",
+      "compare": "Do porównania",
+      "passed": "Odrzucony"
+    },
+    "statusFor": "Status: {name}",
+    "noteFor": "Notatka: {name}",
+    "notePlaceholder": "Dodaj notatkę",
+    "missing": "Brak we wczytanych danych. Ostatnio widziany {date}.",
+    "unknownDate": "w nieznanym czasie",
+    "unknown": "Nieznana",
+    "tryInSquad": "Sprawdź w zespole",
+    "otherScopes": "{count, plural, one {# lista} few {# listy} many {# list} other {# listy}} z innych danych",
+    "otherScopeLine": "({scope}, {count, plural, one {# zawodnik} few {# zawodników} many {# zawodników} other {# zawodnika}})",
+    "otherScopesHint": "Wczytaj te dane (lub nazwij karierę swojego pliku CSV tak samo), aby pracować z tymi listami."
+  },
+  "compare": {
+    "basis": "Wynik w roli na profilu {profile}, jako indeks (13/20 = 100).",
+    "roleAttributes": "Atrybuty: te, które ta rola waży najbardziej.",
+    "roleScore": "Wynik w roli",
+    "vsStarter": "± podstawowy (1–20)",
+    "starter": "Podstawowy",
+    "naturalAt": "Naturalny na {slot}",
+    "yes": "Tak",
+    "no": "Nie",
+    "unknown": "Nieznana",
+    "contract": "Kontrakt wygasa",
+    "differencesOnly": "Tylko różnice",
+    "showAll": "Pokaż wszystko (ukryte: {count, number})",
+    "missing": "{count, plural, one {# wybranego zawodnika nie ma} few {# wybranych zawodników nie ma} many {# wybranych zawodników nie ma} other {# wybranego zawodnika nie ma}} we wczytanych danych."
+  },
+  "squad": {
+    "findTargets": "Znajdź cele",
+    "noneScouted": "Brak wzmocnienia w twoim imporcie scoutingu.",
+    "compare": "Porównaj",
+    "tryInSquad": "Sprawdź w zespole"
+  },
+  "trial": {
+    "title": "Sprawdzasz <link>{name}</link> w swoim zespole",
+    "starts": "Grałby od początku na {spot} ({position}).",
+    "covers": "Nie grałby od początku: zmiennik na {spot} ({position}).",
+    "neither": "Nie trafiłby do żadnej jedenastki.",
+    "age": "{age} l.",
+    "fee": "Kwota",
+    "wage": "Płaca",
+    "unknown": "nieznana",
+    "undo": "Cofnij",
+    "averages": "Średni wynik (1–20)",
+    "firstXi": "Pierwsza 11",
+    "secondXi": "Druga 11",
+    "noChange": "Żadna jedenastka się nie zmienia.",
+    "columns": {
+      "eleven": "Jedenastka",
+      "pos": "Poz",
+      "before": "Teraz",
+      "after": "Z transferem"
+    },
+    "empty": "Nikt",
+    "signing": "Nowy",
+    "dropped": "Poza pierwszą jedenastką: {names}.",
+    "footnote": "Ta sama formacja, role i podstawa oceny co poniżej; analiza poniżej nadal dotyczy obecnego zespołu. Sprawdź kwotę, płace, pozwolenie na pracę i czy zawodnik przeszedłby do ciebie w FM."
+  }
+}
