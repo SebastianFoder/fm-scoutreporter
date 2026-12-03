@@ -1,0 +1,89 @@
+{
+  "selectedCount": "{count, plural, one {# seçili} other {# seçili}}",
+  "home": {
+    "intro": "Oyuncuları puanla, sırala ve karşılaştır. MY ve PY ile (bir tarama ya da Hidden Attributes dışa aktarımı) Potansiyel ve Yaşa göre sütunları geleceğin yıldızlarını bulur: kimin en iyisi olabileceğini görmek için Potansiyel'e göre sırala. FM27 rol profilleri (FM Match Lab'in mevki çalışmasıyla referanslanmış) Ağırlıklar altında yer alır.",
+    "scoredWith": "Puanlama: <link>{profile}</link>",
+    "myPlayersTitle": "Oyuncuların, kadro içe aktarımındaki oyunculardır",
+    "showMyPlayers": "Oyuncularımı göster ({count})",
+    "weights": "Ağırlıklar",
+    "columns": "Sütunlar",
+    "compareSelected": "Seçilenleri karşılaştır ({count})",
+    "emptyDesktop": "Henüz oyuncu yok. FM'de bir Oyuncu Arama ekranı aç ve <kbd>F9</kbd> tuşuna ya da Aramayı tara düğmesine bas.",
+    "empty": "Henüz CSV içe aktarılmadı. Yukarıdan bir CSV dosyası seç ya da göz atmak için test verisini yükle."
+  },
+  "list": {
+    "searchLabel": "Oyuncuları ada göre ara",
+    "searchPlaceholder": "Ad ara: ad, göbek adı veya soyadı",
+    "clearSearch": "Aramayı temizle",
+    "noMatch": "“{query}” ile eşleşen oyuncu yok",
+    "select": "Seç",
+    "selectPlayer": "Seç: {name}",
+    "openInNewTab": "Yeni sekmede aç",
+    "openPlayerInNewTab": "Yeni sekmede aç: {name}",
+    "loading": "Tablo yükleniyor…",
+    "columns": {
+      "position": "Mvk",
+      "score": "Puan",
+      "vsAge": "Yaşa göre",
+      "vsAgeTitle": "Ağırlıklı ortalama, oyuncunun yaşı için FM27 referansına göre",
+      "potentialTitle": "Özellikleri PY'ye göre öngörülen puan (Hidden Attributes dışa aktarımı)",
+      "valueTitle": "FM'in transfer değeri aralığı (orta değerine göre sıralı)"
+    }
+  },
+  "profile": {
+    "subtitle": "{position} · {age, plural, one {# yaşında} other {# yaşında}} · {eu, select, yes {AB vatandaşı} other {AB dışı}}",
+    "grades": "Notlar",
+    "now": "Şimdi",
+    "noValuation": "Değer yok",
+    "noWage": "Maaş verisi yok",
+    "contractExpires": "Sözleşme bitişi",
+    "id": "ID",
+    "attributeView": "Özellik görünümü",
+    "current": "Mevcut",
+    "fullPotential": "Tam potansiyel",
+    "estimated": "PY {pa} için tahmini özellikler (MY {ca} temel alınarak), FM27 MY maliyetleriyle.",
+    "capped": "Antrenmanla gelişen tüm özellikler PY'ye ulaşmadan önce tavan yapıyor."
+  },
+  "attributes": {
+    "deltaTitle": "Mevcuda göre +{delta}"
+  },
+  "positionMap": {
+    "label": "Mevkiler: {position}"
+  },
+  "panel": {
+    "fullPage": "Tam sayfa",
+    "close": "Oyuncu panelini kapat",
+    "closeTitle": "Kapat (Esc)"
+  },
+  "notFound": {
+    "title": "Oyuncu bulunamadı",
+    "body": "Bu oyuncu şu an içe aktarılmış veride yok. <link>Oyuncular sayfasında</link> bir CSV içe aktar ve tekrar dene."
+  },
+  "compare": {
+    "title": "Oyuncuları karşılaştır",
+    "intro": "Karşılaştırmak için oyuncu seç. Altın, gümüş ve bronz her satırda seçilen oyuncular arasında verilir.",
+    "clearSelection": "Seçimi temizle",
+    "selectFirst": "İlk {count} oyuncuyu seç",
+    "choosePlayers": "Oyuncu seç",
+    "searchLabel": "Oyuncu ara",
+    "searchPlaceholder": "Ad, mevki veya ID ile ara…",
+    "noMatch": "Bu aramayla eşleşen oyuncu yok.",
+    "range": "{from}–{to} / {total}",
+    "prev": "Önceki",
+    "next": "Sonraki",
+    "removePlayer": "Kaldır: {name}",
+    "comparison": "Karşılaştırma",
+    "comparisonTitle": "Karşılaştırma <muted>({count})</muted>",
+    "summary": "Puan + {count, plural, one {# özellik} other {# özellik}}",
+    "metric": "Ölçüt",
+    "weightedScore": "Ağırlıklı puan",
+    "legend": "Açıklama",
+    "best": "En iyi",
+    "medals": {
+      "gold": "1.",
+      "silver": "2.",
+      "bronze": "3."
+    },
+    "empty": "Karşılaştırmaya başlamak için en az 2 oyuncu seç."
+  }
+}

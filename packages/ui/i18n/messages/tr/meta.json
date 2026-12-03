@@ -1,0 +1,68 @@
+{
+  "site": {
+    "title": "Scout Reporter: FM27 ve FM26 oyuncu gözlem aracı",
+    "description": "Football Manager 27 ve 26 için ücretsiz gözlem aracı. Oyuncuları puanlamak, notlandırmak ve karşılaştırmak, MY ve PY'den geleceğin yıldızlarını bulmak ve bütçe içinde En İyi İlk 11 kurmak için bir oyuncu CSV dışa aktarımını içe aktar. Tarayıcında çalışır."
+  },
+  "pages": {
+    "players": {
+      "title": "Oyuncular: puanla, sırala, FM'in geleceğin yıldızlarını bul",
+      "description": "Bir Football Manager 27 veya 26 oyuncu CSV dışa aktarımını içe aktar ve her oyuncuyu ağırlıklı özelliklere göre sırala; MY ve PY'den hesaplanan Potansiyel puanıyla geleceğin yıldızlarını bul. FM27 referans rol profilleri, harf notları, Yaşa göre ve yan yana karşılaştırma."
+    },
+    "player": {
+      "title": "Oyuncu",
+      "description": "İçe aktarımından bir Football Manager oyuncusu: puanlar, özellikler, FM27 rolleri ve bir gelişim planı."
+    },
+    "playersCompare": {
+      "title": "Oyuncuları karşılaştır",
+      "description": "Seçilen Football Manager oyuncularını öne çıkan özelliklerde karşılaştır; her özellikte altın, gümüş ve bronz."
+    },
+    "bestXi": {
+      "title": "FM27 ve FM26 için En İyi İlk 11 seçici",
+      "description": "Bir Football Manager oyuncu dışa aktarımından 4-2-3-1, 4-3-3, 4-4-2, 3-5-2 ve diğer dizilişler için en yüksek puanlı 11'i, en düşük ve en yüksek toplam transfer bütçesi içinde seç."
+    },
+    "squad": {
+      "title": "FM27 ve FM26 için kadro analizi",
+      "description": "Football Manager kadronu içe aktar, dizilişini seç; birinci ve ikinci 11'ini, ince ya da zayıf mevkileri, yaşlanan as oyuncuları, öne çıkmaya hazır gençleri ve gözlem listendeki daha iyi seçenekleri gör."
+    },
+    "staff": {
+      "title": "Personel gözlemi: FM26 antrenörlerini, gözlemcilerini ve direktörlerini sırala",
+      "description": "Bir FM26 Personel Arama dışa aktarımını içe aktar ve her antrenörü, gözlemciyi, analisti ve direktörü her personel rolünde sırala; FM26'nın kelimeyle verdiği değerler 1–20 ölçeğine geri çevrilir."
+    },
+    "backroom": {
+      "title": "En iyi yardımcı ekip: FM26 personel kadronu seç",
+      "description": "İhtiyacın olan personel rollerini seç, Scout Reporter FM26 personel dışa aktarımından en iyi yardımcı ekibi kursun: her antrenman grubu için antrenörler, gözlemciler, analistler ve sağlık ekibi, kimse iki kez kullanılmaz."
+    },
+    "howToUse": {
+      "title": "FM27 ve FM26 oyuncuları CSV'ye nasıl aktarılır",
+      "description": "Bir Football Manager 27 veya 26 oyuncu listesini FM View Exporter ya da BepInEx ile CSV'ye aktarmak, Scout Reporter görünümünü kurmak ve dosyayı içe aktarmak için adım adım rehber."
+    },
+    "howToPlayers": {
+      "title": "Scout Reporter FM oyuncularını nasıl puanlar",
+      "description": "Scout Reporter Football Manager oyuncularını nasıl puanlar: ağırlıklı özellik ortalamaları, FM27 referans rol profilleri, Yaşa göre, Potansiyel ve S++ ile F arası not ölçeği."
+    },
+    "howToWonderkids": {
+      "title": "Scout Reporter geleceğin yıldızlarının potansiyelini nasıl tahmin eder",
+      "description": "Scout Reporter bir FM27 veya FM26 oyuncusunun özelliklerini PY'sine nasıl öngörür: MY maliyet uyumu, FM27 antrenman verisinden mevkiye göre gelişim ve Şimdi, Potansiyel ve Zirveye göre değerlerinin nasıl okunacağı."
+    },
+    "faq": {
+      "title": "SSS: FM27 ve FM26 gözlemi, dışa aktarımlar ve puanlar",
+      "description": "Scout Reporter hakkında yanıtlar: Football Manager 27 ve 26 oyuncularını CSV'ye aktarma, hangi görünümün kullanılacağı, gizlilik, puanların, notların ve Yaşa göre değerinin nasıl çalıştığı, MY ve PY'den geleceğin yıldızlarını bulma, En İyi İlk 11 ve personel gözlemi."
+    },
+    "download": {
+      "title": "Windows için masaüstü uygulaması",
+      "description": "Scout Reporter'ı Windows için indir: Football Manager 27 veya 26 Oyuncu Arama ekranındaki oyuncuları doğrudan oyundan, gerçek MY, PY ve gizli özellikleriyle okur ve Scout Reporter'ın tüm ekranlarında puanlar. Görünüm dosyası yok, CSV dışa aktarımı yok."
+    },
+    "compare": {
+      "title": "FM27 ve FM26 gözlem araçları karşılaştırması",
+      "description": "Football Manager 27 ve 26 için Scout Reporter, Genie Scout, FMRTE ve FM'in kendi gözlemciliği karşılaştırması: platformlar, fiyat, verinin nereden geldiği, kaydını değiştirip değiştirmediği ve hangisini kullanmalı."
+    },
+    "compareGenie": {
+      "title": "FM27 ve FM26 için Scout Reporter ile Genie Scout karşılaştırması",
+      "description": "FM27 ve FM26 için Scout Reporter ile Genie Scout'u karşılaştır: ücretsiz Genie Scout 26g, 27g için ücretli etkinleştirme, Windows'ta canlı tarama ve Mac veya Linux'ta CSV ile gözlem."
+    },
+    "compareFmrte": {
+      "title": "Scout Reporter ile FMRTE: kaydını düzenlemeden gözlem",
+      "description": "Football Manager 27 ve 26 için Scout Reporter ile FMRTE karşılaştırması: ücretsiz, yalnızca okuyan bir gözlem ve takım kurma aracı ile gerçek zamanlı bir editör. Platformlar, fiyat, veri kaynağı ve hangisinin nerede daha güçlü olduğu."
+    }
+  }
+}

@@ -1,0 +1,236 @@
+{
+  "title": "Kadro analizi",
+  "intro": "Kadronu içe aktar, oynadığın dizilişi seç; birinci ve ikinci 11'ini, kadronun nerede ince ya da zayıf olduğunu, kimin yaşlandığını ve hangi gençlerin öne çıkabileceğini gör.",
+  "import": {
+    "title": "Kadronu içe aktar",
+    "titleCount": "{count, plural, one {Kadronda # oyuncu} other {Kadronda # oyuncu}}",
+    "description": "Kadro ekranını <squad>Squad</squad> veya <hidden>Squad Hidden Attributes</hidden> görünümüyle (potansiyeli ekler) dışa aktar. Gözlem içe aktarımından ayrı tutulur.",
+    "noColumns": "Bu içe aktarımda kadro sütunları yok; bu yüzden kiralıklar, sakatlıklar, kadro statüsü ve takım listesi denetlenmiyor."
+  },
+  "noImport": {
+    "desktop": "Henüz kadro yok. Her tarama kendi kulübünün oyuncularını da okur.",
+    "web": "Henüz kadro içe aktarılmadı. Yukarıdan kadro CSV'ni seç ya da göz atmak için test verisini yükle.",
+    "usePlayerImportPrompt": "Kadronu zaten oyuncu içe aktarımı olarak mı dışa aktardın?",
+    "usePlayerImport": "Oyuncu içe aktarımını ({count, plural, one {# oyuncu} other {# oyuncu}}) kadron olarak kullan"
+  },
+  "setup": {
+    "title": "Ayarlar",
+    "reset": "Sıfırla",
+    "availability": "Uygunluk",
+    "includeLoans": "Kiradaki oyuncuları say",
+    "loanHint": "Başka kulüplerde kirada: {count}.",
+    "excludeInjured": "Sakat oyuncuları dışarıda bırak",
+    "injuredHint": "Şu an sakat: {count}. Açık: bugün seçebileceğin 11'ler."
+  },
+  "cannotFill": {
+    "title": "Kadron bu dizilişi dolduramıyor.",
+    "body": "Şu mevkileri doğal mevki olarak oynayan kimse yok: {positions}. Bu yüzden 11 eksik kalıyor. Yalnızca dışa aktarımdaki doğal mevkiler sayılır."
+  },
+  "footnote": "Her mevki kendi rolüne göre puanlanır (1–20, S++ ile F arası notla) ve yalnızca onu doğal mevki olarak listeleyen oyuncuları sayar. Birinci 11 en yüksek toplam puana sahiptir; ikinci 11 ise geri kalanlardan kurulan en iyi 11'dir, böylece her oyuncu tek bir mevkiyi doldurur.",
+  "unknownPlayer": "Bilinmiyor",
+  "ageShort": "{age} yaş",
+  "nobody": "Kimse",
+  "injured": "Sakat",
+  "ability": "Yetenek",
+  "stars": {
+    "label": "{hasLabel, select, yes {{label}: 5 yıldız üzerinden {value}} other {5 yıldız üzerinden {value}}}",
+    "title": "{hasLabel, select, yes {{label}: {value} yıldız} other {{value} yıldız}}"
+  },
+  "days": {
+    "weeks": "{count} hf",
+    "days": "{count} gün"
+  },
+  "overview": {
+    "title": "Kadro genel bakışı",
+    "firstXi": "Birinci 11",
+    "firstXiAtPotential": "Potansiyeldeki birinci 11",
+    "firstXiAverage": "Birinci 11 ortalaması",
+    "secondXi": "İkinci 11",
+    "secondXiAverage": "İkinci 11 ortalaması",
+    "averageAge": "yaş {age}",
+    "unfilled": "{count} boş",
+    "squadSize": "<num>{count}</num><text>{count, plural, one {oyuncu} other {oyuncu}}, yaş {age}{unavailable, plural, =0 {} other {, # kişi uygun değil}}</text>",
+    "teamSheet": "FM takım listesi",
+    "teamSheetMatch": "<num>{matching}</num><text>/ {count} bu 11 ile uyuşuyor</text>",
+    "pitchChoice": "Sahadaki 11",
+    "legend": {
+      "high": "Düzeltilmeli",
+      "medium": "Takip edilmeli",
+      "click": "Notlarını görmek için bir mevkiye tıkla."
+    },
+    "notesAtPosition": "{count, plural, =0 {Bu mevkide not yok.} one {Bu mevkide # not} other {Bu mevkide # not}}",
+    "showAll": "Tümünü göster",
+    "nothingToFix": "Düzeltilecek bir şey yok: her ilk 11 oyuncusu 11'in ortalamasına yakın ve arkasında 1,5'ten az geride bir yedek var.",
+    "groups": {
+      "fix": {
+        "title": "Düzelt",
+        "blurb": "Şu an sana kaybettiren mevkiler: boşluklar, zayıf halkalar ve ince yedek."
+      },
+      "manage": {
+        "title": "Yönet",
+        "blurb": "11 ile uyuşmayan kadro statüleri. Bir sonraki sözleşme görüşmesinde düzelt."
+      },
+      "develop": {
+        "title": "Geliştir",
+        "blurb": "Bir ilk 11 oyuncusunu geride bırakacak gençler ve yerine geçmeye hazır halefler."
+      }
+    },
+    "pitchEntry": "{spot}: {hasPlayer, select, yes {{name}, {score}} other {kimse yok}}{replacing, select, none {} other {, yerine: {replacing}}}{issue, select, high {, düzeltilmeli} medium {, takip edilmeli} other {}}",
+    "stampLabel": "{spot}: {name}",
+    "injuredBadge": "SKT",
+    "inBadge": "GİR"
+  },
+  "findings": {
+    "headline": {
+      "empty": "Burada oynayan yok",
+      "weak": "Zayıf halka",
+      "no-cover": "Yedek yok",
+      "drop-off": "İnce yedek",
+      "ageing": "Yaşlanan ilk 11 oyuncusu",
+      "successor": "Halef hazır",
+      "prospect": "Gelecek vadeden",
+      "status-benched": "İlk 11 sözü verilmiş",
+      "status-starting": "Düşük statüyle ilk 11'de"
+    },
+    "severity": {
+      "high": "Yüksek",
+      "medium": "Orta"
+    },
+    "empty": {
+      "evidence": "Kadroda doğal {position} yok{count, plural, one {} other {, doldurulacak # yer}}.",
+      "advice": "Bir oyuncu al ya da bir oyuncuyu bu mevki için yeniden eğit."
+    },
+    "weak": {
+      "evidence": "11'in ortalamasına göre <delta></delta>",
+      "advice": "Güçlendirilecek ilk yer."
+    },
+    "noCover": {
+      "evidence": "doğal yedek yok",
+      "advice": "Bir sakatlık ya da ceza, birini mevkisi dışında oynatmak demek."
+    },
+    "dropOff": {
+      "advice": "Yedek bir seviye aşağıda. Kadro derinliği için bir transfere değer."
+    },
+    "ageing": {
+      "atPotential": "Potansiyelde {score}",
+      "adviceSuccessor": "{name} {age} yaşında; halefi şimdiden yakın.",
+      "adviceNone": "{name} {age} yaşında ve 23 yaş veya altında yakın kimse yok. Bir halef planla."
+    },
+    "prospect": {
+      "vs": "karşısında",
+      "starsAdvice": "Antrenör, potansiyelini ilk 11 oyuncusu {starter} adlı oyuncunun yeteneğinden ({ability}★) ve potansiyelinden ({potential}★) yüksek görüyor. Ona süre ver.",
+      "projectedLabel": "Tam potansiyelde öngörülen",
+      "atPotentialVs": "potansiyelde, karşısında",
+      "starterAtPotential": "Potansiyelindeki ilk 11 oyuncusu",
+      "starterToday": "Bugünkü ilk 11 oyuncusu",
+      "projectedAdvice": "{starter} adlı oyuncunun {own, select, yes {kendi potansiyelindeki puanından} other {puanından}} {gap} yüksek öngörülüyor. Ona süre ver."
+    },
+    "statusBenched": {
+      "secondOnly": "yalnızca ikinci 11'de",
+      "neither": "iki 11'de de yok",
+      "advice": "Kadro statüsü ({status}) ona ilk 11 yeri vaat ediyor. Onu daha çok oynat ya da statüsünü düşür."
+    },
+    "statusStarting": {
+      "advice": "Düşük bir statüyle burada ilk 11'de. Bir sonraki sözleşme görüşmesinde yükselt."
+    }
+  },
+  "teamSheet": {
+    "title": "FM takım listende değişiklikler",
+    "summary": "FM'deki ilk 11 oyuncularından {matching} tanesi yerini koruyor{moves, plural, =0 {} other {, # tanesi başka bir mevkide}}.",
+    "columns": {
+      "out": "Çıkan: FM'de şu an ilk 11'de",
+      "in": "Giren: bu 11",
+      "gain": "Bu mevkideki kazanç"
+    },
+    "out": "Çıkan",
+    "in": "Giren",
+    "outDetail": "{picked, select, yes {FM'de: {pickedAt}} other {FM'de ilk 11'de}}{natural, select, no {, doğal {position} değil} other {}}",
+    "extraStarter": "Kimse: fazladan bir ilk 11 oyuncusu",
+    "replacedBy": "yerine gelen:",
+    "nobodyPlaysThere": "Bu 11'de orada oynayan yok",
+    "newPosition": "yeni mevki",
+    "alsoMoves": "Ayrıca yer değiştiren:",
+    "to": "→"
+  },
+  "depth": {
+    "title": "Derinlik tablosu",
+    "intro": "Her mevkide ilk 11 oyuncusu ve yedek{potential, select, yes {, tam potansiyelde} other {}}. Yedekler ikinci 11'den gelir, böylece kimse iki yeri doldurmaz.",
+    "columns": {
+      "pos": "Mvk",
+      "starter": "İlk 11",
+      "cover": "Yedek",
+      "drop": "Fark",
+      "dropTitle": "Yedeğin puanı eksi ilk 11 oyuncusunun puanı",
+      "alsoPlays": "Burada da oynar",
+      "alsoPlaysTitle": "Diğer doğal oyuncular, en iyisi önce. 11: başka yerde ilk 11'de. 2.: başka yerde yedek."
+    },
+    "starterAt": "İlk 11 oyuncusu: {spot}",
+    "coverAt": "Yedek: {spot}",
+    "otherTitle": "{name}, {score}{xi, select, first {, başka yerde ilk 11'de} second {, başka yerde yedek} other {}}",
+    "firstBadge": "11",
+    "secondBadge": "2.",
+    "more": "+{count}"
+  },
+  "rest": {
+    "title": "Kadronun geri kalanı",
+    "intro": "İki 11'de de olmayan {count, plural, one {# oyuncu} other {# oyuncu}}, ilk 11 oyuncusuna en çok yaklaştıkları mevkide.",
+    "columns": {
+      "bestFit": "En uygun",
+      "score": "Puan",
+      "vsStarter": "İlk 11'e göre",
+      "vsStarterTitle": "Puan eksi o mevkideki ilk 11 oyuncusu",
+      "potentialTitle": "Tam potansiyelde o mevkideki puan",
+      "coachRating": "Antrenör puanı",
+      "coachRatingTitle": "Antrenör raporu: şimdiki yetenek ve potansiyel, kadrona göre",
+      "happiness": "Mutluluk",
+      "missed": "Kaçırılan",
+      "missedTitle": "Sakatlık nedeniyle kaçırılan süre"
+    },
+    "groups": {
+      "prospect": {
+        "title": "Gelecek vadedenler",
+        "blurb": "Bir ilk 11 oyuncusunu geride bırakacak. Ona süre ver."
+      },
+      "young": {
+        "title": "Gelişenler",
+        "blurb": "21 yaş veya altı. Kiraya gönder ya da antrenman için tut."
+      },
+      "surplus": {
+        "title": "Fazlalık",
+        "blurb": "Gelişim yaşını geçmiş ve iki 11'de de yok. Sat ya da derinlik için tut."
+      },
+      "no-fit": {
+        "title": "Burada mevkisi yok",
+        "blurb": "Bu dizilişte doğal mevkisi yok."
+      },
+      "away": {
+        "title": "Uygun değil",
+        "blurb": "Sakat veya kirada."
+      }
+    },
+    "showAll": "Tümünü göster ({count})",
+    "showFewer": "Daha az göster",
+    "onLoan": "Kirada",
+    "scoreAt": "Puan: {spot}",
+    "score": "Puan",
+    "atFullPotential": "Tam potansiyelde"
+  },
+  "upgrades": {
+    "title": "Gözlem içe aktarımından güçlendirmeler",
+    "intro": "Her mevkide, aynı rolde en zayıf ilk 11 oyuncundan en az 0,5 daha iyi olan gözlemlenmiş oyuncular.",
+    "allInSquad": "Oyuncu içe aktarımındaki herkes zaten kadroda.",
+    "teaser": "Gözlem listendeki kim 11'i güçlendirir.",
+    "importHint": "Her mevkiyi kimin güçlendireceğini görmek için <link>Oyuncular</link> bölümünde bir gözlem dışa aktarımı (bir oyuncu araması) içe aktar.",
+    "columns": {
+      "pos": "Mvk",
+      "starter": "İlk 11 oyuncun",
+      "best": "En iyi gözlemlenmiş güçlendirmeler"
+    },
+    "times": "×{count}",
+    "none": "İçe aktarımında şu mevkiler için güçlendirme yok: {positions}."
+  },
+  "trialMissing": {
+    "title": "Bu oyuncu gözlem içe aktarımında yok.",
+    "body": "Kadroda dene, Oyuncular içe aktarımında olup kadronda olmayan oyuncularla çalışır. Geldikleri veriyi yükle ve tekrar dene."
+  }
+}

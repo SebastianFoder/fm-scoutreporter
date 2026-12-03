@@ -1,0 +1,26 @@
+{
+  "panel": {
+    "label": "İçe aktar",
+    "clear": "İçe aktarımı temizle",
+    "loadTestData": "Test verisini yükle",
+    "chooseFile": "CSV dosyası seç"
+  },
+  "messages": {
+    "storageFull": "İçe aktarım yalnızca bu sekmede yüklendi: tarayıcı depolaması dolu veya engelli. Verilerin sekmeler ve ziyaretler arasında kalması için yer aç veya depolamaya izin ver.",
+    "testDataFailed": "Test verisi yüklenemedi.",
+    "parseFailed": "CSV okunamadı. Lütfen dosya biçimini kontrol et.",
+    "noStaffColumns": "Bu dosyada personel özelliği bulunamadı. Dosyayı Scout Reporter Staff görünümüyle bir Personel Arama ekranından dışa aktar (oyuncu dışa aktarımları Oyuncular'a gider).",
+    "noSquadPlayers": "Bu dosyada mevkisi olan oyuncu bulunamadı. Kadronu Scout Reporter Standard veya Hidden Attributes görünümüyle dışa aktar.",
+    "noScanSquad": "Bu taramada kulübüne ait oyuncu bulunamadı."
+  },
+  "players": {
+    "title": "Oyuncu CSV'si içe aktar",
+    "imported": "{count, plural, one {# oyuncu} other {# oyuncu}} içe aktarıldı",
+    "description": "Scout Reporter görünümünün FM26 (<code>;</code>) veya FM27 (<code>,</code>) dışa aktarımı. Sütunlar adlarına göre eşleştirilir. Görünüm dosyası: <standard>Standard</standard> veya <hidden>Hidden Attributes</hidden> ({professionalism}, MY ve PY ekler)."
+  },
+  "staff": {
+    "title": "Personel CSV'si içe aktar",
+    "imported": "{count, plural, one {# personel} other {# personel}} içe aktarıldı",
+    "description": "Bir personel aramasını <link>Scout Reporter Staff görünümüyle</link> dışa aktar. Sütunlar adlarına göre eşleştirilir; FM26'nın sözel değerleri de 1–20 arası sayılar da çalışır. Oyuncu içe aktarımından ayrı tutulur."
+  }
+}

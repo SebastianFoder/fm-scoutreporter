@@ -1,0 +1,96 @@
+{
+  "roles": {
+    "title": "FM27 rolleri",
+    "scale": "puan 0–20",
+    "barTitle": "{hasPotential, select, yes {{role}: şimdi {current}, potansiyel {potential}} other {{role}: şimdi {current}}}",
+    "legend": "Açıklama",
+    "now": "Şimdi",
+    "ageBenchmark": "{age} yaş referansı {value}",
+    "prime": "Zirve {value}",
+    "vsAge": "Yaşa göre",
+    "potentialVsPrime": "Potansiyel ve zirve"
+  },
+  "plan": {
+    "title": "Gelişim planı",
+    "builtFor": "{atPa, select, yes {PY'deki en iyi rol için hazırlandı: {role} ({score})} other {En iyi rol için hazırlandı: {role} ({score})}}",
+    "focusLabel": "Bireysel Antrenman Odağı",
+    "focus": {
+      "quickness": "Çabukluk",
+      "goalkeeperReason": "Kalecilerde en fazla ağırlığı Çeviklik ve Refleksler taşır. FM27'nin antrenman kodunu test eden bir oyuncu, bunlara öncelik veren kaleciler için en iyi odağın bu birleşik odak olduğunu buldu.",
+      "quicknessReason": "Hız ve Hızlanma, tüm saha oyuncusu rollerinde en ağır ağırlıklar arasındadır. harvestgreen22'nin testinde bu odak onları sezon başına yaklaşık +1,6'dan +2,7'ye çıkardı. Şu anki Hız {pace}, Hızlanma {acceleration}.",
+      "attributeReason": "Hız ve Hızlanma zaten {pace} ve {acceleration}, yani Çabukluk'un ekleyeceği pek bir şey kalmadı. {role} puanının en çok kazanacağı yer {attribute}.",
+      "quicknessFallbackReason": "Hız ve Hızlanma, tüm saha oyuncusu rollerinde en ağır ağırlıklar arasındadır."
+    },
+    "trainingRoleLabel": "Antrenman rolü",
+    "trainingRole": {
+      "goalkeeper": "İki antrenman rolünü de boş bırak",
+      "goalkeeperReason": "FM27'nin antrenman kodunu test eden bir oyuncu, kalecilerde en fazla gelişimi rolsüz ve yukarıdaki birleşik odakla elde etti.",
+      "outfield": "{role, select, defensive {Top Rakipteyken Defansif Orta Saha, Topa Sahipken hiçbir şey} other {Top Rakipteyken Ofansif Orta Saha, Topa Sahipken hiçbir şey}}",
+      "outfieldReason": "FM27'nin antrenman kodunu test eden bir oyuncu, genç saha oyuncularında en güçlü MY gelişimini Çabukluk ile birlikte yalnızca top rakipteyken verilen bir rolle elde etti: defanslar, kanat bekler ve defansif orta sahalar için Defansif Orta Saha, diğer herkes için Ofansif Orta Saha. En çok Önsezi gelişti. Bu, tek bir oyuncunun kontrollü denemelerine dayanıyor."
+    },
+    "sessions": {
+      "title": "{role} puanı için gelişim çalışmaları",
+      "more": "daha fazla {attributes}",
+      "nothingExtra": "ekstra bir şey yok",
+      "barLabel": "{session}: en iyi çalışmanın {percent} kadarı",
+      "note": "harvestgreen22'nin FM27 testinde her çalışmanın sağladığı rol puanı gelişimi, bu oyuncunun özelliklerine uygulanarak en iyi çalışmaya oranla gösterilir. \"Daha fazla\", bir çalışmanın ortalama gelişim çalışmasının ötesinde neyi geliştirdiğini listeler.",
+      "goalkeeper": "Kaleciler çalışma testinde yoktu. Bir kalecinin ihtiyaç duyduğu şeylerin çoğunu kaleci antrenörü çalıştırır, bu yüzden en iyisini ata."
+    },
+    "coaching": {
+      "title": "En önemli antrenörlük",
+      "subtitle": "Kalan {role} gelişiminin her antrenörlük grubunun çalıştırdığı payı",
+      "coach": "antrenör: {attributes}",
+      "barLabel": "{group}: {percent}"
+    },
+    "notes": "Notlar",
+    "items": {
+      "role": {
+        "title": "Şu rolde geliştir: {role}",
+        "detail": "Bugün en iyi rol {bestRole} ({bestScore}), ama PY'deki özellikler {potentialRole} rolüne daha iyi uyuyor ({potentialScore})."
+      },
+      "gapClose": {
+        "title": "Tavana yakın",
+        "detail": "MY {ca} ile PY {pa} arasında yalnızca {gap} MY var. Antrenman artık ne kadar MY olduğunu değil, MY'nin nereye gideceğini belirliyor; bu yüzden onu rolün ihtiyaç duyduğu özelliklere yönlendir."
+      },
+      "gapUnlikely": {
+        "title": "PY'ye ulaşması zor",
+        "detail": "{age} yaşında hâlâ gelecek {gap} MY var ve özellikler {endAge} yaşından sonra pek gelişmez. Oyuncuyu mevcut yeteneğine daha yakın değerlendir."
+      },
+      "gapLeft": {
+        "title": "Gelişebileceği {gap} MY kaldı",
+        "detail": "{goalkeeper, select, yes {MY {ca}, PY {pa} hedefine doğru; yaklaşık {seasons, plural, one {# sezonluk} other {# sezonluk}} gerçek gelişim kaldı (kalecilerde gelişim {endAge} yaşından sonra keskin biçimde yavaşlar).} other {MY {ca}, PY {pa} hedefine doğru; yaklaşık {seasons, plural, one {# sezonluk} other {# sezonluk}} gerçek gelişim kaldı (gelişim {endAge} yaşından sonra keskin biçimde yavaşlar).}}"
+      },
+      "minutesPeak": {
+        "title": "En verimli gelişim yılları",
+        "detail": "Özellikler en hızlı 16 ile 18 yaş arasında gelişir. Hem süre hem de rakiplerin kalitesi MY gelişimini besler; bu yüzden oyuncu bir yer tutabildiğinde A takım ya da kiralık süreleri gençlik futbolundan iyidir. U18'ler için fm-scoring'in yazarı en sade programı kullanır (taktik çalışması yok)."
+      },
+      "minutesSenior": {
+        "title": "A takımda süre alması gerek",
+        "detail": "Oynanan süre ve rakiplerin kalitesi, bir oyuncunun ne kadar MY kazanacağını belirler. Kulübünde ona ilk 11'de yer yoksa, onu oynatacak en güçlü kulübe kirala."
+      },
+      "minutesPast": {
+        "title": "Gelişim döneminin ardında",
+        "detail": "Özellikler {endAge} yaşından sonra pek gelişmez. Bundan sonra antrenman çoğunlukla zaten var olanı yeniden şekillendirir."
+      },
+      "profHigh": {
+        "title": "{attribute} {value}",
+        "detail": "fm-scoring'in notları, gelişim için en önemli gizli özelliğin Profesyonellik olduğunu gösteriyor. Bu seviye, oyuncunun PY'sinden en fazlasını almasına yardımcı olur."
+      },
+      "profLow": {
+        "title": "{level, select, low {Düşük {attribute} ({value})} other {Ortalama {attribute} ({value})}}",
+        "detail": "fm-scoring'in notları, gelişim için en önemli gizli özelliğin Profesyonellik olduğunu gösteriyor. FM'de karakteri değiştirmenin yolu mentorluktur: oyuncuyu Profesyonelliği yüksek kıdemli oyuncuların olduğu bir mentorluk grubuna koy (fm-scoring'de mentorlar için bir oyuncu arama filtresi var)."
+      },
+      "det": {
+        "title": "{attribute} {value}",
+        "detail": "Antrenman Kararlılığı hiçbir zaman değiştirmez. Karakteri değiştirmenin yolu mentorluktur. Profesyonelliği görmek için Hidden Attributes görünümüyle dışa aktar."
+      },
+      "schedule": {
+        "title": "Gelişim çalışmalarını tek bir güne koy",
+        "detail": "Özellikleri yalnızca Topa Sahip Olma, Hücum ve Defans Top Çalışması, Kondisyon, Ağır Kondisyon ve Bireysel Gelişim geliştirir. Diğer tüm çalışmalar MY'yi dinlenmekten fazla geliştirmedi ve bir çalışmayı tekrarlamak pek bir şey katmaz. Bir test eden oyuncu, antrenman sakatlığı kontrolü olmayan tam Dinlenme günlerini korumak için gelişim çalışmalarını tek bir güne topladı. Bu, neredeyse aynı gelişimle antrenman sakatlığı riskini %13,8'den %4,0'a düşürdü."
+      }
+    },
+    "source": "<link>fm-scoring</link> içinde toplanan FM27 antrenman araştırmasından: harvestgreen22'nin antrenman testi, fm-scoring yazarının kendi program testleri ve FM27'nin antrenman kodunu test eden bir oyuncu.",
+    "younger": "Çoğu genç oyuncular için geçerli.",
+    "odds": "Gelişim aydan aya rastgeledir; bunu bir söz değil, bir olasılık olarak gör."
+  }
+}

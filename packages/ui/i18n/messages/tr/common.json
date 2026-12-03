@@ -1,0 +1,35 @@
+{
+  "close": "Kapat",
+  "cancel": "İptal",
+  "save": "Kaydet",
+  "reset": "Sıfırla",
+  "delete": "Sil",
+  "duplicate": "Çoğalt",
+  "import": "İçe aktar",
+  "export": "Dışa aktar",
+  "loading": "Yükleniyor…",
+  "modal": {
+    "close": "Pencereyi kapat"
+  },
+  "pagination": {
+    "range": "<b>{from, number}–{to, number}</b> / {total, number}",
+    "rows": "Satır",
+    "all": "Tümü",
+    "goTo": "Sayfaya git",
+    "go": "Git",
+    "first": "İlk",
+    "prev": "Önceki",
+    "next": "Sonraki",
+    "last": "Son"
+  },
+  "grade": {
+    "label": "Not: {grade}",
+    "title": "Not: {grade} (1–20 ölçeğinde {score})",
+    "titleWithLabel": "{label}: not {grade} (1–20 ölçeğinde {score})"
+  },
+  "estimated": {
+    "ranged": "Tahmini puan: {ranged, number} özellik gözlem aralığından (orta değer kullanıldı)",
+    "unknown": "Tahmini puan: {unknown, number} özellik bilinmiyor (0 sayıldı)",
+    "both": "Tahmini puan: {ranged, number} özellik gözlem aralığından (orta değer kullanıldı), {unknown, number} özellik bilinmiyor (0 sayıldı)"
+  }
+}

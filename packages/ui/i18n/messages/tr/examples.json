@@ -1,0 +1,17 @@
+{
+  "players": {
+    "title": "Hangi kaleciyi takip listesine alırdın?",
+    "body": "“{testData}” seçeneğini seç ve {role} ağırlık profilini kullan. 18 yaşındaki iki kaleciden {currentLeader} bugün {currentScore}, {prospect} ise {prospectScore} puan alıyor. Potansiyele göre sıraladığında {prospect} öne geçiyor: {prospectPotential} karşısında {leaderPotential}. Hemen oynatmak için {currentLeader} adlı oyuncuyu takip listene al, {prospect} adlı oyuncuyu ise uzun vadeli bir seçenek olarak gözlemle. Potansiyel, tam gelişimdeki bir tahmindir.",
+    "guide": "Genç yeteneklerin potansiyeli nasıl tahmin edilir"
+  },
+  "bestXi": {
+    "title": "Bütçeyle En İyi İlk 11 kur",
+    "body": "“{testData}” seçeneğini seç; varsayılan 4-2-3-1 dizilişini, mevcut puanları ve orta transfer değerlerini koru. En güçlü 11'in tahmini maliyeti {unlimitedCost}, ortalaması 20 üzerinden {unlimitedScore}. {budget} sınırıyla araç, maliyeti {cappedCost}, ortalaması {cappedScore} olan bir 11 buluyor. Bu sınırda sol kanat için {leftWinger} adlı oyuncuyu gözlemle, {rightWinger} adlı oyuncuyu da sağa kaydır.",
+    "guide": "Rol puanları nasıl hesaplanır"
+  },
+  "squad": {
+    "title": "Kadronun nerede yedeğe ihtiyacı var?",
+    "body": "“{testData}” seçeneğini seç ve varsayılan 4-2-3-1'i koru. Kadro genel bakışı sol stoperde yedeğin zayıf olduğunu gösteriyor. İlk 11 oyuncusu {starter} 20 üzerinden {starterScore}, yedek {backup} ise {backupScore} puan alıyor. Bu bölgeyi doldurabilecek bir rotasyon stoperi için gözlem yap.",
+    "guide": "Kadronu nasıl dışa aktarırsın"
+  }
+}

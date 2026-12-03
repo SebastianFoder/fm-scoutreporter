@@ -1,0 +1,208 @@
+{
+  "source": {
+    "label": "Veri kaynağı",
+    "kind": {
+      "sample": "Örnek veri",
+      "csv": "CSV içe aktarımı",
+      "scanSample": "Örnek tarama",
+      "scanSearch": "Tarama: FM arama sonucu",
+      "scanClub": "Tarama: yalnızca kulübüm",
+      "scanFull": "Tarama: tüm kayıt",
+      "scanSubset": "Tarama: kaydın yüklenen kısmı",
+      "unknown": "CSV içe aktarımı"
+    },
+    "coverage": {
+      "all": "{loaded} oyuncu",
+      "subset": "{total} oyuncudan {loaded} yüklendi",
+      "search": "{loaded} oyuncu (FM aramasında {search, number}, artı kulübün)"
+    },
+    "scope": {
+      "sample": "örnek veride",
+      "csv": "bu CSV'de",
+      "scanSample": "örnek taramada",
+      "scanSearch": "FM'in arama sonucunda",
+      "scanClub": "kulübünde, kiralıklar dahil",
+      "scanFull": "tüm taramada",
+      "scanSubset": "yalnızca taramanın yüklenen kısmında",
+      "unknown": "bu CSV'de"
+    },
+    "scanned": "Tarandı: {when}",
+    "imported": "İçe aktarıldı: {when}",
+    "career": "Kariyer: <b>{name}</b>",
+    "careerLabel": "Kariyer adı",
+    "careerTitle": "FM oyuncu ID'leri kayıtlar arasında tekrarlandığı için takip listeleri kariyer başına tutulur. Başka bir kayıttan CSV içe aktardığında adını değiştir.",
+    "unverified": "Oyun sürümü doğrulanmadı: değerler yanlış olabilir",
+    "change": "Kaynağı değiştir",
+    "hideImport": "İçe aktarmayı gizle",
+    "changeScan": "Taramayı değiştir",
+    "outfieldSample": "Saha oyuncusu örneği (bonservisler, maaşlar)"
+  },
+  "list": {
+    "label": "Oyuncu Arama",
+    "basis": "<link>{profile}</link> üzerindeki <b>rol puanına</b> göre sıralı.",
+    "scale": "Puan bir endekstir: 13/20 ağırlıklı ortalama 100 puan alır.",
+    "nameChip": "Ad: {query}",
+    "noMatch": "Bu ölçütlere uyan oyuncu yok. Bir ölçütü kaldır ya da bonservisi bilinmeyenleri dahil et.",
+    "delta": "± as oyuncu",
+    "deltaTitle": "Ağırlıklı ortalama eksi {name} oyuncusununki, aynı rolde (1–20 ölçeği)",
+    "wageTitle": "Dışa aktarımdaki haftalık maaş",
+    "unknown": "Bilinmiyor",
+    "shortlistColumn": "Takip Listesi",
+    "compareWithStarter": "As oyuncuyla karşılaştır ({count})"
+  },
+  "filters": {
+    "position": {
+      "any": "Tüm mevkiler",
+      "some": "{count, plural, one {# mevki} other {# mevki}}",
+      "legend": "Doğal mevkiler (Mevki sütunundan)"
+    },
+    "age": {
+      "label": "Yaş",
+      "min": "En az",
+      "max": "En çok"
+    },
+    "fee": {
+      "label": "Bonservis",
+      "max": "En yüksek bonservis ({currency})",
+      "hint": "FM'in değer aralığının ortasıyla karşılaştırılır. Satılık Değil hiçbir zaman uymaz.",
+      "includeUnknown": "Bilinmeyen bonservisleri dahil et ({count, number})",
+      "unknownHint": "FM bir değerleme yapmadığında €0 ya da hiçbir şey dışa aktarır. Bu bedelsiz transfer demek değildir."
+    },
+    "wage": {
+      "label": "Maaş",
+      "max": "Haftalık en yüksek maaş ({currency})",
+      "includeUnknown": "Bilinmeyen maaşları dahil et ({count, number})"
+    },
+    "noLimit": "Sınır yok",
+    "views": {
+      "label": "Kayıtlı filtreler ({count, number})",
+      "empty": "Henüz kayıtlı filtre yok. Filtrelerini ayarla, sonra onlara bir ad verip burada kaydet.",
+      "delete": "Filtreyi sil: {name}",
+      "namePlaceholder": "2M altı U21 bekler",
+      "nameLabel": "Filtre adı",
+      "save": "Filtreleri kaydet",
+      "hint": "Kayıtlı filtreler sıralamanı, ad aramanı ve puanlama ayarlarını da tutar. Yüklenen herhangi bir veriye uygulayabilirsin."
+    },
+    "count": "{total, number} oyuncudan {shown, plural, one {#} other {#}}",
+    "remove": "Kaldır: {criterion}",
+    "clearAll": "Tümünü temizle",
+    "chips": {
+      "positions": "Oynadığı mevki: {positions}",
+      "age": "{range, select, both {Yaş {min, number}–{max, number}} min {Yaş {min, number}+} other {Yaş en çok {max, number}}}",
+      "fee": "Bonservis en çok {amount}{unknown, select, yes { ya da bilinmiyor} other {}}",
+      "wage": "Maaş en çok {amount}/hafta{unknown, select, yes { ya da bilinmiyor} other {}}"
+    }
+  },
+  "fee": {
+    "free": "Serbest",
+    "freeTitle": "Taramada kulübü yok: bedelsiz alınabilir",
+    "unknown": "Bilinmiyor",
+    "unknownTitle": "Dışa aktarım bu oyuncu için bonservis vermiyor"
+  },
+  "context": {
+    "label": "Kadrondan ara",
+    "findingFor": "{slot} için aday aranıyor",
+    "finding": "Aday aranıyor",
+    "scoredAs": "Puanlama: {role}",
+    "starter": "As oyuncu <b>{name}</b> (1–20 ölçeğinde {score})",
+    "starterMissing": "As oyuncu yüklenen veride yok",
+    "backToSquad": "Kadroya dön",
+    "chip": "Kadro yeri: {role}",
+    "clear": "Kadro yerinden aramayı bırak"
+  },
+  "shortlist": {
+    "title": "Takip Listeleri",
+    "scopeNote": "Bu tarayıcıda tutulur: {scope}.",
+    "sampleScope": "örnek veri ({name})",
+    "defaultName": "Takip Listesi",
+    "slotTargets": "{slot} adayları",
+    "chooseList": "Gösterilecek ve eklenecek takip listesi",
+    "listOption": "{name} ({count, number})",
+    "listName": "Takip listesi adı",
+    "new": "Yeni liste",
+    "create": "Oluştur",
+    "rename": "Yeniden adlandır",
+    "cancel": "İptal",
+    "renameList": "Yeniden adlandır: {name}",
+    "deleteList": "Sil: {name}",
+    "confirmDelete": "{name} ve içindeki {count, plural, one {# oyuncu} other {# oyuncu}} silinsin mi?",
+    "compare": "Karşılaştır ({count, number})",
+    "compareWithStarter": "As oyuncuyla karşılaştır ({count, number})",
+    "empty": "Bu veri için henüz takip listesi yok. Başlamak için bir oyuncunun yer imine bas.",
+    "emptyList": "Bu liste boş. Bir oyuncuyu eklemek için yer imine bas.",
+    "addTo": "{name} oyuncusunu ekle: {list}",
+    "addNew": "{name} oyuncusunu yeni bir takip listesine ekle",
+    "removeFrom": "{name} oyuncusunu çıkar: {list}",
+    "columns": {
+      "player": "Oyuncu",
+      "position": "Mvk",
+      "age": "Yaş",
+      "fee": "Bonservis",
+      "wage": "Maaş",
+      "status": "Durum",
+      "note": "Not",
+      "remove": "Kaldır"
+    },
+    "status": {
+      "watching": "İzleniyor",
+      "compare": "Karşılaştırmaya hazır",
+      "passed": "Vazgeçildi"
+    },
+    "statusFor": "Durum: {name}",
+    "noteFor": "Not: {name}",
+    "notePlaceholder": "Not ekle",
+    "missing": "Yüklenen veride yok. Son görülme: {date}.",
+    "unknownDate": "bilinmeyen bir zamanda",
+    "unknown": "Bilinmiyor",
+    "tryInSquad": "Kadroda dene",
+    "otherScopes": "Başka verilerden {count, plural, one {# liste} other {# liste}}",
+    "otherScopeLine": "({scope}, {count, plural, one {# oyuncu} other {# oyuncu}})",
+    "otherScopesHint": "Bu listelerle çalışmak için o veriyi yükle (ya da CSV'nin kariyerine aynı adı ver)."
+  },
+  "compare": {
+    "basis": "{profile} üzerindeki rol puanı, endeks olarak (13/20 = 100).",
+    "roleAttributes": "Özellikler: bu rolün en çok ağırlık verdikleri.",
+    "roleScore": "Rol puanı",
+    "vsStarter": "± as oyuncu (1–20)",
+    "starter": "As oyuncu",
+    "naturalAt": "{slot} doğal mevkisi",
+    "yes": "Evet",
+    "no": "Hayır",
+    "unknown": "Bilinmiyor",
+    "contract": "Sözleşme bitişi",
+    "differencesOnly": "Yalnızca farklar",
+    "showAll": "Tümünü göster ({count, number} gizli)",
+    "missing": "{count, plural, one {# seçili oyuncu} other {# seçili oyuncu}} yüklenen veride yok."
+  },
+  "squad": {
+    "findTargets": "Aday bul",
+    "noneScouted": "Gözlem içe aktarımında henüz daha iyi bir seçenek yok.",
+    "compare": "Karşılaştır",
+    "tryInSquad": "Kadroda dene"
+  },
+  "trial": {
+    "title": "<link>{name}</link> kadronda deneniyor",
+    "starts": "{spot} noktasında ilk 11'de oynar ({position}).",
+    "covers": "İlk 11'de oynamaz: {spot} noktasında yedek ({position}).",
+    "neither": "İki 11'e de giremez.",
+    "age": "{age} yaş",
+    "fee": "Bonservis",
+    "wage": "Maaş",
+    "unknown": "bilinmiyor",
+    "undo": "Geri al",
+    "averages": "Ortalama puan (1–20)",
+    "firstXi": "Birinci 11",
+    "secondXi": "İkinci 11",
+    "noChange": "İki 11 de değişmiyor.",
+    "columns": {
+      "eleven": "11",
+      "pos": "Mvk",
+      "before": "Şimdi",
+      "after": "Transferle"
+    },
+    "empty": "Kimse",
+    "signing": "Yeni",
+    "dropped": "Birinci 11'den çıkan: {names}.",
+    "footnote": "Aşağıdakiyle aynı diziliş, roller ve puanlama temeli; aşağıdaki analiz hâlâ mevcut kadronu gösterir. Bonservisi, maaşları, çalışma iznini ve oyuncunun FM'de gelip gelmeyeceğini kontrol et."
+  }
+}
