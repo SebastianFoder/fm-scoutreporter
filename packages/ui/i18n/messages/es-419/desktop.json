@@ -1,0 +1,178 @@
+{
+  "scanLabel": {
+    "sample": "Escaneo de ejemplo",
+    "dated": "Escaneo del {date}"
+  },
+  "scanButton": {
+    "group": "Escanear Football Manager",
+    "scanning": "Escaneando {progress, number, percent}",
+    "search": "Escanear búsqueda",
+    "club": "Escanear club",
+    "clubTitle": "Escanea el club que diriges, con su equipo técnico y los jugadores cedidos o recibidos a préstamo",
+    "searchTitle": "Se queda con las personas de la Búsqueda de jugador o la Búsqueda de empleados de FM, más tu club (F9)",
+    "save": "Escanear partida",
+    "saveTitle": "Se queda con todos los jugadores y empleados de la partida"
+  },
+  "counts": {
+    "players": "{count, plural, one {# jugador} other {# jugadores}}",
+    "staff": "{count, plural, one {# empleado} other {# empleados}}",
+    "playersAndStaff": "{players, plural, one {# jugador} other {# jugadores}} y {staff, plural, one {# empleado} other {# empleados}}"
+  },
+  "home": {
+    "notDesktop": {
+      "title": "App de escritorio",
+      "body": "Esta página es de la app de escritorio de Scout Reporter, que lee tu partida de Football Manager directamente. En el sitio web, importa una exportación CSV: consulta la <link>guía de configuración</link>."
+    },
+    "title": "Escanear Football Manager",
+    "intro": "Escanear club se queda con tu club, incluidos los préstamos en ambos sentidos. <b>Escanear búsqueda</b> {hotkey, select, on {(o F9, también dentro de FM)} other {(o F9 cuando actives el atajo, también dentro de FM)}}: abre la Búsqueda de jugador o la Búsqueda de empleados en Football Manager, pon tus filtros y la app toma a las personas que encontró FM más tu propio club. <b>Escanear partida</b>: todos los jugadores y empleados de la partida, sin necesidad de búsqueda. Todas las pantallas (Jugadores, Mejor XI, Plantel, Equipo técnico) funcionan con el escaneo. No se modifica nada de tu juego. La tecla F9, los atributos ocultos y las actualizaciones están en <settings>Configuración</settings>.",
+    "phase": "{phase, select, importing {Guardando el escaneo…} writing {Escribiendo el escaneo…} clubs {Leyendo clubes…} people {Leyendo personas…} other {Leyendo memoria…}}",
+    "errors": {
+      "notRunning": "Football Manager no está abierto",
+      "noAccess": "Football Manager se está ejecutando como administrador",
+      "notLoaded": "Todavía no hay ninguna partida cargada",
+      "nothingFound": "No se encontraron jugadores",
+      "tooMuchUnread": "Escaneo incompleto",
+      "noClub": "No se encontraron datos del club que diriges",
+      "noSearch": "No se encontró ninguna búsqueda en Football Manager",
+      "busy": "Ya hay un escaneo en curso",
+      "missingReader": "Falta el lector",
+      "failed": "El escaneo falló"
+    },
+    "scanWholeSave": "O <link>escanea la partida completa</link>.",
+    "doneSearch": "Se guardaron <b>{players, plural, one {# jugador} other {# jugadores}}</b> y {staff, plural, one {# empleado} other {# empleados}}: tu búsqueda de FM ({search}) más tu club{hasClub, select, yes {, {club}} other {}}. Abre <playersLink>Jugadores</playersLink>, <squadLink>Plantel</squadLink> o <growthLink>Evolución</growthLink>.",
+    "doneFull": "Se escanearon <b>{players, plural, one {# jugador} other {# jugadores}}</b> y {staff, plural, one {# empleado} other {# empleados}}{hasClub, select, yes {; tu club: {club}} other {}}. Abre <playersLink>Jugadores</playersLink>, <squadLink>Plantel</squadLink> o <growthLink>Evolución</growthLink>.",
+    "loading": "Cargando el escaneo en las pantallas…",
+    "clubLoaded": "Se cargó {club}, incluidos los préstamos en ambos sentidos y el equipo técnico del club.",
+    "partial": "Las pantallas tienen {players, number} de {totalPlayers, plural, one {# jugador} other {# jugadores}} y {staff, number} de {totalStaff, plural, one {# empleado} other {# empleados}} de este escaneo: tu club más {loadedFrom}, primero los de mayor CA, para que las pantallas vayan rápido. Evolución siempre compara a todos los jugadores de ambos escaneos.",
+    "loadedFrom": {
+      "playersSearch": "los jugadores de la búsqueda de jugadores de FM ({count, number} encontrados)",
+      "playersBest": "los jugadores que vale la pena ojear",
+      "staffSearch": "los empleados de la búsqueda de empleados de FM ({count, number} encontrados)",
+      "staffBest": "los empleados que vale la pena contratar"
+    },
+    "version": {
+      "title": "Versión de Football Manager no reconocida",
+      "body": "Este escaneo viene de FM {version}, pero el lector se hizo para {game}. Compara algunos jugadores con el juego antes de confiar en los números y busca una actualización de Scout Reporter.",
+      "unknown": "(versión desconocida)"
+    },
+    "loadError": "No se pudo cargar el escaneo",
+    "stored": {
+      "title": "Escaneos guardados",
+      "kept": "Se conservan los {retention} más recientes, más los destacados, para que <link>Evolución</link> pueda compararlos.",
+      "disk": "Ocupan {size} en el disco.",
+      "openFolder": "Abrir carpeta",
+      "loadSample": "Cargar escaneo de ejemplo",
+      "empty": "Todavía no hay escaneos. Presiona Escanear búsqueda o Escanear partida, o carga el escaneo de ejemplo para darle un vistazo."
+    },
+    "details": {
+      "noClub": "sin club",
+      "scanned": "escaneado {time}",
+      "search": "tu búsqueda de FM ({search}) y tu club",
+      "wholeSave": "partida completa",
+      "fmSearch": "Búsqueda de FM: {search}"
+    },
+    "about": {
+      "title": "Acerca de",
+      "version": "Scout Reporter de escritorio {version}. Compatible con Football Manager 27 (27.0) y 26 (26.3) en Windows, de Steam, Epic o Game Pass.",
+      "reader": "El lector solo lee la memoria de Football Manager; nunca modifica tu juego ni tu partida. Está adaptado de <link>FMSuperScout</link> de mavarobli (licencia MIT). ¡Gracias!",
+      "credits": "Pesos de rol de FM27 de <matchLab>FM Match Lab</matchLab>; referencias por edad, costos de CA y pesos del equipo técnico de <scoring>jamiebolden/fm-scoring</scoring>; investigación sobre entrenamientos de harvestgreen22."
+    }
+  },
+  "scanRow": {
+    "star": "Destacar {label}",
+    "unstar": "Quitar destacado de {label}",
+    "starredTitle": "Destacado: nunca se borra para hacer lugar a escaneos nuevos",
+    "starTitle": "Destacar: este escaneo nunca se borrará para hacer lugar a otros nuevos",
+    "rename": "Cambiar nombre de {label}",
+    "renameTitle": "Cambiar nombre",
+    "inUse": "En uso",
+    "inUseClub": "Solo mi club",
+    "versionDiffers": "otra versión",
+    "nameFor": "Nombre de {label}",
+    "useClub": "Cargar solo mi club",
+    "use": "Usar",
+    "delete": "Eliminar {label}"
+  },
+  "settings": {
+    "loading": "Cargando la configuración…",
+    "scanning": "Escaneo",
+    "hidden": {
+      "title": "Usar CA, CP y atributos ocultos",
+      "body": "Activado: las pantallas reciben la capacidad actual y potencial y la Profesionalidad de cada jugador, que las puntuaciones de Potencial necesitan. Desactivado: se dejan fuera, como en una exportación normal de FM, y Evolución solo muestra cambios de atributos."
+    },
+    "hotkey": {
+      "title": "F9 escanea tu búsqueda desde cualquier lugar",
+      "body": "Mientras la app está abierta, F9 hace Escanear búsqueda, también dentro de FM. Mientras tanto, las otras apps no reciben F9."
+    },
+    "database": "Base de datos",
+    "databases": {
+      "men": "Masculina",
+      "women": "Femenina",
+      "both": "Ambas"
+    },
+    "keep": "Conservar",
+    "keepSuffix": "escaneos",
+    "retentionNote": "Los escaneos destacados se conservan aparte y nunca se borran para hacer lugar. Un escaneo de búsqueda ocupa unos pocos MB; una partida completa, unos 140 MB.",
+    "updates": "Actualizaciones",
+    "checkUpdates": {
+      "title": "Buscar actualizaciones",
+      "body": "Le pregunta a GitHub por la versión más reciente al abrir la app y cada pocas horas. No se envía nada sobre ti ni tu partida. Al actualizar se conservan tu configuración, escaneos, pesos y formaciones."
+    },
+    "checking": "Buscando…",
+    "checkNow": "Buscar ahora",
+    "updateAvailable": "Ya salió la versión {latest} (tienes la {current}): mira la barra de arriba.",
+    "upToDate": "Tienes la versión más reciente ({current}).",
+    "version": "Versión {current}.",
+    "privacy": "Privacidad",
+    "usageStats": {
+      "title": "Enviar estadísticas de uso anónimas",
+      "body": "Cuenta qué pantallas se abren, para ver qué se usa. Va al propio servidor de estadísticas del desarrollador, no usa cookies y nunca incluye tu partida, escaneos, jugadores ni nada que te identifique."
+    }
+  },
+  "update": {
+    "installing": "Instalando Scout Reporter {version}. La app se cierra y vuelve a abrirse en un momento.",
+    "downloading": "Descargando Scout Reporter {version}… {progress, number, percent}",
+    "available": "Ya salió Scout Reporter {version}",
+    "availableDetail": "(tienes la {current}). Al actualizar se conservan tu configuración, escaneos, pesos y formaciones.",
+    "updateNow": "Actualizar ahora",
+    "whatsNew": "Novedades",
+    "downloadYourself": "Descargarla manualmente",
+    "hide": "Ocultar hasta una versión posterior a la {version}"
+  },
+  "growth": {
+    "title": "Evolución",
+    "notDesktop": "Evolución compara escaneos guardados y es parte de la app de escritorio de Scout Reporter.",
+    "intro": "Cuánto mejoró cada jugador entre dos escaneos de tu partida. Escanea con regularidad (cada pocos meses de juego) para seguir a tus juveniles y detectar jugadores que explotan en todo el mundo.",
+    "twoNeeded": {
+      "title": "Se necesitan dos escaneos",
+      "body": "Evolución compara dos escaneos. Tienes {count, number}. Vuelve a <link>escanear</link> más adelante en tu partida."
+    },
+    "from": "Desde",
+    "to": "Hasta",
+    "option": "{label} ({count, plural, one {# jugador} other {# jugadores}})",
+    "gainedAtLeast": "Ganó al menos",
+    "ca": "CA",
+    "any": "cualquiera",
+    "maxAge": "Edad máx.",
+    "search": "Buscar",
+    "searchPlaceholder": "Jugador o club",
+    "clubScans": "Un escaneo de club solo tiene el club que diriges, incluidos sus préstamos. Evolución compara a los jugadores que están en ambos escaneos. Usa Escanear partida en la <link>página Escaneos</link> para seguir toda la partida.",
+    "searchScans": "Un escaneo de tu búsqueda de FM tiene a los jugadores de esa búsqueda y a tu propio club, así que Evolución cubre a los jugadores que están en ambos escaneos. Tu club está en todos los escaneos. Para seguir a todos los jugadores de la partida, usa Escanear partida en la <link>página Escaneos</link>.",
+    "sameScan": {
+      "title": "El mismo escaneo dos veces",
+      "body": "Elige dos escaneos distintos."
+    },
+    "compareError": "No se pudieron comparar los escaneos",
+    "comparing": "Comparando escaneos…",
+    "summary": "{total, plural, one {# jugador} other {# jugadores}}{hasDays, select, yes { en {days, plural, one {# día de juego} other {# días de juego}}} other {}}{newPlayers, select, search {, más {newCount, plural, one {# jugador que solo está en el escaneo posterior} other {# jugadores que solo están en el escaneo posterior}}} full {, más {newCount, plural, one {# jugador nuevo (camada juvenil o liga recién cargada)} other {# jugadores nuevos (camadas juveniles o ligas recién cargadas)}} sin escaneo anterior} other {}}.",
+    "updating": "Actualizando…",
+    "columns": {
+      "ca": "CA",
+      "caChange": "Cambio de CA",
+      "paChange": "Cambio de CP",
+      "biggestChanges": "Mayores cambios"
+    },
+    "firstOnly": "Se muestran los primeros {max, number}: ajusta los filtros para ver otros",
+    "showMore": "Mostrar {count, number} más"
+  }
+}

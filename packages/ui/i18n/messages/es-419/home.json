@@ -1,0 +1,102 @@
+{
+  "intro": "Puntúa, ordena y compara jugadores a partir de una exportación de jugadores de Football Manager 27 o 26. Todo funciona en tu navegador; el CSV nunca sale de tu computadora.",
+  "desktop": {
+    "title": "App de escritorio para Windows",
+    "body": "Sáltate la exportación: lee los jugadores de tu búsqueda de jugadores de FM directamente desde el juego, con CA y CP reales.",
+    "cta": "Descargar"
+  },
+  "sections": {
+    "title": "Secciones",
+    "section": "Sección",
+    "whatItDoes": "Qué hace",
+    "needs": "Necesita",
+    "open": "Abrir"
+  },
+  "modes": {
+    "players": {
+      "name": "Jugadores",
+      "blurb": "Puntúa y ordena jugadores con tus propios pesos de atributos o con los roles de FM27, compáralos y encuentra chicos maravilla: con CA y CP, cada jugador recibe una puntuación de Potencial a pleno potencial. Mejor XI elige el once más fuerte para una formación dentro de un presupuesto.",
+      "needs": "Vista Standard o Hidden Attributes",
+      "cta": "Abrir Jugadores"
+    },
+    "squad": {
+      "name": "Análisis del plantel",
+      "blurb": "Importa tu propio plantel y elige tu formación para ver tu primer y segundo once, las posiciones con poca profundidad o flojas, los titulares que se ponen veteranos, los juveniles listos para dar el salto, los problemas de situación en el plantel y los refuerzos de tu importación de ojeo.",
+      "needs": "Vista Squad o Squad Hidden Attributes",
+      "cta": "Abrir Análisis del plantel"
+    },
+    "staff": {
+      "name": "Equipo técnico",
+      "blurb": "Ordena preparadores, ojeadores, analistas y directores en cada rol del equipo técnico, con las valoraciones en palabras de FM26 convertidas de nuevo a 1–20. Mejor equipo técnico elige el grupo de empleados más fuerte para los roles que necesitas, sin repetir a nadie.",
+      "needs": "Vista Staff",
+      "cta": "Abrir Equipo técnico"
+    }
+  },
+  "screens": {
+    "players": "Jugadores",
+    "bestXi": "Mejor XI",
+    "staff": "Equipo técnico",
+    "backroom": "Mejor equipo técnico"
+  },
+  "moreScreens": "Más pantallas",
+  "screenshots": {
+    "open": "Abrir {title}",
+    "alt": "{title}: {caption}",
+    "squad": {
+      "title": "Análisis del plantel",
+      "caption": "Tu primer y segundo once, los puestos sin recambio, los puntos débiles y quién debería ser titular."
+    },
+    "players": {
+      "title": "Lista de jugadores",
+      "caption": "Cada jugador puntuado con tus pesos o con un rol de FM27, con notas, vs. edad y valor."
+    },
+    "bestXi": {
+      "title": "Mejor XI",
+      "caption": "El mejor once para cualquier formación, dentro de un presupuesto de traspasos."
+    },
+    "player": {
+      "title": "Panel del jugador",
+      "caption": "Haz clic en cualquier jugador para ver su perfil, CA, CP y atributos en un panel lateral."
+    },
+    "staff": {
+      "title": "Equipo técnico",
+      "caption": "Preparadores, ojeadores y directores puntuados en 17 roles del equipo técnico."
+    },
+    "backroom": {
+      "title": "Mejor equipo técnico",
+      "caption": "Los empleados que conviene contratar para cada rol, sin repetir a nadie."
+    }
+  },
+  "start": {
+    "title": "Cómo sacar los jugadores de FM",
+    "exporter": "Instala un exportador: FM View Exporter para FM27, o BepInEx con el plugin FM26 Player CSV Export.",
+    "view": "Importa la vista Scout Reporter en la Base de datos de jugadores de FM (clic derecho en el encabezado de una columna y después Importar vista).",
+    "export": "Selecciona jugadores y presiona <kbd>F9</kbd> para exportar un CSV.",
+    "import": "Importa ese CSV en Jugadores.",
+    "guide": "Guía de configuración completa",
+    "faq": "Preguntas frecuentes"
+  },
+  "views": {
+    "title": "Archivos de vista (.fmf)",
+    "hidden": {
+      "name": "Vista Hidden Attributes",
+      "summary": "La vista Standard más la Profesionalidad, la CA y la CP ocultas. Recomendada."
+    },
+    "standard": {
+      "name": "Vista Standard",
+      "summary": "Todos los atributos visibles del jugador."
+    },
+    "squadHidden": {
+      "name": "Vista Squad Hidden Attributes",
+      "summary": "La vista Squad más la Profesionalidad, la CA y la CP ocultas."
+    },
+    "squad": {
+      "name": "Vista Squad",
+      "summary": "La pantalla de tu plantel: todos los atributos más la alineación, la situación en el plantel, las lesiones y las estrellas del entrenador. Para Análisis del plantel."
+    },
+    "staff": {
+      "name": "Vista Staff",
+      "summary": "Todos los atributos de los empleados, trabajo preferido, club y personalidad. Para el modo Equipo técnico."
+    }
+  }
+}
