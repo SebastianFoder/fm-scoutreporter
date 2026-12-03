@@ -101,7 +101,7 @@ export function StaffDetailModal({
                 </span>
                 <span className="relative h-2.5 rounded-sm bg-paper" aria-hidden>
                   <span
-                    className="absolute inset-y-0 left-0 rounded-sm bg-series-1"
+                    className="absolute inset-y-0 start-0 rounded-sm bg-series-1"
                     style={{ width: `${(r.score / 20) * 100}%` }}
                   />
                 </span>

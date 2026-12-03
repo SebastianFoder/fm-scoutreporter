@@ -44,7 +44,7 @@ export function SiteHeader() {
         <Link
           href="/"
           aria-label={t("homeLabel")}
-          className="mr-3 flex shrink-0 items-center gap-2 font-semibold sm:mr-5"
+          className="me-3 flex shrink-0 items-center gap-2 font-semibold sm:me-5"
         >
           <BrandMark className="h-6 w-6" />
           <span className="hidden sm:inline">Scout Reporter</span>
@@ -72,7 +72,7 @@ export function SiteHeader() {
           })}
         </nav>
 
-        <div className="ml-auto flex shrink-0 items-center gap-1.5">
+        <div className="ms-auto flex shrink-0 items-center gap-1.5">
           <ScanButton />
           {count > 0 && (
             <span

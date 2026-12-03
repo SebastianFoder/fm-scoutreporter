@@ -29,6 +29,7 @@ import { Link, useRouter } from "../../i18n/navigation";
 import { useIntlLocale } from "../../i18n/hooks";
 import { seenAt, useDataset, useScoutingStore } from "./store";
 import { FeeText } from "./FeeText";
+import { Ltr } from "@scoutreporter/ui/components/Ltr";
 
 /** The active list of the loaded dataset's scope, and adding to / removing from it. */
 export function useShortlistActions() {
@@ -256,13 +257,13 @@ export function ShortlistPanel({
           <table className="data-table">
             <thead>
               <tr>
-                <th className="px-3 py-2 text-left">{t("columns.player")}</th>
-                <th className="px-3 py-2 text-left">{t("columns.position")}</th>
-                <th className="px-3 py-2 text-right">{t("columns.age")}</th>
-                <th className="px-3 py-2 text-right">{t("columns.fee")}</th>
-                <th className="px-3 py-2 text-right">{t("columns.wage")}</th>
-                <th className="px-3 py-2 text-left">{t("columns.status")}</th>
-                <th className="px-3 py-2 text-left">{t("columns.note")}</th>
+                <th className="px-3 py-2 text-start">{t("columns.player")}</th>
+                <th className="px-3 py-2 text-start">{t("columns.position")}</th>
+                <th className="px-3 py-2 text-end">{t("columns.age")}</th>
+                <th className="px-3 py-2 text-end">{t("columns.fee")}</th>
+                <th className="px-3 py-2 text-end">{t("columns.wage")}</th>
+                <th className="px-3 py-2 text-start">{t("columns.status")}</th>
+                <th className="px-3 py-2 text-start">{t("columns.note")}</th>
                 <th className="px-2 py-2">
                   <span className="sr-only">{t("columns.remove")}</span>
                 </th>
@@ -293,12 +294,12 @@ export function ShortlistPanel({
                         </Link>
                       )}
                     </td>
-                    <td className="px-3 py-2 text-[13px] text-muted">{raw?.position ?? snap.position}</td>
-                    <td className="px-3 py-2 text-right">{raw?.age ?? snap.age}</td>
-                    <td className="whitespace-nowrap px-3 py-2 text-right text-[13px]">
+                    <td className="px-3 py-2 text-[13px] text-muted"><Ltr>{raw?.position ?? snap.position}</Ltr></td>
+                    <td className="px-3 py-2 text-end">{raw?.age ?? snap.age}</td>
+                    <td className="whitespace-nowrap px-3 py-2 text-end text-[13px]">
                       <FeeText fee={feeStatus(raw ?? { transferValueRange: snap.fee, freeAgent: snap.freeAgent })} text={raw?.transferValueRange ?? snap.fee} />
                     </td>
-                    <td className="whitespace-nowrap px-3 py-2 text-right text-[13px] text-muted">{(raw?.wage ?? snap.wage) || t("unknown")}</td>
+                    <td className="whitespace-nowrap px-3 py-2 text-end text-[13px] text-muted">{(raw?.wage ?? snap.wage) || t("unknown")}</td>
                     <td className="px-3 py-2">
                       <select
                         className="field h-8 px-1.5 text-[13px]"
@@ -321,7 +322,7 @@ export function ShortlistPanel({
                         onCommit={(note) => update((s) => updateEntry(s, active.id, e.id, { note }))}
                       />
                     </td>
-                    <td className="px-1.5 py-1 text-right">
+                    <td className="px-1.5 py-1 text-end">
                       <Button
                         color="alt"
                         variant="ghost"

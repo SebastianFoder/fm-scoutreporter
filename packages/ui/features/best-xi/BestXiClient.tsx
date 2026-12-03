@@ -31,6 +31,7 @@ import type { AttributeKey } from "@scoutreporter/core/types/weights";
 import { FormationEditor, useRoleName } from "./FormationEditor";
 import { ScoreBasisToggle } from "./ScoreBasisToggle";
 import { PitchLineup, useFixed } from "./PitchLineup";
+import { Ltr, ltr } from "@scoutreporter/ui/components/Ltr";
 
 const STORAGE_KEY = "bestXiSettings";
 
@@ -242,7 +243,7 @@ export default function BestXiClient() {
           title={tTerms("bestXi")}
           aside={
             <Link href="/players" className="btn h-9 border border-line bg-surface px-3 text-sm hover:bg-paper">
-              <ArrowLeft className="h-4 w-4" aria-hidden /> {tTerms("players")}
+              <ArrowLeft className="h-4 w-4 rtl:-scale-x-100" aria-hidden /> {tTerms("players")}
             </Link>
           }
         >
@@ -321,7 +322,7 @@ export default function BestXiClient() {
                   <select
                     value={settings.valuation}
                     onChange={(e) => update({ valuation: e.target.value as Valuation })}
-                    className={`${fieldClass} w-full pl-2.5`}
+                    className={`${fieldClass} w-full ps-2.5`}
                   >
                     {VALUATIONS.map((v) => (
                       <option key={v} value={v}>
@@ -347,7 +348,7 @@ export default function BestXiClient() {
                   <span>
                     {t("setup.includeUnknownFee", { count: pool.unknownFee })}
                     <span className="block text-[12px] text-muted">
-                      {t("setup.includeUnknownFeeHint", { amount: money(0) })}
+                      {t("setup.includeUnknownFeeHint", { amount: ltr(money(0)) })}
                     </span>
                   </span>
                 </label>
@@ -365,14 +366,14 @@ export default function BestXiClient() {
             <div className="flex min-w-0 flex-col gap-4">
               {budgetsCross && (
                 <Notice title={t("notices.budgetsCross.title")}>
-                  {t("notices.budgetsCross.body", { min: money(minBudget.value!), max: money(maxBudget.value!) })}
+                  {t("notices.budgetsCross.body", { min: ltr(money(minBudget.value!)), max: ltr(money(maxBudget.value!)) })}
                 </Notice>
               )}
 
               {outcome?.kind === "slots" && (
                 <Notice title={t("notices.slots.title")}>
                   {t("notices.slots.body", {
-                    positions: [...new Set(outcome.unfilled.map((s) => SLOT_LABEL[s.slot]))].join(", "),
+                    positions: [...new Set(outcome.unfilled.map((s) => ltr(SLOT_LABEL[s.slot])))].join(", "),
                   })}
                   {(settings.excluded.length > 0 || (budgetActive && !settings.includeUnknownFee && pool.unknownFee > 0)) &&
                     ` ${t("notices.slots.leftOut")}`}
@@ -382,7 +383,7 @@ export default function BestXiClient() {
               {outcome?.kind === "budget" && !budgetsCross && (
                 <Notice title={t("notices.budget.title")}>
                   {outcome.range
-                    ? t("notices.budget.range", { min: money(outcome.range.min), max: money(outcome.range.max) })
+                    ? t("notices.budget.range", { min: ltr(money(outcome.range.min)), max: ltr(money(outcome.range.max)) })
                     : t("notices.budget.wider")}
                 </Notice>
               )}
@@ -417,7 +418,7 @@ export default function BestXiClient() {
                       <span className="sr-only">{t("excluded.allowAgainHidden")}</span>
                     </button>
                   ))}
-                  <button type="button" className="link ml-1 text-[13px]" onClick={() => update({ excluded: [] })}>
+                  <button type="button" className="link ms-1 text-[13px]" onClick={() => update({ excluded: [] })}>
                     {t("excluded.clearAll")}
                   </button>
                 </div>
@@ -478,11 +479,11 @@ function XiResultPanel({
             b: bold,
             average: fixed(totalScore / picks.length, 2),
             basis,
-            cost: money(totalCost),
+            cost: ltr(money(totalCost)),
             budget,
-            min: minBudget === null ? "" : money(minBudget),
-            max: maxBudget === null ? "" : money(maxBudget),
-            wages: money(wages),
+            min: minBudget === null ? "" : ltr(money(minBudget)),
+            max: maxBudget === null ? "" : ltr(money(maxBudget)),
+            wages: ltr(money(wages)),
             unknownWages,
           })}
         </p>
@@ -497,7 +498,7 @@ function XiResultPanel({
       </div>
 
       <div className="flex flex-col xl:flex-row">
-        <div className="shrink-0 border-b border-line p-4 xl:w-[23.5rem] xl:border-b-0 xl:border-r">
+        <div className="shrink-0 border-b border-line p-4 xl:w-[23.5rem] xl:border-b-0 xl:border-e">
           <PitchLineup
             label={t("pitchLabel")}
             entries={picks.map((p) => ({ spot: p.setting.spot, name: p.player.raw.player, score: p.score }))}
@@ -508,20 +509,20 @@ function XiResultPanel({
           <table className="data-table">
             <thead>
               <tr>
-                <th className="px-2.5 py-2 text-left">{t("columns.pos")}</th>
-                <th className="px-2.5 py-2 text-left">{tTerms("player")}</th>
-                <th className="px-2.5 py-2 text-right">{tTerms("age")}</th>
-                <th className="px-2.5 py-2 text-left">{tTerms("role")}</th>
-                <th className="px-2.5 py-2 text-right" title={t("columns.scoreTitle")}>
+                <th className="px-2.5 py-2 text-start">{t("columns.pos")}</th>
+                <th className="px-2.5 py-2 text-start">{tTerms("player")}</th>
+                <th className="px-2.5 py-2 text-end">{tTerms("age")}</th>
+                <th className="px-2.5 py-2 text-start">{tTerms("role")}</th>
+                <th className="px-2.5 py-2 text-end" title={t("columns.scoreTitle")}>
                   {t("columns.score")}
                 </th>
-                <th className="px-2.5 py-2 text-right" title={t("columns.valueTitle")}>
+                <th className="px-2.5 py-2 text-end" title={t("columns.valueTitle")}>
                   {tTerms("value")}
                 </th>
-                <th className="px-2.5 py-2 text-right" title={t("columns.countedTitle", { valuation })}>
+                <th className="px-2.5 py-2 text-end" title={t("columns.countedTitle", { valuation })}>
                   {t("columns.counted")}
                 </th>
-                <th className="px-2.5 py-2 text-right">{tTerms("wage")}</th>
+                <th className="px-2.5 py-2 text-end">{tTerms("wage")}</th>
                 <th className="px-2.5 py-2">
                   <span className="sr-only">{t("columns.exclude")}</span>
                 </th>
@@ -539,15 +540,15 @@ function XiResultPanel({
                       <PlayerLink id={raw.uniqueId} className="font-semibold hover:text-accent hover:underline">
                         {raw.player}
                       </PlayerLink>
-                      <span className="block text-[12px] text-muted">{raw.position}</span>
+                      <span className="block text-[12px] text-muted"><Ltr>{raw.position}</Ltr></span>
                     </td>
-                    <td className="px-2.5 py-1.5 text-right">{raw.age}</td>
+                    <td className="px-2.5 py-1.5 text-end">{raw.age}</td>
                     <td className="px-2.5 py-1.5 text-[13px] text-muted">{roleName(pick.role)}</td>
-                    <td className="px-2.5 py-1.5 text-right font-bold">{fixed(pick.score)}</td>
-                    <td className="whitespace-nowrap px-2.5 py-1.5 text-right text-[13px] text-muted">
-                      {raw.transferValueRange ?? "–"}
+                    <td className="px-2.5 py-1.5 text-end font-bold">{fixed(pick.score)}</td>
+                    <td className="whitespace-nowrap px-2.5 py-1.5 text-end text-[13px] text-muted">
+                      {raw.transferValueRange ? <bdi>{raw.transferValueRange}</bdi> : "–"}
                     </td>
-                    <td className="whitespace-nowrap px-2.5 py-1.5 text-right">
+                    <td className="whitespace-nowrap px-2.5 py-1.5 text-end">
                       {pick.feeUnknown ? (
                         <span className="text-[13px] font-semibold text-muted" title={t("feeUnknownTitle")}>
                           {t("feeUnknown")}
@@ -558,10 +559,10 @@ function XiResultPanel({
                         money(pick.cost)
                       )}
                     </td>
-                    <td className="whitespace-nowrap px-2.5 py-1.5 text-right text-[13px] text-muted">
-                      {raw.wage ?? "–"}
+                    <td className="whitespace-nowrap px-2.5 py-1.5 text-end text-[13px] text-muted">
+                      {raw.wage ? <bdi>{raw.wage}</bdi> : "–"}
                     </td>
-                    <td className="px-1.5 py-1 text-right">
+                    <td className="px-1.5 py-1 text-end">
                       <Button
                         color="alt"
                         variant="ghost"
@@ -581,11 +582,11 @@ function XiResultPanel({
                 <td className="border-t border-line px-2.5 py-2" colSpan={4}>
                   {t("total")}
                 </td>
-                <td className="border-t border-line px-2.5 py-2 text-right">{fixed(totalScore)}</td>
+                <td className="border-t border-line px-2.5 py-2 text-end">{fixed(totalScore)}</td>
                 <td className="border-t border-line" />
-                <td className="border-t border-line px-2.5 py-2 text-right">{money(totalCost)}</td>
-                <td className="whitespace-nowrap border-t border-line px-2.5 py-2 text-right">
-                  {t("perWeek", { amount: money(wages) })}
+                <td className="border-t border-line px-2.5 py-2 text-end">{money(totalCost)}</td>
+                <td className="whitespace-nowrap border-t border-line px-2.5 py-2 text-end">
+                  {t("perWeek", { amount: ltr(money(wages)) })}
                 </td>
                 <td className="border-t border-line" />
               </tr>

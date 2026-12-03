@@ -70,7 +70,7 @@ export function PaginationControls({
               const v = e.target.value;
               onPageSizeChange(v === "all" ? "all" : (Number(v) as PageSizeChoice));
             }}
-            className="field h-8 pl-2 text-[13px] text-ink"
+            className="field h-8 ps-2 text-[13px] text-ink"
           >
             {SIZE_OPTIONS.map((s) => (
               <option key={String(s)} value={s === "all" ? "all" : String(s)}>
@@ -88,7 +88,7 @@ export function PaginationControls({
             value={jumpValue}
             onChange={(e) => setDraft({ page, value: e.target.value })}
             onKeyDown={(e) => e.key === "Enter" && applyJump()}
-            className="field h-8 w-14 px-2 text-right text-[13px] text-ink"
+            className="field h-8 w-14 px-2 text-end text-[13px] text-ink"
           />
           <Button color="alt" variant="outline" size="sm" type="button" onClick={applyJump}>
             {t("go")}
@@ -112,7 +112,7 @@ export function PaginationControls({
           size="sm"
           disabled={page <= 1}
           onClick={() => onPageChange(page - 1)}
-          icon={<ChevronLeft className="h-4 w-4" aria-hidden />}
+          icon={<ChevronLeft className="h-4 w-4 rtl:-scale-x-100" aria-hidden />}
         >
           {t("prev")}
         </Button>
@@ -125,7 +125,7 @@ export function PaginationControls({
           size="sm"
           disabled={page >= pageCount}
           onClick={() => onPageChange(page + 1)}
-          icon={<ChevronRight className="h-4 w-4" aria-hidden />}
+          icon={<ChevronRight className="h-4 w-4 rtl:-scale-x-100" aria-hidden />}
           iconPosition="right"
         >
           {t("next")}

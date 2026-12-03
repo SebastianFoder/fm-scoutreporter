@@ -43,13 +43,13 @@ function ShareBar({ value, label }: { value: number; label: string }) {
   return (
     <span className="grid grid-cols-[1fr_2.75rem] items-center gap-2" aria-label={label}>
       <span className="relative h-2.5">
-        <span className="absolute inset-y-[3px] left-0 right-0 rounded-full bg-line/70" />
+        <span className="absolute inset-x-0 inset-y-[3px] rounded-full bg-line/70" />
         <span
-          className="absolute inset-y-0 left-0 rounded-r-[3px] bg-series-1"
+          className="absolute inset-y-0 start-0 rounded-e-[3px] bg-series-1"
           style={{ width: `${Math.max(0, Math.min(100, value * 100))}%` }}
         />
       </span>
-      <span className="text-right text-[13px]">{formatNumber(value, { style: "percent", maximumFractionDigits: 0 })}</span>
+      <span className="text-end text-[13px]">{formatNumber(value, { style: "percent", maximumFractionDigits: 0 })}</span>
     </span>
   );
 }

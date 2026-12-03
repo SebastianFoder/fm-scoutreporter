@@ -117,7 +117,7 @@ function PlayerSidePanel({
       ref={ref}
       tabIndex={-1}
       aria-labelledby={headingId}
-      className="fixed inset-y-0 right-0 z-40 flex w-full max-w-[40rem] flex-col border-l border-line bg-paper text-ink shadow-[-8px_0_24px_oklch(0.15_0.01_255/0.16)] outline-none"
+      className="fixed inset-y-0 end-0 z-40 flex w-full max-w-[40rem] flex-col border-s border-line bg-paper text-ink shadow-[-8px_0_24px_oklch(0.15_0.01_255/0.16)] outline-none rtl:shadow-[8px_0_24px_oklch(0.15_0.01_255/0.16)]"
     >
       <div className="flex items-center justify-between gap-2 border-b border-line bg-surface px-4 py-2">
         <p className="text-[13px] font-semibold text-muted">{tFm("terms.player")}</p>

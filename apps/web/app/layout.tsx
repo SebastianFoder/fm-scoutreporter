@@ -20,7 +20,7 @@ import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getMessages, getTranslations } from "next-intl/server";
 import { clientMessages } from "@scoutreporter/ui/i18n/messages";
 import { UMAMI_BEFORE_SEND, UMAMI_SRC, UMAMI_WEBSITE_ID, umamiBeforeSendScript } from "@scoutreporter/core/analytics/umami";
-import { DEFAULT_LOCALE, LOCALES } from "@scoutreporter/ui/i18n/locales";
+import { DEFAULT_LOCALE, LOCALES, localeDir } from "@scoutreporter/ui/i18n/locales";
 import { localizePath } from "@scoutreporter/ui/i18n/paths";
 import { LocaleAnalytics } from "@scoutreporter/ui/components/LocaleAnalytics";
 import {
@@ -39,12 +39,12 @@ import {
    The semi-condensed cut is used for table headers and section titles. */
 const ui = Sofia_Sans({
   variable: "--font-ui",
-  subsets: ["latin", "latin-ext"],
+  subsets: ["latin", "latin-ext", "cyrillic", "greek"],
 });
 
 const uiCondensed = Sofia_Sans_Semi_Condensed({
   variable: "--font-ui-condensed",
-  subsets: ["latin", "latin-ext"],
+  subsets: ["latin", "latin-ext", "cyrillic", "greek"],
 });
 
 const baseMetadata: Metadata = {
@@ -130,7 +130,7 @@ export default async function RootLayout({
   const messages = await getMessages();
   const t = await getTranslations("chrome.footer");
   return (
-    <html lang={locale === "en" ? "en-GB" : locale}>
+    <html lang={locale === "en" ? "en-GB" : locale === "zh" ? "zh-CN" : locale} dir={localeDir(locale)}>
       <body className={`${ui.variable} ${uiCondensed.variable} antialiased`}>
         {/* Only the client namespaces go to the browser; page copy is rendered on the server. */}
         <NextIntlClientProvider locale={locale} messages={clientMessages(messages)}>

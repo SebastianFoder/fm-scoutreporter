@@ -22,7 +22,7 @@ function Delta({ value, base }: { value: number; base: number | undefined }) {
   const t = useTranslations("players.attributes");
   if (base === undefined || value <= base) return null;
   return (
-    <span className="mr-1.5 text-[12px] font-semibold text-positive" title={t("deltaTitle", { delta: value - base })}>
+    <span dir="ltr" className="me-1.5 text-[12px] font-semibold text-positive" title={t("deltaTitle", { delta: value - base })}>
       +{value - base}
     </span>
   );

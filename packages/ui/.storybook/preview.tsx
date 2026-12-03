@@ -1,7 +1,7 @@
 import type { Decorator, Preview } from "@storybook/nextjs-vite";
 import { applyTheme, type ThemeKey } from "@scoutreporter/core/themes";
 import { NextIntlClientProvider } from "next-intl";
-import { DEFAULT_LOCALE, LOCALES, LOCALE_INFO, isLocale } from "../i18n/locales";
+import { DEFAULT_LOCALE, LOCALES, LOCALE_INFO, isLocale, localeDir } from "../i18n/locales";
 import { mergeMessages, type Messages } from "../i18n/messages";
 import { installFixtureFetchMock, withAppProviders } from "./providers";
 import "../styles/globals.css";
@@ -34,6 +34,7 @@ const MESSAGES = Object.fromEntries(
 const withIntl: Decorator = (Story, context) => {
   const locale = isLocale(context.globals.locale) ? context.globals.locale : DEFAULT_LOCALE;
   document.documentElement.lang = locale;
+  document.documentElement.dir = localeDir(locale);
   return (
     <NextIntlClientProvider key={locale} locale={locale} messages={MESSAGES[locale]}>
       <Story />

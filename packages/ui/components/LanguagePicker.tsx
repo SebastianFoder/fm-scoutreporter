@@ -101,7 +101,7 @@ export function LanguagePicker() {
           id={MENU_ID}
           role="menu"
           aria-label={t("title")}
-          className="absolute right-0 top-full z-50 mt-1 min-w-44 overflow-hidden rounded-md border border-line bg-surface py-1 text-sm text-ink shadow-lg"
+          className="absolute end-0 top-full z-50 mt-1 min-w-44 overflow-hidden rounded-md border border-line bg-surface py-1 text-sm text-ink shadow-lg"
         >
           {LOCALES.map((locale) => {
             const selected = locale === active;
@@ -114,7 +114,7 @@ export function LanguagePicker() {
                   lang={locale}
                   onClick={() => choose(locale)}
                   className={[
-                    "flex w-full items-center gap-2.5 px-3 py-1.5 text-left hover:bg-ink/5",
+                    "flex w-full items-center gap-2.5 px-3 py-1.5 text-start hover:bg-ink/5",
                     selected ? "font-semibold" : "",
                   ].join(" ")}
                 >

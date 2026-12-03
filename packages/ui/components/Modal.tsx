@@ -118,7 +118,7 @@ export function Modal({
           ref={panelRef}
           className={
             side
-              ? "flex h-full w-full max-w-md flex-col border-l border-line bg-surface text-ink shadow-[-8px_0_24px_oklch(0.15_0.01_255/0.12)] outline-none"
+              ? "flex h-full w-full max-w-md flex-col border-s border-line bg-surface text-ink shadow-[-8px_0_24px_oklch(0.15_0.01_255/0.12)] outline-none rtl:shadow-[8px_0_24px_oklch(0.15_0.01_255/0.12)]"
               : `flex max-h-[calc(100vh-2rem)] w-full ${sizeClass[size]} flex-col rounded-md border border-line bg-surface text-ink outline-none`
           }
         >

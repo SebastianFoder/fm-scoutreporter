@@ -78,11 +78,11 @@ export async function CompareTable({ tools }: { tools: ToolKey[] }) {
         <table className="data-table w-full min-w-[40rem] text-sm">
           <thead>
             <tr>
-              <th scope="col" className="w-36 px-4 py-2 text-left">
+              <th scope="col" className="w-36 px-4 py-2 text-start">
                 <span className="sr-only">{t("fields.tool")}</span>
               </th>
               {tools.map((key) => (
-                <th key={key} scope="col" className="min-w-44 px-4 py-2 text-left align-bottom">
+                <th key={key} scope="col" className="min-w-44 px-4 py-2 text-start align-bottom">
                   <ToolName tool={key} name={t(`tools.${key}.name`)} />
                 </th>
               ))}
@@ -91,7 +91,7 @@ export async function CompareTable({ tools }: { tools: ToolKey[] }) {
           <tbody>
             {TOOL_FIELDS.map((field) => (
               <tr key={field}>
-                <th scope="row" className="px-4 py-3 text-left align-top font-semibold">
+                <th scope="row" className="px-4 py-3 text-start align-top font-semibold">
                   {t(`fields.${field}`)}
                 </th>
                 {tools.map((key) => (
@@ -129,7 +129,7 @@ export function PointList({ id, title, items }: { id: string; title: string; ite
       <h2 id={id} className="section-title mb-2">
         {title}
       </h2>
-      <ul className="list-disc space-y-1.5 pl-5 text-[15px] marker:text-muted">
+      <ul className="list-disc space-y-1.5 ps-5 text-[15px] marker:text-muted">
         {items.map((item) => (
           <li key={item}>{item}</li>
         ))}

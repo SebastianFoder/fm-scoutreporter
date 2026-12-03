@@ -61,7 +61,7 @@ function Step({
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="flex w-full cursor-pointer items-center gap-3 px-4 py-3.5 text-left hover:bg-paper"
+        className="flex w-full cursor-pointer items-center gap-3 px-4 py-3.5 text-start hover:bg-paper"
         aria-expanded={open}
       >
         {numbered && (
@@ -88,7 +88,7 @@ function Step({
         ].join(" ")}
       >
         <div className="overflow-hidden">
-          <div className={`space-y-3 px-4 pb-5 text-[15px] leading-relaxed ${numbered ? "sm:pl-13" : ""}`}>
+          <div className={`space-y-3 px-4 pb-5 text-[15px] leading-relaxed ${numbered ? "sm:ps-13" : ""}`}>
             {children}
           </div>
         </div>
@@ -226,7 +226,7 @@ function Fm27SetupGuide() {
         <p>{t.rich("fm27.install.intro", { link: external(EXPORTER_URL) })}</p>
 
         <MiniStep title={t("fm27.install.setupTitle")}>
-          <ol className="list-decimal space-y-1 pl-5">
+          <ol className="list-decimal space-y-1 ps-5">
             <li>
               {t.rich("fm27.install.setupDownload", {
                 ...TAGS,
@@ -271,7 +271,7 @@ function Fm27SetupGuide() {
       <InstallViewStep index="02" viewsFolder={`Documents\\Sports Interactive\\Football Manager 27\\views\\`} />
 
       <Step index="03" title={t("export.title", { game: "FM27" })}>
-        <ol className="list-decimal space-y-2 pl-5">
+        <ol className="list-decimal space-y-2 ps-5">
           <li>{t.rich("fm27.export.open", TAGS)}</li>
           <li>{t.rich("export.importView", TAGS)}</li>
           <li>{t("export.importDownloaded", { step: 2 })}</li>
@@ -363,7 +363,7 @@ function Fm26SetupGuide() {
       <InstallViewStep index="03" viewsFolder={`Documents\\Sports Interactive\\Football Manager 26\\views\\`} />
 
       <Step index="04" title={t("export.title", { game: "FM26" })}>
-        <ol className="list-decimal space-y-2 pl-5">
+        <ol className="list-decimal space-y-2 ps-5">
           <li>{t.rich("fm26.export.open", TAGS)}</li>
           <li>{t.rich("export.importView", TAGS)}</li>
           <li>{t("export.importDownloaded", { step: 3 })}</li>
@@ -401,7 +401,7 @@ export function AttributeGuide() {
         </MiniStep>
 
         <MiniStep title={t("use.export.title")}>
-          <ol className="list-decimal space-y-1 pl-5">
+          <ol className="list-decimal space-y-1 ps-5">
             <li>{t.rich("use.export.open", TAGS)}</li>
             <li>{t.rich("use.export.importView", TAGS)}</li>
             <li>{t("use.export.selectView")}</li>

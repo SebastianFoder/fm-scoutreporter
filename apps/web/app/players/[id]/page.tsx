@@ -36,7 +36,7 @@ export default function AttributePlayerPage() {
   return (
     <div className="mx-auto max-w-7xl space-y-4 px-5 py-5 text-ink md:py-6">
       <Link href="/players" className="inline-flex items-center gap-1 text-sm text-muted hover:text-ink">
-        <ArrowLeft className="h-4 w-4" aria-hidden /> {tFm("terms.players")}
+        <ArrowLeft className="h-4 w-4 rtl:-scale-x-100" aria-hidden /> {tFm("terms.players")}
       </Link>
       <PlayerProfile player={player} scoring="profile" />
     </div>

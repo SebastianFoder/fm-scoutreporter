@@ -55,6 +55,7 @@ import { PlayerLink } from "@scoutreporter/ui/components/PlayerPanel";
 import { useDesktopBridge } from "@scoutreporter/ui/desktop/DesktopProvider";
 import { useTranslations } from "next-intl";
 import { useAttributeLabel, useFormatNumber } from "@scoutreporter/ui/i18n/hooks";
+import { Ltr } from "@scoutreporter/ui/components/Ltr";
 
 interface Props {
   players: PlayerWithGroups[];
@@ -325,7 +326,7 @@ function SortableTh({
     <th
       scope="col"
       aria-sort={ariaSort}
-      className={align === "left" ? "text-left" : "text-right"}
+      className={align === "left" ? "text-start" : "text-end"}
     >
       <button
         type="button"
@@ -607,7 +608,7 @@ function PlayersListClientInner({
         <label className="relative block w-full sm:w-96">
           <span className="sr-only">{t("searchLabel")}</span>
           <Search
-            className="pointer-events-none absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted"
+            className="pointer-events-none absolute start-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted"
             aria-hidden
           />
           <input
@@ -615,13 +616,13 @@ function PlayersListClientInner({
             value={draft}
             onChange={(e) => setDraft(e.target.value)}
             placeholder={t("searchPlaceholder")}
-            className="field h-9 w-full py-1.5 pl-8 pr-8 text-sm"
+            className="field h-9 w-full py-1.5 ps-8 pe-8 text-sm"
           />
           {draft && (
             <button
               type="button"
               onClick={() => setDraft("")}
-              className="absolute right-1.5 top-1/2 -translate-y-1/2 rounded p-1 text-muted hover:bg-ink/6 hover:text-ink"
+              className="absolute end-1.5 top-1/2 -translate-y-1/2 rounded p-1 text-muted hover:bg-ink/6 hover:text-ink"
               aria-label={t("clearSearch")}
             >
               <X className="h-3.5 w-3.5" />
@@ -677,7 +678,7 @@ function PlayersListClientInner({
           <thead>
             <tr>
               {selectable && (
-                <th className="w-10 px-3 py-2 text-left">
+                <th className="w-10 px-3 py-2 text-start">
                   <span className="sr-only">{t("select")}</span>
                 </th>
               )}
@@ -800,9 +801,9 @@ function PlayersListClientInner({
                     {!desktop && <NewTabPlayerLink uniqueId={p.raw.uniqueId} name={p.raw.player} />}
                   </div>
                 </td>
-                <td className="px-3 py-2 text-[13px] text-muted">{p.raw.position}</td>
-                <td className="px-3 py-2 text-right">{p.raw.age}</td>
-                <td className="px-3 py-2 text-right font-bold">
+                <td className="px-3 py-2 text-[13px] text-muted"><Ltr>{p.raw.position}</Ltr></td>
+                <td className="px-3 py-2 text-end">{p.raw.age}</td>
+                <td className="px-3 py-2 text-end font-bold">
                   <span className="inline-flex items-center justify-end gap-2">
                     <span>
                       <EstimatedMark player={p.raw} />
@@ -812,14 +813,14 @@ function PlayersListClientInner({
                   </span>
                 </td>
                 <td
-                  className={`px-3 py-2 text-right ${
+                  className={`px-3 py-2 text-end ${
                     vsAge >= 1 ? "font-semibold text-positive" : "text-muted"
                   }`}
                 >
                   {formatNumber(vsAge, { style: "percent", maximumFractionDigits: 0 })}
                 </td>
                 {hasPotential && (
-                  <td className="px-3 py-2 text-right font-semibold">
+                  <td className="px-3 py-2 text-end font-semibold">
                     {potential === null || potentialAvg === null ? (
                       "–"
                     ) : (
@@ -832,22 +833,22 @@ function PlayersListClientInner({
                 )}
                 {incumbent && (
                   <td
-                    className={`px-3 py-2 text-right tabular-nums ${avg - incumbent.avg > 0 ? "font-semibold text-positive" : "text-muted"}`}
+                    className={`px-3 py-2 text-end tabular-nums ${avg - incumbent.avg > 0 ? "font-semibold text-positive" : "text-muted"}`}
                   >
                     {formatNumber(avg - incumbent.avg, { signDisplay: "exceptZero", minimumFractionDigits: 1, maximumFractionDigits: 1 })}
                   </td>
                 )}
-                <td className="whitespace-nowrap px-3 py-2 text-right text-[13px]">
+                <td className="whitespace-nowrap px-3 py-2 text-end text-[13px]">
                   <FeeText fee={fee} text={p.raw.transferValueRange} />
                 </td>
-                <td className="whitespace-nowrap px-3 py-2 text-right text-[13px] text-muted">
-                  {wage === null ? <span className="italic">{tScout("unknown")}</span> : p.raw.wage}
+                <td className="whitespace-nowrap px-3 py-2 text-end text-[13px] text-muted">
+                  {wage === null ? <span className="italic">{tScout("unknown")}</span> : <bdi>{p.raw.wage}</bdi>}
                 </td>
                 {highlighted.map((key) => {
                   const value = getPlayerAttributeValue(p, key);
                   const band = getBandForValue(value, profile.thresholds);
                   return (
-                    <td key={key} className="px-2 py-1.5 text-right">
+                    <td key={key} className="px-2 py-1.5 text-end">
                       <span className="attr" data-band={band}>
                         {value}
                       </span>

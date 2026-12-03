@@ -22,6 +22,7 @@ import { ShortlistPanel, useShortlistActions } from "../features/scouting/Shortl
 import { Chip } from "../features/scouting/CriteriaBar";
 import { CONTEXT_PARAMS, useListScoring, useMoney, useSearchContext } from "../features/scouting/context";
 import { useDataset } from "../features/scouting/store";
+import { ltr } from "@scoutreporter/ui/components/Ltr";
 
 export default function AttributeModeHome() {
   const { state } = usePlayersData();
@@ -38,7 +39,7 @@ export default function AttributeModeHome() {
           title={tFm("terms.players")}
           aside={
             <Link href="/players/best-xi" className="btn h-9 border border-line bg-surface px-3 text-sm hover:bg-paper">
-              {tFm("terms.bestXi")} <ArrowRight className="h-4 w-4" aria-hidden />
+              {tFm("terms.bestXi")} <ArrowRight className="h-4 w-4 rtl:-scale-x-100" aria-hidden />
             </Link>
           }
         >
@@ -152,7 +153,7 @@ function PlayersWorkspace() {
             <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
               <Target className="h-4 w-4 text-series-1" aria-hidden />
               <span className="font-semibold">
-                {slotLabel ? tScout("context.findingFor", { slot: slotLabel }) : tScout("context.finding")}
+                {slotLabel ? tScout("context.findingFor", { slot: ltr(slotLabel) }) : tScout("context.finding")}
               </span>
               <span className="text-muted">·</span>
               <span>{tScout("context.scoredAs", { role: scoring.name })}</span>
@@ -175,7 +176,7 @@ function PlayersWorkspace() {
             </p>
             <div className="flex shrink-0 flex-wrap gap-2">
               <Link href="/squad" className="btn h-8 gap-1 border border-line bg-surface px-3 text-[13px] hover:bg-paper">
-                <ArrowLeft className="h-3.5 w-3.5" aria-hidden /> {tScout("context.backToSquad")}
+                <ArrowLeft className="h-3.5 w-3.5 rtl:-scale-x-100" aria-hidden /> {tScout("context.backToSquad")}
               </Link>
             </div>
           </div>

@@ -273,7 +273,7 @@ export function HighlightSettings() {
           <label className="flex flex-col gap-1 text-[13px] text-muted">
             {t("profiles.profile")}
             <select
-              className="field h-9 w-full pl-2.5 text-sm font-semibold text-ink"
+              className="field h-9 w-full ps-2.5 text-sm font-semibold text-ink"
               value={active.id}
               onChange={(e) =>
                 setState((prev) => ({ ...prev, activeId: e.target.value }))

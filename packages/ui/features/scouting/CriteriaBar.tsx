@@ -16,6 +16,7 @@ import {
 import { deleteView, saveView } from "@scoutreporter/core/scouting/shortlists";
 import { Pitch } from "../best-xi/PitchLineup";
 import { useScoutingStore } from "./store";
+import { ltr } from "@scoutreporter/ui/components/Ltr";
 
 /** A small dropdown: a button that opens a panel below it, closed by Escape or a click outside. */
 function Dropdown({
@@ -60,7 +61,7 @@ function Dropdown({
       {open && (
         <div
           className={`absolute top-full z-30 mt-1 min-w-56 rounded-md border border-line bg-surface p-3 shadow-lg ${
-            align === "right" ? "right-0" : "left-0"
+            align === "right" ? "end-0" : "start-0"
           }`}
         >
           {children(() => setOpen(false))}
@@ -146,7 +147,7 @@ export function CriteriaBar({
   };
 
   const chipLabel = (key: CriterionKey): string => {
-    if (key === "positions") return t("chips.positions", { positions: criteria.positions.map((s) => SLOT_LABEL[s]).join(", ") });
+    if (key === "positions") return t("chips.positions", { positions: criteria.positions.map((s) => ltr(SLOT_LABEL[s])).join(", ") });
     if (key === "age") {
       return t("chips.age", {
         range: criteria.minAge !== null && criteria.maxAge !== null ? "both" : criteria.minAge !== null ? "min" : "max",
@@ -155,9 +156,9 @@ export function CriteriaBar({
       });
     }
     if (key === "fee") {
-      return t("chips.fee", { amount: money(criteria.maxFee!), unknown: criteria.includeUnknownFee ? "yes" : "no" });
+      return t("chips.fee", { amount: ltr(money(criteria.maxFee!)), unknown: criteria.includeUnknownFee ? "yes" : "no" });
     }
-    return t("chips.wage", { amount: money(criteria.maxWage!), unknown: criteria.includeUnknownWage ? "yes" : "no" });
+    return t("chips.wage", { amount: ltr(money(criteria.maxWage!)), unknown: criteria.includeUnknownWage ? "yes" : "no" });
   };
 
   return (
@@ -272,7 +273,7 @@ export function CriteriaBar({
           )}
         </Dropdown>
 
-        <span className="mx-1 hidden h-6 border-l border-line sm:block" aria-hidden />
+        <span className="mx-1 hidden h-6 border-s border-line sm:block" aria-hidden />
 
         <Dropdown
           align="right"
@@ -292,7 +293,7 @@ export function CriteriaBar({
                     <li key={v.id} className="flex items-center gap-1">
                       <button
                         type="button"
-                        className="min-w-0 flex-1 truncate rounded px-2 py-1.5 text-left text-sm hover:bg-paper"
+                        className="min-w-0 flex-1 truncate rounded px-2 py-1.5 text-start text-sm hover:bg-paper"
                         onClick={() => {
                           onApplyView(v.query);
                           close();
@@ -342,13 +343,13 @@ export function CriteriaBar({
       <div className="flex flex-wrap items-center gap-1.5 text-sm" aria-live="polite">
         <span className="font-semibold">{t("count", { shown, total })}</span>
         <span className="text-[13px] text-muted">{scopeNote}</span>
-        {(active.length > 0 || extraChips) && <span className="mx-1 h-4 border-l border-line" aria-hidden />}
+        {(active.length > 0 || extraChips) && <span className="mx-1 h-4 border-s border-line" aria-hidden />}
         {active.map((key) => (
           <Chip key={key} label={chipLabel(key)} removeLabel={t("remove", { criterion: chipLabel(key) })} onRemove={() => onChange(withoutCriterion(criteria, key))} />
         ))}
         {extraChips}
         {(active.length > 0 || extraChips) && (
-          <button type="button" className="link ml-1 text-[13px]" onClick={onClearAll}>
+          <button type="button" className="link ms-1 text-[13px]" onClick={onClearAll}>
             {t("clearAll")}
           </button>
         )}
@@ -359,7 +360,7 @@ export function CriteriaBar({
 
 export function Chip({ label, removeLabel, onRemove }: { label: string; removeLabel: string; onRemove: () => void }) {
   return (
-    <span className="inline-flex items-center gap-1 rounded-full border border-series-1/50 bg-series-1/10 py-0.5 pl-2.5 pr-1 text-[13px]">
+    <span className="inline-flex items-center gap-1 rounded-full border border-series-1/50 bg-series-1/10 py-0.5 ps-2.5 pe-1 text-[13px]">
       {label}
       <button type="button" onClick={onRemove} aria-label={removeLabel} className="rounded-full p-0.5 text-muted hover:bg-ink/10 hover:text-ink">
         <X className="h-3.5 w-3.5" aria-hidden />

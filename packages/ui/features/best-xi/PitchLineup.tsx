@@ -3,10 +3,13 @@ import { useTranslations } from "next-intl";
 import { useFormatNumber } from "@scoutreporter/ui/i18n/hooks";
 import { SLOT_LABEL, SPOT_SLOT, SPOT_XY, type FormationSpot } from "@scoutreporter/core/best-xi/formations";
 
-/** The grass and lines of a vertical 68 × 100 pitch, with whatever sits on it positioned in percent. */
+/**
+ * The grass and lines of a vertical 68 × 100 pitch, with whatever sits on it positioned in percent.
+ * Always left to right, also on right-to-left pages: a left back stays on the left.
+ */
 export function Pitch({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
-    <div className={`relative mx-auto w-full max-w-[21.5rem] ${className}`} style={{ aspectRatio: "68 / 100" }}>
+    <div dir="ltr" className={`relative mx-auto w-full max-w-[21.5rem] ${className}`} style={{ aspectRatio: "68 / 100" }}>
       <svg viewBox="0 0 68 100" className="absolute inset-0 h-full w-full" aria-hidden>
         <rect x="0.5" y="0.5" width="67" height="99" rx="2" fill="oklch(0.5 0.12 150)" />
         <g fill="none" stroke="white" strokeOpacity="0.55" strokeWidth="0.5">

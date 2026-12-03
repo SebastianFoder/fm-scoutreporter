@@ -46,7 +46,7 @@ function NumberSetting({
         type="number"
         min={min}
         max={max}
-        className="field h-8 w-20 px-2 text-right text-sm"
+        className="field h-8 w-20 px-2 text-end text-sm"
         value={draft ?? value}
         onChange={(e) => setDraft(e.target.value)}
         onBlur={save}
@@ -110,7 +110,7 @@ export function DesktopSettingsPanel() {
           <label className="flex items-center gap-2">
             <span className="font-semibold">{t("database")}</span>
             <select
-              className="field h-8 pl-2 text-sm"
+              className="field h-8 ps-2 text-sm"
               value={settings.database}
               onChange={(e) => void updateSettings({ database: e.target.value as DesktopSettings["database"] })}
             >

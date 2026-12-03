@@ -17,6 +17,7 @@ import { PageHeader } from "@scoutreporter/ui/components/PageHeader";
 import { getGroupedAttributeValue } from "@scoutreporter/core/grouped-attribute-value";
 import { useTranslations } from "next-intl";
 import { useAttributeLabel, useFormatNumber } from "@scoutreporter/ui/i18n/hooks";
+import { Ltr, ltr } from "@scoutreporter/ui/components/Ltr";
 
 interface Props {
   players: PlayerWithGroups[];
@@ -138,7 +139,7 @@ export default function CompareClient({
     ...(slot
       ? [{
           key: "natural",
-          label: tScout("naturalAt", { slot: SLOT_LABEL[slot] }),
+          label: tScout("naturalAt", { slot: ltr(SLOT_LABEL[slot]) }),
           cells: scored.map(({ p }) => {
             const ok = parsePositionSlots(p.raw.position).includes(slot);
             return {
@@ -163,7 +164,7 @@ export default function CompareClient({
       cells: scored.map(({ p }) => ({
         id: p.raw.uniqueId,
         cmp: String(weeklyWage(p.raw)),
-        node: p.raw.wage ?? <span className="italic text-muted">{tScout("unknown")}</span>,
+        node: p.raw.wage ? <bdi>{p.raw.wage}</bdi> : <span className="italic text-muted">{tScout("unknown")}</span>,
       })),
     },
     {
@@ -242,7 +243,7 @@ export default function CompareClient({
             </div>
             <span className="relative block">
               <Search
-                className="pointer-events-none absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted"
+                className="pointer-events-none absolute start-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted"
                 aria-hidden
               />
               <input
@@ -250,7 +251,7 @@ export default function CompareClient({
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder={t("compare.searchPlaceholder")}
                 aria-label={t("compare.searchLabel")}
-                className="field h-9 w-full py-2 pl-8 pr-3 text-sm"
+                className="field h-9 w-full py-2 ps-8 pe-3 text-sm"
               />
             </span>
           </div>
@@ -273,7 +274,7 @@ export default function CompareClient({
                     <div className="min-w-0">
                       <div className="truncate text-sm font-semibold">{p.raw.player}</div>
                       <div className="truncate text-[12px] text-muted">
-                        {p.raw.position} · {p.raw.uniqueId}
+                        <Ltr>{p.raw.position}</Ltr> · {p.raw.uniqueId}
                       </div>
                     </div>
                   </label>
@@ -333,7 +334,7 @@ export default function CompareClient({
                   type="button"
                   onClick={() => toggleSelected(p.raw.uniqueId)}
                   aria-label={t("compare.removePlayer", { name: p.raw.player })}
-                  className="group inline-flex items-center gap-1.5 rounded border border-line bg-surface py-1 pl-2.5 pr-1.5 text-[13px] font-medium hover:border-red/60"
+                  className="group inline-flex items-center gap-1.5 rounded border border-line bg-surface py-1 ps-2.5 pe-1.5 text-[13px] font-medium hover:border-red/60"
                 >
                   <span>{p.raw.player}</span>
                   <X className="h-3.5 w-3.5 text-muted group-hover:text-red" aria-hidden />
@@ -379,11 +380,11 @@ export default function CompareClient({
                 <table className="data-table">
                   <thead>
                     <tr>
-                      <th className="sticky left-0 z-10 border-r border-line px-3 py-2 text-left">
+                      <th className="sticky start-0 z-10 border-e border-line px-3 py-2 text-start">
                         {t("compare.metric")}
                       </th>
                       {scored.map(({ p }) => (
-                        <th key={p.raw.uniqueId} className="px-3 py-2 text-right align-bottom">
+                        <th key={p.raw.uniqueId} className="px-3 py-2 text-end align-bottom">
                           <PlayerLink
                             id={p.raw.uniqueId}
                             scoring="profile"
@@ -391,7 +392,7 @@ export default function CompareClient({
                           >
                             {p.raw.player}
                           </PlayerLink>
-                          <span className="block text-[12px] font-normal">{p.raw.position}</span>
+                          <span className="block text-[12px] font-normal"><Ltr>{p.raw.position}</Ltr></span>
                           {p.raw.uniqueId === refId && (
                             <span className="mt-0.5 inline-block rounded bg-series-1/15 px-1.5 text-[11px] font-semibold uppercase text-ink">
                               {tScout("starter")}
@@ -403,7 +404,7 @@ export default function CompareClient({
                   </thead>
                   <tbody>
                     <tr>
-                      <td className="sticky left-0 z-10 border-r border-line bg-surface px-3 py-2 font-semibold">
+                      <td className="sticky start-0 z-10 border-e border-line bg-surface px-3 py-2 font-semibold">
                         {tScout("roleScore")}
                       </td>
                       {(() => {
@@ -417,7 +418,7 @@ export default function CompareClient({
                         return scored.map(({ p, score }) => {
                           const medal = medals[p.raw.uniqueId];
                           return (
-                            <td key={p.raw.uniqueId} className="px-3 py-2 text-right">
+                            <td key={p.raw.uniqueId} className="px-3 py-2 text-end">
                               <MedalValue medal={medal} className="font-bold">
                                 {formatNumber(score, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                               </MedalValue>
@@ -429,9 +430,9 @@ export default function CompareClient({
 
                     {shownInfo.map((row) => (
                       <tr key={row.key}>
-                        <td className="sticky left-0 z-10 border-r border-line bg-surface px-3 py-2 font-semibold">{row.label}</td>
+                        <td className="sticky start-0 z-10 border-e border-line bg-surface px-3 py-2 font-semibold">{row.label}</td>
                         {row.cells.map((c) => (
-                          <td key={c.id} className="whitespace-nowrap px-3 py-2 text-right text-[13px]">
+                          <td key={c.id} className="whitespace-nowrap px-3 py-2 text-end text-[13px]">
                             {c.node}
                           </td>
                         ))}
@@ -448,7 +449,7 @@ export default function CompareClient({
 
                       return (
                         <tr key={key}>
-                          <td className="sticky left-0 z-10 border-r border-line bg-surface px-3 py-2">
+                          <td className="sticky start-0 z-10 border-e border-line bg-surface px-3 py-2">
                             {attributeLabel(key)}
                           </td>
                           {scored.map(({ p }) => {
@@ -457,7 +458,7 @@ export default function CompareClient({
                               0;
                             const medal = medals[p.raw.uniqueId];
                             return (
-                              <td key={p.raw.uniqueId + key} className="px-3 py-2 text-right">
+                              <td key={p.raw.uniqueId + key} className="px-3 py-2 text-end">
                                 <MedalValue medal={medal}>{v}</MedalValue>
                               </td>
                             );
@@ -521,7 +522,7 @@ function MedalValue({
   return (
     <span
       className={[
-        "inline-block min-w-[2.25rem] rounded-[3px] px-1.5 py-0.5 text-right",
+        "inline-block min-w-[2.25rem] rounded-[3px] px-1.5 py-0.5 text-end",
         medal ? `${medalClass[medal]} font-bold` : "",
         className ?? "",
       ].join(" ")}

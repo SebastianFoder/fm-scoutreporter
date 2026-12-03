@@ -1,5 +1,6 @@
 import { useTranslations } from "next-intl";
 import { parsePositionSlots, SLOT_XY, type PositionSlot } from "@scoutreporter/core/position-slots";
+import { Ltr } from "@scoutreporter/ui/components/Ltr";
 
 /** FM-style pitch with the player's positions marked. Purely derived from the position string. */
 export function PositionMap({
@@ -47,7 +48,9 @@ export function PositionMap({
           );
         })}
       </svg>
-      <figcaption className="mt-1 text-center text-[12px] text-muted">{position}</figcaption>
+      <figcaption className="mt-1 text-center text-[12px] text-muted">
+        <Ltr>{position}</Ltr>
+      </figcaption>
     </figure>
   );
 }

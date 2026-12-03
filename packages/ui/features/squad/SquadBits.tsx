@@ -53,7 +53,7 @@ export function Delta({ value, warnAt = 1.5, className = "" }: { value: number; 
   const r = Math.round(value * 10) / 10;
   const text = r >= 0 ? `+${fixed(r)}` : `−${fixed(-r)}`;
   const tone = r > 0 ? "text-positive" : r <= -warnAt ? "font-semibold text-red" : "text-muted";
-  return <span className={`tabular-nums ${tone} ${className}`}>{text}</span>;
+  return <span dir="ltr" className={`tabular-nums ${tone} ${className}`}>{text}</span>;
 }
 
 /** The coach's star rating (0–5 in halves), drawn like FM's report card, with the number for screen readers. */
@@ -76,6 +76,7 @@ export function Stars({ value, label }: { value: number; label?: string }) {
       role="img"
       aria-label={t("label", args)}
       title={t("title", args)}
+      dir="ltr"
       className="relative inline-flex align-middle"
     >
       {row("text-line")}

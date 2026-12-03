@@ -9,6 +9,7 @@ import type { MemberStatus, SquadAnalysis, SquadMember } from "@scoutreporter/co
 import type { SquadColumns, SquadFields } from "@scoutreporter/core/squad/squad-fields";
 import { useFixed } from "@scoutreporter/ui/features/best-xi/PitchLineup";
 import { Delta, Happiness, SpotBadge, Stars, Tag, useFormatDays } from "./SquadBits";
+import { Ltr } from "@scoutreporter/ui/components/Ltr";
 
 type GroupId = "prospect" | "young" | "surplus" | "no-fit" | "away";
 
@@ -61,30 +62,30 @@ export function SquadRest({
         <table className="data-table">
           <thead>
             <tr>
-              <th className={`${th} text-left`}>{tTerms("player")}</th>
-              <th className={`${th} text-left`}>{t("columns.bestFit")}</th>
-              <th className={`${th} text-left`}>{t("columns.score")}</th>
-              <th className={`${th} text-right`} title={t("columns.vsStarterTitle")}>
+              <th className={`${th} text-start`}>{tTerms("player")}</th>
+              <th className={`${th} text-start`}>{t("columns.bestFit")}</th>
+              <th className={`${th} text-start`}>{t("columns.score")}</th>
+              <th className={`${th} text-end`} title={t("columns.vsStarterTitle")}>
                 {t("columns.vsStarter")}
               </th>
               {showPotential && (
-                <th className={`${th} text-left`} title={t("columns.potentialTitle")}>
+                <th className={`${th} text-start`} title={t("columns.potentialTitle")}>
                   {tTerms("potential")}
                 </th>
               )}
               {showStars && (
-                <th className={`${th} text-left`} title={t("columns.coachRatingTitle")}>
+                <th className={`${th} text-start`} title={t("columns.coachRatingTitle")}>
                   {t("columns.coachRating")}
                 </th>
               )}
-              {columns?.playingTime && <th className={`${th} text-left`}>{tTerms("squadStatus")}</th>}
-              {columns?.happiness && <th className={`${th} text-left`}>{t("columns.happiness")}</th>}
+              {columns?.playingTime && <th className={`${th} text-start`}>{tTerms("squadStatus")}</th>}
+              {columns?.happiness && <th className={`${th} text-start`}>{t("columns.happiness")}</th>}
               {columns?.timeMissed && (
-                <th className={`${th} text-right`} title={t("columns.missedTitle")}>
+                <th className={`${th} text-end`} title={t("columns.missedTitle")}>
                   {t("columns.missed")}
                 </th>
               )}
-              <th className={`${th} text-left`}>{tTerms("contract")}</th>
+              <th className={`${th} text-start`}>{tTerms("contract")}</th>
             </tr>
           </thead>
           {GROUPS.map((g) => {
@@ -95,10 +96,10 @@ export function SquadRest({
             return (
               <tbody key={g.id}>
                 <tr>
-                  <th colSpan={colCount} scope="rowgroup" className="bg-paper px-3 py-1.5 text-left font-normal">
+                  <th colSpan={colCount} scope="rowgroup" className="bg-paper px-3 py-1.5 text-start font-normal">
                     <span className="section-title">{t(`groups.${g.id}.title`)}</span>{" "}
                     <span className="text-[13px] font-semibold text-muted">{members.length}</span>
-                    <span className="ml-2 text-[12px] text-muted">{t(`groups.${g.id}.blurb`)}</span>
+                    <span className="ms-2 text-[12px] text-muted">{t(`groups.${g.id}.blurb`)}</span>
                   </th>
                 </tr>
                 {rows.map((m) => (
@@ -182,7 +183,7 @@ function MemberRow({
           {m.status === "loan" && <Tag tone="gold">{t("rest.onLoan")}</Tag>}
         </span>
         <span className="block text-[12px] text-muted">
-          {raw?.position}
+          <Ltr>{raw?.position}</Ltr>
           {f?.personality && ` · ${f.personality}`}
         </span>
       </td>
@@ -197,7 +198,7 @@ function MemberRow({
           <span className="text-muted">–</span>
         )}
       </td>
-      <td className={`${td} text-right text-sm`}>{m.gap !== null ? <Delta value={m.gap} warnAt={99} /> : "–"}</td>
+      <td className={`${td} text-end text-sm`}>{m.gap !== null ? <Delta value={m.gap} warnAt={99} /> : "–"}</td>
       {showPotential && (
         <td className={td}>
           {m.potential !== null ? (
@@ -233,7 +234,7 @@ function MemberRow({
         </td>
       )}
       {columns?.timeMissed && (
-        <td className={`whitespace-nowrap ${td} text-right text-[13px] text-muted`}>
+        <td className={`whitespace-nowrap ${td} text-end text-[13px] text-muted`}>
           {f?.timeMissedDays ? formatDays(f.timeMissedDays) : "–"}
         </td>
       )}

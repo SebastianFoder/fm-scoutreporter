@@ -174,7 +174,7 @@ export default function StaffClient() {
         key={key}
         scope="col"
         aria-sort={sort === key ? (dir === "asc" ? "ascending" : "descending") : "none"}
-        className={`${align === "left" ? "text-left" : align === "center" ? "text-center" : "text-right"} ${opts.className ?? ""}`}
+        className={`${align === "left" ? "text-start" : align === "center" ? "text-center" : "text-end"} ${opts.className ?? ""}`}
       >
         <button
           type="button"
@@ -204,7 +204,7 @@ export default function StaffClient() {
           title={t("list.title")}
           aside={
             <Link href="/staff/backroom" className="btn h-9 border border-line bg-surface px-3 text-sm hover:bg-paper">
-              {t("list.bestBackroom")} <ArrowRight className="h-4 w-4" aria-hidden />
+              {t("list.bestBackroom")} <ArrowRight className="h-4 w-4 rtl:-scale-x-100" aria-hidden />
             </Link>
           }
         >
@@ -234,7 +234,7 @@ export default function StaffClient() {
                     setDir("desc");
                     resetPage();
                   }}
-                  className={`${inputClass} pl-2.5`}
+                  className={`${inputClass} ps-2.5`}
                 >
                   <option value="best">{t("bestRole")}</option>
                   <option value="preferred">{t("preferredJob")}</option>
@@ -263,7 +263,7 @@ export default function StaffClient() {
                     }
                     resetPage();
                   }}
-                  className={`${inputClass} pl-2.5`}
+                  className={`${inputClass} ps-2.5`}
                 >
                   <option value="all">{t("list.allJobs")}</option>
                   {jobs.map(([j, n]) => (
@@ -324,7 +324,7 @@ export default function StaffClient() {
                   ]}
                 />
               </div>
-              <p className="ml-auto pb-2 text-sm text-muted">
+              <p className="ms-auto pb-2 text-sm text-muted">
                 {t.rich("list.count", { shown: total, total: staff.length, b: bold })}
               </p>
             </div>
@@ -373,13 +373,13 @@ export default function StaffClient() {
               <table className="data-table">
                 <thead>
                   <tr>
-                    <th colSpan={4} className="px-2 pt-2 text-left" />
+                    <th colSpan={4} className="px-2 pt-2 text-start" />
                     {shownAttrs.map((g) => (
                       <th
                         key={g.group}
                         colSpan={g.attrs.length}
                         scope="colgroup"
-                        className="border-l border-line px-2 pt-2 text-center font-semibold text-ink"
+                        className="border-s border-line px-2 pt-2 text-center font-semibold text-ink"
                       >
                         {tFm(`staffAttributeGroups.${g.group}`)}
                       </th>
@@ -387,12 +387,12 @@ export default function StaffClient() {
                   </tr>
                   <tr>
                     {th("name", t("list.name"), { align: "left" })}
-                    <th scope="col" className="px-2 py-2 text-left">
+                    <th scope="col" className="px-2 py-2 text-start">
                       {t("list.job")}
                     </th>
                     {th("score", scoreLabel, { title: t("list.scoreTitle") })}
                     {rankBy === "best" ? (
-                      <th scope="col" className="px-2 py-2 text-left">
+                      <th scope="col" className="px-2 py-2 text-start">
                         {tFm("terms.role")}
                       </th>
                     ) : (
@@ -408,7 +408,7 @@ export default function StaffClient() {
                               })
                             : tFm(`staffAttributes.${a.key}`),
                           align: "center",
-                          className: `${i === 0 ? "border-l border-line" : ""} ${
+                          className: `${i === 0 ? "border-s border-line" : ""} ${
                             weights.has(a.key) ? "font-bold text-ink" : ""
                           }`,
                         }),
@@ -426,7 +426,7 @@ export default function StaffClient() {
                           <button
                             type="button"
                             onClick={() => setOpenId(s.uniqueId)}
-                            className="cursor-pointer whitespace-nowrap text-left font-semibold hover:text-accent hover:underline"
+                            className="cursor-pointer whitespace-nowrap text-start font-semibold hover:text-accent hover:underline"
                           >
                             {s.name}
                           </button>
@@ -436,7 +436,7 @@ export default function StaffClient() {
                           </span>
                         </td>
                         <td className="whitespace-nowrap px-2 py-1.5 text-[13px]">{s.preferredJob || "–"}</td>
-                        <td className="px-2 py-1.5 text-right">
+                        <td className="px-2 py-1.5 text-end">
                           <ScoreCell score={score} />
                         </td>
                         <td className="whitespace-nowrap px-2 py-1.5 text-[13px]">
@@ -455,7 +455,7 @@ export default function StaffClient() {
                           g.attrs.map((a, i) => (
                             <td
                               key={a.key}
-                              className={`px-1 py-1.5 text-center ${i === 0 ? "border-l border-line" : ""}`}
+                              className={`px-1 py-1.5 text-center ${i === 0 ? "border-s border-line" : ""}`}
                             >
                               <RatingCell rating={s.attributes[a.key]} mode={mode} />
                             </td>

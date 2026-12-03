@@ -55,7 +55,7 @@ export default async function ComparePage() {
         <h2 id="choose" className="section-title mb-2">
           {t("hub.chooseTitle")}
         </h2>
-        <ul className="list-disc space-y-1.5 pl-5 text-[15px] marker:text-muted">
+        <ul className="list-disc space-y-1.5 ps-5 text-[15px] marker:text-muted">
           {CHOOSE.map(({ key, link }) => (
             <li key={key}>
               {link
@@ -75,7 +75,7 @@ export default async function ComparePage() {
         <h2 id="more" className="section-title mb-2">
           {t("hub.moreTitle")}
         </h2>
-        <ul className="list-disc space-y-1 pl-5 text-[15px] marker:text-muted">
+        <ul className="list-disc space-y-1 ps-5 text-[15px] marker:text-muted">
           <li>
             <Link href="/compare/genie-scout" className="link">
               {t("hub.more.genie")}
