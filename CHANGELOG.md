@@ -1,3 +1,10 @@
+# [1.31.0](https://github.com/SebastianFoder/fm-scoutreporter/compare/v1.30.1...v1.31.0) (2026-12-03)
+
+
+### Features
+
+* **i18n:** 20 languages, Arabic right-to-left layout and a compact language picker ([#27](https://github.com/SebastianFoder/fm-scoutreporter/issues/27)) ([5be095a](https://github.com/SebastianFoder/fm-scoutreporter/commit/5be095a8c64a79ffdda4bab48bc31aa6d642e068))
+
 ## [1.30.1](https://github.com/SebastianFoder/fm-scoutreporter/compare/v1.30.0...v1.30.1) (2026-12-01)
 
 
