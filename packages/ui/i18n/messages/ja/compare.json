@@ -1,0 +1,165 @@
+{
+  "nav": {
+    "hub": "すべてのツール",
+    "genie": "Genie Scout との比較",
+    "fmrte": "FMRTE との比較"
+  },
+  "checked": "最終確認日：{date}。価格や対応バージョンは変わるため、購入前に各ツールの公式サイトを確認してください。",
+  "disclosure": "このページは Scout Reporter の作者が書いています。他のツールに関する情報は、下にリンクした各ツールの公式サイトに基づいています。",
+  "inShort": "要点",
+  "tableTitle": "比較表",
+  "faqTitle": "よくある質問",
+  "sources": "出典",
+  "fields": {
+    "tool": "ツール",
+    "platform": "動作環境",
+    "price": "価格",
+    "data": "データの取得元",
+    "edits": "ゲームやセーブを変更",
+    "versions": "FM27 と FM26",
+    "bestFor": "向いている用途"
+  },
+  "tools": {
+    "srWeb": {
+      "name": "Scout Reporter（ウェブサイト）",
+      "platform": "最新のブラウザならどれでも可（macOS や Linux も可）、既存のCSVが必要",
+      "price": "無料、アカウント不要",
+      "data": "Scout Reporter ビューで FM からエクスポートしたCSV。ブラウザの外には送信されません",
+      "edits": "いいえ",
+      "versions": "FM27 は FM View Exporter（Windows 10・11 の Steam 版）を使用。FM26 は BepInEx とCSVエクスポートプラグインを使用。",
+      "bestFor": "インポートしたショートリストを FM27 の役割ウェイトでランク付け、ワンダーキッドの潜在能力の予測、予算内でのベスト11選び、チームとスタッフの分析"
+    },
+    "srDesktop": {
+      "name": "Scout Reporter（Windows アプリ）",
+      "platform": "Windows 10・11（64ビット）",
+      "price": "無料、コードは GitHub で公開",
+      "data": "起動中のゲームを読み取ります：FM の選手検索、またはセーブ全体",
+      "edits": "いいえ、読み取るだけです",
+      "versions": "FM27（27.0）と FM26（26.3）、Steam、Epic、Game Pass",
+      "bestFor": "ウェブサイトと同じ画面を、実際の CA、PA、隠し能力値付きで、エクスポートなしで"
+    },
+    "genie": {
+      "name": "FM Genie Scout",
+      "platform": "Windows のみ",
+      "price": "FM26 の公開版は無料で、26g も2026年10月16日に無料になりました。FM27 では、27g でセーブデータを実用的に表示するには有料のアクティベーションが必要です。FM27 の無料版も予定されています。",
+      "data": "FM のセーブ内の選手データベースを検索",
+      "edits": "いいえ（編集には別のエディターが必要）",
+      "versions": "FM26 26.0.0〜26.3.2。Genie Scout 27g は FM27 向けにベータ版です。",
+      "bestFor": "ゲームのデータベース全体をリアルタイムで検索。2009年からの長い実績"
+    },
+    "fmrte": {
+      "name": "FMRTE",
+      "platform": "Windows、macOS、Linux",
+      "price": "スカウトは無料。編集の保存にはライセンスが必要（FMRTE 27：買い切り€7.99、またはサブスクリプション）",
+      "data": "起動中のゲームを読み取ります",
+      "edits": "はい、それが主な用途です",
+      "versions": "版は別々：FM27 用の FMRTE 27、FM26 用の FMRTE 26",
+      "bestFor": "プレイ中に選手、クラブ、大会を編集。セーブ内の検索も可能"
+    },
+    "inGame": {
+      "name": "FM 本体のスカウト",
+      "platform": "Football Manager の中",
+      "price": "ゲームに含まれています",
+      "data": "スカウトのレポートと、クラブが把握している能力値",
+      "edits": "いいえ",
+      "versions": "両方",
+      "bestFor": "スカウトが見つけるまで能力値が隠れた、本来の形でゲームを遊ぶ"
+    },
+    "databases": {
+      "name": "オンラインの選手データベース",
+      "platform": "ウェブサイト",
+      "price": "たいてい無料",
+      "data": "ゲーム開始時のデータベース（自分のセーブではありません）",
+      "edits": "いいえ",
+      "versions": "サイトによる",
+      "bestFor": "セーブを始める前に選手を調べる"
+    }
+  },
+  "hub": {
+    "title": "FM27・FM26 のスカウトツール比較",
+    "intro": "Football Manager 27 と 26 で選手をスカウトする主な方法、それぞれに必要なもの、得意なこと。",
+    "answer": "FM27 と FM26 では、Scout Reporter が無料で選手のランク付け、ワンダーキッドの潜在能力の予測、予算内でのベスト11作りを行います。Genie Scout は Windows でセーブを検索します。Genie Scout 26g は2026年10月16日に無料になりました。Genie Scout 27g でセーブデータを実用的に表示するには有料のアクティベーションが必要で、FM27 の無料版も予定されています。FMRTE もスカウトは無料で、編集の保存にはライセンスが必要です。FM 本体のスカウトはクラブのレポートを使います。",
+    "chooseTitle": "どれを使うべきか",
+    "choose": {
+      "noInstall": "CSVがすでにあるなら、Mac、Linux、Windows の最新ブラウザで<link>Scout Reporter のウェブサイト</link>から開けます。手順を説明している FM27 のエクスポートは、Windows 10・11 の Steam 版を使います。",
+      "live": "リアルタイムのスキャンには<link>Scout Reporter for Windows</link>を使ってください。Genie Scout も Windows で FM のセーブを検索できます。",
+      "edit": "ゲームを変更したい（能力値、財務状況、契約）なら FMRTE。Scout Reporter と Genie Scout は読み取るだけです。",
+      "mac": "Mac でゲームを読み取るなら、FMRTE に macOS 版があります。Scout Reporter の Mac 版は予定されています。",
+      "pure": "外部の助けを一切使わないなら、FM 本体のスカウト。"
+    },
+    "moreTitle": "詳しい比較",
+    "more": {
+      "genie": "Scout Reporter と Genie Scout の比較",
+      "fmrte": "Scout Reporter と FMRTE の比較"
+    }
+  },
+  "genie": {
+    "title": "Scout Reporter と Genie Scout の比較",
+    "intro": "Football Manager 26・27 向けの各版の価格、動作要件、スカウト機能を比較します。",
+    "answer": "Scout Reporter は FM26 でも FM27 でも無料です。FM Scout は2026年10月16日に Genie Scout 26g を無料にしました。Genie Scout 27g でセーブデータを実用的に表示するには有料のアクティベーションが必要で、FM Scout は FM27 の無料版を予定しています。Genie Scout はセーブ内の選手データベースを検索します。Scout Reporter は選手を役割でランク付けし、ワンダーキッドの潜在能力を予測し、予算内でのベスト11作りを手伝います。",
+    "strongerTitle": "Genie Scout が優れている点",
+    "stronger": {
+      "history": "長い実績：2009年からすべての FM 向けに作られており、利用者も多いです。",
+      "search": "ゲームのデータベース全体の検索に特化し、1つのウィンドウに多数の検索フィルターがあります。",
+      "extras": "g 版では、役割評価での検索、類似選手の検索、成長の確率が加わります。",
+      "shortlist": "ショートリストを FM に読み込み直せるファイルとしてエクスポートできます。"
+    },
+    "differentTitle": "Scout Reporter ならではの点",
+    "different": {
+      "browser": "ブラウザ版は macOS、Linux、Windows で既存のCSVを開けます。手順を説明している FM27 のエクスポートは、Windows 10・11 の Steam 版で FM View Exporter を使います。リアルタイムスキャンのデスクトップアプリは Windows 専用です。",
+      "weights": "FM27 の5万試合で測定した FM27 ベンチマークの役割ウェイト、または自分のウェイトで全選手を採点し、S++ から F の評価と、若手向けの年齢比を表示します。",
+      "potential": "潜在能力を1つの数値で示すだけでなく、CA と PA から各能力値の潜在能力到達時の値を予測します。",
+      "team": "移籍予算内でのベスト11、自チームのチーム分析、スタッフ向けのベストスタッフ編成。",
+      "open": "広告なし、有料版なしで無料。コードは GitHub で公開され、20言語に対応しています。"
+    },
+    "both": "併用もおすすめです：Genie Scout や FM の選手検索で選手を見つけ、そのショートリストを Scout Reporter でランク付けしましょう。",
+    "faq": {
+      "free": {
+        "q": "Scout Reporter は Genie Scout の無料の代わりになりますか？",
+        "a": "はい。ブラウザ版も Windows アプリも無料で、広告もアカウントもありません。ブラウザ版は既存のCSVを開きます。Windows アプリは起動中の FM26 や FM27 をスキャンできます。"
+      },
+      "fm27": {
+        "q": "Scout Reporter は FM27 に対応していますか？",
+        "a": "はい。ウェブサイトは FM27 と FM26 のCSVエクスポートを読み込み、Windows アプリは FM27 27.0 と FM26 26.3 を直接読み取ります。採点と成長の推定は FM27 で調整されています。"
+      },
+      "mac": {
+        "q": "Mac 版の Genie Scout はありますか？",
+        "a": "Genie Scout は Windows 用です。Mac や Linux では、Scout Reporter がブラウザで既存のCSVを開けます。リアルタイムスキャンのデスクトップアプリは Windows 専用です。"
+      }
+    }
+  },
+  "fmrte": {
+    "title": "Scout Reporter と FMRTE の比較",
+    "intro": "スカウトとチーム作りのツールと、スカウトもできるリアルタイムエディターの比較。",
+    "answer": "FMRTE はエディターです：プレイ中に選手、クラブ、大会を変更でき、スカウトは無料ですが編集の保存にはライセンスが必要です。Scout Reporter はゲームを一切変更しません。無料の分析ツールで、FM27 の役割ウェイトでの採点、S++ から F の評価、潜在能力到達時の能力値予測、予算内でのベスト11、チーム分析、スタッフを、ブラウザではCSVエクスポートから、Windows ではゲームを読み取って提供します。",
+    "strongerTitle": "FMRTE が優れている点",
+    "stronger": {
+      "edit": "セーブ内のほぼすべてを編集できます：能力値、契約、財務状況、施設、大会。",
+      "platforms": "Windows、macOS、Linux（デスクトップモードの Steam Deck も）でゲームを読み取れます。",
+      "stats": "FMRTE 27 では、パーセンタイルのレーダーとシーズン評価付きの試合スタッツや、文章をフィルターに変換するクイック検索が加わります。"
+    },
+    "differentTitle": "Scout Reporter ならではの点",
+    "different": {
+      "readOnly": "設計上、読み取り専用：セーブを変更できないので、ズルなしで続けたいセーブにも合います。",
+      "free": "すべて無料で、ライセンスもサブスクリプションも不要です。",
+      "weights": "FM27 の5万試合で測定した FM27 ベンチマークの役割ウェイトで採点し、評価と年齢比を表示します。",
+      "potential": "CA と PA から各能力値の潜在能力到達時の値を予測し、育成プランを示します。",
+      "team": "予算内でのベスト11、自チームのチーム分析、スタッフ向けのベストスタッフ編成。"
+    },
+    "both": "編集をしないなら、Scout Reporter でスカウトとチーム作りが無料でまかなえます。編集するなら FMRTE がそれを担い、見つけた選手は Scout Reporter でランク付けできます。",
+    "faq": {
+      "cheat": {
+        "q": "Scout Reporter は FMRTE のようにセーブを編集しますか？",
+        "a": "いいえ。ウェブサイトはエクスポートしたCSVを読み込むだけで、Windows アプリはゲームのメモリを読み取るだけです。どちらもゲームやセーブを変更しません。"
+      },
+      "price": {
+        "q": "スカウトするのに FMRTE は有料ですか？",
+        "a": "FMRTE のサイトによると、スカウトは登録不要で無料、ライセンスが必要なのは編集を保存するときだけです。Scout Reporter はすべて無料です。"
+      },
+      "mac": {
+        "q": "Mac で使えるのはどれですか？",
+        "a": "FMRTE にはゲームを読み取る macOS 版があります。Scout Reporter は Mac のブラウザで既存のCSVを開けます。リアルタイムスキャンのデスクトップアプリは Windows 専用です。"
+      }
+    }
+  }
+}

@@ -1,0 +1,208 @@
+{
+  "source": {
+    "label": "データソース",
+    "kind": {
+      "sample": "サンプルデータ",
+      "csv": "CSVインポート",
+      "scanSample": "サンプルスキャン",
+      "scanSearch": "スキャン：FMの検索結果",
+      "scanClub": "スキャン：自クラブのみ",
+      "scanFull": "スキャン：セーブ全体",
+      "scanSubset": "スキャン：セーブの読み込み済み部分",
+      "unknown": "CSVインポート"
+    },
+    "coverage": {
+      "all": "選手{loaded}人",
+      "subset": "選手{total}人中{loaded}人を読み込み済み",
+      "search": "選手{loaded}人（FMの検索で{search, number}人、加えて自クラブ）"
+    },
+    "scope": {
+      "sample": "サンプルデータ内",
+      "csv": "このCSV内",
+      "scanSample": "サンプルスキャン内",
+      "scanSearch": "FMの検索結果内",
+      "scanClub": "自クラブ内（期限付移籍を含む）",
+      "scanFull": "スキャン全体",
+      "scanSubset": "スキャンの読み込み済み部分のみ",
+      "unknown": "このCSV内"
+    },
+    "scanned": "{when}にスキャン",
+    "imported": "{when}にインポート",
+    "career": "キャリア：<b>{name}</b>",
+    "careerLabel": "キャリア名",
+    "careerTitle": "FMの選手IDはセーブ間で重複するため、ショートリストはキャリアごとに保存されます。別のセーブのCSVをインポートしたら名前を変更してください。",
+    "unverified": "ゲームのバージョンが未確認です：数値が正しくない可能性があります",
+    "change": "ソースを変更",
+    "hideImport": "インポートを隠す",
+    "changeScan": "スキャンを変更",
+    "outfieldSample": "フィールドプレーヤーのサンプル（移籍金、給与）"
+  },
+  "list": {
+    "label": "選手検索",
+    "basis": "<link>{profile}</link>の<b>役割スコア</b>で順位付け。",
+    "scale": "スコアは指数です：加重平均13/20が100になります。",
+    "nameChip": "名前：{query}",
+    "noMatch": "この条件に一致する選手はいません。条件を外すか、移籍金不明の選手を含めてください。",
+    "delta": "先発比",
+    "deltaTitle": "同じ役割での加重平均から{name}の値を引いた差（1～20スケール）",
+    "wageTitle": "エクスポートの週給",
+    "unknown": "不明",
+    "shortlistColumn": "ショートリスト",
+    "compareWithStarter": "先発と比較（{count}）"
+  },
+  "filters": {
+    "position": {
+      "any": "全ポジション",
+      "some": "{count, plural, one {#ポジション} other {#ポジション}}",
+      "legend": "本職ポジション（ポジション列から）"
+    },
+    "age": {
+      "label": "年齢",
+      "min": "下限",
+      "max": "上限"
+    },
+    "fee": {
+      "label": "移籍金",
+      "max": "移籍金の上限（{currency}）",
+      "hint": "FMの評価額の範囲の中央値と比較します。売却対象外の選手は常に対象外です。",
+      "includeUnknown": "移籍金不明を含める（{count, number}人）",
+      "unknownHint": "FMは評価額がない場合に €0 または空欄をエクスポートします。これは自由移籍ではありません。"
+    },
+    "wage": {
+      "label": "給与",
+      "max": "週給の上限（{currency}）",
+      "includeUnknown": "給与不明を含める（{count, number}人）"
+    },
+    "noLimit": "上限なし",
+    "views": {
+      "label": "保存したフィルター（{count, number}）",
+      "empty": "保存したフィルターはまだありません。フィルターを設定し、名前を付けてここに保存してください。",
+      "delete": "フィルター{name}を削除",
+      "namePlaceholder": "U-21 サイドバック 2M以下",
+      "nameLabel": "フィルター名",
+      "save": "フィルターを保存",
+      "hint": "保存したフィルターには、並べ替え、名前検索、採点の設定も含まれます。読み込んだどのデータにも適用できます。"
+    },
+    "count": "{shown, plural, one {#人} other {#人}} / {total, number}人",
+    "remove": "{criterion}を外す",
+    "clearAll": "すべて解除",
+    "chips": {
+      "positions": "{positions}でプレー",
+      "age": "{range, select, both {{min, number}～{max, number}歳} min {{min, number}歳以上} other {{max, number}歳以下}}",
+      "fee": "移籍金 {amount}以下{unknown, select, yes {または不明} other {}}",
+      "wage": "週給 {amount}以下{unknown, select, yes {または不明} other {}}"
+    }
+  },
+  "fee": {
+    "free": "フリーエージェント",
+    "freeTitle": "スキャン内に所属クラブなし：獲得自由",
+    "unknown": "不明",
+    "unknownTitle": "エクスポートにこの選手の移籍金がありません"
+  },
+  "context": {
+    "label": "チームから検索",
+    "findingFor": "{slot}の補強候補を検索中",
+    "finding": "補強候補を検索中",
+    "scoredAs": "{role}として採点",
+    "starter": "先発 <b>{name}</b>（1～20で{score}）",
+    "starterMissing": "先発選手は読み込んだデータにいません",
+    "backToSquad": "チームに戻る",
+    "chip": "チームの枠：{role}",
+    "clear": "チームの枠からの検索を終了"
+  },
+  "shortlist": {
+    "title": "ショートリスト",
+    "scopeNote": "{scope}について、このブラウザに保存されます。",
+    "sampleScope": "サンプルデータ（{name}）",
+    "defaultName": "ショートリスト",
+    "slotTargets": "{slot}の補強候補",
+    "chooseList": "表示・追加するショートリスト",
+    "listOption": "{name}（{count, number}）",
+    "listName": "ショートリスト名",
+    "new": "新規リスト",
+    "create": "作成",
+    "rename": "名前を変更",
+    "cancel": "キャンセル",
+    "renameList": "{name}の名前を変更",
+    "deleteList": "{name}を削除",
+    "confirmDelete": "{name}と{count, plural, one {#人の選手} other {#人の選手}}を削除しますか？",
+    "compare": "比較（{count, number}）",
+    "compareWithStarter": "先発と比較（{count, number}）",
+    "empty": "このデータのショートリストはまだありません。選手のブックマークを押して作成してください。",
+    "emptyList": "このリストは空です。選手のブックマークを押して追加してください。",
+    "addTo": "{name}を{list}に追加",
+    "addNew": "{name}を新しいショートリストに追加",
+    "removeFrom": "{name}を{list}から外す",
+    "columns": {
+      "player": "選手",
+      "position": "ポジ",
+      "age": "年齢",
+      "fee": "移籍金",
+      "wage": "給与",
+      "status": "状況",
+      "note": "メモ",
+      "remove": "削除"
+    },
+    "status": {
+      "watching": "注目中",
+      "compare": "比較待ち",
+      "passed": "見送り"
+    },
+    "statusFor": "{name}の状況",
+    "noteFor": "{name}のメモ",
+    "notePlaceholder": "メモを追加",
+    "missing": "読み込んだデータにいません。最終確認：{date}。",
+    "unknownDate": "不明",
+    "unknown": "不明",
+    "tryInSquad": "チームで試す",
+    "otherScopes": "他のデータの{count, plural, one {#件のリスト} other {#件のリスト}}",
+    "otherScopeLine": "（{scope}、{count, plural, one {#人} other {#人}}）",
+    "otherScopesHint": "これらのリストを使うには、そのデータを読み込んでください（またはCSVのキャリア名を同じにしてください）。"
+  },
+  "compare": {
+    "basis": "{profile}の役割スコアを指数で表示（13/20 = 100）。",
+    "roleAttributes": "能力値：この役割で特にウェイトが大きいもの。",
+    "roleScore": "役割スコア",
+    "vsStarter": "先発比（1～20）",
+    "starter": "先発",
+    "naturalAt": "{slot}が本職",
+    "yes": "はい",
+    "no": "いいえ",
+    "unknown": "不明",
+    "contract": "契約満了日",
+    "differencesOnly": "差分のみ",
+    "showAll": "すべて表示（{count, number}件非表示）",
+    "missing": "選択した{count, plural, one {#人の選手} other {#人の選手}}は、読み込んだデータにいません。"
+  },
+  "squad": {
+    "findTargets": "補強候補を探す",
+    "noneScouted": "スカウトのインポートにはまだ補強候補がいません。",
+    "compare": "比較",
+    "tryInSquad": "チームで試す"
+  },
+  "trial": {
+    "title": "<link>{name}</link>をチームで試しています",
+    "starts": "{spot}（{position}）で先発します。",
+    "covers": "先発はしません：{spot}（{position}）の控えです。",
+    "neither": "どちらの11人にも入りません。",
+    "age": "{age}歳",
+    "fee": "移籍金",
+    "wage": "給与",
+    "unknown": "不明",
+    "undo": "元に戻す",
+    "averages": "平均スコア（1～20）",
+    "firstXi": "ファーストチーム",
+    "secondXi": "セカンドチーム",
+    "noChange": "どちらの11人も変わりません。",
+    "columns": {
+      "eleven": "11人",
+      "pos": "ポジ",
+      "before": "現在",
+      "after": "獲得後"
+    },
+    "empty": "なし",
+    "signing": "新加入",
+    "dropped": "ファーストチームから外れる選手：{names}。",
+    "footnote": "フォーメーション、役割、採点基準は下と同じです。下の分析は現在のチームのままです。FMで移籍金、給与、労働許可、選手が加入するかどうかを確認してください。"
+  }
+}

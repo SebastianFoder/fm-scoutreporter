@@ -1,0 +1,26 @@
+{
+  "panel": {
+    "label": "インポート",
+    "clear": "インポートを消去",
+    "loadTestData": "テストデータを読み込む",
+    "chooseFile": "CSVファイルを選択"
+  },
+  "messages": {
+    "storageFull": "インポートはこのタブでのみ読み込まれました。ブラウザのストレージが満杯か、ブロックされています。タブや再訪問をまたいでデータを保持するには、空き容量を確保するかストレージを許可してください。",
+    "testDataFailed": "テストデータを読み込めませんでした。",
+    "parseFailed": "CSVを解析できませんでした。ファイル形式を確認してください。",
+    "noStaffColumns": "このファイルにはスタッフの能力値がありません。スタッフ検索から Scout Reporter Staff ビューでエクスポートしてください（選手のエクスポートは「選手」へ）。",
+    "noSquadPlayers": "このファイルにはポジションのある選手が見つかりません。Scout Reporter Standard または Hidden Attributes ビューでチームをエクスポートしてください。",
+    "noScanSquad": "このスキャンでは自クラブの選手が見つかりませんでした。"
+  },
+  "players": {
+    "title": "選手CSVをインポート",
+    "imported": "{count, plural, one {#人の選手} other {#人の選手}}をインポート済み",
+    "description": "Scout Reporter ビューの FM26（<code>;</code>）または FM27（<code>,</code>）エクスポート。列は名前で照合されます。ビューファイル：<standard>Standard</standard> または <hidden>Hidden Attributes</hidden>（{professionalism}、CA、PA を追加）。"
+  },
+  "staff": {
+    "title": "スタッフCSVをインポート",
+    "imported": "{count, plural, one {#人のスタッフ} other {#人のスタッフ}}をインポート済み",
+    "description": "<link>Scout Reporter Staff ビュー</link>でスタッフ検索をエクスポートしてください。列は名前で照合され、FM26 の言葉による評価と1～20の数値のどちらにも対応します。選手のインポートとは別に保存されます。"
+  }
+}

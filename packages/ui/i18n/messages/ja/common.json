@@ -1,0 +1,35 @@
+{
+  "close": "閉じる",
+  "cancel": "キャンセル",
+  "save": "保存",
+  "reset": "リセット",
+  "delete": "削除",
+  "duplicate": "複製",
+  "import": "インポート",
+  "export": "エクスポート",
+  "loading": "読み込み中…",
+  "modal": {
+    "close": "ダイアログを閉じる"
+  },
+  "pagination": {
+    "range": "<b>{from, number}～{to, number}</b>件 / 全{total, number}件",
+    "rows": "表示件数",
+    "all": "すべて",
+    "goTo": "ページ指定",
+    "go": "移動",
+    "first": "最初",
+    "prev": "前へ",
+    "next": "次へ",
+    "last": "最後"
+  },
+  "grade": {
+    "label": "評価 {grade}",
+    "title": "評価 {grade}（1～20で{score}）",
+    "titleWithLabel": "{label}：評価 {grade}（1～20で{score}）"
+  },
+  "estimated": {
+    "ranged": "推定スコア：{ranged, number}項目はスカウトの範囲表示から算出（中央値を使用）",
+    "unknown": "推定スコア：{unknown, number}項目は不明（0として計算）",
+    "both": "推定スコア：{ranged, number}項目はスカウトの範囲表示から算出（中央値を使用）、{unknown, number}項目は不明（0として計算）"
+  }
+}

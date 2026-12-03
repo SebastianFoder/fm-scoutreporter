@@ -1,0 +1,89 @@
+{
+  "selectedCount": "{count, plural, one {#人を選択中} other {#人を選択中}}",
+  "home": {
+    "intro": "選手を採点・ランク付け・比較します。CA と PA（スキャン、または Hidden Attributes エクスポート）があれば、「潜在能力」と「年齢比」でワンダーキッドを発見できます。潜在能力で並べ替えれば、誰が最高の選手になれるかがわかります。FM27 の役割プロファイル（FM Match Lab のポジション研究でベンチマーク済み）は「ウェイト」に収録されています。",
+    "scoredWith": "<link>{profile}</link>で採点",
+    "myPlayersTitle": "自分の選手とは、チームのインポートに含まれる選手です",
+    "showMyPlayers": "自分の選手を表示（{count}）",
+    "weights": "ウェイト",
+    "columns": "列",
+    "compareSelected": "選択した選手を比較（{count}）",
+    "emptyDesktop": "まだ選手がいません。FMで選手検索を開き、<kbd>F9</kbd>を押すか「検索をスキャン」を押してください。",
+    "empty": "まだCSVがインポートされていません。上でCSVファイルを選ぶか、テストデータを読み込んで試してみてください。"
+  },
+  "list": {
+    "searchLabel": "選手名で検索",
+    "searchPlaceholder": "名前で検索：名、ミドルネーム、姓",
+    "clearSearch": "検索をクリア",
+    "noMatch": "「{query}」に一致する選手はいません",
+    "select": "選択",
+    "selectPlayer": "{name}を選択",
+    "openInNewTab": "新しいタブで開く",
+    "openPlayerInNewTab": "{name}を新しいタブで開く",
+    "loading": "表を読み込み中…",
+    "columns": {
+      "position": "ポジ",
+      "score": "スコア",
+      "vsAge": "年齢比",
+      "vsAgeTitle": "選手の年齢に対する FM27 ベンチマークと比べた加重平均",
+      "potentialTitle": "能力値を PA まで伸ばした場合のスコア（Hidden Attributes エクスポート）",
+      "valueTitle": "FMの移籍価値の範囲（中央値で並べ替え）"
+    }
+  },
+  "profile": {
+    "subtitle": "{position} · {age, plural, one {#歳} other {#歳}} · {eu, select, yes {EU国籍} other {非EU}}",
+    "grades": "評価",
+    "now": "現在",
+    "noValuation": "評価額なし",
+    "noWage": "給与データなし",
+    "contractExpires": "契約満了日",
+    "id": "ID",
+    "attributeView": "能力値の表示",
+    "current": "現在",
+    "fullPotential": "潜在能力到達時",
+    "estimated": "CA {ca} から PA {pa} に到達した時点の推定能力値（FM27 の CA コストを使用）。",
+    "capped": "PA に到達する前に、トレーニング可能な能力値がすべて上限に達します。"
+  },
+  "attributes": {
+    "deltaTitle": "現在から +{delta}"
+  },
+  "positionMap": {
+    "label": "ポジション：{position}"
+  },
+  "panel": {
+    "fullPage": "全画面表示",
+    "close": "選手パネルを閉じる",
+    "closeTitle": "閉じる（Esc）"
+  },
+  "notFound": {
+    "title": "選手が見つかりません",
+    "body": "この選手は現在インポートされているデータにいません。<link>選手ページ</link>でCSVをインポートしてから、もう一度お試しください。"
+  },
+  "compare": {
+    "title": "選手を比較",
+    "intro": "比較する選手を選んでください。各行で、選択した選手の中での順位に応じて金・銀・銅が付きます。",
+    "clearSelection": "選択を解除",
+    "selectFirst": "先頭の{count}人を選択",
+    "choosePlayers": "選手を選ぶ",
+    "searchLabel": "選手を検索",
+    "searchPlaceholder": "名前、ポジション、IDで検索…",
+    "noMatch": "その検索に一致する選手はいません。",
+    "range": "{from}～{to} / 全{total}",
+    "prev": "前へ",
+    "next": "次へ",
+    "removePlayer": "{name}を外す",
+    "comparison": "比較",
+    "comparisonTitle": "比較 <muted>（{count}）</muted>",
+    "summary": "スコア + {count, plural, one {#項目の能力値} other {#項目の能力値}}",
+    "metric": "項目",
+    "weightedScore": "加重スコア",
+    "legend": "凡例",
+    "best": "最高",
+    "medals": {
+      "gold": "1位",
+      "silver": "2位",
+      "bronze": "3位"
+    },
+    "empty": "比較を始めるには2人以上の選手を選んでください。"
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "roles": {
+    "names": {
+      "coach-attacking-tactical": "攻撃戦術コーチ",
+      "coach-attacking-technical": "攻撃技術コーチ",
+      "coach-defending-tactical": "守備戦術コーチ",
+      "coach-defending-technical": "守備技術コーチ",
+      "coach-possession-tactical": "ボール支配戦術コーチ",
+      "coach-possession-technical": "ボール支配技術コーチ"
+    },
+    "summaries": {
+      "manager": "選手の実力判定、モチベーション管理、人材管理、戦術知識、次にコーチングの能力値。",
+      "assistant-manager": "レポート、チームトーク、試合中の助言のための、選手の実力判定、モチベーション管理、人材管理。",
+      "director-of-football": "選手の実力判定と潜在能力判定。ビジネス（これも使われます）は隠し能力値なので採点されません。",
+      "head-of-youth": "選手の潜在能力判定と若手指導がユース加入の質を決めます（FM24 のコード）。選手の実力判定はユース加入のプレビューを正確にするだけです。本人の隠し能力値のプロらしさはユース加入選手のプロらしさに影響するので、手動で確認してください。",
+      "coach-attacking-tactical": "冷静さ、直観力、オフザボールを指導します。",
+      "coach-attacking-technical": "クロス、得点力、ロングシュートを指導します。",
+      "coach-defending-tactical": "積極性、集中力、ポジショニングを指導します。",
+      "coach-defending-technical": "マーキングとタックルを指導します。",
+      "coach-possession-tactical": "予測力、判断力、チームワーク、視野を指導します。",
+      "coach-possession-technical": "ドリブル、ファーストタッチ、ヘディング、パス、テクニックを指導します。",
+      "coach-goalkeeping": "GKが使うフィールドプレーヤー名の能力値も含め、すべてのゴールキーピング能力値を指導します。",
+      "coach-fitness": "フィジカルと運動量を指導します。どのポジションでもウェイトの最大の割合を占めます。",
+      "coach-set-pieces": "コーナーキック、フリーキック、ロングスロー、ペナルティーキックを指導します。",
+      "scout": "選手の実力判定と潜在能力判定、次に戦術知識。",
+      "performance-analyst": "データ分析、次に選手の実力判定と戦術知識。",
+      "physio": "理学療法、それをスポーツ科学とメンタルが支えます。",
+      "sports-scientist": "スポーツ科学、それをフィットネス、理学療法、メンタルが支えます。"
+    },
+    "groups": {
+      "management": "マネジメント",
+      "recruitmentAndAnalysis": "採用と分析"
+    }
+  },
+  "freeAgent": "フリーエージェント",
+  "preferredJob": "望ましい職種",
+  "bestRole": "最適な役割",
+  "rating": {
+    "word": "{word}（{range}）",
+    "exact": "{value}（{word}）"
+  },
+  "score": {
+    "title": "{role}：{score}（{word}）",
+    "partial": "{role}：{score}（{word}）。この役割のウェイトのうち{percent, number, percent}がエクスポートに含まれていました"
+  },
+  "noImport": {
+    "desktop": "まだスタッフがいません。FMでスタッフ検索を開き、<kbd>F9</kbd>を押すか「検索をスキャン」を押してください。"
+  },
+  "list": {
+    "title": "スタッフ",
+    "bestBackroom": "ベストスタッフ編成",
+    "intro": "FM26 のスタッフ検索のエクスポートから、コーチ、スカウト、アナリスト、ディレクターをランク付けします。FM26 の言葉による評価は1～20スケールに戻され、すべてのスタッフが各スタッフ役割で採点されます。",
+    "noImport": "まだスタッフがインポートされていません。FMでスタッフ検索を開き、Staff ビューをインポートしてスタッフを選び、CSVをエクスポートしてから上でインポートしてください。",
+    "filters": "フィルター",
+    "rankBy": "並べ替え基準",
+    "allJobs": "すべての職種",
+    "search": "検索",
+    "searchPlaceholder": "名前またはクラブ",
+    "freeAgentsOnly": "フリーエージェントのみ",
+    "myClubTitle": "{club}のスタッフ",
+    "showMine": "自クラブのスタッフを表示（{count, number}）",
+    "ratingsAs": "評価の表示",
+    "words": "言葉",
+    "numbers": "1～20",
+    "count": "{total, number}人中<b>{shown, number}</b>人のスタッフ",
+    "jobScoredAsOne": "<b>{job}：</b>{role}として採点。",
+    "jobScoredAsBest": "<b>{job}：</b>{roles}のうち最も高いもので採点。",
+    "jobShowingWeighted": "この職種で fm-scoring がウェイトを付けている{count, plural, one {#つの能力値} other {#つの能力値}}を表示しています。",
+    "jobBoldWeighted": "太字の列は、この職種で fm-scoring がウェイトを付けている{count, plural, one {#つの能力値} other {#つの能力値}}です。",
+    "jobNoWeights": "<b>{job}：</b>fm-scoring にはこの職種のウェイトがないため、すべての能力値を表示し、望ましい職種にはスコアがありません。",
+    "showAllAttributes": "すべての能力値を表示",
+    "rankRole": "<b>{role}：</b>{summary}ウェイトのある能力値は太字です。",
+    "name": "名前",
+    "job": "職種",
+    "scoreTitle": "1～20スケールでの役割の加重スコア。* = 役割の能力値の一部が欠けています。",
+    "attributeWeight": "{label}（ウェイト {weight, number}）",
+    "method": {
+      "title": "スタッフの採点方法",
+      "words": "FM26 ではスタッフの能力値が言葉で表示されます。各言葉は以前の1～20スケールの決まった範囲に対応し、その中央の値で採点されます（エクスポートに正確な数値があればそれを使います）：",
+      "roles": "役割スコアは、その役割が使う能力値の加重平均で、<link>fm-scoring</link>の17のスタッフ役割とウェイトを使っています。これはコミュニティによるスタッフ評価表を FM27 向けに名称変更し、FM27 がスタッフのプロフィールで強調する主要な能力値と照らし合わせたものです。コーチは FM の9つのコーチンググループに分かれ、それぞれ2つのコーチング能力値に加え、規律、意志の強さ、モチベーション管理、人材管理、若手指導で採点されます。一般的なコーチは、フィールドプレーヤー向けグループのうち最も高いもので採点されます。順応、スタッフの実力判定、交渉はどの役割でもウェイトがありません。望ましい職種で絞り込むと、その職種でウェイトのある能力値だけが表示されます。最適な役割は、ウェイトのある能力値の大半がエクスポートに含まれている役割だけを対象にします。役割スコアには、選手スコアと同じ1～20の段階で、同じ S++ から F の評価スタンプが付きます。"
+    }
+  },
+  "detail": {
+    "preferredJob": "望ましい職種：{job}",
+    "age": "{age, number}歳",
+    "preferredScore": "望ましい職種：{role} {score}",
+    "bestScore": "最適な役割：{role} {score}",
+    "preferred": "（希望）",
+    "barsNote": "バーは0から20までです。* はその役割の能力値の一部がエクスポートに含まれていなかったことを示します。",
+    "notInExport": "エクスポートにありません"
+  },
+  "backroom": {
+    "title": "ベストスタッフ編成",
+    "staffList": "スタッフ一覧",
+    "intro": "必要な役割とそれぞれの人数を選んでください。Scout Reporter は役割スコアの合計が最も高いスタッフの組み合わせを雇い、同じ人を2回使うことはありません。契約したスタッフは固定し、断られた人は外すと、その枠の次に良い候補が選ばれます。",
+    "noImport": "まだスタッフがインポートされていません。上でスタッフのCSVを選ぶか、テストデータを読み込んで試してみてください。",
+    "reset": "リセット",
+    "preset": "プリセット",
+    "custom": "カスタム",
+    "oneFewer": "{role}を1人減らす",
+    "oneMore": "{role}を1人増やす",
+    "roleCount": "{role}：{count, number}",
+    "preferredJobOnly": "望ましい職種がその役割のスタッフのみ",
+    "preferredJobOnlyHint": "FM では、スタッフは他の職種を断ることがあります。",
+    "empty": {
+      "title": "役割が選ばれていません。",
+      "body": "左で役割を1つ以上追加するか、プリセットを選んでください。"
+    },
+    "short": {
+      "title": "すべての役割を埋めるだけのスタッフがいません。",
+      "role": "{role}：{wanted, number}人必要、{eligible, plural, one {#人が対象} other {#人が対象}}。",
+      "explain": "{filtered, select, yes {対象になるのは、役割の能力値の大半がエクスポートにあり、フィルターを満たし、除外されていないスタッフです。1人が埋められるのは1つの役割だけです。} other {対象になるのは、役割の能力値の大半がエクスポートにあるスタッフです。1人が埋められるのは1つの役割だけです。}}"
+    },
+    "excluded": "除外済み：",
+    "allowAgainTitle": "この人を再び対象にする",
+    "allowAgain": "（再び対象にする）",
+    "clearAll": "すべて解除",
+    "footer": "各役割は fm-scoring のスタッフのウェイトで採点されます（<link>スタッフ</link>を参照）。表示されるスタッフ編成は、異なる人で役割を埋めるあらゆる組み合わせの中で合計スコアが最も高いものです。そのため、優れた万能型のスタッフは、最初に求めた役割ではなく最も貢献できる役割に入ります。役割の能力値の大半が欠けているスタッフは、その役割の候補になりません。",
+    "result": {
+      "title": "あなたのスタッフ編成",
+      "summary": "{count, plural, one {#人のスタッフ} other {#人のスタッフ}} · 平均スコア",
+      "averageLabel": "スタッフ編成の平均スコア",
+      "offJob": "· {count, plural, one {#人が望ましい職種以外の役割} other {#人が望ましい職種以外の役割}}（職種はグレー表示）",
+      "locked": "· {count, plural, one {#人を固定} other {#人を固定}}",
+      "unlockAll": "すべて固定解除",
+      "score": "スコア",
+      "scoreTitle": "FM の1～20スケールでの役割スコア",
+      "lockOrRemove": "固定または除外",
+      "offJobTitle": "望ましい職種ではありません：この役割を断る可能性があります",
+      "unlock": "{name}の固定を解除",
+      "lockIn": "{name}を固定",
+      "lockedTitle": "固定中：残りを選び直してもこの枠に残ります。クリックで固定を解除。",
+      "lockTitle": "固定：残りを選び直してもこの枠に残します（契約後など）",
+      "exclude": "{name}を除外して選び直す",
+      "excludeTitle": "除外して選び直す（契約交渉が決裂した場合など）"
+    }
+  }
+}
