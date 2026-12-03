@@ -1,0 +1,36 @@
+{
+  "title": "Scout Reporter voor Windows",
+  "intro": "Elk scherm van deze website, plus <b>Zoekopdracht scannen</b>: stel in Football Manager een spelerszoekopdracht in, druk op <kbd>F9</kbd> en een paar seconden later staan de spelers die FM vond, samen met je eigen selectie, in Spelers, Beste elf, Selectie en Staf. Geen weergavebestanden en geen CSV-export.",
+  "screenshotAlt": "De spelerslijst: elke speler beoordeeld op jouw gewichten of een FM27-rol",
+  "get": {
+    "title": "Downloaden",
+    "button": "Downloaden voor Windows",
+    "version": "Versie {version}",
+    "versionDate": "Versie {version}, {date}",
+    "file": "{file}, {size} MB",
+    "releaseNotes": "Release notes en checksum",
+    "allVersions": "Alle versies",
+    "fallback": "Het installatieprogramma staat op GitHub: <link>Scout Reporter desktop releases</link>. Download <b>{file}</b> uit de nieuwste.",
+    "requirements": "Windows 10 of 11, 64-bit. Football Manager 27 (27.0) of 26 (26.3), via Steam, Epic of Game Pass. Een Mac-versie staat gepland."
+  },
+  "install": {
+    "title": "Installeren",
+    "run": "Start het installatieprogramma dat je hebt gedownload.",
+    "smartScreen": "Het installatieprogramma is nog niet digitaal ondertekend, dus Windows SmartScreen meldt een onbekende uitgever. Klik op <b>Meer informatie</b> en dan op <b>Toch uitvoeren</b>.",
+    "location": "Kies waar je het installeert. Het voegt een item toe aan het Startmenu en een snelkoppeling op het bureaublad."
+  },
+  "use": {
+    "title": "Gebruiken",
+    "start": "Start Football Manager en laad je save. Houd Scout Reporter ernaast open.",
+    "search": "Open in FM <b>Spelers zoeken</b> (of Staf zoeken) en stel je filters in, bijvoorbeeld Interesse van speler: Geïnteresseerd, om alleen spelers te zien die naar je club zouden komen.",
+    "scan": "Druk op <kbd>F9</kbd> (werkt ook in FM) of op <b>Zoekopdracht scannen</b> in de app. De spelers uit de zoekopdracht en je eigen club verschijnen in elk scherm. <b>Save scannen</b> leest in plaats daarvan de hele save, zonder zoekopdracht.",
+    "hidden": "Zet <b>HN, PN en verborgen eigenschappen gebruiken</b> uit als je ze liever niet ziet. Scan elke paar maanden in het spel opnieuw om de groei te volgen op de pagina Groei.",
+    "admin": "Draait Football Manager als administrator, start Scout Reporter dan ook als administrator."
+  },
+  "safe": {
+    "title": "Is het veilig?",
+    "reader": "De app leest alleen het geheugen van Football Manager; hij verandert nooit je spel of je save. Het enige wat hij online vraagt, is of GitHub een nieuwere versie heeft (dat kun je uitzetten); er wordt niets over jou of je save verstuurd. Scans blijven op je pc, in <code>{path}</code>. De code is openbaar op <github>GitHub</github> en elke release wordt daar gebouwd door GitHub Actions. De geheugenlezer is gebaseerd op <fmss>FMSuperScout</fmss> (MIT-licentie).",
+    "updates": "Na een grote patch van Football Manager kan de lezer een update nodig hebben. De app waarschuwt als je spelversie afwijkt van de versie waarvoor hij is gemaakt en laat weten wanneer er een nieuwe versie is: <b>Nu bijwerken</b> installeert die en behoudt je instellingen, scans, gewichten en formaties."
+  },
+  "website": "Liever niets installeren? <link>Gebruik de website met een CSV-export</link>."
+}

@@ -1,0 +1,102 @@
+{
+  "intro": "Pontue, ordene e compare jogadores a partir de uma exportação de jogadores do Football Manager 27 ou 26. Tudo corre no seu navegador; o CSV nunca sai do seu computador.",
+  "desktop": {
+    "title": "App para PC com Windows",
+    "body": "Dispense a exportação: lê os jogadores da sua pesquisa de jogadores do FM diretamente do jogo, com CA e PA reais.",
+    "cta": "Transferir"
+  },
+  "sections": {
+    "title": "Secções",
+    "section": "Secção",
+    "whatItDoes": "O que faz",
+    "needs": "Precisa de",
+    "open": "Abrir"
+  },
+  "modes": {
+    "players": {
+      "name": "Jogadores",
+      "blurb": "Pontue e ordene jogadores com os seus próprios pesos de atributos ou os papéis do FM27, compare-os e encontre prodígios: com CA e PA, cada jogador recebe uma pontuação de Potencial no potencial máximo. O Melhor 11 escolhe o onze mais forte para uma formação dentro de um orçamento.",
+      "needs": "Vista Standard ou Hidden Attributes",
+      "cta": "Abrir Jogadores"
+    },
+    "squad": {
+      "name": "Análise do plantel",
+      "blurb": "Importe o seu plantel e escolha a sua formação para ver o primeiro e o segundo onze, posições curtas ou fracas, titulares a envelhecer, jovens prontos a subir, problemas de estatuto no plantel e reforços da sua importação de observação.",
+      "needs": "Vista Squad ou Squad Hidden Attributes",
+      "cta": "Abrir análise do plantel"
+    },
+    "staff": {
+      "name": "Equipa Técnica",
+      "blurb": "Ordene treinadores, olheiros, analistas e diretores em todos os papéis da equipa técnica, com as classificações em palavras do FM26 convertidas para 1–20. A Melhor equipa técnica escolhe o conjunto mais forte para os papéis de que precisa, sem repetir ninguém.",
+      "needs": "Vista Staff",
+      "cta": "Abrir Equipa Técnica"
+    }
+  },
+  "screens": {
+    "players": "Jogadores",
+    "bestXi": "Melhor 11",
+    "staff": "Equipa Técnica",
+    "backroom": "Melhor equipa técnica"
+  },
+  "moreScreens": "Mais ecrãs",
+  "screenshots": {
+    "open": "Abrir {title}",
+    "alt": "{title}: {caption}",
+    "squad": {
+      "title": "Análise do plantel",
+      "caption": "O seu primeiro e segundo onze, alternativas curtas, pontos fracos e quem deve ser titular."
+    },
+    "players": {
+      "title": "Lista de jogadores",
+      "caption": "Cada jogador pontuado com os seus pesos ou um papel do FM27, com notas, vs Idade e valor."
+    },
+    "bestXi": {
+      "title": "Melhor 11",
+      "caption": "O melhor onze para qualquer formação, dentro de um orçamento de transferências."
+    },
+    "player": {
+      "title": "Painel do jogador",
+      "caption": "Clique num jogador para ver o perfil, CA, PA e atributos num painel lateral."
+    },
+    "staff": {
+      "title": "Equipa Técnica",
+      "caption": "Treinadores, olheiros e diretores pontuados em 17 papéis da equipa técnica."
+    },
+    "backroom": {
+      "title": "Melhor equipa técnica",
+      "caption": "Quem contratar para cada papel, sem repetir ninguém."
+    }
+  },
+  "start": {
+    "title": "Tirar jogadores do FM",
+    "exporter": "Instale um exportador: o FM View Exporter para o FM27, ou o BepInEx com o plugin FM26 Player CSV Export.",
+    "view": "Importe a vista Scout Reporter na Base de Dados de Jogadores do FM (clique com o botão direito num cabeçalho de coluna e depois em Importar visualização).",
+    "export": "Selecione jogadores e prima <kbd>F9</kbd> para exportar um CSV.",
+    "import": "Importe esse CSV em Jogadores.",
+    "guide": "Guia de configuração completo",
+    "faq": "Perguntas frequentes"
+  },
+  "views": {
+    "title": "Ficheiros de vista (.fmf)",
+    "hidden": {
+      "name": "Vista Hidden Attributes",
+      "summary": "A vista Standard mais o Profissionalismo, o CA e o PA ocultos. Recomendada."
+    },
+    "standard": {
+      "name": "Vista Standard",
+      "summary": "Todos os atributos visíveis do jogador."
+    },
+    "squadHidden": {
+      "name": "Vista Squad Hidden Attributes",
+      "summary": "A vista Squad mais o Profissionalismo, o CA e o PA ocultos."
+    },
+    "squad": {
+      "name": "Vista Squad",
+      "summary": "O ecrã do seu plantel: todos os atributos mais a ficha de jogo, o estatuto no plantel, lesões e as estrelas do treinador. Para a análise do plantel."
+    },
+    "staff": {
+      "name": "Vista Staff",
+      "summary": "Todos os atributos da equipa técnica, função preferida, clube e personalidade. Para o modo Equipa Técnica."
+    }
+  }
+}

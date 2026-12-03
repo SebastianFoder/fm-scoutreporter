@@ -1,0 +1,101 @@
+{
+  "title": "Sık sorulan sorular",
+  "intro": "FM27 ve FM26'dan dışa aktarma, gizlilik ve puanların nasıl çalıştığı. Hâlâ takıldın mı? <link>Kurulum rehberi</link> her adımı anlatıyor.",
+  "groups": {
+    "start": "Başlarken",
+    "privacy": "Gizlilik",
+    "scores": "Puanlar ve notlar",
+    "wonderkids": "Geleceğin yıldızları, En İyi İlk 11 ve kadrolar",
+    "staff": "Personel"
+  },
+  "items": {
+    "what": {
+      "q": "Scout Reporter nedir?",
+      "a": "Scout Reporter, Football Manager için ücretsiz bir gözlem aracıdır. FM27 veya FM26'dan bir oyuncu listesinin CSV dışa aktarımını içe aktarırsın; o da her oyuncuyu ağırlıklı özelliklere göre puanlar, S++ ile F arasında notlar, yan yana karşılaştırır, geleceğin yıldızlarının tam potansiyeldeki özelliklerini tahmin eder ve bütçe içinde En İyi İlk 11'i seçer."
+    },
+    "versions": {
+      "q": "FM27 ve FM26 ile çalışıyor mu?",
+      "a": "Evet. İki oyun da Scout Reporter görünümleri üzerinden aynı özellikleri dışa aktarır, bu yüzden ikisinden yapılan içe aktarımlar her modda çalışır. FM27, FM View Exporter ile; FM26 ise BepInEx ve FM26 Player CSV Export eklentisiyle dışa aktarır. Puanlama profilleri ve gelişim tahminleri FM27 verisine göre kalibre edilmiştir.",
+      "more": "İki sürüm için kurulum rehberi"
+    },
+    "export": {
+      "q": "Football Manager'dan oyuncuları CSV'ye nasıl aktarırım?",
+      "a": "Bir dışa aktarma eklentisi kur (FM27 için FM View Exporter ya da FM26 Player CSV Export eklentisiyle BepInEx), bir Scout Reporter görünüm dosyası indir ve FM görünümler klasörüne koy. Oyuncu Veri Tabanı'nda bir sütun başlığına sağ tıkla, Görünüşü İçe Aktar'ı seç, görünümü seç, istediğin oyuncuları filtrele ve F9 tuşuna bas. Sonra CSV'yi burada içe aktar.",
+      "more": "Adım adım dışa aktarma rehberi"
+    },
+    "view": {
+      "q": "Hangi görünüm dosyasını kullanmalıyım?",
+      "a": "Hidden Attributes görünümü önerilir: tüm özelliklerin yanında gizli Profesyonellik, Mevcut Yetenek (MY) ve Potansiyel Yetenek (PY) değerlerini de dışa aktarır; bu da geleceğin yıldızlarını bulmak için Potansiyel puanlarını açar. Standard görünüm yalnızca görünen özellikleri dışa aktarır; oyuncu listesi ve En İyi İlk 11 için bu yeterlidir."
+    },
+    "platforms": {
+      "q": "Mac veya Linux'ta çalışıyor mu?",
+      "a": "Web sitesi her modern tarayıcıda çalışır. Dışa aktarma Football Manager'ın içinde olur: FM27 için FM View Exporter, Windows 10 veya 11'de Steam sürümünü gerektirir; FM26 rehberi ise BepInEx'i Linux'ta çalıştırmak için gereken Steam başlatma seçeneğini içerir."
+    },
+    "free": {
+      "q": "Scout Reporter ücretsiz mi?",
+      "a": "Evet. Kullanımı ücretsizdir, hesap ya da kayıt gerekmez ve kaynak kodu GitHub'da herkese açıktır."
+    },
+    "upload": {
+      "q": "CSV'm ya da kayıt dosyam bir yere yükleniyor mu?",
+      "a": "Hayır. CSV tarayıcında okunur ve puanlanır, hiçbir zaman bir sunucuya gönderilmez. Son içe aktarım, sayfa yenilendiğinde kaybolmaması için ağırlık, vurgu ve eşik profillerinle birlikte tarayıcının yerel depolamasında tutulur. Yeni bir dosya içe aktarmak onu değiştirir, site verilerini temizlemek de siler."
+    },
+    "analytics": {
+      "q": "Herhangi bir analiz verisi topluyor musunuz?",
+      "a": "Yalnızca anonim sayfa görüntülemeleri, kendi sunucumuzda barındırılan bir Umami sunucusuna gönderilir: hangi sayfaların açıldığı, yönlendiren site ve tarayıcı, işletim sistemi ve ülke. Çerez kullanılmaz ve CSV'nden, taramalarından ya da oyuncularından hiçbir şey dahil edilmez. Masaüstü uygulamasında bunu Ayarlar, Uygulama, Anonim kullanım istatistikleri gönder altından kapatabilirsin."
+    },
+    "scoring": {
+      "q": "Oyuncular nasıl puanlanıyor?",
+      "a": "Her özellik bir ağırlık alır. Bir oyuncunun puanı, FM'in 1 ile 20 arası ölçeğinde özelliklerinin ağırlıklı ortalamasıdır; 100 puanlık skor ise bu ortalamayı 13'e (sağlam bir profesyonel) böler ve 100 ile çarpar. Ağırlıkları değiştir, liste anında yeniden sıralanır.",
+      "more": "Oyuncular nasıl puanlanır"
+    },
+    "benchmarks": {
+      "q": "FM27 referans rol profilleri nedir?",
+      "a": "Altı ağırlık profili: Stoper, Bek / Kanat Bek, Defansif Orta Saha / Merkez Orta Saha, Hücumcu / Kanat (10), Santrafor (9) ve Kaleci. FM Match Lab'in, 50.000 FM27 maçında her özelliğin her mevkide ne değerde olduğunu ölçen Çalışma 13b'sinden oluşturuldular. Hız ve hızlanma her yerde öndedir, hava topu erişimi en çok stoperler ve santraforlar için, çeviklik ve refleksler kaleciler için önemlidir; teknik ve zihinsel özelliklerin çoğu ise neredeyse hiç etki etmez. Onları istediğin zaman düzenleyebilir ve referansa sıfırlayabilirsin. Yaşa göre tablosu hâlâ, uygulamanın daha önce rol ağırlıklarını kullandığı fm-scoring'den gelir."
+    },
+    "grades": {
+      "q": "S++ ile F arası notlar ne anlama geliyor?",
+      "a": "Notlar 1 ile 20 arası ölçekteki ağırlıklı ortalamaya bakar ve her 0,5'te bir basamak atlar: S++ {top} değerinde başlar, {lowestGrade} {lowest} değerinde, daha düşük her şey F'dir. Zirvedeki bir üst düzey Championship ya da alt düzey Premier Lig oyuncusunu temsil eden {prime} zirve referansı {primeGrade} notudur."
+    },
+    "vsAge": {
+      "q": "Yaşa göre ne demek?",
+      "a": "Yaşa göre, bir oyuncunun puanını yaşına ait FM27 referansına böler; bu referans {youngestAge} yaşında {youngestBenchmark} değerinden 24 yaş ve üstünde {prime} değerine kadar çıkar. %100, oyuncunun zirvesinde üst düzey bir Championship ya da alt düzey bir Premier Lig oyuncusu olma yolunda olduğu anlamına gelir; bu yüzden genç oyuncuları birbiriyle karşılaştırmanın en adil yoludur."
+    },
+    "wonderkids": {
+      "q": "Scout Reporter geleceğin yıldızlarını nasıl buluyor?",
+      "a": "Hidden Attributes dışa aktarımıyla MY'yi özelliklerin mevkiye göre ağırlıklandırılmış toplamı olarak modeller, MY ile PY arasındaki farkın kaç özellik puanına karşılık geldiğini hesaplar ve bunları, bir FM27 antrenman testinde her birinin ne kadar hızlı geliştiğine göre, hâlâ gelişebilen özelliklere dağıtır. Ardından adayları tam potansiyelde FM27 rollerine göre sıralar. Yaşa, profesyonelliğe ve en iyi role göre filtreleyebilirsin.",
+      "more": "Potansiyel tahmini nasıl çalışır"
+    },
+    "potential": {
+      "q": "Oyuncu gösterilen potansiyele gerçekten ulaşacak mı?",
+      "a": "Şart değil. Tahmin, oyuncu PY'sine ulaşırsa varacağı tavandır. Ne kadarına ulaşacağını profesyonellik, oynama süresi, antrenman ve antrenörler belirler; bu yüzden her oyuncu sayfasında bireysel odak, antrenman rolü ve en önemli çalışmaları içeren bir gelişim planı vardır."
+    },
+    "bestXi": {
+      "q": "En İyi İlk 11 seçici nasıl çalışıyor?",
+      "a": "{formationCount} FM hazır dizilişinden birini seç ya da FM tarzı bir taktik sahasında kendi dizilişini kurup kaydet; Scout Reporter içe aktarımından en yüksek toplam puana sahip 11 oyuncuyu seçer, her mevki senin seçtiğin bir ağırlık profiline göre puanlanır (varsayılan olarak FM27 referans rolleri). Toplam transfer değeri için bir alt ve üst sınır koyabilir, sıradaki en iyi seçeneği görmek için oyuncuları hariç tutabilirsin.",
+      "more": "En İyi İlk 11'i aç"
+    },
+    "squad": {
+      "q": "Kadro analizi nasıl çalışıyor?",
+      "a": "Scout Reporter Squad görünümünü (ya da Squad Hidden Attributes görünümünü) kadro ekranında içe aktar, dışa aktar ve CSV'yi Kadro analizi bölümünde içe aktar. Oyuncu içe aktarımından ayrı tutulur, bu yüzden gözlem listen yüklü kalır. Dizilişini seç; en güçlü 11'ini, sonra geri kalanlardan yedek olarak en güçlü 11'i kurar ve kimsenin oynamadığı mevkileri, takım ortalamasının çok altındaki as oyuncuları, yedeği olmayan ya da yedeğe geçişte büyük düşüş yaşanan mevkileri ve 31 yaş ve üstü (kalecilerde 34) as oyuncuları işaretler. Squad görünümü ayrıca takım listeni, kadro statüsünü, sakatlıkları ve antrenörün yıldız puanlarını da dışa aktarır: kiralık giden oyuncular dışarıda bırakılır (istersen sakatlar da), ilk 11 sözü verilip 11'e giremeyen oyuncular ve ilk 11'de oynayan düşük statülü oyuncular işaretlenir, FM'deki ilk 11'in önerilenle karşılaştırılır ve antrenörün bir as oyuncudan çok daha yüksek değerlendirdiği gençler gösterilir. Gizli görünümle bu adaylar öngörülen özelliklerden gelir. Oyuncu içe aktarımında gözlem hedeflerin varsa, her mevkide en zayıf as oyuncunu geçecek olanları listeler.",
+      "more": "Kadro analizini aç"
+    },
+    "staffScouting": {
+      "q": "Personeli nasıl gözlemlerim?",
+      "a": "Scout Reporter Staff görünümünü FM'de bir Personel Arama ekranında içe aktar (bir sütun başlığına sağ tıkla, ardından Görünüşü İçe Aktar), personeli seç ve oyuncularda olduğu gibi bir CSV dışa aktar. O CSV'yi Personel altında içe aktar. Oyuncu içe aktarımından ayrı tutulur, böylece ikisi aynı anda yüklü olabilir.",
+      "more": "Personeli aç"
+    },
+    "staffWords": {
+      "q": "FM26 personel özelliklerini kelimelerle gösteriyor. Bunlar nasıl puanlanıyor?",
+      "a": "Her kelime eski 1 ile 20 arası ölçeğin sabit bir aralığını karşılar: Uyumsuz 1–3, Makul 4–6, Yetkin 7–9, Ortalama 10–11, İyi 12–14, Çok İyi 15–17, Muhteşem 18–19 ve En Üst Düzey 20. Scout Reporter her kelimeyi aralığının ortasından puanlar ve dışa aktarımda kesin sayılar varsa onları kullanır."
+    },
+    "staffRoles": {
+      "q": "Personel rol puanları nasıl hesaplanıyor?",
+      "a": "Her rol, özelliklerinin ağırlıklı ortalamasıdır; fm-scoring'deki 17 personel rolü ve ağırlıkları kullanılır ve FM27'nin personel profillerinde öne çıkardığı temel özelliklerle karşılaştırılarak kontrol edilmiştir. Antrenörler FM'in dokuz antrenörlük grubuna ayrılır (her biri kendi iki antrenörlük özelliği artı disiplin, kararlılık, motivasyon, futbolcu idare yeteneği ve gençlerle çalışmaya göre puanlanır); bunların yanında menajer, asistan menajer, futbol direktörü, altyapı sorumlusu, gözlemci, performans analisti, fizyoterapist ve spor bilimcisi yer alır. Her rol puanı, oyuncu puanlarıyla aynı S++ ile F arası not damgasını alır. Yalnızca o mesleğin ağırlık verdiği özellikleri görmek için tercih edilen mesleğe göre filtrele ya da tüm rolleri sıralı görmek için bir personeli aç."
+    },
+    "backroom": {
+      "q": "En iyi yardımcı ekip personelimi nasıl seçiyor?",
+      "a": "Her personel rolünden kaç kişiye ihtiyacın olduğunu seç ya da hazır bir setten başla (tüm yardımcı ekip, teknik heyet, transfer komitesi, sağlık ekibi). En iyi yardımcı ekip, personel içe aktarımından her rolü en yüksek toplam rol puanını veren kombinasyonla doldurur ve kimseyi iki kez kullanmaz; böylece çok yönlü biri en çok katkı sağladığı yere gider. Bunu serbest personelle ya da tercih ettiği meslek o rol olan personelle sınırlayabilir, sıradaki en iyi seçimi görmek için herhangi birini hariç tutabilirsin.",
+      "more": "En iyi yardımcı ekibi aç"
+    }
+  }
+}

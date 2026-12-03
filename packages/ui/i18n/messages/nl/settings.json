@@ -1,0 +1,70 @@
+{
+  "title": "Instellingen",
+  "tabs": {
+    "weights": "Gewichten",
+    "columns": "Kolommen",
+    "look": "Weergave",
+    "app": "App"
+  },
+  "look": {
+    "theme": "Thema",
+    "attributeColours": "Kleuren van eigenschappen"
+  },
+  "theme": {
+    "label": "Thema",
+    "light": "Licht",
+    "dark": "Donker",
+    "system": "Systeem"
+  },
+  "profiles": {
+    "profile": "Profiel",
+    "name": "Naam",
+    "namePlaceholder": "Profielnaam",
+    "createNew": "Nieuw maken",
+    "default": "Standaard",
+    "newName": "Nieuw profiel",
+    "copyName": "{name} kopie"
+  },
+  "weights": {
+    "intro": "Hoeveel elke eigenschap meetelt voor de score van een speler. De scores worden bijgewerkt terwijl je typt. De FM27-rolprofielen zijn gebenchmarkt op de positiestudie (13b) van FM Match Lab.",
+    "weighted": "{count, number} gewogen",
+    "weighting": "Weging",
+    "linear": "Lineair (FM27-benchmark)",
+    "emphasized": "Versterkt (gewichten gekwadrateerd)",
+    "benchmark": "Gebenchmarkte FM27-rolgewichten (FM Match Lab <link>Study 13b</link>).",
+    "profileDescriptions": {
+      "fm27-cb": "FM27-benchmark van FM Match Lab (<link>Study 13b</link>): centrale verdedigers.",
+      "fm27-wb": "FM27-benchmark van FM Match Lab (<link>Study 13b</link>): backs en vleugelverdedigers.",
+      "fm27-dm": "FM27-benchmark van FM Match Lab (<link>Study 13b</link>): verdedigende middenvelders, ook gebruikt voor centrale middenvelders.",
+      "fm27-10": "FM27-benchmark van FM Match Lab (<link>Study 13b</link>): aanvallende middenvelders en vleugelaanvallers.",
+      "fm27-9": "FM27-benchmark van FM Match Lab (<link>Study 13b</link>): spitsen.",
+      "fm27-gk": "FM27-benchmark van FM Match Lab (<link>Study 13b</link>): keepers."
+    },
+    "resetToBenchmark": "Terug naar benchmark",
+    "linearNote": "Lineair past bij hoe de FM27-benchmarks en “t.o.v. leeftijd” zijn gekalibreerd.",
+    "json": {
+      "title": "JSON importeren / exporteren",
+      "label": "Profiel-JSON",
+      "placeholder": "Geëxporteerde profiel-JSON verschijnt hier. Plak hier JSON om te importeren.",
+      "invalid": "Ongeldige profiel-JSON"
+    }
+  },
+  "columns": {
+    "intro": "De eigenschappen die de spelerslijst en de vergelijking als kolommen tonen. Bewaar verschillende sets als profielen.",
+    "shown": "{count, number} getoond"
+  },
+  "colours": {
+    "intro": "De waarde die een eigenschap (1 tot 20) nodig heeft voor elke kleur. De kleuren volgen het lichte of donkere thema.",
+    "band": "Niveau",
+    "minValue": "Minimumwaarde",
+    "preview": "Voorbeeld, 1 tot 20",
+    "bands": {
+      "excellent": "Uitstekende eigenschap",
+      "good": "Goede eigenschap",
+      "average": "Gemiddelde eigenschap",
+      "low": "Lage eigenschap"
+    },
+    "minValueLabel": "{band}: minimumwaarde",
+    "below": "Onder <b>{value, number}</b>"
+  }
+}

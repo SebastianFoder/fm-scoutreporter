@@ -1,7 +1,9 @@
 # Translations
 
-The website and the desktop app are translated into English (the source), French, German, Spanish,
-Italian, Danish, Swedish, Norwegian (Bokmål) and Korean, with [next-intl](https://next-intl.dev).
+The website and the desktop app are translated into English (the source) and every other language FM
+ships: French, German, Spanish, Latin American Spanish, Portuguese, Italian, Dutch, Danish, Swedish,
+Norwegian (Bokmål), Polish, Turkish, Greek, Russian, Arabic, Indonesian, Japanese, Korean and
+Simplified Chinese, with [next-intl](https://next-intl.dev).
 
 On the website the language is in the URL: English has no prefix (`/players`), every other language
 does (`/da/players`, `/ko/faq`). `apps/web/proxy.ts` rewrites a prefixed URL to the one page that
@@ -50,6 +52,16 @@ t.rich("list.hint", { b: (c) => <b>{c}</b> });        // "Press <b>Import</b> to
 - Keys are camelCase, grouped by screen or component: `players.list.empty.title`.
 - Numbers: `useFormatNumber()` (or `useIntlLocale()` for `toLocaleString`), never a hard-coded
   `"en-GB"`. Grouping and decimal separators differ by language.
+- Chinese (`zh`) is Simplified Chinese, as FM ships it (简体中文): FM has no Traditional Chinese.
+  Chinese browsers (`zh-CN`, `zh-Hans`, `zh-TW`...) all get it.
+- Latin American Spanish is `es-419` (FM's "Español (Latinoamérica)"): `es-MX`, `es-AR` and every
+  Spanish outside Spain get it; `es` and `es-ES` get Spain's. Portuguese is FM's (European) one,
+  which Brazilian browsers get too.
+- Arabic (`ar`) is right to left: `localeDir()` sets `dir="rtl"` on the page. Use logical classes
+  (`ms-`, `pe-`, `start-`, `text-start`, `border-s`) rather than left/right ones, mirror icons
+  that point back or forward (`rtl:-scale-x-100`), and keep the pitch, position maps and charts
+  over time left to right (`dir="ltr"`): a left-back plays on the left in every language. Numbers
+  stay Western digits (`ar-u-nu-latn`), as in FM.
 - Keep the copy's tone. No em dashes anywhere (the lint bans them): use a comma, colon or new sentence.
 
 ## Football Manager terms
@@ -85,15 +97,25 @@ headers and turns it into the English export the parsers read, for all of FM's l
 
 - The words are in `packages/core/parser/export-terms.json`, made by
   `node scripts/fm-terms/build-export-terms.mjs` from FM's language files. FM has many strings with
-  the same English text, so the right ones are pinned by real exports: English, German, French, Spanish, Italian, Danish, Swedish, Norwegian and Korean
-  exports of the same view (`packages/core/fixtures/`, `fixtures/de/`, `/fr/`, `/it/`, `/da/`, `/sv/`, `/nb/`, `/ko/`, `/es/`) have the same
-  columns in order. Another language's exports in `fixtures/<code>/` (listed in the script's
+  the same English text, so the right ones are pinned by real exports: English, German, French, Spanish, Italian, Danish, Swedish, Norwegian, Korean,
+  Chinese, Japanese, Arabic, Russian, Greek, Turkish, Portuguese, Polish, Dutch, Latin American Spanish and Indonesian exports of the same view (`packages/core/fixtures/`, `fixtures/de/`, `/fr/`, `/it/`, `/da/`, `/sv/`, `/nb/`, `/ko/`, `/es/`,
+  `/zh/`, `/ja/`, `/ar/`, `/ru/`, `/el/`, `/tr/`, `/pt/`, `/pl/`, `/nl/`, `/es-419/`, `/id/`) have the same columns in order: every language FM ships. The Chinese, Japanese,
+  Arabic, Russian and Greek ones are of another save, so they are checked against each other (Turkish,
+  Portuguese, Polish, Dutch, Latin American Spanish and Indonesian: their Squad exports; their player and staff exports are of other people, checked against
+  each other). Another language's exports in `fixtures/<code>/` (listed in the script's
   `LOCAL_FIXTURES`) pin them further.
-- FM's French uses "Exceptionnel" for both Outstanding and Elite staff ratings, so a French staff
-  export reads Elite as Outstanding (18.5 instead of 20); nothing in the export tells them apart.
+- FM's French uses "Exceptionnel" and its Russian "Превосходно" for both Outstanding and Elite staff
+  ratings, so French and Russian staff exports read Elite as Outstanding (18.5 instead of 20); nothing
+  in the export tells them apart.
 - Only values the app calculates with are translated (positions, money, staff ratings, yes/no,
   squad status). Foot strength, dates, personality and club names are shown as exported.
-- The Squad views have no local exports yet. Their headers, squad statuses and positions are pinned
+- Turkish writes position sides with up to two letters ("SğSlM" is RLC); the longest known code is
+  read first.
+- FM's Chinese and Japanese put zero-width spaces inside words (U+200B); they are dropped. Their staff
+  ratings and yes/no words are taken as the exports write them (`EXACT` in the script).
+- The Squad views have no local exports yet, except Chinese, Japanese, Arabic, Russian, Greek, Turkish,
+  Portuguese, Polish, Dutch, Latin American Spanish and Indonesian exports of FM's default Squad view (`fixtures/<code>/squad-overview.csv`), which confirm their injury
+  codes (受伤, 故障, إصابة) and bench spots ("补1", "交 1", "بديل 1"). Their headers, squad statuses and positions are pinned
   from screenshots of FM's Squad screen in each language (`SQUAD_HEADERS` and `STATUSES` in the
   script), and bench spots in any language ("S1", "E1", "R1", Danish "U") read as the bench. Not
   confirmed by a real export yet: the injury code in the Info column (from FM's one "Inj" string)

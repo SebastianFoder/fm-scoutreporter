@@ -1,0 +1,17 @@
+{
+  "players": {
+    "title": "Que guarda-redes poria na lista preferencial?",
+    "body": "Selecione “{testData}” e use o perfil de pesos {role}. De dois guarda-redes de 18 anos, {currentLeader} tem {currentScore} hoje e {prospect} tem {prospectScore}. Ordene por Potencial e {prospect} passa para a frente, {prospectPotential} contra {leaderPotential}. Ponha {currentLeader} na lista preferencial para jogar já e observe {prospect} como opção a longo prazo. O potencial é uma estimativa com o desenvolvimento completo.",
+    "guide": "Como é estimado o potencial dos prodígios"
+  },
+  "bestXi": {
+    "title": "Monte um Melhor 11 com orçamento",
+    "body": "Selecione “{testData}” e mantenha o 4-2-3-1 predefinido com as pontuações atuais e o ponto médio dos valores de transferência. O 11 mais forte custa cerca de {unlimitedCost} e tem média de {unlimitedScore} em 20. Com um limite de {budget}, a ferramenta encontra um 11 que custa {cappedCost} com média de {cappedScore}. Observe {leftWinger} para a ala esquerda dentro desse limite e passe {rightWinger} para a direita.",
+    "guide": "Como são calculadas as pontuações dos papéis"
+  },
+  "squad": {
+    "title": "Onde precisa o plantel de alternativas?",
+    "body": "Selecione “{testData}” e mantenha o 4-2-3-1 predefinido. A visão geral do plantel assinala pouca cobertura a defesa central esquerdo. O titular {starter} tem {starterScore} em 20 e o suplente {backup} tem {backupScore}. Observe um defesa central de rotação que possa cobrir essa posição.",
+    "guide": "Como exportar o seu plantel"
+  }
+}

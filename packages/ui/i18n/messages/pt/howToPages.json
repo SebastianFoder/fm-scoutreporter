@@ -1,0 +1,17 @@
+{
+  "setup": {
+    "title": "Guia de configuração",
+    "description": "Siga estes passos para exportar uma lista de jogadores do Football Manager 27 ou 26 e importá-la nesta app.",
+    "link": "Ir para o importador"
+  },
+  "players": {
+    "title": "Jogadores",
+    "description": "Pontue e ordene jogadores por uma média ponderada dos seus atributos. Sem referência prévia: importe e pronto.",
+    "link": "Ir para Jogadores"
+  },
+  "wonderkids": {
+    "title": "Prodígios",
+    "description": "Estime os atributos no potencial máximo a partir de uma exportação da vista Hidden Attributes (CA, PA, Profissionalismo) e ordene promessas pelos papéis aferidos do FM27.",
+    "link": "Ir para Jogadores"
+  }
+}

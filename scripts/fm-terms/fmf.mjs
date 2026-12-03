@@ -26,6 +26,17 @@ export const FM_LANGUAGE = {
   sv: "Svenska",
   nb: "Norsk",
   ko: "한국어",
+  zh: "简体中文",
+  "es-419": "Español latinoamericano",
+  pt: "Português",
+  nl: "Nederlands",
+  pl: "Polski",
+  tr: "Türkçe",
+  el: "Ελληνικά",
+  ru: "Русский",
+  ar: "اَلْعَرَبِيَّةُ",
+  id: "Bahasa Indonesia",
+  ja: "日本語",
 };
 
 const STEAM = "C:/Program Files (x86)/Steam/steamapps/common";
@@ -87,20 +98,17 @@ function decodeTables(buf, wanted) {
   return tables;
 }
 
-/** FM's string tables for our locales: { [locale]: { [stringId]: string } }. */
+/**
+ * FM's string tables for our locales: { [locale]: { [stringId]: string } }. Read from the per-language
+ * cache of loadAllFmStrings: our 20 languages together are too big for one JSON string.
+ */
 export function loadFmStrings(fmDir) {
-  const file = findLanguagesFile(fmDir);
-  const stat = fs.statSync(file);
-  const cache = path.join(os.tmpdir(), `scoutreporter-fm-strings-${stat.size}-${Math.floor(stat.mtimeMs)}.json`);
-  if (fs.existsSync(cache)) return JSON.parse(fs.readFileSync(cache, "utf8"));
-
-  const byName = decodeTables(decompress(file), new Set(Object.values(FM_LANGUAGE)));
+  const byName = loadAllFmStrings(fmDir);
   const out = {};
   for (const [locale, name] of Object.entries(FM_LANGUAGE)) {
-    if (!byName[name]) throw new Error(`No "${name}" table in ${file}`);
+    if (!byName[name]) throw new Error(`No "${name}" table in FM's languages file`);
     out[locale] = byName[name];
   }
-  fs.writeFileSync(cache, JSON.stringify(out));
   return out;
 }
 
@@ -125,8 +133,11 @@ export function loadAllFmStrings(fmDir) {
   return tables;
 }
 
-/** FM marks grammar on some strings ("~3~Prises de balle"); the game drops the marks. */
-export const cleanFmText = (s) => (typeof s === "string" ? s.replace(/~\d+~/g, "") : s);
+/**
+ * FM marks grammar on some strings ("~3~Prises de balle"); the game drops the marks. Its Chinese
+ * puts zero-width spaces (U+200B) inside words as line-break hints; they are dropped too.
+ */
+export const cleanFmText = (s) => (typeof s === "string" ? s.replace(/~\d+~/g, "").replace(/\u200B/g, "") : s);
 
 /** Strings with FM markup ([%male#1], {de}) are sentence templates, not terms. */
 const isPlain = (s) => typeof s === "string" && s.trim() !== "" && !/[[\]{}~]/.test(s);

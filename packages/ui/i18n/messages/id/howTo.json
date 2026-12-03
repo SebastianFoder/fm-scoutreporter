@@ -1,0 +1,203 @@
+{
+  "tabs": {
+    "label": "Panduan",
+    "setup": "Panduan penyiapan",
+    "players": "Pemain",
+    "wonderkids": "Wonderkid"
+  },
+  "step": {
+    "expand": "Buka",
+    "collapse": "Tutup"
+  },
+  "views": {
+    "hidden": {
+      "name": "Tampilan Hidden Attributes",
+      "label": "Disarankan",
+      "detail": "Setiap atribut plus Profesionalisme, CA dan PA yang tersembunyi. Membuka skor Potensi, untuk menemukan wonderkid."
+    },
+    "standard": {
+      "name": "Tampilan Standard",
+      "label": "Hanya atribut",
+      "detail": "Setiap atribut yang terlihat. Cukup untuk daftar pemain dan XI Terbaik."
+    },
+    "download": "Unduh {name}",
+    "both": "Kedua tampilan mengekspor atribut yang sama, jadi impor dari keduanya bisa dipakai di mana saja. Kamu bisa memasang keduanya dan berganti di antara keduanya di FM."
+  },
+  "setup": {
+    "gameVersion": "Versi game",
+    "installView": {
+      "title": "Pasang Tampilan",
+      "download": "Unduh satu atau kedua file tampilan:",
+      "moveTo": "Pindahkan ke:"
+    },
+    "export": {
+      "title": "Ekspor Pemain dari {game}",
+      "importView": "Klik kanan judul kolom mana pun dan pilih <b>Impor Tampilan</b>",
+      "importDownloaded": "Impor tampilan yang kamu unduh di Langkah {step} (Hidden Attributes atau Standard)",
+      "selectView": "Pilih tampilan itu dari menu tarik-turun <b>Tampilan Kustom</b> (kanan atas daftar pemain)"
+    },
+    "importCsv": {
+      "title": "Impor CSV",
+      "goTo": "Buka <link>pengimpor situs ini</link> dan klik <b>Pilih file CSV</b>.",
+      "navigateTo": "Buka folder:",
+      "done": "Selesai. Selamat menikmati data pemanduan bakatmu!"
+    },
+    "fm27": {
+      "install": {
+        "title": "Pasang FM View Exporter",
+        "intro": "Kami menyarankan <link>FM View Exporter</link>. Alat ini mengekspor daftar pemain apa pun di FM27 (skuad, database pemain atau daftar pantauan) ke CSV dengan satu tombol, dan sudah termasuk BepInEx, jadi tidak ada lagi yang perlu dipasang. Butuh FM27 di Steam dan Windows 10 atau 11.",
+        "setupTitle": "1.1 Opsi A: Program penyiapan (disarankan)",
+        "setupDownload": "Unduh <code>{file}</code> dari <link>halaman Releases</link> lalu jalankan.",
+        "setupFind": "Program ini mencari FM27 di pustaka Steam-mu. Jika tidak ketemu, pilih folder yang berisi <code>{file}</code>.",
+        "setupInstall": "Biarkan format keluaran CSV dan gaya CSV pada pemisah koma bawaan, lalu klik <b>Install</b>.",
+        "setupUpdate": "Untuk memperbarui nanti, jalankan program penyiapan yang baru dan klik Update. Pengaturanmu tetap tersimpan.",
+        "manualTitle": "1.2 Opsi B: Pemasangan manual",
+        "manualDownload": "Unduh <code>{file}</code> dari <link>halaman Releases</link> dan buka folder instalasi FM27-mu:",
+        "manualSteam": "Steam: Klik kanan FM27 → Kelola → Jelajahi berkas lokal",
+        "manualExtract": "Ekstrak isi ZIP (bukan ZIP-nya) ke folder itu. Hasilnya seharusnya seperti ini:",
+        "firstLaunchTitle": "1.3 Peluncuran pertama",
+        "firstLaunch": "Jalankan FM27. Peluncuran pertama butuh beberapa menit karena BepInEx menyiapkan dirinya; peluncuran berikutnya berkecepatan normal. Untuk memeriksa apakah plugin sudah dimuat, buka file ini di folder game dan cari baris yang menyebut <sb>FM View Exporter</sb>:"
+      },
+      "export": {
+        "open": "Buka save FM27-mu dan masuk ke <b>Rekrutmen → Database Pemain</b> (skuad atau daftar pantauan juga bisa)",
+        "filter": "Filter daftar sampai tersisa pemain yang kamu inginkan. Pengekspor mengambil setiap baris di daftar, bukan hanya yang terlihat di layar.",
+        "press": "Tekan <sb>F9</sb> dan jangan klik apa pun sampai selesai. Plugin menggulir daftarnya sendiri; pencarian besar bisa memakan beberapa menit."
+      },
+      "pickFile": "Pilih file terbaru, misalnya <code>{file}</code>, lalu impor.",
+      "help": {
+        "title": "Pemecahan masalah",
+        "f9Title": "F9 tidak melakukan apa-apa",
+        "f9": "Periksa <code>{file}</code> di folder game. “No player list found” berarti tidak ada tabel pemain yang terbuka saat kamu menekan F9.",
+        "startTitle": "Game tidak mau berjalan",
+        "start": "Ganti nama atau hapus <code>{file}</code> di folder game untuk menjalankan tanpa mod, atau hapus pemasangan dengan program penyiapan. Save-mu tidak terpengaruh.",
+        "antivirusTitle": "Peringatan antivirus",
+        "antivirus": "Beberapa pemindai virus menandai program penyiapan karena belum ditandatangani secara digital dan memasang BepInEx. Pakai pemasangan ZIP manual jika kamu lebih suka."
+      }
+    },
+    "fm26": {
+      "bepinex": {
+        "title": "Pasang BepInEx",
+        "downloadTitle": "1.1 Unduh BepInEx",
+        "download": "Buka <link>BepInExPack_FootballManager26</link>, klik Download, lalu ekstrak filenya.",
+        "copyTitle": "1.2 Salin file ke folder FM26-mu",
+        "openFolder": "Buka folder instalasi FM26-mu.",
+        "steam": "Steam: Klik kanan FM26 → Properti → Berkas Terinstal → Jelajahi",
+        "paste": "Tempel file hasil ekstrak di sana. Foldermu seharusnya seperti ini:",
+        "linuxTitle": "1.3 Khusus Linux: atur opsi peluncuran",
+        "linux": "Klik kanan FM26 di Steam → Properti → Opsi Peluncuran, lalu tempel:",
+        "firstLaunchTitle": "1.4 Peluncuran pertama",
+        "firstLaunch": "Jalankan FM26 sekali agar BepInEx bisa menyiapkan diri. Pastikan folder <code>{folder}</code> sekarang sudah ada sebelum melanjutkan."
+      },
+      "plugin": {
+        "title": "Pasang Plugin",
+        "download": "Unduh plugin dari <link>FM26 Player CSV Export</link>.",
+        "copy": "Salin <code>{file}</code> dari ZIP ke:"
+      },
+      "export": {
+        "open": "Buka save FM26-mu dan masuk ke <b>Rekrutmen → Database Pemain</b>",
+        "select": "Pilih pemain yang ingin kamu ekspor",
+        "press": "Tekan <sb>F9</sb> untuk mengekspor"
+      },
+      "selectFile": "Pilih file hasil ekspormu lalu impor."
+    }
+  },
+  "players": {
+    "use": {
+      "title": "Cara memakai daftar pemain",
+      "intro": "Pemain memungkinkanmu mengimpor ekspor pemain dan langsung mengurutkan pemain berdasarkan rata-rata berbobot atribut FM26 mereka. Tanpa data dasar: cukup impor dan beri skor.",
+      "download": {
+        "title": "1. Unduh tampilan",
+        "intro": "Unduh tampilan dan taruh di folder views FM26 atau FM27-mu:",
+        "more": "Lihat <link>panduan penyiapan</link> untuk petunjuk lengkap memasang pengekspor untuk setiap versi game."
+      },
+      "export": {
+        "title": "2. Ekspor pemain dari FM",
+        "open": "Buka save-mu dan masuk ke <b>Rekrutmen → Database Pemain</b>",
+        "importView": "Klik kanan judul kolom → <b>Impor Tampilan</b> lalu muat tampilannya",
+        "selectView": "Pilih tampilan dari menu tarik-turun Tampilan Kustom",
+        "press": "Pilih pemain yang kamu inginkan, lalu tekan <sb>F9</sb>"
+      },
+      "import": {
+        "title": "3. Impor CSV",
+        "goTo": "Buka <link>Pemain</link>, klik <b>Pilih file CSV</b>, lalu buka folder keluaran pengekspormu:",
+        "after": "Pemain langsung diberi skor dan diurutkan setelah impor."
+      },
+      "tune": {
+        "title": "4. Atur bobot dan kolom",
+        "body": "Klik <b>Bobot</b> untuk membuka Pengaturan di bagian bobot dan atur seberapa besar setiap atribut dihitung. Daftar pemain di sebelahnya langsung diurutkan ulang. Klik <b>Kolom</b> untuk memilih atribut mana yang disorot di tabel. Keduanya, serta warna atribut, juga ada di tombol <b>Pengaturan</b> di bagian atas."
+      },
+      "compare": {
+        "title": "5. Bandingkan pemain",
+        "body": "Centang dua pemain atau lebih di daftar dan klik <b>Bandingkan pilihan</b> untuk membuka rincian atribut berdampingan."
+      }
+    },
+    "math": {
+      "title": "Cara pemain diberi skor",
+      "intro": "Scout Reporter memberi skor pemain dengan rata-rata berbobot dari nilai atribut FM26 mentah mereka (skala 1–20), lalu menormalkan rata-rata itu ke skala 100 poin.",
+      "weighted": {
+        "title": "Rata-rata atribut berbobot",
+        "body": "Untuk setiap atribut kamu menentukan bobot (0 = abaikan, makin tinggi = makin penting). Skornya adalah rata-rata berbobot dari semua nilai atribut yang bobotnya bukan nol. Setiap profil memilih cara pembobotan:",
+        "modes": "<b>Linear</b> adalah cara tolok ukur FM27 dikalibrasi dan menjadi bawaan untuk profil baru. <b>Ditekankan</b> mengkuadratkan bobot sehingga menggandakan bobot lebih dari menggandakan pengaruhnya; profil yang dibuat sebelum opsi ini ada tetap memakainya."
+      },
+      "benchmarks": {
+        "title": "Profil tolok ukur FM27",
+        "body": "Bobot hadir dengan enam profil peran (Bek Tengah, Bek Sayap / Pemain Sayap Belakang, Gelandang Bertahan / Gelandang Tengah, Penyerang / Pemain Sayap (10), Striker (9) dan Kiper) yang dibuat dari <study>Study 13b FM Match Lab</study>, yang mengukur nilai satu level setiap atribut di setiap posisi dari 50.000 pertandingan FM27. Setiap peran menyimpan atribut yang dikonfirmasi studi itu, diskalakan sehingga yang paling berharga berbobot 10: laju dan akselerasi di mana-mana, jangkauan lompat terutama untuk bek tengah dan striker, penyelesaian dan kekuatan untuk penyerang, kelincahan dan refleks untuk kiper. Sebagian besar atribut teknis dan mental hampir tidak berpengaruh dalam studi itu, jadi perannya tidak menyertakannya. <arena>Tes posisi FM-Arena</arena> oleh Purity dengan taktik lain menemukan pola yang sama. Percobaan Catenaccio dari studi itu dan <tactics>tes di empat taktik</tactics> oleh harvestgreen22 (1,05 juta pertandingan) mengurutkan atribut hampir sama, dengan hanya laju, stamina dan kelincahan yang bergantung pada bentuk formasi, jadi satu set bobot cocok untuk setiap formasi. <update>Study 30 Match Lab</update> menemukan bahwa FM27 27.1 hampir tidak mengubah hasil, jadi studi itu masih berlaku, meski atribut operan dan tembakan mungkin sedikit bergeser. Sebelum v1.24 peran memakai bobot FM27 dari <scoring>fm-scoring</scoring>, yang masih menyediakan tabel vs Usia. Edit sesukamu; “Kembalikan ke tolok ukur” memulihkan bobot aslinya."
+      },
+      "vsAge": {
+        "title": "vs Usia dan Potensi",
+        "vsAge": "<b>vs Usia</b> membagi rata-rata berbobot dengan tolok ukur FM27 untuk usia pemain (10,3 pada usia 15 sampai 13,8 pada usia 24+). 100% berarti berada di jalur untuk menjadi pemain papan atas Championship / papan bawah Liga Premier di masa puncaknya.",
+        "potential": "Dengan ekspor Hidden Attributes, kolom <b>Potensi</b> muncul: skor yang sama dengan atribut yang diproyeksikan ke PA. <link>Cara kerja perkiraan potensi</link> menjelaskan proyeksinya."
+      },
+      "grades": {
+        "title": "Nilai",
+        "body": "Setiap skor mendapat cap huruf, gaya FM dari A+ turun sampai F, plus S, S+ dan S++ di atas A+ untuk yang benar-benar elite. Nilai membaca rata-rata berbobot pada skala 1–20 dan naik setiap 0,5. Tolok ukur puncak (13,8, pemain papan atas Championship / papan bawah Liga Premier di masa puncaknya) mendapat {grade}. Pemain muda bernilai rendah di Sekarang dan tinggi di Potensi, jadi bandingkan mereka dengan cap Potensi atau vs Usia.",
+        "scale": "Skala nilai",
+        "under": "di bawah {value}"
+      },
+      "normalisation": {
+        "title": "Normalisasi 100 poin",
+        "body": "Rata-rata berbobot berada pada skala atribut FM 1–20. Nilai ini dinormalkan sehingga rata-rata berbobot <sb>13</sb> (dianggap pemain profesional yang solid) menjadi tepat <sb>100</sb>. Skor di atas 100 menunjukkan pemain di atas rata-rata untuk profil bobotmu; di bawah 100 berarti di bawah rata-rata."
+      },
+      "categories": {
+        "title": "Kategori atribut",
+        "body": "Atribut dikelompokkan ke dalam empat kategori (Teknis, Mental, Fisik dan Kemampuan Jaga Gawang), sesuai pengelompokan FM26 sendiri. Kamu bisa memberi bobot atribut dari kategori mana pun dalam profil yang sama, jadi set bobot kiper bisa menyertakan atribut fisik dan mental bersama atribut khusus kiper."
+      },
+      "detail": {
+        "title": "Detail & perbandingan pemain",
+        "body": "Mengklik pemain membuka lembar atribut lengkapnya dengan nilai berkode warna (sangat baik / baik / rata-rata / rendah) berdasarkan pengaturan temamu. Tampilan perbandingan menempatkan dua pemain atau lebih berdampingan dengan perbedaan yang disorot, sehingga mudah melihat di mana satu pemain lebih unggul dari yang lain untuk kebutuhan peranmu."
+      }
+    }
+  },
+  "wonderkids": {
+    "use": {
+      "title": "Cara menemukan wonderkid",
+      "export": {
+        "title": "1. Ekspor dengan tampilan Hidden Attributes",
+        "body": "Impor tampilan Hidden Attributes di FM dan ekspor seperti biasa. Tampilan ini menambahkan <b>Profesionalisme</b>, <b>CA</b> dan <b>PA</b> yang tersembunyi. Ekspor tampilan Standard, atau pemain tanpa CA/PA, tetap diberi skor berdasarkan atribut saat ini."
+      },
+      "import": {
+        "title": "2. Impor dan urutkan",
+        "body": "Impor di <link>Pemain</link> dan urutkan berdasarkan <b>Potensi</b> (skor pada potensi penuh dengan profil bobot pilihanmu) atau <b>vs Usia</b> (seberapa jauh mereka di atas usianya saat ini)."
+      },
+      "inspect": {
+        "title": "3. Periksa prospek",
+        "body": "Klik pemain dan beralih ke <b>Potensi penuh</b> untuk melihat perkiraan atribut pada PA, dengan kenaikan per atribut. <b>Rencana pengembangan</b> di bawahnya menyarankan fokus individu, peran latihan, sesi pengembangan dan pelatih yang paling memaksimalkan mereka."
+      }
+    },
+    "math": {
+      "title": "Cara kerja perkiraan potensi penuh",
+      "ca": {
+        "title": "CA adalah jumlah atribut berbobot biaya",
+        "body": "Setiap poin atribut membutuhkan sejumlah CA tertentu menurut posisi (tabel biaya CA FM27 dari fm-scoring, misalnya Pengambilan Keputusan 10 dan Kelincahan 8 untuk kiper). Pada ekspor Hidden Attributes berisi 109 kiper, CA hampir persis cocok dengan jumlah berbobot biaya (r = 0,99, galat ≈ 2,5 CA). Kecocokan ini dikalibrasi ulang di setiap impor yang punya CA."
+      },
+      "growth": {
+        "title": "Menyebar perkembangan",
+        "body": "Poin tambahan disebar ke atribut yang masih bisa berkembang, masing-masing sebanding dengan ruangnya di bawah 20 dan seberapa cepat atribut itu berkembang dalam uji latihan FM27 harvestgreen22 (pemain 18 tahun berlatih selama semusim, dikumpulkan di fm-scoring). Bek, bek sayap dan DM berkembang seperti jadwal latihan bola bertahan, gelandang tengah seperti campuran, dan pemain sayap, AM dan striker seperti jadwal latihan bola menyerang. Kiper tidak diuji: atribut kiper yang dilatih pelatih kiper berkembang dengan laju latihan pemain lapangan. Atribut fisik melambat setelah usia 21 (laju ¾ sampai 24, lalu 0,4), tiga tahun lebih lambat untuk kiper. Tekad, Agresivitas, Keberanian dan kecenderungan kiper tetap, dan pemain lapangan tidak pernah mengembangkan atribut kiper. Pemain multiposisi memakai rata-rata biaya dan perkembangan dari posisinya."
+      },
+      "reading": {
+        "title": "Membaca angka",
+        "body": "<b>Sekarang</b> dan <b>Potensi</b> adalah skor peran tolok ukur FM27 terbaik (1–20). <b>vs masa puncak</b> membandingkan skor potensi dengan 13,8, tolok ukur yang berkembang penuh. Ini perkiraan batas atas: profesionalisme, menit bermain dan latihan menentukan seberapa banyak PA yang dicapai pemain."
+      }
+    }
+  }
+}

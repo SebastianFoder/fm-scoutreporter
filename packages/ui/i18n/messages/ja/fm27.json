@@ -1,0 +1,96 @@
+{
+  "roles": {
+    "title": "FM27 の役割",
+    "scale": "スコア 0～20",
+    "barTitle": "{hasPotential, select, yes {{role}：現在 {current}、潜在能力 {potential}} other {{role}：現在 {current}}}",
+    "legend": "凡例",
+    "now": "現在",
+    "ageBenchmark": "{age}歳のベンチマーク {value}",
+    "prime": "全盛期 {value}",
+    "vsAge": "年齢比",
+    "potentialVsPrime": "潜在能力と全盛期の比較"
+  },
+  "plan": {
+    "title": "育成プラン",
+    "builtFor": "{atPa, select, yes {PA 到達時の最適な役割向け：{role}（{score}）} other {最適な役割向け：{role}（{score}）}}",
+    "focusLabel": "個別トレーニングフォーカス",
+    "focus": {
+      "quickness": "速さ",
+      "goalkeeperReason": "GKでは俊敏性と反射神経のウェイトが最も大きくなります。FM27 のトレーニングコードを検証したテスターによると、この2つを優先するGKにはこの組み合わせのフォーカスが最適でした。",
+      "quicknessReason": "スピードと加速力は、すべてのフィールドプレーヤーの役割で特にウェイトが大きい能力値です。harvestgreen22 氏のテストでは、このフォーカスでシーズンあたりの伸びが約+1.6から+2.7になりました。現在のスピード {pace}、加速力 {acceleration}。",
+      "attributeReason": "スピードと加速力はすでに{pace}と{acceleration}なので、「速さ」で伸ばせる余地はわずかです。{role}のスコアを最も伸ばせるのは{attribute}です。",
+      "quicknessFallbackReason": "スピードと加速力は、すべてのフィールドプレーヤーの役割で特にウェイトが大きい能力値です。"
+    },
+    "trainingRoleLabel": "トレーニングの役割",
+    "trainingRole": {
+      "goalkeeper": "両方のトレーニング役割を未設定のままにする",
+      "goalkeeperReason": "FM27 のトレーニングコードを検証したテスターによると、GKは役割なしで上記の組み合わせフォーカスにしたときに最も成長しました。",
+      "outfield": "{role, select, defensive {非ポゼッション時は守備的ミッドフィルダー、ポゼッション時はなし} other {非ポゼッション時は攻撃的ミッドフィルダー、ポゼッション時はなし}}",
+      "outfieldReason": "FM27 のトレーニングコードを検証したテスターによると、若いフィールドプレーヤーの CA が最も伸びたのは、非ポゼッション時の役割のみを設定し「速さ」をフォーカスにした場合でした。DF、ウィングバック、守備的MFは守備的ミッドフィルダー、それ以外は攻撃的ミッドフィルダーです。最も伸びたのは予測力でした。これは1人のテスターによる管理された検証の結果です。"
+    },
+    "sessions": {
+      "title": "{role}スコアのための育成セッション",
+      "more": "{attributes}が多め",
+      "nothingExtra": "特になし",
+      "barLabel": "{session}：最良セッションの{percent}",
+      "note": "harvestgreen22 氏の FM27 テストでの各セッションによる役割スコアの伸びを、この選手の能力値に当てはめ、最良のセッションに対する割合で示しています。「多め」は、平均的な育成セッションより多く伸ばせる能力値です。",
+      "goalkeeper": "GKはセッションのテスト対象外でした。GKに必要な能力の大半はゴールキーパーコーチが指導するので、最も優秀なコーチを割り当てましょう。"
+    },
+    "coaching": {
+      "title": "最も重要なコーチング",
+      "subtitle": "{role}の残りの伸びのうち、各コーチンググループが指導する割合",
+      "coach": "指導：{attributes}",
+      "barLabel": "{group}：{percent}"
+    },
+    "notes": "メモ",
+    "items": {
+      "role": {
+        "title": "{role}として育成",
+        "detail": "現在の最適な役割は{bestRole}（{bestScore}）ですが、PA 到達時の能力値は{potentialRole}のほうが適しています（{potentialScore}）。"
+      },
+      "gapClose": {
+        "title": "上限に近い",
+        "detail": "CA {ca} と PA {pa} の差はわずか{gap}です。今後のトレーニングは CA の量よりも配分を決めるので、役割に必要な能力値に向けましょう。"
+      },
+      "gapUnlikely": {
+        "title": "PA 到達は困難",
+        "detail": "{age}歳でまだ CA が{gap}残っていますが、{endAge}歳を過ぎると能力値はほとんど伸びません。現在の能力に近い水準で評価しましょう。"
+      },
+      "gapLeft": {
+        "title": "CA の伸びしろ{gap}",
+        "detail": "{goalkeeper, select, yes {CA {ca} から PA {pa} へ。実質的な成長期間は残り約{seasons, plural, one {#シーズン} other {#シーズン}}です（GKは{endAge}歳を過ぎると成長が大きく鈍ります）。} other {CA {ca} から PA {pa} へ。実質的な成長期間は残り約{seasons, plural, one {#シーズン} other {#シーズン}}です（{endAge}歳を過ぎると成長が大きく鈍ります）。}}"
+      },
+      "minutesPeak": {
+        "title": "育成のピーク年齢",
+        "detail": "16～18歳は能力値が最も速く伸びる時期です。出場時間と対戦相手のレベルがともに CA の成長につながるので、ポジションを確保できるならユースよりトップチームや期限付移籍での出場が有効です。U-18 では、fm-scoring の作者は最小限のスケジュール（戦術セッションなし）を使っています。"
+      },
+      "minutesSenior": {
+        "title": "トップチームでの出場が必要",
+        "detail": "出場時間と対戦相手のレベルが、選手の CA の伸びを左右します。自クラブで先発の座がなければ、先発させてくれる最も強いクラブへ期限付移籍させましょう。"
+      },
+      "minutesPast": {
+        "title": "成長期間を過ぎている",
+        "detail": "{endAge}歳を過ぎると能力値はほとんど伸びません。ここからのトレーニングは、主に今ある能力の配分を変えるものです。"
+      },
+      "profHigh": {
+        "title": "{attribute} {value}",
+        "detail": "fm-scoring のメモによると、成長に最も影響する隠し能力値はプロらしさです。この水準なら、選手は PA を最大限に引き出しやすくなります。"
+      },
+      "profLow": {
+        "title": "{level, select, low {{attribute}が低い（{value}）} other {{attribute}は平均的（{value}）}}",
+        "detail": "fm-scoring のメモによると、成長に最も影響する隠し能力値はプロらしさです。FMで性格を変える方法はメンタリングです。プロらしさの高いベテラン選手がいるメンタリンググループにこの選手を入れましょう（fm-scoring にはメンター向けの選手検索フィルターがあります）。"
+      },
+      "det": {
+        "title": "{attribute} {value}",
+        "detail": "トレーニングで意志の強さが変わることはありません。性格を変えるにはメンタリングを使います。プロらしさを見るには Hidden Attributes ビューでエクスポートしてください。"
+      },
+      "schedule": {
+        "title": "育成セッションを1日にまとめる",
+        "detail": "能力値を伸ばすのは、ボールワーク（ポゼッション、攻撃、守備）、コンディショニング、高強度コンディショニング、個人育成だけです。それ以外のセッションの CA の伸びは休養と変わらず、同じセッションを繰り返してもほとんど効果はありません。あるテスターは育成セッションを1日にまとめ、トレーニング中の負傷判定がない完全休養日を確保しました。これにより、成長はほぼ同じままトレーニング中の負傷リスクが13.8%から4.0%に下がりました。"
+      }
+    },
+    "source": "<link>fm-scoring</link> に集められた FM27 のトレーニング研究に基づきます：harvestgreen22 氏のトレーニングテスト、fm-scoring 作者自身のスケジュールテスト、FM27 のトレーニングコードを検証したテスターの結果。",
+    "younger": "大半は若い選手に当てはまります。",
+    "odds": "成長は月ごとにランダムなので、確約ではなく可能性として捉えてください。"
+  }
+}

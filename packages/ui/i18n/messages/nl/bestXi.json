@@ -1,0 +1,115 @@
+{
+  "intro": "Kiest de best scorende elf uit je import voor een formatie, met een optioneel minimum en maximum voor wat de elf in totaal kost.",
+  "noImport": {
+    "desktop": "Nog geen spelers. Open in FM Spelers zoeken en druk op <kbd>F9</kbd> of Zoekopdracht scannen.",
+    "web": "Nog geen CSV geïmporteerd. Kies hierboven een CSV-bestand of laad de testgegevens om rond te kijken."
+  },
+  "setup": {
+    "title": "Instellingen",
+    "reset": "Herstellen",
+    "minBudget": "Min. budget ({currency})",
+    "maxBudget": "Max. budget ({currency})",
+    "noMinimum": "Geen minimum",
+    "noLimit": "Geen limiet",
+    "budgetInvalid": "Vul een bedrag in zoals 15M, 750K of 2500000. Onleesbare budgetten worden genegeerd.",
+    "budgetHint": "Totaal voor de elf. Typ bedragen zoals 15M of 750K.",
+    "valuation": "Een speler kost",
+    "valuations": {
+      "low": "Onderkant van bereik",
+      "mid": "Midden van bereik",
+      "high": "Bovenkant van bereik"
+    },
+    "includeUnknownFee": "Spelers met onbekende transfersom meenemen ({count, number})",
+    "includeUnknownFeeHint": "Telt alleen bij een budget. FM exporteert €0 of niets als er geen waardering is, en dat is geen vrije transfer. Daarom blijven ze buiten een elf met budget, tenzij je ze meeneemt. Meegenomen tellen ze als {amount} en zijn ze gemarkeerd als Onbekend."
+  },
+  "notices": {
+    "budgetsCross": {
+      "title": "Het minimumbudget ligt boven het maximum.",
+      "body": "Geen elf kan minstens {min} en hooguit {max} kosten."
+    },
+    "slots": {
+      "title": "Niet genoeg spelers voor deze formatie.",
+      "body": "Geen geschikte speler meer voor: {positions}. Alleen natuurlijke posities uit de export tellen.",
+      "leftOut": "Uitgesloten spelers, en spelers met een onbekende transfersom bij een budget, blijven buiten beschouwing."
+    },
+    "budget": {
+      "title": "Geen elf past binnen dit budget.",
+      "range": "Met deze instellingen kost de goedkoopst mogelijke elf {min} en de duurste {max}.",
+      "wider": "Probeer een ruimer budget."
+    }
+  },
+  "excluded": {
+    "label": "Uitgesloten:",
+    "allowAgain": "Deze speler weer toestaan",
+    "allowAgainHidden": "(weer toestaan)",
+    "clearAll": "Alles wissen"
+  },
+  "footnote": "Elke positie krijgt één speler die haar als natuurlijke positie heeft, beoordeeld op de rol van die positie (1–20). De getoonde elf heeft de hoogste totaalscore van alle combinaties die binnen het budget passen.",
+  "unpriced": "{count, plural, one {# speler valt} other {# spelers vallen}} af omdat de export geen prijs geeft (bijvoorbeeld \"Niet te koop\").",
+  "unknownFeeLeftOut": "{count, plural, one {# speler met een onbekende transfersom valt} other {# spelers met een onbekende transfersom vallen}} buiten deze elf met budget.",
+  "unknownFeeIncluded": "{count, plural, one {# speler met een onbekende transfersom telt} other {# spelers met een onbekende transfersom tellen}} als 0 voor het budget.",
+  "result": {
+    "title": "Beste elf",
+    "summary": "Gemiddelde score <b>{average}</b>{basis, select, potential { bij volledig potentieel} other {}} · Kosten <b>{cost}</b>{budget, select, range { (budget {min} tot {max})} max { van {max}} min { (minstens {min})} other {}} · Salarissen <b>{wages} p/w</b>{unknownWages, plural, =0 {} one { (# zonder contract)} other { (# zonder contract)}}",
+    "notOptimal": "De zoektocht had niet genoeg tijd om te bewijzen dat dit echt de beste elf is. Een betere kan hooguit {gap} toevoegen aan de totaalscore van {total}.",
+    "pitchLabel": "De elf op het veld",
+    "columns": {
+      "pos": "Pos",
+      "score": "Score",
+      "scoreTitle": "Rolscore op de schaal 1–20 van FM",
+      "valueTitle": "Transferwaarde in de export",
+      "counted": "Geteld",
+      "countedTitle": "Geteld voor het budget: {valuation, select, low {onderkant van bereik} high {bovenkant van bereik} other {midden van bereik}}",
+      "exclude": "Uitsluiten"
+    },
+    "excludeLabel": "{name} uitsluiten en opnieuw kiezen",
+    "excludeTitle": "Uitsluiten en opnieuw kiezen",
+    "total": "Totaal",
+    "perWeek": "{amount} p/w",
+    "unknownFees": "{count, plural, one {# keuze heeft een onbekende transfersom:} other {# keuzes hebben een onbekende transfersom:}} de kosten laten ze weg, dus het echte totaal kan hoger zijn.",
+    "feeUnknown": "Onbekend",
+    "feeUnknownTitle": "De export geeft geen transfersom voor deze speler; geteld als 0",
+    "freeAgentTitle": "Transfervrij: geen club in de scan"
+  },
+  "formation": {
+    "custom": "Aangepast",
+    "yours": "Jouw formaties",
+    "presets": "FM-standaarden",
+    "moveTo": "{from} naar {spot} ({position}) verplaatsen",
+    "emptySpot": "Lege plek {spot} ({position})",
+    "moveHere": "{from} hierheen verplaatsen",
+    "goalkeeperFixed": "Keeper (vast)",
+    "selected": "{spot} ({position}) geselecteerd: kies een plek om naartoe te verplaatsen, of druk nogmaals om te annuleren",
+    "dragOrSelect": "{spot} ({position}): sleep, of selecteer om te verplaatsen",
+    "keeperStays": "De keeper blijft op doel",
+    "dragTitle": "{position}: sleep naar een andere plek, of op een positie om te wisselen",
+    "hint": {
+      "dropSwap": "Loslaten om {from} en {to} te wisselen.",
+      "dropMove": "Loslaten om {from} naar {to} te verplaatsen.",
+      "dropCancel": "Laat los op een plek, of ergens anders om te annuleren.",
+      "moving": "{spot} verplaatsen: klik op een plek (of een andere positie om te wisselen), of nogmaals op {spot} om te annuleren.",
+      "idle": "Sleep een positie naar een andere plek, of op een positie om ze te wisselen."
+    },
+    "delete": "“{name}” verwijderen",
+    "namePlaceholder": "Geef deze formatie een naam",
+    "myPlaceholder": "Mijn {formation}",
+    "nameLabel": "Naam voor deze formatie",
+    "save": "Opslaan",
+    "scoredAs": "Beoordeeld als",
+    "roleFor": "Rol voor {spot}, {position}",
+    "auto": "Auto: {role}",
+    "rolesFrom": "Rollen zijn je gewichtsprofielen uit <link>Spelers</link>."
+  },
+  "basis": {
+    "label": "Spelers beoordelen op",
+    "potential": "Volledig potentieel",
+    "potentialTitle": "Eigenschappen geprojecteerd naar PN",
+    "needsTitle": "Vereist HN en PN: exporteer met de {view}-weergave",
+    "needs": "Volledig potentieel vereist de {view}-weergave."
+  },
+  "pitch": {
+    "nobody": "Niemand",
+    "nobodyTitle": "{spot}: niemand in de selectie speelt {position}",
+    "entryTitle": "{name}, {spot} ({position}), {score}"
+  }
+}

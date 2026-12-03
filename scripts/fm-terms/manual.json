@@ -84,5 +84,103 @@
     "staffAttributeAbbr.analysingData",
     "staffAttributeAbbr.physiotherapy",
     "staffAttributeAbbr.sportsScience"
+  ],
+  "zh": [
+    "fm27Roles.fm27-10",
+    "backroomSets.full",
+    "backroomSets.coaching",
+    "terms.wonderkid",
+    "terms.backroom",
+    "terms.forward",
+    "terms.budget"
+  ],
+  "es-419": [
+    "fm27Roles.fm27-10",
+    "backroomSets.full",
+    "terms.backroom",
+    "terms.budget",
+    "coachingGroups.possessionTechnical",
+    "terms.wage",
+    "terms.forward"
+  ],
+  "pt": [
+    "fm27Roles.fm27-10",
+    "backroomSets.full",
+    "terms.backroom",
+    "terms.budget",
+    "attributes.punching",
+    "attributes.rushingOutTendency",
+    "attributeGroups.mental",
+    "attributeGroups.physical",
+    "attributeGroups.hidden",
+    "staffAttributes.technical",
+    "coachingGroups.attackingTactical",
+    "backroomSets.coaching"
+  ],
+  "nl": [
+    "fm27Roles.fm27-10",
+    "backroomSets.full",
+    "terms.backroom",
+    "terms.budget",
+    "terms.forward"
+  ],
+  "pl": [
+    "fm27Roles.fm27-10",
+    "backroomSets.full",
+    "terms.backroom",
+    "terms.budget",
+    "attributeGroups.hidden",
+    "terms.player"
+  ],
+  "tr": [
+    "fm27Roles.fm27-10",
+    "backroomSets.full",
+    "terms.backroom",
+    "terms.budget",
+    "staffAttributes.manManagement",
+    "staffAttributes.sportsScience",
+    "terms.positions",
+    "terms.forward"
+  ],
+  "el": [
+    "fm27Roles.fm27-10",
+    "backroomSets.full",
+    "terms.backroom",
+    "terms.budget",
+    "attributeGroups.hidden",
+    "terms.forward"
+  ],
+  "ru": [
+    "fm27Roles.fm27-10",
+    "backroomSets.full",
+    "terms.backroom",
+    "terms.budget",
+    "attributeGroups.hidden",
+    "staffRoles.physio",
+    "terms.forward"
+  ],
+  "ar": [
+    "fm27Roles.fm27-10",
+    "backroomSets.full",
+    "terms.backroom",
+    "terms.budget",
+    "attributeGroups.hidden",
+    "terms.player"
+  ],
+  "id": [
+    "fm27Roles.fm27-10",
+    "backroomSets.full",
+    "terms.backroom",
+    "terms.budget",
+    "staffAttributes.manManagement",
+    "terms.expires",
+    "terms.wonderkid"
+  ],
+  "ja": [
+    "fm27Roles.fm27-10",
+    "backroomSets.full",
+    "terms.backroom",
+    "terms.budget",
+    "attributeGroups.hidden"
   ]
 }

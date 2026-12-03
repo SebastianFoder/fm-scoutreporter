@@ -1,0 +1,102 @@
+{
+  "intro": "Beoordeel, rangschik en vergelijk spelers uit een spelersexport van Football Manager 27 of 26. Alles draait in je browser; de CSV verlaat je computer nooit.",
+  "desktop": {
+    "title": "Desktop-app voor Windows",
+    "body": "Sla de export over: hij leest de spelers in je spelerszoekopdracht in FM rechtstreeks uit het spel, met echte HN en PN.",
+    "cta": "Downloaden"
+  },
+  "sections": {
+    "title": "Onderdelen",
+    "section": "Onderdeel",
+    "whatItDoes": "Wat het doet",
+    "needs": "Nodig",
+    "open": "Openen"
+  },
+  "modes": {
+    "players": {
+      "name": "Spelers",
+      "blurb": "Beoordeel en rangschik spelers op je eigen gewichten of de FM27-rollen, vergelijk ze en vind wonderkinderen: met HN en PN krijgt elke speler een Potentieel-score bij volledig potentieel. Beste elf kiest de sterkste elf voor een formatie binnen een budget.",
+      "needs": "Standard- of Hidden Attributes-weergave",
+      "cta": "Spelers openen"
+    },
+    "squad": {
+      "name": "Selectieanalyse",
+      "blurb": "Importeer je eigen selectie en kies je formatie om je eerste en tweede elftal te zien, dunne of zwakke posities, ouder wordende basisspelers, talenten die klaar zijn voor de volgende stap, problemen met de elftalstatus en versterkingen uit je scoutingimport.",
+      "needs": "Squad- of Squad Hidden Attributes-weergave",
+      "cta": "Selectieanalyse openen"
+    },
+    "staff": {
+      "name": "Staf",
+      "blurb": "Rangschik trainers, scouts, analisten en directeuren op elke stafrol, met de woordbeoordelingen van FM26 terugvertaald naar 1–20. Beste technische staf kiest de sterkste stafleden voor de rollen die je nodig hebt, niemand twee keer.",
+      "needs": "Staff-weergave",
+      "cta": "Staf openen"
+    }
+  },
+  "screens": {
+    "players": "Spelers",
+    "bestXi": "Beste elf",
+    "staff": "Staf",
+    "backroom": "Beste technische staf"
+  },
+  "moreScreens": "Meer schermen",
+  "screenshots": {
+    "open": "{title} openen",
+    "alt": "{title}: {caption}",
+    "squad": {
+      "title": "Selectieanalyse",
+      "caption": "Je eerste en tweede elftal, dunne bezetting, zwakke schakels en wie moet starten."
+    },
+    "players": {
+      "title": "Spelerslijst",
+      "caption": "Elke speler beoordeeld op jouw gewichten of een FM27-rol, met cijfers, t.o.v. leeftijd en waarde."
+    },
+    "bestXi": {
+      "title": "Beste elf",
+      "caption": "De beste elf voor elke formatie, binnen een transferbudget."
+    },
+    "player": {
+      "title": "Spelerpaneel",
+      "caption": "Klik op een speler voor zijn profiel, HN, PN en eigenschappen in een zijpaneel."
+    },
+    "staff": {
+      "title": "Staf",
+      "caption": "Trainers, scouts en directeuren beoordeeld op 17 stafrollen."
+    },
+    "backroom": {
+      "title": "Beste technische staf",
+      "caption": "De stafleden die je voor elke rol aanneemt, niemand twee keer."
+    }
+  },
+  "start": {
+    "title": "Spelers uit FM halen",
+    "exporter": "Installeer een exporter: FM View Exporter voor FM27, of BepInEx met de plug-in FM26 Player CSV Export.",
+    "view": "Importeer de Scout Reporter-weergave in de spelersdatabase van FM (klik met rechts op een kolomkop en dan op Weergave importeren).",
+    "export": "Selecteer spelers en druk op <kbd>F9</kbd> om een CSV te exporteren.",
+    "import": "Importeer die CSV onder Spelers.",
+    "guide": "Volledige installatiegids",
+    "faq": "Veelgestelde vragen"
+  },
+  "views": {
+    "title": "Weergavebestanden (.fmf)",
+    "hidden": {
+      "name": "Hidden Attributes-weergave",
+      "summary": "Standard-weergave plus de verborgen Professionalisme, HN en PN. Aanbevolen."
+    },
+    "standard": {
+      "name": "Standard-weergave",
+      "summary": "Alle zichtbare eigenschappen van spelers."
+    },
+    "squadHidden": {
+      "name": "Squad Hidden Attributes-weergave",
+      "summary": "Squad-weergave plus de verborgen Professionalisme, HN en PN."
+    },
+    "squad": {
+      "name": "Squad-weergave",
+      "summary": "Je selectiescherm: elke eigenschap plus opstelling, elftalstatus, blessures en sterren van de trainers. Voor de Selectieanalyse."
+    },
+    "staff": {
+      "name": "Staff-weergave",
+      "summary": "Elke stafeigenschap, gewenste functie, club en persoonlijkheid. Voor de modus Staf."
+    }
+  }
+}

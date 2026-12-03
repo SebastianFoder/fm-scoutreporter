@@ -1,0 +1,89 @@
+{
+  "selectedCount": "{count, plural, one {# geselecteerd} other {# geselecteerd}}",
+  "home": {
+    "intro": "Beoordeel, rangschik en vergelijk spelers. Met HN en PN (een scan of een Hidden Attributes-export) vinden Potentieel en t.o.v. leeftijd de wonderkinderen: sorteer op Potentieel om te zien wie de beste kan worden. FM27-rolprofielen (gebenchmarkt op de positiestudie van FM Match Lab) staan onder Gewichten.",
+    "scoredWith": "Beoordeeld met <link>{profile}</link>",
+    "myPlayersTitle": "Jouw spelers zijn die uit je selectie-import",
+    "showMyPlayers": "Mijn spelers tonen ({count})",
+    "weights": "Gewichten",
+    "columns": "Kolommen",
+    "compareSelected": "Selectie vergelijken ({count})",
+    "emptyDesktop": "Nog geen spelers. Open in FM Spelers zoeken en druk op <kbd>F9</kbd> of Zoekopdracht scannen.",
+    "empty": "Nog geen CSV geïmporteerd. Kies hierboven een CSV-bestand of laad de testgegevens om rond te kijken."
+  },
+  "list": {
+    "searchLabel": "Spelers zoeken op naam",
+    "searchPlaceholder": "Zoek op voor-, tussen- of achternaam",
+    "clearSearch": "Zoekopdracht wissen",
+    "noMatch": "Geen spelers gevonden voor “{query}”",
+    "select": "Selecteren",
+    "selectPlayer": "{name} selecteren",
+    "openInNewTab": "Openen in nieuw tabblad",
+    "openPlayerInNewTab": "{name} openen in nieuw tabblad",
+    "loading": "Tabel laden…",
+    "columns": {
+      "position": "Pos",
+      "score": "Score",
+      "vsAge": "t.o.v. lft",
+      "vsAgeTitle": "Gewogen gemiddelde ten opzichte van de FM27-benchmark voor de leeftijd van de speler",
+      "potentialTitle": "Score met eigenschappen geprojecteerd naar PN (Hidden Attributes-export)",
+      "valueTitle": "Transferwaardebereik van FM (gesorteerd op het midden)"
+    }
+  },
+  "profile": {
+    "subtitle": "{position} · {age, plural, one {# jaar} other {# jaar}} · {eu, select, yes {EU-burger} other {Niet-EU}}",
+    "grades": "Cijfers",
+    "now": "Nu",
+    "noValuation": "Geen waardering",
+    "noWage": "Geen salarisgegevens",
+    "contractExpires": "Contract eindigt",
+    "id": "ID",
+    "attributeView": "Eigenschappen",
+    "current": "Huidig",
+    "fullPotential": "Volledig potentieel",
+    "estimated": "Geschatte eigenschappen bij PN {pa} (vanaf HN {ca}), met de HN-kosten van FM27.",
+    "capped": "Elke trainbare eigenschap zit op het maximum voordat PN is bereikt."
+  },
+  "attributes": {
+    "deltaTitle": "+{delta} ten opzichte van nu"
+  },
+  "positionMap": {
+    "label": "Posities: {position}"
+  },
+  "panel": {
+    "fullPage": "Volledige pagina",
+    "close": "Spelerpaneel sluiten",
+    "closeTitle": "Sluiten (Esc)"
+  },
+  "notFound": {
+    "title": "Speler niet gevonden",
+    "body": "Deze speler zit niet in de huidige import. Importeer een CSV op <link>de pagina Spelers</link> en probeer het opnieuw."
+  },
+  "compare": {
+    "title": "Spelers vergelijken",
+    "intro": "Kies spelers om te vergelijken. Goud, zilver en brons worden per rij toegekend ten opzichte van de geselecteerde spelers.",
+    "clearSelection": "Selectie wissen",
+    "selectFirst": "Eerste {count} selecteren",
+    "choosePlayers": "Spelers kiezen",
+    "searchLabel": "Spelers zoeken",
+    "searchPlaceholder": "Zoek op naam, positie of ID…",
+    "noMatch": "Geen spelers gevonden voor deze zoekopdracht.",
+    "range": "{from}–{to} van {total}",
+    "prev": "Vorige",
+    "next": "Volgende",
+    "removePlayer": "{name} verwijderen",
+    "comparison": "Vergelijking",
+    "comparisonTitle": "Vergelijking <muted>({count})</muted>",
+    "summary": "Score + {count, plural, one {# eigenschap} other {# eigenschappen}}",
+    "metric": "Waarde",
+    "weightedScore": "Gewogen score",
+    "legend": "Legenda",
+    "best": "Beste",
+    "medals": {
+      "gold": "1e",
+      "silver": "2e",
+      "bronze": "3e"
+    },
+    "empty": "Selecteer minstens 2 spelers om te vergelijken."
+  }
+}

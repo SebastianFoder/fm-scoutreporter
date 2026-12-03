@@ -1,0 +1,36 @@
+{
+  "title": "Windows 版 Scout Reporter",
+  "intro": "包含本网站的所有界面，外加<b>扫描搜索</b>：在 Football Manager 中设置球员搜索，按下 <kbd>F9</kbd>，几秒钟后 FM 找到的球员连同你自己的阵容就会出现在球员、最佳十一人、阵容和职员页面中。无需视图文件，也无需导出 CSV。",
+  "screenshotAlt": "球员列表：每名球员都按你的权重或 FM27 角色评分",
+  "get": {
+    "title": "下载",
+    "button": "下载 Windows 版",
+    "version": "版本 {version}",
+    "versionDate": "版本 {version}，{date}",
+    "file": "{file}，{size} MB",
+    "releaseNotes": "更新说明和校验值",
+    "allVersions": "所有版本",
+    "fallback": "安装程序发布在 GitHub 上：<link>Scout Reporter 桌面版发布页</link>。请从最新版本中下载 <b>{file}</b>。",
+    "requirements": "Windows 10 或 11，64 位。Football Manager 27（27.0）或 26（26.3），Steam、Epic 或 Game Pass 版均可。Mac 版正在计划中。"
+  },
+  "install": {
+    "title": "安装",
+    "run": "运行你下载的安装程序。",
+    "smartScreen": "安装程序尚未进行代码签名，因此 Windows SmartScreen 会提示它来自未知发布者。点击<b>更多信息</b>，然后点击<b>仍要运行</b>。",
+    "location": "选择安装位置。安装后会添加开始菜单项和桌面快捷方式。"
+  },
+  "use": {
+    "title": "使用",
+    "start": "启动 Football Manager 并载入你的存档。让 Scout Reporter 在旁边保持打开。",
+    "search": "在 FM 中打开<b>球员搜索</b>（或职员搜索）并设置筛选条件，例如“球员的兴趣：有兴趣”，只看愿意加盟你的球员。",
+    "scan": "按下 <kbd>F9</kbd>（在 FM 中也有效）或点击应用中的<b>扫描搜索</b>。搜索结果中的球员和你自己俱乐部的球员会出现在每个界面中。<b>扫描存档</b>则会读取整个存档，无需搜索。",
+    "hidden": "如果你不想看到 CA、PA 和隐藏属性，可以关闭<b>使用 CA、PA 和隐藏属性</b>。每隔几个游戏内月份重新扫描一次，即可在成长页面跟踪球员成长。",
+    "admin": "如果 Football Manager 以管理员身份运行，Scout Reporter 也需要以管理员身份运行。"
+  },
+  "safe": {
+    "title": "安全吗？",
+    "reader": "应用只读取 Football Manager 的内存，从不修改你的游戏或存档。它唯一会联网询问的，是 GitHub 上是否有新版本（可以关闭）；不会发送任何关于你或你存档的信息。扫描结果保存在你的电脑上，位于 <code>{path}</code>。代码在 <github>GitHub</github> 上开源，每个版本都由 GitHub Actions 在那里构建。内存读取模块改编自 <fmss>FMSuperScout</fmss>（MIT 许可证）。",
+    "updates": "Football Manager 大版本更新后，读取模块可能需要更新。当你的游戏版本与应用适配的版本不同时，应用会发出提醒；有新版本时也会通知你：<b>立即更新</b>会安装新版本，并保留你的设置、扫描结果、权重和阵型。"
+  },
+  "website": "不想安装任何东西？<link>使用网站并导入 CSV 导出文件</link>。"
+}

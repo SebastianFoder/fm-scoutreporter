@@ -204,7 +204,7 @@ export function GrowthClient() {
                 {loading && ` ${t("updating")}`}
               </p>
               <div className="overflow-x-auto">
-                <table className="w-full text-left text-sm tabular-nums">
+                <table className="w-full text-start text-sm tabular-nums">
                   <thead className="bg-paper text-[12px] text-muted">
                     <tr>
                       {header("name", tFm("player"))}

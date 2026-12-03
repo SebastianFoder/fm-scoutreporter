@@ -1,0 +1,203 @@
+{
+  "tabs": {
+    "label": "Handleidingen",
+    "setup": "Installatiegids",
+    "players": "Spelers",
+    "wonderkids": "Wonderkinderen"
+  },
+  "step": {
+    "expand": "Uitklappen",
+    "collapse": "Inklappen"
+  },
+  "views": {
+    "hidden": {
+      "name": "Hidden Attributes-weergave",
+      "label": "Aanbevolen",
+      "detail": "Elke eigenschap plus de verborgen Professionalisme, HN en PN. Maakt Potentieel-scores mogelijk, om wonderkinderen te vinden."
+    },
+    "standard": {
+      "name": "Standard-weergave",
+      "label": "Alleen eigenschappen",
+      "detail": "Elke zichtbare eigenschap. Genoeg voor de spelerslijst en Beste elf."
+    },
+    "download": "{name} downloaden",
+    "both": "Beide weergaven exporteren dezelfde eigenschappen, dus imports uit beide werken overal. Je kunt beide installeren en in FM wisselen."
+  },
+  "setup": {
+    "gameVersion": "Spelversie",
+    "installView": {
+      "title": "De weergave installeren",
+      "download": "Download een of beide weergavebestanden:",
+      "moveTo": "Verplaats ze naar:"
+    },
+    "export": {
+      "title": "Spelers exporteren uit {game}",
+      "importView": "Klik met rechts op een kolomkop en kies <b>Weergave importeren</b>",
+      "importDownloaded": "Importeer de weergave die je in stap {step} hebt gedownload (Hidden Attributes of Standard)",
+      "selectView": "Kies die weergave in het menu <b>Aangepaste weergaven</b> (rechtsboven in de spelerslijst)"
+    },
+    "importCsv": {
+      "title": "De CSV importeren",
+      "goTo": "Ga naar <link>de import van deze site</link> en klik op <b>CSV-bestand kiezen</b>.",
+      "navigateTo": "Ga naar:",
+      "done": "Klaar. Veel plezier met je scoutinggegevens!"
+    },
+    "fm27": {
+      "install": {
+        "title": "FM View Exporter installeren",
+        "intro": "We raden <link>FM View Exporter</link> aan. Het exporteert elke spelerslijst in FM27 (selectie, Speler-database of shortlist) met één toetsdruk naar CSV, en BepInEx zit erbij, dus je hoeft niets anders te installeren. Het vereist FM27 op Steam en Windows 10 of 11.",
+        "setupTitle": "1.1 Optie A: installatieprogramma (aanbevolen)",
+        "setupDownload": "Download <code>{file}</code> van de <link>Releases-pagina</link> en voer het uit.",
+        "setupFind": "Het vindt FM27 in je Steam-bibliotheken. Lukt dat niet, kies dan de map met <code>{file}</code>.",
+        "setupInstall": "Laat het uitvoerformaat op CSV staan en de CSV-stijl op het standaard scheidingsteken (komma), en klik op <b>Install</b>.",
+        "setupUpdate": "Om later bij te werken, voer je het nieuwe installatieprogramma uit en klik je op Update. Je instellingen blijven behouden.",
+        "manualTitle": "1.2 Optie B: handmatige installatie",
+        "manualDownload": "Download <code>{file}</code> van de <link>Releases-pagina</link> en open je FM27-installatiemap:",
+        "manualSteam": "Steam: klik met rechts op FM27 → Beheren → Door lokale bestanden bladeren",
+        "manualExtract": "Pak de inhoud van de ZIP uit (niet de ZIP zelf) in die map. Het moet er zo uitzien:",
+        "firstLaunchTitle": "1.3 Eerste keer starten",
+        "firstLaunch": "Start FM27. De eerste keer starten duurt een paar minuten terwijl BepInEx zich instelt; daarna start het spel op normale snelheid. Om te controleren of de plug-in geladen is, open je dit bestand in de spelmap en zoek je een regel met <sb>FM View Exporter</sb>:"
+      },
+      "export": {
+        "open": "Open je FM27-save en ga naar <b>Werving → Speler-database</b> (een selectie of shortlist werkt ook)",
+        "filter": "Filter de lijst tot de spelers die je wilt. De exporter neemt elke rij in de lijst, niet alleen die op het scherm.",
+        "press": "Druk op <sb>F9</sb> en klik nergens op tot hij klaar is. De plug-in scrolt zelf door de lijst; grote zoekopdrachten kunnen een paar minuten duren."
+      },
+      "pickFile": "Kies het nieuwste bestand, bijvoorbeeld <code>{file}</code>, en importeer het.",
+      "help": {
+        "title": "Problemen oplossen",
+        "f9Title": "F9 doet niets",
+        "f9": "Bekijk <code>{file}</code> in de spelmap. “No player list found” betekent dat er geen spelerstabel open was toen je op F9 drukte.",
+        "startTitle": "Het spel start niet",
+        "start": "Hernoem of verwijder <code>{file}</code> in de spelmap om zonder mods te starten, of verwijder alles met het installatieprogramma. Je saves worden niet aangetast.",
+        "antivirusTitle": "Waarschuwing van antivirus",
+        "antivirus": "Sommige virusscanners markeren het installatieprogramma omdat het nog niet digitaal ondertekend is en BepInEx installeert. Gebruik de handmatige ZIP-installatie als je dat liever doet."
+      }
+    },
+    "fm26": {
+      "bepinex": {
+        "title": "BepInEx installeren",
+        "downloadTitle": "1.1 BepInEx downloaden",
+        "download": "Ga naar <link>BepInExPack_FootballManager26</link>, klik op Download en pak het bestand uit.",
+        "copyTitle": "1.2 Bestanden naar je FM26-map kopiëren",
+        "openFolder": "Open je FM26-installatiemap.",
+        "steam": "Steam: klik met rechts op FM26 → Eigenschappen → Geïnstalleerde bestanden → Bladeren",
+        "paste": "Plak de uitgepakte bestanden daar. Je map moet er zo uitzien:",
+        "linuxTitle": "1.3 Alleen Linux: startopties instellen",
+        "linux": "Klik in Steam met rechts op FM26 → Eigenschappen → Startopties, en plak:",
+        "firstLaunchTitle": "1.4 Eerste keer starten",
+        "firstLaunch": "Start FM26 één keer zodat BepInEx zich kan instellen. Controleer dat de map <code>{folder}</code> nu bestaat voordat je verdergaat."
+      },
+      "plugin": {
+        "title": "De plug-in installeren",
+        "download": "Download de plug-in van <link>FM26 Player CSV Export</link>.",
+        "copy": "Kopieer <code>{file}</code> uit de ZIP naar:"
+      },
+      "export": {
+        "open": "Open je FM26-save en ga naar <b>Werving → Speler-database</b>",
+        "select": "Selecteer de spelers die je wilt exporteren",
+        "press": "Druk op <sb>F9</sb> om te exporteren"
+      },
+      "selectFile": "Selecteer je geëxporteerde bestand en importeer het."
+    }
+  },
+  "players": {
+    "use": {
+      "title": "Zo gebruik je de spelerslijst",
+      "intro": "Met Spelers importeer je een spelersexport en rangschik je spelers meteen op een gewogen gemiddelde van hun FM26-eigenschappen. Geen referentie nodig: importeren en klaar.",
+      "download": {
+        "title": "1. Download een weergave",
+        "intro": "Download een weergave en zet die in je map met FM26- of FM27-weergaven:",
+        "more": "Zie de <link>installatiegids</link> voor volledige installatie-instructies van de exporter voor elke spelversie."
+      },
+      "export": {
+        "title": "2. Exporteer spelers uit FM",
+        "open": "Open je save en ga naar <b>Werving → Speler-database</b>",
+        "importView": "Klik met rechts op een kolomkop → <b>Weergave importeren</b> en laad de weergave",
+        "selectView": "Kies de weergave in het menu Aangepaste weergaven",
+        "press": "Selecteer de spelers die je wilt en druk op <sb>F9</sb>"
+      },
+      "import": {
+        "title": "3. Importeer de CSV",
+        "goTo": "Ga naar <link>Spelers</link>, klik op <b>CSV-bestand kiezen</b> en ga naar de uitvoermap van je exporter:",
+        "after": "Spelers worden direct na het importeren beoordeeld en gesorteerd."
+      },
+      "tune": {
+        "title": "4. Stel gewichten en kolommen in",
+        "body": "Klik op <b>Gewichten</b> om Instellingen bij de gewichten te openen en stel in hoeveel elke eigenschap meetelt. De spelerslijst wordt ernaast live opnieuw gerangschikt. Klik op <b>Kolommen</b> om te kiezen welke eigenschappen in de tabel worden gemarkeerd. Beide, en de kleuren van eigenschappen, vind je ook onder de knop <b>Instellingen</b> bovenaan."
+      },
+      "compare": {
+        "title": "5. Vergelijk spelers",
+        "body": "Vink twee of meer spelers in de lijst aan en klik op <b>Selectie vergelijken</b> om de eigenschappen naast elkaar te zien."
+      }
+    },
+    "math": {
+      "title": "Hoe spelers worden beoordeeld",
+      "intro": "Scout Reporter beoordeelt spelers met een gewogen gemiddelde van hun ruwe FM26-eigenschapswaarden (schaal 1–20) en zet dat gemiddelde om naar een schaal van 100 punten.",
+      "weighted": {
+        "title": "Gewogen gemiddelde van eigenschappen",
+        "body": "Aan elke eigenschap geef je een gewicht (0 = negeren, hoger = belangrijker). De score is het gewogen gemiddelde van alle eigenschappen met een gewicht groter dan nul. Elk profiel kiest een weging:",
+        "modes": "<b>Lineair</b> is hoe de FM27-benchmarks zijn gekalibreerd en is de standaard voor nieuwe profielen. <b>Versterkt</b> kwadrateert de gewichten, zodat een verdubbeld gewicht meer dan dubbel zoveel invloed heeft; profielen van vóór deze optie houden die."
+      },
+      "benchmarks": {
+        "title": "FM27-benchmarkprofielen",
+        "body": "De gewichten komen met zes rolprofielen (Centrale Verdediger, Vleugelverdediger / Aanvallend ingestelde vleugelverdediger, Verdedigende middenvelder / Centrale Middenvelder, Aanvaller / Vleugelaanvaller (10), Spits (9) en Keeper), gebouwd op <study>Study 13b van FM Match Lab</study>, die over 50.000 FM27-wedstrijden mat wat één niveau van elke eigenschap op elke positie waard is. Elke rol houdt de eigenschappen die de studie bevestigt, geschaald zodat de waardevolste 10 weegt: Snelheid en Versnelling overal, Sprongkracht vooral voor centrale verdedigers en spitsen, Afwerken en Kracht voor aanvallers, Behendigheid en Reflexen voor keepers. De meeste technische en mentale eigenschappen tellen in de studie nauwelijks mee, dus de rollen laten ze weg. De <arena>positietest van Purity op FM-Arena</arena> met een andere tactiek vindt hetzelfde patroon. De Catenaccio-run van de studie en de <tactics>test over vier tactieken</tactics> van harvestgreen22 (1,05 miljoen wedstrijden) rangschikken de eigenschappen bijna hetzelfde, waarbij alleen Snelheid, Uithoudingsvermogen en Behendigheid van de opstelling afhangen, dus één set gewichten dient elke formatie. <update>Study 30 van Match Lab</update> vond dat FM27 27.1 de resultaten nauwelijks veranderde, dus de studie geldt nog steeds, al kunnen pass- en schoteigenschappen iets verschuiven. Vóór v1.24 gebruikten de rollen de FM27-gewichten van <scoring>fm-scoring</scoring>, die nog steeds de tabel voor t.o.v. leeftijd leveren. Pas ze gerust aan; “Terug naar benchmark” zet de originelen terug."
+      },
+      "vsAge": {
+        "title": "t.o.v. leeftijd en Potentieel",
+        "vsAge": "<b>t.o.v. leeftijd</b> deelt het gewogen gemiddelde door de FM27-benchmark voor de leeftijd van de speler (10,3 op 15 jaar tot 13,8 op 24+). 100% betekent op koers om op zijn hoogtepunt een sterke Championship-speler of een bescheiden Premier League-speler te worden.",
+        "potential": "Met een Hidden Attributes-export verschijnt een kolom <b>Potentieel</b>: dezelfde score met eigenschappen doorgerekend naar PN. <link>Hoe de potentieelschatting werkt</link> legt de berekening uit."
+      },
+      "grades": {
+        "title": "Cijfers",
+        "body": "Elke score krijgt een letterstempel, in FM-stijl van A+ tot F, plus S, S+ en S++ boven A+ voor de echte top. Cijfers lezen het gewogen gemiddelde op de schaal van 1–20 en gaan per 0,5 omhoog. De topleeftijdbenchmark (13,8, een sterke Championship-speler of een bescheiden Premier League-speler op zijn hoogtepunt) is een {grade}. Jonge spelers scoren laag op Nu en hoog op Potentieel, dus vergelijk ze met het Potentieel-stempel of t.o.v. leeftijd.",
+        "scale": "Cijferschaal",
+        "under": "onder {value}"
+      },
+      "normalisation": {
+        "title": "Omrekening naar 100 punten",
+        "body": "Het gewogen gemiddelde staat op de eigenschapsschaal van 1–20 van FM. Het wordt zo omgerekend dat een gewogen gemiddelde van <sb>13</sb> (een degelijke prof) precies <sb>100</sb> wordt. Scores boven 100 wijzen op bovengemiddelde spelers voor je gewichtsprofiel; onder 100 betekent ondergemiddeld."
+      },
+      "categories": {
+        "title": "Categorieën van eigenschappen",
+        "body": "Eigenschappen zijn verdeeld in vier categorieën (Technisch, Mentaal, Fysiek en Keepen), net als in FM26 zelf. Je kunt eigenschappen uit elke categorie in hetzelfde profiel wegen, dus een set gewichten voor keepers kan fysieke en mentale eigenschappen bevatten naast keeperseigenschappen."
+      },
+      "detail": {
+        "title": "Spelersdetails en vergelijking",
+        "body": "Klik op een speler om zijn volledige eigenschappenoverzicht te openen, met waarden in kleur (uitstekend / goed / gemiddeld / laag) op basis van je thema-instellingen. De vergelijking zet twee of meer spelers naast elkaar met de verschillen gemarkeerd, zodat je makkelijk ziet waar de ene speler beter is dan de andere voor jouw rol."
+      }
+    }
+  },
+  "wonderkids": {
+    "use": {
+      "title": "Zo vind je wonderkinderen",
+      "export": {
+        "title": "1. Exporteer met de Hidden Attributes-weergave",
+        "body": "Importeer de Hidden Attributes-weergave in FM en exporteer zoals gewoonlijk. Die voegt de verborgen <b>Professionalisme</b>, <b>HN</b> en <b>PN</b> toe. Exports van de Standard-weergave, of spelers zonder HN/PN, worden nog steeds beoordeeld op hun huidige eigenschappen."
+      },
+      "import": {
+        "title": "2. Importeer en sorteer",
+        "body": "Importeer het bestand op <link>Spelers</link> en sorteer op <b>Potentieel</b> (de score bij volledig potentieel op het gekozen gewichtsprofiel) of <b>t.o.v. leeftijd</b> (hoe ver ze nu voorlopen op hun leeftijd)."
+      },
+      "inspect": {
+        "title": "3. Bekijk een talent",
+        "body": "Klik op een speler en schakel naar <b>Volledig potentieel</b> om de geschatte eigenschappen bij PN te zien, met de groei per eigenschap. Het <b>Ontwikkelplan</b> daaronder stelt de individuele focus, trainingsrol, ontwikkelsessies en trainers voor die het meeste uit hem halen."
+      }
+    },
+    "math": {
+      "title": "Hoe de schatting bij volledig potentieel werkt",
+      "ca": {
+        "title": "HN is een naar kosten gewogen som van eigenschappen",
+        "body": "Elk eigenschapspunt kost een per positie verschillende hoeveelheid HN (de FM27-tabel met HN-kosten van fm-scoring, bijvoorbeeld Beslissingen 10 en Behendigheid 8 voor een keeper). Op een Hidden Attributes-export van 109 keepers past HN vrijwel precies op de naar kosten gewogen som (r = 0,99, afwijking ≈ 2,5 HN). De fit wordt bij elke import met HN opnieuw gekalibreerd."
+      },
+      "growth": {
+        "title": "De groei verdelen",
+        "body": "De extra punten worden verdeeld over eigenschappen die nog kunnen groeien, elk naar verhouding van de ruimte onder 20 en van hoe snel ze groeiden in de FM27-trainingstest van harvestgreen22 (een 18-jarige die een seizoen traint, verzameld in fm-scoring). Verdedigers, vleugelverdedigers en VM's groeien zoals bij de schema's met verdedigend balwerk, centrale middenvelders als een mix, en vleugelspelers, AM's en spitsen zoals bij de schema's met aanvallend balwerk. Keepers zijn niet getest: hun keeperseigenschappen groeien in het tempo van getrainde veldspelerseigenschappen. Fysieke eigenschappen groeien na 21 langzamer (¾ tempo tot 24, daarna 0,4), voor keepers drie jaar later. Vastberadenheid, Felheid, Lef en de neigingen van keepers blijven gelijk, en veldspelers krijgen nooit groei in keeperseigenschappen. Spelers met meerdere posities gebruiken de gemiddelde kosten en groei van hun posities."
+      },
+      "reading": {
+        "title": "De cijfers lezen",
+        "body": "<b>Nu</b> en <b>Potentieel</b> zijn de beste FM27-benchmarkrolscore (1–20). <b>t.o.v. topleeftijd</b> vergelijkt de potentieelscore met 13,8, de benchmark voor een volgroeide speler. Het is een schatting van het plafond: Professionalisme, speelminuten en training bepalen hoeveel van zijn PN een speler haalt."
+      }
+    }
+  }
+}

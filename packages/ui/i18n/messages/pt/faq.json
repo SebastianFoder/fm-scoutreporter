@@ -1,0 +1,101 @@
+{
+  "title": "Perguntas frequentes",
+  "intro": "Exportar do FM27 e do FM26, privacidade e como funcionam as pontuações. Continua com dúvidas? O <link>guia de configuração</link> explica cada passo.",
+  "groups": {
+    "start": "Primeiros passos",
+    "privacy": "Privacidade",
+    "scores": "Pontuações e notas",
+    "wonderkids": "Prodígios, Melhor 11 e plantéis",
+    "staff": "Equipa Técnica"
+  },
+  "items": {
+    "what": {
+      "q": "O que é o Scout Reporter?",
+      "a": "O Scout Reporter é uma ferramenta de observação grátis para o Football Manager. Importa uma exportação CSV de uma lista de jogadores do FM27 ou do FM26 e ele pontua cada jogador com atributos ponderados, dá-lhes notas de S++ a F, compara-os lado a lado, estima os atributos dos prodígios no potencial máximo e escolhe um Melhor 11 dentro de um orçamento."
+    },
+    "versions": {
+      "q": "Funciona com o FM27 e o FM26?",
+      "a": "Sim. Os dois jogos exportam os mesmos atributos através das vistas do Scout Reporter, por isso as importações de qualquer um funcionam em todos os modos. O FM27 exporta com o FM View Exporter; o FM26 exporta com o BepInEx e o plugin FM26 Player CSV Export. Os perfis de pontuação e as estimativas de evolução estão calibrados com dados do FM27.",
+      "more": "Guia de configuração para as duas versões"
+    },
+    "export": {
+      "q": "Como exporto jogadores do Football Manager para CSV?",
+      "a": "Instale um plugin de exportação (FM View Exporter para o FM27, ou o BepInEx com o plugin FM26 Player CSV Export), transfira um ficheiro de vista do Scout Reporter e coloque-o na pasta de vistas do FM. Na Base de Dados de Jogadores, clique com o botão direito no cabeçalho de uma coluna, escolha Importar visualização, selecione a vista, filtre os jogadores que quer e prima F9. Depois importe o CSV aqui.",
+      "more": "Guia de exportação passo a passo"
+    },
+    "view": {
+      "q": "Que ficheiro de vista devo usar?",
+      "a": "Recomenda-se a vista Hidden Attributes: exporta todos os atributos mais o Profissionalismo oculto, a Capacidade Atual (CA) e o Potencial (PA), o que desbloqueia as pontuações de Potencial para encontrar prodígios. A vista Standard exporta só os atributos visíveis, o que chega para a lista de jogadores e o Melhor 11."
+    },
+    "platforms": {
+      "q": "Funciona em Mac ou Linux?",
+      "a": "O site funciona em qualquer navegador moderno. A exportação é feita dentro do Football Manager: o FM View Exporter para o FM27 precisa da versão Steam no Windows 10 ou 11, e o guia do FM26 inclui a opção de arranque da Steam necessária para correr o BepInEx em Linux."
+    },
+    "free": {
+      "q": "O Scout Reporter é grátis?",
+      "a": "Sim. É grátis, não tem conta nem registo, e o código-fonte é público no GitHub."
+    },
+    "upload": {
+      "q": "O meu CSV ou jogo guardado é enviado para algum lado?",
+      "a": "Não. O CSV é lido e pontuado no seu navegador e nunca é enviado para um servidor. A última importação fica guardada no armazenamento local do navegador para sobreviver a um recarregamento, juntamente com os seus perfis de pesos, destaques e limiares. Importar um novo ficheiro substitui-a, e limpar os dados do site apaga-a."
+    },
+    "analytics": {
+      "q": "Recolhem alguma estatística?",
+      "a": "Apenas visualizações de página anónimas, enviadas para um servidor Umami próprio: que páginas são abertas, o site de origem, e o navegador, sistema operativo e país. Não são usados cookies, e nada do seu CSV, leituras ou jogadores é alguma vez incluído. Na app para PC pode desligar isto em Definições, App, Enviar estatísticas de uso anónimas."
+    },
+    "scoring": {
+      "q": "Como são pontuados os jogadores?",
+      "a": "Cada atributo tem um peso. A pontuação de um jogador é a média ponderada dos seus atributos na escala de 1 a 20 do FM, e a pontuação em 100 pontos divide essa média por 13 (um profissional sólido) e multiplica por 100. Mude os pesos e a lista reordena-se no momento.",
+      "more": "Como são pontuados os jogadores"
+    },
+    "benchmarks": {
+      "q": "O que são os perfis de referência dos papéis do FM27?",
+      "a": "Seis perfis de pesos, Defesa Central, Defesa Lateral / Ala, Médio Defensivo / Médio Centro, Avançado / Extremo (10), Ponta-de-Lança (9) e Guarda-Redes, criados a partir do Study 13b do FM Match Lab, que mediu quanto vale cada atributo em cada posição em 50 000 jogos do FM27. A velocidade e a aceleração lideram em todo o lado, a impulsão conta mais para defesas centrais e pontas-de-lança, a agilidade e os reflexos para os guarda-redes, e a maioria dos atributos técnicos e mentais quase não pesa. Pode editá-los e repô-los na referência a qualquer momento. A tabela vs Idade continua a vir do fm-scoring, cujos pesos de papéis a app usava antes."
+    },
+    "grades": {
+      "q": "O que significam as notas de S++ a F?",
+      "a": "As notas leem a média ponderada na escala de 1 a 20 e sobem de 0,5 em 0,5: S++ começa em {top}, {lowestGrade} em {lowest}, e tudo o que for mais baixo é F. A referência de auge, {prime}, um jogador de topo do Championship ou de fundo da Premier League no seu auge, é {primeGrade}."
+    },
+    "vsAge": {
+      "q": "O que significa vs Idade?",
+      "a": "vs Idade divide a pontuação de um jogador pela referência do FM27 para a sua idade, de {youngestBenchmark} aos {youngestAge} até {prime} aos 24 ou mais. 100% significa que o jogador está a caminho de ser um jogador de topo do Championship ou de fundo da Premier League no seu auge, por isso é a forma mais justa de comparar jogadores jovens entre si."
+    },
+    "wonderkids": {
+      "q": "Como é que o Scout Reporter encontra prodígios?",
+      "a": "Com uma exportação Hidden Attributes, ajusta a CA como uma soma de atributos ponderada pela posição, calcula quantos pontos de atributo compra a diferença entre CA e PA e distribui-os pelos atributos que ainda podem crescer, seguindo a rapidez com que cada um cresceu num teste de treino do FM27. Depois ordena as promessas pelos papéis do FM27 no potencial máximo. Filtre por idade, profissionalismo e melhor papel.",
+      "more": "Como funciona a estimativa de potencial"
+    },
+    "potential": {
+      "q": "Um jogador vai mesmo atingir o potencial mostrado?",
+      "a": "Não necessariamente. A estimativa é o teto se o jogador atingir o seu PA. O profissionalismo, o tempo de jogo, o treino e os treinadores decidem quanto dele atinge, por isso cada página de jogador inclui um plano de desenvolvimento com um foco individual, um papel de treino e as sessões que mais contam."
+    },
+    "bestXi": {
+      "q": "Como funciona a escolha do Melhor 11?",
+      "a": "Escolha uma de {formationCount} formações predefinidas do FM, ou crie a sua num campo de tácticas ao estilo do FM e guarde-a, e o Scout Reporter escolhe os onze jogadores da sua importação com a maior pontuação combinada, com cada posição pontuada num perfil de pesos à sua escolha (por predefinição, os papéis de referência do FM27). Pode definir um valor de transferência total mínimo e máximo, e excluir jogadores para ver a melhor opção seguinte.",
+      "more": "Abrir Melhor 11"
+    },
+    "squad": {
+      "q": "Como funciona a análise do plantel?",
+      "a": "Importe a vista Scout Reporter Squad (ou a vista Squad Hidden Attributes) no ecrã do plantel, exporte-a e importe o CSV na análise do plantel. Fica guardada separadamente da sua importação de jogadores, por isso a sua lista de observação continua carregada. Escolha a sua formação e a app monta o seu onze mais forte, depois o onze mais forte com os restantes como alternativas, e assinala posições que ninguém ocupa, titulares bem abaixo da média da equipa, posições sem suplente ou com uma grande quebra para o suplente, e titulares com 31 anos ou mais (34 para guarda-redes). A vista Squad também exporta a sua ficha de jogo, o estatuto no plantel, as lesões e as estrelas atribuídas pelos treinadores: os jogadores emprestados ficam de fora (e os lesionados também, se quiser), são assinalados os jogadores a quem foi prometida a titularidade e que ficam fora do onze e os jogadores de estatuto baixo que são titulares, o seu onze inicial do FM é comparado com o sugerido, e são apontados os jovens que os treinadores avaliam bem acima de um titular. Com a vista oculta, essas promessas vêm antes dos atributos projetados. Se a sua importação de jogadores tiver alvos de observação, a app lista os que superariam o seu titular mais fraco em cada posição.",
+      "more": "Abrir análise do plantel"
+    },
+    "staffScouting": {
+      "q": "Como observo equipa técnica?",
+      "a": "Importe a vista Scout Reporter Staff numa pesquisa de equipa técnica do FM (botão direito no cabeçalho de uma coluna, depois Importar visualização), selecione os técnicos e exporte um CSV como faz com os jogadores. Importe esse CSV em Equipa Técnica. Fica guardado separadamente da sua importação de jogadores, por isso ambos podem estar carregados ao mesmo tempo.",
+      "more": "Abrir Equipa Técnica"
+    },
+    "staffWords": {
+      "q": "O FM26 mostra os atributos da equipa técnica como palavras. Como são pontuados?",
+      "a": "Cada palavra cobre um intervalo fixo da antiga escala de 1 a 20: Inadequado 1 a 3, Razoável 4 a 6, Competente 7 a 9, Médio 10 a 11, Bom 12 a 14, Muito Bom 15 a 17, Excepcional 18 a 19 e Elite 20. O Scout Reporter pontua cada palavra no meio do seu intervalo e usa os números exatos quando a exportação os tem."
+    },
+    "staffRoles": {
+      "q": "Como são calculadas as pontuações dos papéis da equipa técnica?",
+      "a": "Cada papel é uma média ponderada dos seus atributos, com os 17 papéis de equipa técnica e os pesos do fm-scoring, verificados contra os atributos-chave que o FM27 destaca nos perfis da equipa técnica. Os preparadores dividem-se nos nove grupos de treino do FM (cada um pontuado nos seus dois atributos de treino mais disciplina, determinação, motivação, gestão de pessoal e trabalho com jovens), ao lado de treinador, treinador adjunto, director desportivo, coordenador de formação, olheiro, analista de desempenho, fisioterapeuta e cientista desportivo. Cada pontuação de papel recebe o mesmo selo de nota de S++ a F que as pontuações dos jogadores. Filtre por função preferida para ver só os atributos com peso nessa função, ou abra um membro da equipa técnica para ver todos os papéis ordenados."
+    },
+    "backroom": {
+      "q": "Como é que a Melhor equipa técnica escolhe os meus técnicos?",
+      "a": "Escolha quantos precisa de cada papel da equipa técnica, ou comece por uma predefinição (equipa técnica completa, preparadores, equipa de recrutamento, equipa médica). A Melhor equipa técnica preenche todos os papéis a partir da sua importação de equipa técnica com a combinação que tem a maior pontuação total de papéis, sem nunca usar a mesma pessoa duas vezes, por isso um técnico polivalente vai para onde acrescenta mais. Pode limitar a técnicos livres, a técnicos cuja função preferida é o papel, e excluir qualquer pessoa para ver a melhor escolha seguinte.",
+      "more": "Abrir Melhor equipa técnica"
+    }
+  }
+}

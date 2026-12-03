@@ -22,7 +22,7 @@ const FACTS = [
   "Scoring: weighted attribute averages on FM's 1 to 20 scale, with six FM27 benchmark role profiles measured over 50,000 FM27 matches (FM Match Lab Study 13b), or your own weights. Grades S++ to F; vs Age compares young players with the FM27 benchmark for their age.",
   "Wonderkids: with CA and PA (Hidden Attributes view or the Windows app) it projects every attribute at full potential and ranks prospects on the FM27 roles. It is a ceiling, not a guarantee.",
   "Also: Best XI within a transfer budget for any formation, Squad analysis of your own team, staff scoring on 17 roles and Best backroom.",
-  `Languages: ${LOCALES.map((l) => LOCALE_INFO[l].name).join(", ")}. English URLs have no prefix; other languages are under /fr, /de, /es, /it, /da, /sv, /nb, /ko.`,
+  `Languages: ${LOCALES.map((l) => LOCALE_INFO[l].name).join(", ")}. English URLs have no prefix; other languages are under ${LOCALES.filter((l) => l !== "en").map((l) => `/${l}`).join(", ")}.`,
 ];
 
 const PAGES: { section: string; links: { path: string; name: string; about: string }[] }[] = [

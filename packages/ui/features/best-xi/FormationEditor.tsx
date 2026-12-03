@@ -19,6 +19,7 @@ import type { WeightProfile } from "@scoutreporter/core/types/weights";
 import { useProfileName } from "@scoutreporter/ui/i18n/hooks";
 import { Pitch, spotStyle } from "./PitchLineup";
 import { useSavedFormations } from "./useSavedFormations";
+import { Ltr } from "@scoutreporter/ui/components/Ltr";
 
 /**
  * A resolved role's name for display, without the "FM27 · " prefix: built-in FM27 roles in the current
@@ -164,7 +165,7 @@ export function FormationEditor({
         <select
           value={current?.id ?? "custom"}
           onChange={(e) => choose(e.target.value)}
-          className="field h-9 w-full pl-2.5 text-sm text-ink"
+          className="field h-9 w-full ps-2.5 text-sm text-ink"
         >
           {!current && <option value="custom">{t("custom")}</option>}
           {saved.length > 0 && (
@@ -330,8 +331,8 @@ export function FormationEditor({
 
       <table className="mt-3 w-full text-sm">
         <thead>
-          <tr className="text-left text-[12px] text-muted">
-            <th className="pb-1 pr-2 font-normal">{tTerms("position")}</th>
+          <tr className="text-start text-[12px] text-muted">
+            <th className="pb-1 pe-2 font-normal">{tTerms("position")}</th>
             <th className="pb-1 font-normal">{t("scoredAs")}</th>
           </tr>
         </thead>
@@ -341,16 +342,16 @@ export function FormationEditor({
             const missing = s.role !== AUTO && !profiles.some((p) => p.id === s.role);
             return (
               <tr key={s.spot}>
-                <td className="whitespace-nowrap py-0.5 pr-2">
+                <td className="whitespace-nowrap py-0.5 pe-2">
                   <span className="font-semibold">{s.spot}</span>{" "}
-                  <span className="text-[12px] text-muted">{SLOT_LABEL[s.slot]}</span>
+                  <span className="text-[12px] text-muted"><Ltr>{SLOT_LABEL[s.slot]}</Ltr></span>
                 </td>
                 <td className="py-0.5">
                   <select
                     aria-label={t("roleFor", { spot: s.spot, position: SLOT_LABEL[s.slot] })}
                     value={missing ? AUTO : s.role}
                     onChange={(e) => onChange(slots.map((x) => (x.spot === s.spot ? { ...x, role: e.target.value } : x)))}
-                    className="field h-8 w-full pl-2 text-[13px] text-ink"
+                    className="field h-8 w-full ps-2 text-[13px] text-ink"
                   >
                     <option value={AUTO}>{t("auto", { role: roleName(auto) })}</option>
                     {profiles.map((p) => (

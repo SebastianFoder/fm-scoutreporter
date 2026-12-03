@@ -1,0 +1,115 @@
+{
+  "intro": "インポートした選手から、フォーメーションに合わせて最高スコアの11人を選びます。11人の合計費用に下限と上限を設定することもできます。",
+  "noImport": {
+    "desktop": "まだ選手がいません。FMで選手検索を開き、<kbd>F9</kbd>を押すか「検索をスキャン」を押してください。",
+    "web": "まだCSVがインポートされていません。上でCSVファイルを選ぶか、テストデータを読み込んで試してみてください。"
+  },
+  "setup": {
+    "title": "設定",
+    "reset": "リセット",
+    "minBudget": "予算の下限（{currency}）",
+    "maxBudget": "予算の上限（{currency}）",
+    "noMinimum": "下限なし",
+    "noLimit": "上限なし",
+    "budgetInvalid": "15M、750K、2500000 のように金額を入力してください。読み取れない予算は無視されます。",
+    "budgetHint": "11人の合計額です。15M や 750K のように入力できます。",
+    "valuation": "選手の費用",
+    "valuations": {
+      "low": "範囲の下限",
+      "mid": "範囲の中央値",
+      "high": "範囲の上限"
+    },
+    "includeUnknownFee": "移籍金が不明な選手を含める（{count, number}人）",
+    "includeUnknownFeeHint": "予算を設定したときのみ有効です。FMは評価額がない場合に €0 または空欄をエクスポートしますが、これは自由移籍ではないため、含めない限り予算付きの11人から除外されます。含めた場合は{amount}として計算され、「不明」と表示されます。"
+  },
+  "notices": {
+    "budgetsCross": {
+      "title": "予算の下限が上限を上回っています。",
+      "body": "{min}以上かつ{max}以下で組める11人はありません。"
+    },
+    "slots": {
+      "title": "このフォーメーションを埋めるだけの選手がいません。",
+      "body": "対象となる選手が残っていないポジション：{positions}。エクスポートの本職ポジションのみが対象です。",
+      "leftOut": "除外した選手と、予算設定時に移籍金が不明な選手は対象外です。"
+    },
+    "budget": {
+      "title": "この予算に収まる11人がいません。",
+      "range": "この設定では、最も安い11人で{min}、最も高い11人で{max}です。",
+      "wider": "予算の幅を広げてみてください。"
+    }
+  },
+  "excluded": {
+    "label": "除外：",
+    "allowAgain": "この選手を再び許可",
+    "allowAgainHidden": "（再び許可）",
+    "clearAll": "すべて解除"
+  },
+  "footnote": "各ポジションには、そこを本職とする選手が1人ずつ入り、そのポジションの役割（1～20）で採点されます。表示される11人は、予算に収まる全組み合わせの中で合計スコアが最も高いものです。",
+  "unpriced": "{count, plural, one {#人の選手} other {#人の選手}}は、エクスポートに価格がないため除外されています（例：「売却対象外」）。",
+  "unknownFeeLeftOut": "移籍金が不明な{count, plural, one {#人の選手} other {#人の選手}}は、この予算付きの11人から除外されています。",
+  "unknownFeeIncluded": "移籍金が不明な{count, plural, one {#人の選手} other {#人の選手}}は、予算上0として計算されています。",
+  "result": {
+    "title": "ベスト11",
+    "summary": "平均スコア <b>{average}</b>{basis, select, potential {（潜在能力到達時）} other {}} · 費用 <b>{cost}</b>{budget, select, range {（予算 {min}～{max}）} max { / {max}} min {（{min}以上）} other {}} · 給与 <b>週{wages}</b>{unknownWages, plural, =0 {} one {（契約なし#人）} other {（契約なし#人）}}",
+    "notOptimal": "これが最高の11人であることを証明する前に、探索の時間切れになりました。より良い11人がいても、合計スコア{total}への上積みは最大{gap}です。",
+    "pitchLabel": "ピッチ上の11人",
+    "columns": {
+      "pos": "ポジ",
+      "score": "スコア",
+      "scoreTitle": "FMの1～20スケールでの役割スコア",
+      "valueTitle": "エクスポートの移籍価値",
+      "counted": "計上額",
+      "countedTitle": "予算に計上：{valuation, select, low {範囲の下限} high {範囲の上限} other {範囲の中央値}}",
+      "exclude": "除外"
+    },
+    "excludeLabel": "{name}を除外して選び直す",
+    "excludeTitle": "除外して選び直す",
+    "total": "合計",
+    "perWeek": "週{amount}",
+    "unknownFees": "{count, plural, one {#人は移籍金が不明です：} other {#人は移籍金が不明です：}}費用に含まれていないため、実際の合計はもっと高い可能性があります。",
+    "feeUnknown": "不明",
+    "feeUnknownTitle": "エクスポートにこの選手の移籍金がないため、0として計算",
+    "freeAgentTitle": "フリーエージェント：スキャン内に所属クラブなし"
+  },
+  "formation": {
+    "custom": "カスタム",
+    "yours": "マイフォーメーション",
+    "presets": "FMのプリセット",
+    "moveTo": "{from}を{spot}（{position}）に移動",
+    "emptySpot": "空きスポット {spot}（{position}）",
+    "moveHere": "{from}をここに移動",
+    "goalkeeperFixed": "ゴールキーパー（固定）",
+    "selected": "{spot}（{position}）を選択中：移動先を選ぶか、もう一度押してキャンセル",
+    "dragOrSelect": "{spot}（{position}）：ドラッグ、または選択して移動",
+    "keeperStays": "GKはゴールから動きません",
+    "dragTitle": "{position}：別のスポットにドラッグ、またはポジションに重ねて入れ替え",
+    "hint": {
+      "dropSwap": "ドロップすると{from}と{to}を入れ替えます。",
+      "dropMove": "ドロップすると{from}を{to}に移動します。",
+      "dropCancel": "スポットにドロップしてください。それ以外の場所ではキャンセルされます。",
+      "moving": "{spot}を移動中：スポット（入れ替えるなら別のポジション）をクリックするか、もう一度{spot}をクリックしてキャンセル。",
+      "idle": "ポジションを別のスポットにドラッグするか、別のポジションに重ねて入れ替えます。"
+    },
+    "delete": "「{name}」を削除",
+    "namePlaceholder": "フォーメーション名",
+    "myPlaceholder": "マイ {formation}",
+    "nameLabel": "このフォーメーションの名前",
+    "save": "保存",
+    "scoredAs": "採点の役割",
+    "roleFor": "{spot}（{position}）の役割",
+    "auto": "自動：{role}",
+    "rolesFrom": "役割は<link>選手</link>のウェイトプロファイルです。"
+  },
+  "basis": {
+    "label": "採点の基準",
+    "potential": "潜在能力到達時",
+    "potentialTitle": "PA 到達時の推定能力値",
+    "needsTitle": "CA と PA が必要です：{view}ビューでエクスポートしてください",
+    "needs": "「潜在能力到達時」には{view}ビューが必要です。"
+  },
+  "pitch": {
+    "nobody": "なし",
+    "nobodyTitle": "{spot}：チームに{position}でプレーできる選手がいません",
+    "entryTitle": "{name}、{spot}（{position}）、{score}"
+  }
+}

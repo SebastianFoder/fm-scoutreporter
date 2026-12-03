@@ -1,0 +1,178 @@
+{
+  "scanLabel": {
+    "sample": "Pindaian contoh",
+    "dated": "Pindaian {date}"
+  },
+  "scanButton": {
+    "group": "Pindai Football Manager",
+    "scanning": "Memindai {progress, number, percent}",
+    "search": "Pindai pencarian",
+    "club": "Pindai klub",
+    "clubTitle": "Pindai klub yang kamu latih, termasuk staf klub dan pemain yang dipinjam masuk atau keluar",
+    "searchTitle": "Simpan orang-orang di Pencarian Pemain atau Pencarian Staf FM, plus klubmu (F9)",
+    "save": "Pindai save",
+    "saveTitle": "Simpan setiap pemain dan staf di save"
+  },
+  "counts": {
+    "players": "{count, plural, one {# pemain} other {# pemain}}",
+    "staff": "{count, plural, one {# staf} other {# staf}}",
+    "playersAndStaff": "{players, plural, one {# pemain} other {# pemain}} dan {staff, plural, one {# staf} other {# staf}}"
+  },
+  "home": {
+    "notDesktop": {
+      "title": "Aplikasi desktop",
+      "body": "Halaman ini milik aplikasi desktop Scout Reporter, yang membaca save Football Manager-mu secara langsung. Di situs web, impor ekspor CSV saja: lihat <link>panduan penyiapan</link>."
+    },
+    "title": "Pindai Football Manager",
+    "intro": "Pindai klub menyimpan klubmu, termasuk pinjaman ke dua arah. <b>Pindai pencarian</b> {hotkey, select, on {(atau F9, juga di dalam FM)} other {(atau F9 setelah tombol pintas aktif, juga di dalam FM)}}: buka Pencarian Pemain atau Pencarian Staf di Football Manager, atur filtermu, lalu aplikasi mengambil orang-orang yang ditemukan FM plus klubmu sendiri. <b>Pindai save</b>: setiap pemain dan staf di save, tanpa perlu pencarian. Setiap layar (Pemain, XI Terbaik, Skuad, Staf) bekerja dengan pindaian. Tidak ada yang diubah di game-mu. Tombol F9, atribut tersembunyi dan pembaruan ada di <settings>Pengaturan</settings>.",
+    "phase": "{phase, select, importing {Menyimpan pindaian…} writing {Menulis pindaian…} clubs {Membaca klub…} people {Membaca orang…} other {Membaca memori…}}",
+    "errors": {
+      "notRunning": "Football Manager tidak berjalan",
+      "noAccess": "Football Manager berjalan sebagai administrator",
+      "notLoaded": "Belum ada save yang dimuat",
+      "nothingFound": "Tidak ada pemain yang ditemukan",
+      "tooMuchUnread": "Pindaian tidak lengkap",
+      "noClub": "Tidak ada data klub yang kamu latih",
+      "noSearch": "Tidak ada pencarian di Football Manager",
+      "busy": "Pindaian sedang berjalan",
+      "missingReader": "Pembaca tidak ada",
+      "failed": "Pindaian gagal"
+    },
+    "scanWholeSave": "Atau <link>pindai seluruh save</link> saja.",
+    "doneSearch": "<b>{players, plural, one {# pemain} other {# pemain}}</b> dan {staff, plural, one {# staf} other {# staf}} disimpan: pencarian FM-mu ({search}) plus klubmu{hasClub, select, yes {, {club}} other {}}. Buka <playersLink>Pemain</playersLink>, <squadLink>Skuad</squadLink> atau <growthLink>Perkembangan</growthLink>.",
+    "doneFull": "<b>{players, plural, one {# pemain} other {# pemain}}</b> dan {staff, plural, one {# staf} other {# staf}} dipindai{hasClub, select, yes {, klubmu: {club}} other {}}. Buka <playersLink>Pemain</playersLink>, <squadLink>Skuad</squadLink> atau <growthLink>Perkembangan</growthLink>.",
+    "loading": "Memuat pindaian ke layar…",
+    "clubLoaded": "{club} dimuat, termasuk pinjaman ke dua arah dan staf klub.",
+    "partial": "Layar memuat {players, number} dari {totalPlayers, plural, one {# pemain} other {# pemain}} dan {staff, number} dari {totalStaff, plural, one {# staf} other {# staf}} dari pindaian ini: klubmu plus {loadedFrom}, CA tertinggi lebih dulu, agar layar tetap cepat. Perkembangan selalu membandingkan setiap pemain di kedua pindaian.",
+    "loadedFrom": {
+      "playersSearch": "pemain dari Pencarian Pemain FM ({count, number} ditemukan)",
+      "playersBest": "pemain yang layak dipantau",
+      "staffSearch": "staf dari Pencarian Staf FM ({count, number} ditemukan)",
+      "staffBest": "staf yang layak direkrut"
+    },
+    "version": {
+      "title": "Versi Football Manager tidak dikenali",
+      "body": "Pindaian ini berasal dari FM {version}, tetapi pembacanya dibuat untuk {game}. Cocokkan beberapa pemain dengan game sebelum memercayai angkanya, dan cari pembaruan Scout Reporter.",
+      "unknown": "(versi tidak diketahui)"
+    },
+    "loadError": "Tidak bisa memuat pindaian",
+    "stored": {
+      "title": "Pindaian tersimpan",
+      "kept": "{retention} terbaru disimpan, plus yang diberi bintang, agar <link>Perkembangan</link> bisa membandingkannya.",
+      "disk": "Memakai {size} di disk.",
+      "openFolder": "Buka folder",
+      "loadSample": "Muat pindaian contoh",
+      "empty": "Belum ada pindaian. Tekan Pindai pencarian atau Pindai save, atau muat pindaian contoh untuk melihat-lihat."
+    },
+    "details": {
+      "noClub": "tanpa klub",
+      "scanned": "dipindai {time}",
+      "search": "pencarian FM-mu ({search}) dan klubmu",
+      "wholeSave": "seluruh save",
+      "fmSearch": "Pencarian FM: {search}"
+    },
+    "about": {
+      "title": "Tentang",
+      "version": "Scout Reporter desktop {version}. Mendukung Football Manager 27 (27.0) dan 26 (26.3) di Windows, dari Steam, Epic atau Game Pass.",
+      "reader": "Pembaca hanya membaca memori Football Manager; tidak pernah mengubah game atau save-mu. Diadaptasi dari <link>FMSuperScout</link> karya mavarobli (lisensi MIT). Terima kasih!",
+      "credits": "Bobot peran FM27 dari <matchLab>FM Match Lab</matchLab>; tolok ukur usia, biaya CA dan bobot staf dari <scoring>jamiebolden/fm-scoring</scoring>; riset latihan oleh harvestgreen22."
+    }
+  },
+  "scanRow": {
+    "star": "Beri bintang {label}",
+    "unstar": "Hapus bintang {label}",
+    "starredTitle": "Berbintang: tidak pernah dihapus untuk memberi ruang bagi pindaian baru",
+    "starTitle": "Beri bintang: jangan hapus pindaian ini untuk memberi ruang bagi yang baru",
+    "rename": "Ganti nama {label}",
+    "renameTitle": "Ganti nama",
+    "inUse": "Dipakai",
+    "inUseClub": "Hanya klubku",
+    "versionDiffers": "versi berbeda",
+    "nameFor": "Nama untuk {label}",
+    "useClub": "Muat hanya klubku",
+    "use": "Pakai",
+    "delete": "Hapus {label}"
+  },
+  "settings": {
+    "loading": "Memuat pengaturan…",
+    "scanning": "Pemindaian",
+    "hidden": {
+      "title": "Pakai CA, PA dan atribut tersembunyi",
+      "body": "Aktif: layar mendapat kemampuan saat ini dan potensial setiap pemain serta Profesionalisme, yang dibutuhkan skor Potensi. Nonaktif: semuanya tidak disertakan, seperti ekspor FM biasa, dan Perkembangan hanya menampilkan perubahan atribut."
+    },
+    "hotkey": {
+      "title": "F9 memindai pencarianmu dari mana saja",
+      "body": "Selama aplikasi berjalan, F9 menjalankan Pindai pencarian, juga di dalam FM. Aplikasi lain tidak menerima F9 selama itu."
+    },
+    "database": "Database",
+    "databases": {
+      "men": "Pria",
+      "women": "Wanita",
+      "both": "Keduanya"
+    },
+    "keep": "Simpan",
+    "keepSuffix": "pindaian",
+    "retentionNote": "Pindaian berbintang disimpan di luar jumlah ini dan tidak pernah dihapus untuk memberi ruang. Pindaian pencarian memakai beberapa MB, seluruh save sekitar 140 MB.",
+    "updates": "Pembaruan",
+    "checkUpdates": {
+      "title": "Periksa pembaruan",
+      "body": "Menanyakan versi terbaru ke GitHub saat aplikasi dimulai dan setiap beberapa jam. Tidak ada data tentangmu atau save-mu yang dikirim. Memperbarui tetap menyimpan pengaturan, pindaian, bobot dan formasimu."
+    },
+    "checking": "Memeriksa…",
+    "checkNow": "Periksa sekarang",
+    "updateAvailable": "Versi {latest} sudah rilis (kamu punya {current}): lihat bilah di atas.",
+    "upToDate": "Kamu sudah memakai versi terbaru ({current}).",
+    "version": "Versi {current}.",
+    "privacy": "Privasi",
+    "usageStats": {
+      "title": "Kirim statistik penggunaan anonim",
+      "body": "Menghitung layar mana yang dibuka, untuk melihat apa yang dipakai. Data dikirim ke server statistik milik pengembang sendiri, tanpa cookie, dan tidak pernah menyertakan save, pindaian, pemain atau apa pun yang bisa mengidentifikasimu."
+    }
+  },
+  "update": {
+    "installing": "Memasang Scout Reporter {version}. Aplikasi akan tertutup dan terbuka lagi sebentar lagi.",
+    "downloading": "Mengunduh Scout Reporter {version}… {progress, number, percent}",
+    "available": "Scout Reporter {version} sudah rilis",
+    "availableDetail": "(kamu punya {current}). Memperbarui tetap menyimpan pengaturan, pindaian, bobot dan formasimu.",
+    "updateNow": "Perbarui sekarang",
+    "whatsNew": "Yang baru",
+    "downloadYourself": "Unduh sendiri",
+    "hide": "Sembunyikan sampai ada versi lebih baru dari {version}"
+  },
+  "growth": {
+    "title": "Perkembangan",
+    "notDesktop": "Perkembangan membandingkan pindaian tersimpan dan merupakan bagian dari aplikasi desktop Scout Reporter.",
+    "intro": "Seberapa besar peningkatan setiap pemain di antara dua pindaian save-mu. Pindai secara rutin (setiap beberapa bulan dalam game) untuk mengikuti pemain mudamu dan menemukan pemain yang melejit di seluruh dunia.",
+    "twoNeeded": {
+      "title": "Butuh dua pindaian",
+      "body": "Perkembangan membandingkan dua pindaian. Kamu punya {count, number}. <link>Pindai</link> lagi nanti di save-mu."
+    },
+    "from": "Dari",
+    "to": "Ke",
+    "option": "{label} ({count, plural, one {# pemain} other {# pemain}})",
+    "gainedAtLeast": "Naik paling sedikit",
+    "ca": "CA",
+    "any": "berapa pun",
+    "maxAge": "Usia maks",
+    "search": "Cari",
+    "searchPlaceholder": "Pemain atau klub",
+    "clubScans": "Pindaian klub hanya memuat klub yang kamu latih, termasuk pinjamannya. Perkembangan membandingkan pemain yang ada di kedua pindaian. Pakai Pindai save di <link>halaman Pindaian</link> untuk mengikuti seluruh save.",
+    "searchScans": "Pindaian pencarian FM-mu memuat pemain dari pencarian itu dan klubmu sendiri, jadi Perkembangan mencakup pemain yang ada di kedua pindaian. Klubmu sendiri ada di setiap pindaian. Untuk mengikuti setiap pemain di save, pakai Pindai save di <link>halaman Pindaian</link>.",
+    "sameScan": {
+      "title": "Pindaian yang sama dua kali",
+      "body": "Pilih dua pindaian yang berbeda."
+    },
+    "compareError": "Tidak bisa membandingkan pindaian",
+    "comparing": "Membandingkan pindaian…",
+    "summary": "{total, plural, one {# pemain} other {# pemain}}{hasDays, select, yes { selama {days, plural, one {# hari dalam game} other {# hari dalam game}}} other {}}{newPlayers, select, search {, plus {newCount, plural, one {# pemain yang hanya ada di pindaian yang lebih baru} other {# pemain yang hanya ada di pindaian yang lebih baru}}} full {, plus {newCount, plural, one {# pemain baru (angkatan muda atau liga yang baru dimuat)} other {# pemain baru (angkatan muda atau liga yang baru dimuat)}} tanpa pindaian sebelumnya} other {}}.",
+    "updating": "Memperbarui…",
+    "columns": {
+      "ca": "CA",
+      "caChange": "Perubahan CA",
+      "paChange": "Perubahan PA",
+      "biggestChanges": "Perubahan terbesar"
+    },
+    "firstOnly": "Menampilkan {max, number} pertama: persempit filter untuk melihat yang lain",
+    "showMore": "Tampilkan {count, number} lagi"
+  }
+}

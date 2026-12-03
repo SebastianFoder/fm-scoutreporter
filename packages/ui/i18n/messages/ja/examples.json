@@ -1,0 +1,17 @@
+{
+  "players": {
+    "title": "ショートリストに入れるGKはどちら？",
+    "body": "「{testData}」を選び、{role}のウェイトプロファイルを使います。18歳のGK2人のうち、現時点のスコアは{currentLeader}が{currentScore}、{prospect}が{prospectScore}です。潜在能力で並べ替えると{prospect}が{prospectPotential}対{leaderPotential}で逆転します。即戦力として{currentLeader}をショートリストに入れ、長期的な選択肢として{prospect}をスカウトしましょう。潜在能力は完全に成長した時点での推定値です。",
+    "guide": "ワンダーキッドの潜在能力の推定方法"
+  },
+  "bestXi": {
+    "title": "予算内でベスト11を組む",
+    "body": "「{testData}」を選び、初期設定の4-2-3-1、現在のスコア、移籍価値の中央値のまま使います。最強の11人は推定{unlimitedCost}で、平均は20点中{unlimitedScore}です。上限を{budget}にすると、平均{cappedScore}で費用{cappedCost}の11人が見つかります。その上限内で左ウイングに{leftWinger}をスカウトし、{rightWinger}を右に移しましょう。",
+    "guide": "役割スコアの計算方法"
+  },
+  "squad": {
+    "title": "チームの補強が必要なポジションは？",
+    "body": "「{testData}」を選び、初期設定の4-2-3-1のまま使います。チーム概要で左センターバックの層の薄さが示されます。先発の{starter}は20点中{starterScore}、控えの{backup}は{backupScore}です。この枠をカバーできるローテーション要員のセンターバックをスカウトしましょう。",
+    "guide": "チームのエクスポート方法"
+  }
+}

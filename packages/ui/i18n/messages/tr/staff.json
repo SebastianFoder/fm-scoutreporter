@@ -1,0 +1,138 @@
+{
+  "roles": {
+    "names": {
+      "coach-attacking-tactical": "Antrenör: taktik hücum",
+      "coach-attacking-technical": "Antrenör: teknik hücum",
+      "coach-defending-tactical": "Antrenör: taktik savunma",
+      "coach-defending-technical": "Antrenör: teknik savunma",
+      "coach-possession-tactical": "Antrenör: topa sahipken taktik",
+      "coach-possession-technical": "Antrenör: topa sahipken teknik"
+    },
+    "summaries": {
+      "manager": "Yetenek değerlendirme, motivasyon, futbolcu idaresi ve taktiksel bilgi, ardından antrenörlük özellikleri.",
+      "assistant-manager": "Raporlar, takım konuşmaları ve maç tavsiyeleri için yetenek değerlendirme, motivasyon ve futbolcu idaresi.",
+      "director-of-football": "Yetenek ve potansiyel değerlendirme. İşletme Bilgisi (o da kullanılır) gizli olduğu için puanlanmaz.",
+      "head-of-youth": "Potansiyel değerlendirme ve gençlerle çalışma, altyapı alımının kalitesini belirler (FM24 kodu). Yetenek değerlendirme yalnızca alım önizlemesini daha kesin yapar. Gizli Profesyonelliği alımınkini etkiler: bunu elle kontrol et.",
+      "coach-attacking-tactical": "Soğukkanlılık, Özel Yetenek ve Topsuz Alan çalıştırır.",
+      "coach-attacking-technical": "Orta Yapma, Bitiricilik ve Uzaktan Şut çalıştırır.",
+      "coach-defending-tactical": "Agresiflik, Konsantrasyon ve Pozisyon Alma çalıştırır.",
+      "coach-defending-technical": "Markaj ve Top Kapma çalıştırır.",
+      "coach-possession-tactical": "Önsezi, Karar Alma, Takım Oyunu ve Vizyon çalıştırır.",
+      "coach-possession-technical": "Dripling, İlk Kontrol, Kafa Vuruşu, Pas ve Teknik çalıştırır.",
+      "coach-goalkeeping": "Kalecilerin kullandığı, adı saha oyuncusu özelliği olanlar dahil tüm kalecilik özelliklerini çalıştırır.",
+      "coach-fitness": "Fiziksel özellikleri ve her mevkinin ağırlığında en büyük payı alan Çalışkanlık'ı çalıştırır.",
+      "coach-set-pieces": "Korner, Serbest Vuruş Kullanma, Uzun Taç ve Penaltı Kullanma çalıştırır.",
+      "scout": "Mevcut ve potansiyel yetenek değerlendirme, ardından taktiksel bilgi.",
+      "performance-analyst": "Veri analizi, ardından yetenek değerlendirme ve taktiksel bilgi.",
+      "physio": "Fizyoterapi, spor bilimi ve zihinsel özelliklerle desteklenir.",
+      "sports-scientist": "Spor bilimi, kondisyon, fizyoterapi ve zihinsel özelliklerle desteklenir."
+    },
+    "groups": {
+      "management": "Yönetim",
+      "recruitmentAndAnalysis": "Transfer ve analiz"
+    }
+  },
+  "freeAgent": "Serbest",
+  "preferredJob": "Tercih edilen görev",
+  "bestRole": "En iyi rol",
+  "rating": {
+    "word": "{word} ({range})",
+    "exact": "{value} ({word})"
+  },
+  "score": {
+    "title": "{role}: {score} ({word})",
+    "partial": "{role}: {score} ({word}). Bu rolün ağırlığının {percent, number, percent} kadarı dışa aktarımdaydı"
+  },
+  "noImport": {
+    "desktop": "Henüz personel yok. FM'de bir Personel Arama ekranı aç ve <kbd>F9</kbd> tuşuna ya da Aramayı tara düğmesine bas."
+  },
+  "list": {
+    "title": "Personel",
+    "bestBackroom": "En iyi yardımcı ekip",
+    "intro": "Antrenörleri, gözlemcileri, analistleri ve direktörleri bir FM26 personel arama dışa aktarımından sırala. FM26'nın sözel değerlendirmeleri 1–20 ölçeğine geri çevrilir ve her personel her görev için puanlanır.",
+    "noImport": "Henüz personel içe aktarılmadı. FM'de bir personel araması aç, Staff görünümünü içe aktar, personeli seç ve bir CSV dışa aktar, sonra yukarıdan içe aktar.",
+    "filters": "Filtreler",
+    "rankBy": "Sıralama",
+    "allJobs": "Tüm görevler",
+    "search": "Ara",
+    "searchPlaceholder": "Ad veya kulüp",
+    "freeAgentsOnly": "Yalnızca serbest olanlar",
+    "myClubTitle": "Kulüp personeli: {club}",
+    "showMine": "Personelimi göster ({count, number})",
+    "ratingsAs": "Değerler",
+    "words": "Sözel",
+    "numbers": "1–20",
+    "count": "<b>{shown, number}</b> / {total, number} personel",
+    "jobScoredAsOne": "<b>{job}:</b> {role} olarak puanlandı.",
+    "jobScoredAsBest": "<b>{job}:</b> şunlardan en iyisi olarak puanlandı: {roles}.",
+    "jobShowingWeighted": "fm-scoring'in bu görev için ağırlık verdiği {count, plural, one {# özellik} other {# özellik}} gösteriliyor.",
+    "jobBoldWeighted": "Kalın sütunlar, fm-scoring'in bu görev için ağırlık verdiği {count, plural, one {# özelliktir} other {# özelliktir}}.",
+    "jobNoWeights": "<b>{job}:</b> fm-scoring'in bu görev için ağırlığı yok, bu yüzden tüm özellikler gösterilir ve Tercih edilen görevin puanı yoktur.",
+    "showAllAttributes": "Tüm özellikleri göster",
+    "rankRole": "<b>{role}:</b> {summary} Ağırlıklı özellikler kalın yazılır.",
+    "name": "Ad",
+    "job": "Görev",
+    "scoreTitle": "1–20 ölçeğinde ağırlıklı rol puanı. * = rolün bazı özellikleri eksikti.",
+    "attributeWeight": "{label} (ağırlık {weight, number})",
+    "method": {
+      "title": "Personel nasıl puanlanır",
+      "words": "FM26, personel özelliklerini sözel olarak gösterir. Her kelime eski 1–20 ölçeğinin sabit bir aralığını kapsar ve bu aralığın ortasından puanlanır (dışa aktarımda kesin sayılar varsa onlar kullanılır):",
+      "roles": "Bir rol puanı, o rolün kullandığı özelliklerin ağırlıklı ortalamasıdır; 17 personel rolü ve ağırlıkları <link>fm-scoring</link>'den alınmıştır: topluluk tarafından hazırlanmış bir personel değerlendirme tablosu, FM27 için yeniden adlandırılmış ve FM27'nin personel profillerinde öne çıkardığı kilit özelliklerle karşılaştırılmıştır. Antrenörler FM'in dokuz antrenörlük grubuna ayrılır; her biri kendi iki antrenörlük özelliği artı disiplin, kararlılık, motivasyon, futbolcu idaresi ve gençlerle çalışma üzerinden puanlanır. Genel bir Antrenör, en iyi saha oyuncusu grubuna göre puanlanır. Adaptasyon, Personel kalitesini değerlendirme ve Pazarlık Kabiliyeti hiçbir rolde ağırlık taşımaz. Tercih edilen göreve göre filtrelemek yalnızca o görevin ağırlık verdiği özellikleri gösterir. En iyi rol yalnızca ağırlıklı özelliklerin çoğu dışa aktarımda bulunan rolleri sayar. Rol puanları, oyuncu puanlarıyla aynı 1–20 basamaklarında aynı S++ ile F arası not damgalarını alır."
+    }
+  },
+  "detail": {
+    "preferredJob": "Tercih edilen görev: {job}",
+    "age": "Yaş {age, number}",
+    "preferredScore": "Tercih edilen görev: {role} {score}",
+    "bestScore": "En iyi rol: {role} {score}",
+    "preferred": "(tercih edilen)",
+    "barsNote": "Çubuklar 0'dan 20'ye uzanır. * rolün bazı özelliklerinin dışa aktarımda eksik olduğunu gösterir.",
+    "notInExport": "Dışa aktarımda yok"
+  },
+  "backroom": {
+    "title": "En iyi yardımcı ekip",
+    "staffList": "Personel listesi",
+    "intro": "İhtiyacın olan rolleri ve her birinden kaç tane istediğini seç. Scout Reporter, aynı kişiyi asla iki kez kullanmadan toplam rol puanı en yüksek personel kombinasyonunu işe alır. İmzaladığın personeli sabitle, seni reddeden birini çıkararak o yer için bir sonraki en iyi seçimi al.",
+    "noImport": "Henüz personel içe aktarılmadı. Yukarıdan bir personel CSV'si seç ya da göz atmak için test verisini yükle.",
+    "reset": "Sıfırla",
+    "preset": "Ön ayar",
+    "custom": "Özel",
+    "oneFewer": "Bir eksik: {role}",
+    "oneMore": "Bir fazla: {role}",
+    "roleCount": "{role}: {count, number}",
+    "preferredJobOnly": "Yalnızca tercih ettiği görev bu rol olan personel",
+    "preferredJobOnlyHint": "Personel FM'de başka görevleri reddedebilir.",
+    "empty": {
+      "title": "Rol seçilmedi.",
+      "body": "Soldan en az bir rol ekle ya da bir ön ayar seç."
+    },
+    "short": {
+      "title": "Her rol için yeterli personel yok.",
+      "role": "{role}: {wanted, number} isteniyor, {eligible, plural, one {# kişi uygun} other {# kişi uygun}}.",
+      "explain": "{filtered, select, yes {Personel, rolün özelliklerinin çoğu dışa aktarımdaysa, filtrelerden geçiyorsa ve hariç tutulmadıysa uygundur; bir kişi yalnızca bir rolü doldurabilir.} other {Personel, rolün özelliklerinin çoğu dışa aktarımdaysa uygundur; bir kişi yalnızca bir rolü doldurabilir.}}"
+    },
+    "excluded": "Hariç tutulanlar:",
+    "allowAgainTitle": "Bu kişiye yeniden izin ver",
+    "allowAgain": "(yeniden izin ver)",
+    "clearAll": "Tümünü temizle",
+    "footer": "Her rol fm-scoring'in personel ağırlıklarıyla puanlanır (bkz. <link>Personel</link>). Gösterilen yardımcı ekip, rolleri farklı kişilerle doldurmanın tüm yolları arasında en yüksek toplam puana sahiptir; böylece güçlü ve çok yönlü biri, onu isteyen ilk role değil, en çok katkı sağladığı yere gider. Bir rolün özelliklerinin çoğu eksik olan personel o rol için değerlendirilmez.",
+    "result": {
+      "title": "Yardımcı ekibin",
+      "summary": "{count, plural, one {# personel} other {# personel}} · Ortalama puan",
+      "averageLabel": "Ortalama yardımcı ekip puanı",
+      "offJob": "· {count, plural, one {# kişi tercih etmediği bir görevde} other {# kişi tercih etmediği bir görevde}} (görev gri)",
+      "locked": "· {count, plural, one {# sabit} other {# sabit}}",
+      "unlockAll": "Tümünün sabitini kaldır",
+      "score": "Puan",
+      "scoreTitle": "FM'in 1–20 ölçeğinde rol puanı",
+      "lockOrRemove": "Sabitle veya çıkar",
+      "offJobTitle": "Tercih ettiği görev değil: bu rolü reddedebilir",
+      "unlock": "Sabiti kaldır: {name}",
+      "lockIn": "Sabitle: {name}",
+      "lockedTitle": "Sabit: geri kalanı yeniden seçildiğinde bu yerde tutulur. Kaldırmak için tıkla.",
+      "lockTitle": "Sabitle: geri kalanı yeniden seçildiğinde bu yerde tut (ör. imzaladıktan sonra)",
+      "exclude": "Çıkar ve yeniden seç: {name}",
+      "excludeTitle": "Çıkar ve yeniden seç (ör. sözleşme görüşmeleri başarısız oldu)"
+    }
+  }
+}

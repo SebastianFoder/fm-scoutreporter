@@ -1,0 +1,36 @@
+{
+  "title": "Scout Reporter dla Windows",
+  "intro": "Każdy ekran tej strony, plus <b>Skanuj wyszukiwanie</b>: ustaw Wyszukiwanie zawodników w Football Managerze, naciśnij <kbd>F9</kbd>, a zawodnicy znalezieni przez FM, razem z twoim zespołem, po kilku sekundach są w Zawodnikach, Najlepszej 11, Zespole i Sztabie. Bez plików widoków i bez eksportu CSV.",
+  "screenshotAlt": "Lista zawodników: każdy oceniony według twoich wag lub roli FM27",
+  "get": {
+    "title": "Pobierz",
+    "button": "Pobierz dla Windows",
+    "version": "Wersja {version}",
+    "versionDate": "Wersja {version}, {date}",
+    "file": "{file}, {size} MB",
+    "releaseNotes": "Informacje o wydaniu i suma kontrolna",
+    "allVersions": "Wszystkie wersje",
+    "fallback": "Instalator jest opublikowany na GitHubie: <link>wydania Scout Reporter desktop</link>. Pobierz <b>{file}</b> z najnowszego.",
+    "requirements": "Windows 10 lub 11, 64-bit. Football Manager 27 (27.0) lub 26 (26.3), ze Steama, Epic lub Game Pass. Wersja na Maca jest planowana."
+  },
+  "install": {
+    "title": "Instalacja",
+    "run": "Uruchom pobrany instalator.",
+    "smartScreen": "Instalator nie jest jeszcze podpisany cyfrowo, więc Windows SmartScreen informuje, że pochodzi od nieznanego wydawcy. Kliknij <b>Więcej informacji</b>, a potem <b>Uruchom mimo to</b>.",
+    "location": "Wybierz miejsce instalacji. Instalator dodaje skrót w menu Start i na pulpicie."
+  },
+  "use": {
+    "title": "Użycie",
+    "start": "Uruchom Football Managera i wczytaj zapis. Trzymaj Scout Reporter otwarty obok.",
+    "search": "W FM otwórz <b>Wyszukiwanie zawodników</b> (lub Wyszukiwanie personelu) i ustaw filtry, na przykład zainteresowanie zawodnika: Zainteresowany, aby widzieć tylko tych, którzy by do ciebie przeszli.",
+    "scan": "Naciśnij <kbd>F9</kbd> (działa w FM) lub <b>Skanuj wyszukiwanie</b> w aplikacji. Zawodnicy z wyszukiwania i z twojego klubu pojawią się na każdym ekranie. <b>Skanuj zapis</b> odczytuje zamiast tego cały zapis, bez wyszukiwania.",
+    "hidden": "Wyłącz <b>Używaj CA, PA i ukrytych atrybutów</b>, jeśli wolisz ich nie widzieć. Skanuj ponownie co kilka miesięcy w grze, aby śledzić rozwój na stronie Rozwój.",
+    "admin": "Jeśli Football Manager działa jako administrator, uruchom Scout Reporter również jako administrator."
+  },
+  "safe": {
+    "title": "Czy to bezpieczne?",
+    "reader": "Aplikacja tylko odczytuje pamięć Football Managera; nigdy nie zmienia gry ani zapisu. Jedyne, o co pyta internet, to czy na GitHubie jest nowsza wersja (możesz to wyłączyć); nic o tobie ani twoim zapisie nie jest wysyłane. Skany zostają na twoim komputerze, w <code>{path}</code>. Kod jest otwarty na <github>GitHubie</github>, a każde wydanie jest tam budowane przez GitHub Actions. Czytnik pamięci jest zaadaptowany z <fmss>FMSuperScout</fmss> (licencja MIT).",
+    "updates": "Po dużej łatce Football Managera czytnik może wymagać aktualizacji. Aplikacja ostrzega, gdy wersja gry różni się od tej, dla której została zrobiona, i informuje o nowej wersji: <b>Aktualizuj teraz</b> instaluje ją, zachowując ustawienia, skany, wagi i formacje."
+  },
+  "website": "Wolisz niczego nie instalować? <link>Użyj strony z eksportem CSV</link>."
+}

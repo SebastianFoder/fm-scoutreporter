@@ -31,7 +31,7 @@ export function ScanButton({ variant = "bar" }: { variant?: keyof typeof STYLES 
   const { scanning, progress, scan } = desktop;
   const share = progress ? Math.round(progress.progress * 100) / 100 : 0;
   const s = STYLES[variant];
-  const button = `btn h-full border-l font-semibold disabled:opacity-70 ${s.button}`;
+  const button = `btn h-full border-s font-semibold disabled:opacity-70 ${s.button}`;
 
   return (
     <div role="group" aria-label={t("group")} className={`flex shrink-0 overflow-hidden rounded-md border ${s.group}`}>

@@ -1,0 +1,115 @@
+{
+  "intro": "İçe aktarımından bir diziliş için en yüksek puanlı 11'i seçer; istersen 11'in toplam maliyetine bir alt ve üst sınır koyabilirsin.",
+  "noImport": {
+    "desktop": "Henüz oyuncu yok. FM'de bir Oyuncu Arama ekranı aç ve <kbd>F9</kbd> tuşuna ya da Aramayı tara düğmesine bas.",
+    "web": "Henüz CSV içe aktarılmadı. Yukarıdan bir CSV dosyası seç ya da göz atmak için test verisini yükle."
+  },
+  "setup": {
+    "title": "Ayarlar",
+    "reset": "Sıfırla",
+    "minBudget": "En düşük bütçe ({currency})",
+    "maxBudget": "En yüksek bütçe ({currency})",
+    "noMinimum": "Alt sınır yok",
+    "noLimit": "Sınır yok",
+    "budgetInvalid": "15M, 750K veya 2500000 gibi bir tutar gir. Okunamayan bütçeler yok sayılır.",
+    "budgetHint": "11'in toplamı. 15M veya 750K gibi tutarlar yaz.",
+    "valuation": "Oyuncunun maliyeti",
+    "valuations": {
+      "low": "Aralığın alt ucu",
+      "mid": "Aralığın orta değeri",
+      "high": "Aralığın üst ucu"
+    },
+    "includeUnknownFee": "Bonservisi bilinmeyen oyuncuları dahil et ({count, number})",
+    "includeUnknownFeeHint": "Yalnızca bütçe varken önemlidir. FM bir değerleme yapmadığında €0 ya da hiçbir şey dışa aktarır; bu bedelsiz transfer demek değildir. Bu yüzden onları dahil etmedikçe bütçeli bir 11'in dışında kalırlar. Dahil edilirlerse {amount} sayılır ve Bilinmiyor olarak işaretlenirler."
+  },
+  "notices": {
+    "budgetsCross": {
+      "title": "En düşük bütçe en yüksek bütçeden fazla.",
+      "body": "Hiçbir 11 hem en az {min} hem de en fazla {max} tutamaz."
+    },
+    "slots": {
+      "title": "Bu dizilişi dolduracak kadar oyuncu yok.",
+      "body": "Şu mevkiler için uygun oyuncu kalmadı: {positions}. Yalnızca dışa aktarımdaki doğal mevkiler sayılır.",
+      "leftOut": "Hariç tutulan oyuncular ve bütçe varken bonservisi bilinmeyen oyuncular dışarıda bırakılır."
+    },
+    "budget": {
+      "title": "Bu bütçeye uyan bir 11 yok.",
+      "range": "Bu ayarlarla mümkün olan en ucuz 11 {min}, en pahalısı {max} tutuyor.",
+      "wider": "Daha geniş bir bütçe dene."
+    }
+  },
+  "excluded": {
+    "label": "Hariç tutulanlar:",
+    "allowAgain": "Bu oyuncuya yeniden izin ver",
+    "allowAgainHidden": "(yeniden izin ver)",
+    "clearAll": "Tümünü temizle"
+  },
+  "footnote": "Her mevkiye, onu doğal mevki olarak listeleyen bir oyuncu yerleşir ve o mevkinin rolüne göre puanlanır (1–20). Gösterilen 11, bütçeye uyan tüm kombinasyonlar arasında en yüksek toplam puana sahiptir.",
+  "unpriced": "{count, plural, one {# oyuncu} other {# oyuncu}} dışa aktarımda fiyat olmadığı için dışarıda kaldı (örneğin \"Satılık Değil\").",
+  "unknownFeeLeftOut": "Bonservisi bilinmeyen {count, plural, one {# oyuncu} other {# oyuncu}} bu bütçeli 11'in dışında kaldı.",
+  "unknownFeeIncluded": "Bonservisi bilinmeyen {count, plural, one {# oyuncu} other {# oyuncu}} bütçede 0 olarak sayılıyor.",
+  "result": {
+    "title": "En iyi 11",
+    "summary": "Ortalama puan <b>{average}</b>{basis, select, potential { (tam potansiyelde)} other {}} · Maliyet <b>{cost}</b>{budget, select, range { (bütçe {min} ile {max} arası)} max { / {max}} min { (en az {min})} other {}} · Maaşlar <b>{wages}/hafta</b>{unknownWages, plural, =0 {} one { (# sözleşmesiz)} other { (# sözleşmesiz)}}",
+    "notOptimal": "Arama, bunun en iyi 11 olduğunu kanıtlayamadan süre doldu. Daha iyi bir 11, {total} toplam puanına en fazla {gap} ekleyebilir.",
+    "pitchLabel": "Sahadaki 11",
+    "columns": {
+      "pos": "Mvk",
+      "score": "Puan",
+      "scoreTitle": "FM'in 1–20 ölçeğinde rol puanı",
+      "valueTitle": "Dışa aktarımdaki transfer değeri",
+      "counted": "Sayılan",
+      "countedTitle": "Bütçeye sayılan: {valuation, select, low {aralığın alt ucu} high {aralığın üst ucu} other {aralığın orta değeri}}",
+      "exclude": "Hariç tut"
+    },
+    "excludeLabel": "Hariç tut ve yeniden seç: {name}",
+    "excludeTitle": "Hariç tut ve yeniden seç",
+    "total": "Toplam",
+    "perWeek": "{amount}/hafta",
+    "unknownFees": "{count, plural, one {# seçimin bonservisi bilinmiyor:} other {# seçimin bonservisi bilinmiyor:}} maliyet onları içermiyor, yani gerçek toplam daha yüksek olabilir.",
+    "feeUnknown": "Bilinmiyor",
+    "feeUnknownTitle": "Dışa aktarım bu oyuncu için bonservis vermiyor; 0 sayıldı",
+    "freeAgentTitle": "Serbest oyuncu: taramada kulübü yok"
+  },
+  "formation": {
+    "custom": "Özel",
+    "yours": "Dizilişlerin",
+    "presets": "FM hazır dizilişleri",
+    "moveTo": "{from}: {spot} noktasına taşı ({position})",
+    "emptySpot": "Boş nokta {spot} ({position})",
+    "moveHere": "{from}: buraya taşı",
+    "goalkeeperFixed": "Kaleci (sabit)",
+    "selected": "{spot} ({position}) seçildi: taşımak için bir nokta seç ya da iptal etmek için yeniden bas",
+    "dragOrSelect": "{spot} ({position}): sürükle ya da taşımak için seç",
+    "keeperStays": "Kaleci kalede kalır",
+    "dragTitle": "{position}: başka bir noktaya sürükle ya da yer değiştirmek için bir mevkinin üstüne bırak",
+    "hint": {
+      "dropSwap": "Bırak: {from} ile {to} yer değiştirir.",
+      "dropMove": "Bırak: {from}, {to} noktasına taşınır.",
+      "dropCancel": "Bir noktaya bırak ya da iptal etmek için başka bir yere bırak.",
+      "moving": "{spot} taşınıyor: bir noktaya (ya da yer değiştirmek için başka bir mevkiye) tıkla, iptal için yeniden {spot} üzerine tıkla.",
+      "idle": "Bir mevkiyi başka bir noktaya sürükle ya da yer değiştirmek için bir mevkinin üstüne bırak."
+    },
+    "delete": "Sil: “{name}”",
+    "namePlaceholder": "Bu dizilişe ad ver",
+    "myPlaceholder": "Benim {formation}",
+    "nameLabel": "Bu dizilişin adı",
+    "save": "Kaydet",
+    "scoredAs": "Puanlama",
+    "roleFor": "{spot} için rol, {position}",
+    "auto": "Otomatik: {role}",
+    "rolesFrom": "Roller, <link>Oyuncular</link> bölümündeki ağırlık profillerindir."
+  },
+  "basis": {
+    "label": "Oyuncuları puanla",
+    "potential": "Tam potansiyel",
+    "potentialTitle": "PY'ye göre öngörülen özellikler",
+    "needsTitle": "MY ve PY gerekir: {view} görünümüyle dışa aktar",
+    "needs": "Tam potansiyel için {view} görünümü gerekir."
+  },
+  "pitch": {
+    "nobody": "Kimse",
+    "nobodyTitle": "{spot}: kadroda {position} oynayan kimse yok",
+    "entryTitle": "{name}, {spot} ({position}), {score}"
+  }
+}

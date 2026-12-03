@@ -1,0 +1,35 @@
+{
+  "close": "Zamknij",
+  "cancel": "Anuluj",
+  "save": "Zapisz",
+  "reset": "Resetuj",
+  "delete": "Usuń",
+  "duplicate": "Duplikuj",
+  "import": "Importuj",
+  "export": "Eksportuj",
+  "loading": "Wczytywanie…",
+  "modal": {
+    "close": "Zamknij okno"
+  },
+  "pagination": {
+    "range": "<b>{from, number}–{to, number}</b> z {total, number}",
+    "rows": "Wiersze",
+    "all": "Wszystkie",
+    "goTo": "Przejdź do",
+    "go": "Idź",
+    "first": "Pierwsza",
+    "prev": "Poprz.",
+    "next": "Nast.",
+    "last": "Ostatnia"
+  },
+  "grade": {
+    "label": "Ocena {grade}",
+    "title": "Ocena {grade} ({score} w skali 1–20)",
+    "titleWithLabel": "{label}: ocena {grade} ({score} w skali 1–20)"
+  },
+  "estimated": {
+    "ranged": "Wynik szacunkowy: {ranged, number} z przedziału scoutingu (użyto środka)",
+    "unknown": "Wynik szacunkowy: {unknown, number} nieznane (liczone jako 0)",
+    "both": "Wynik szacunkowy: {ranged, number} z przedziału scoutingu (użyto środka), {unknown, number} nieznane (liczone jako 0)"
+  }
+}

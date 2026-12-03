@@ -1,0 +1,17 @@
+{
+  "setup": {
+    "title": "Kurulum rehberi",
+    "description": "Football Manager 27 veya 26'dan bir oyuncu listesini dışa aktarıp bu uygulamaya içe aktarmak için bu adımları izle.",
+    "link": "İçe aktarıcıya git"
+  },
+  "players": {
+    "title": "Oyuncular",
+    "description": "Oyuncuları özelliklerinin ağırlıklı ortalamasına göre puanla ve sırala. Referans veri gerekmez: içe aktar ve başla.",
+    "link": "Oyunculara git"
+  },
+  "wonderkids": {
+    "title": "Geleceğin Yıldız Adayları",
+    "description": "Hidden Attributes görünümünden alınan dışa aktarımla (MY, PY, Profesyonellik) tam potansiyeldeki özellikleri tahmin et ve gençleri referanslı FM27 rollerine göre sırala.",
+    "link": "Oyunculara git"
+  }
+}

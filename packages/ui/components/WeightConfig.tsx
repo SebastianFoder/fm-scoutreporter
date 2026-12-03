@@ -290,7 +290,7 @@ export function WeightSettings() {
                     min={0}
                     max={WEIGHT_MAX}
                     step={1}
-                    className={`field h-8 w-14 px-2 text-right text-sm ${w > 0 ? "font-semibold" : "text-muted"}`}
+                    className={`field h-8 w-14 px-2 text-end text-sm ${w > 0 ? "font-semibold" : "text-muted"}`}
                     value={w}
                     onChange={(e) => setWeight(k, safeNumber(e.target.value))}
                   />
@@ -311,7 +311,7 @@ export function WeightSettings() {
           <label className="flex flex-col gap-1 text-[13px] text-muted">
             {t("profiles.profile")}
             <select
-              className="field h-9 w-full pl-2.5 text-sm font-semibold text-ink"
+              className="field h-9 w-full ps-2.5 text-sm font-semibold text-ink"
               value={active.id}
               onChange={(e) =>
                 setState((prev) => ({ ...prev, activeId: e.target.value }))
@@ -359,7 +359,7 @@ export function WeightSettings() {
           <label className="flex flex-wrap items-center justify-between gap-2">
             <span className="text-muted">{t("weights.weighting")}</span>
             <select
-              className="field h-8 pl-2.5 text-sm"
+              className="field h-8 ps-2.5 text-sm"
               value={active.emphasis ?? LEGACY_EMPHASIS}
               onChange={(e) => setEmphasis(Number(e.target.value) as WeightEmphasis)}
             >

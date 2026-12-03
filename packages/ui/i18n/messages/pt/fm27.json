@@ -1,0 +1,96 @@
+{
+  "roles": {
+    "title": "Papéis do FM27",
+    "scale": "pontuação 0–20",
+    "barTitle": "{hasPotential, select, yes {{role}: agora {current}, potencial {potential}} other {{role}: agora {current}}}",
+    "legend": "Legenda",
+    "now": "Agora",
+    "ageBenchmark": "Referência aos {age} anos: {value}",
+    "prime": "Auge {value}",
+    "vsAge": "vs Idade",
+    "potentialVsPrime": "Potencial vs auge"
+  },
+  "plan": {
+    "title": "Plano de desenvolvimento",
+    "builtFor": "{atPa, select, yes {Feito para o melhor papel no PA: {role} ({score})} other {Feito para o melhor papel: {role} ({score})}}",
+    "focusLabel": "Foco no Treino Individual",
+    "focus": {
+      "quickness": "Rapidez",
+      "goalkeeperReason": "Agilidade e Reflexos são o que mais pesa nos guarda-redes. Um tester que analisou o código de treino do FM27 concluiu que este foco combinado é o melhor para guarda-redes que os priorizam.",
+      "quicknessReason": "Velocidade e Aceleração estão entre os pesos maiores em todos os papéis de campo. No teste do harvestgreen22, o foco levou-os de cerca de +1,6 para +2,7 por época. Velocidade atual {pace}, Aceleração {acceleration}.",
+      "attributeReason": "Velocidade e Aceleração já estão em {pace} e {acceleration}, por isso a Rapidez tem pouco a acrescentar. É em {attribute} que a pontuação de {role} tem mais a ganhar.",
+      "quicknessFallbackReason": "Velocidade e Aceleração estão entre os pesos maiores em todos os papéis de campo."
+    },
+    "trainingRoleLabel": "Papel de treino",
+    "trainingRole": {
+      "goalkeeper": "Deixe os dois papéis de treino por atribuir",
+      "goalkeeperReason": "Um tester que analisou o código de treino do FM27 obteve a maior evolução dos guarda-redes sem papel e com o foco combinado acima.",
+      "outfield": "{role, select, defensive {Médio Defensivo sem bola, nada com bola} other {Médio Ofensivo sem bola, nada com bola}}",
+      "outfieldReason": "Um tester que analisou o código de treino do FM27 obteve a maior evolução de CA em jovens jogadores de campo só com um papel sem bola e com Rapidez: Médio Defensivo para defesas, alas e médios defensivos, Médio Ofensivo para todos os outros. A Antecipação foi o que mais cresceu. Isto vem dos testes controlados de um só tester."
+    },
+    "sessions": {
+      "title": "Sessões de desenvolvimento para a pontuação de {role}",
+      "more": "mais {attributes}",
+      "nothingExtra": "nada extra",
+      "barLabel": "{session}: {percent} da melhor sessão",
+      "note": "Evolução da pontuação do papel com cada sessão no teste do FM27 do harvestgreen22, aplicada aos atributos deste jogador, em proporção da melhor. \"Mais\" indica o que uma sessão desenvolve além da sessão de desenvolvimento média.",
+      "goalkeeper": "Os guarda-redes não entraram no teste das sessões. O treinador de guarda-redes treina quase tudo o que um guarda-redes precisa, por isso atribua o seu melhor."
+    },
+    "coaching": {
+      "title": "Os treinos que mais contam",
+      "subtitle": "Parte da evolução restante de {role} que cada grupo de treino trabalha",
+      "coach": "treinar: {attributes}",
+      "barLabel": "{group}: {percent}"
+    },
+    "notes": "Notas",
+    "items": {
+      "role": {
+        "title": "Desenvolver como {role}",
+        "detail": "O melhor papel hoje é {bestRole} ({bestScore}), mas os atributos no PA encaixam melhor em {potentialRole} ({potentialScore})."
+      },
+      "gapClose": {
+        "title": "Perto do teto",
+        "detail": "Só {gap} de CA entre CA {ca} e PA {pa}. O treino agora decide sobretudo para onde vai o CA, não quanto há, por isso aponte-o aos atributos de que o papel precisa."
+      },
+      "gapUnlikely": {
+        "title": "Pouco provável que chegue ao PA",
+        "detail": "Ainda faltam {gap} de CA aos {age} anos, e os atributos crescem pouco depois dos {endAge}. Avalie o jogador mais perto da capacidade atual."
+      },
+      "gapLeft": {
+        "title": "{gap} de CA ainda por crescer",
+        "detail": "{goalkeeper, select, yes {CA {ca} rumo ao PA {pa}, com cerca de {seasons, plural, one {# época} other {# épocas}} de desenvolvimento real pela frente (nos guarda-redes, a evolução abranda muito depois dos {endAge}).} other {CA {ca} rumo ao PA {pa}, com cerca de {seasons, plural, one {# época} other {# épocas}} de desenvolvimento real pela frente (a evolução abranda muito depois dos {endAge}).}}"
+      },
+      "minutesPeak": {
+        "title": "Anos de maior desenvolvimento",
+        "detail": "Dos 16 aos 18 é quando os atributos crescem mais depressa. Os minutos e a qualidade dos adversários alimentam a evolução do CA, por isso minutos na equipa sénior ou por empréstimo valem mais do que futebol de formação quando o jogador já consegue segurar um lugar. Para os Sub-18, o autor do fm-scoring usa o plano mínimo (sem sessões táticas)."
+      },
+      "minutesSenior": {
+        "title": "Precisa de minutos na equipa sénior",
+        "detail": "Os minutos jogados e a qualidade dos adversários decidem quanto CA um jogador ganha. Se não houver lugar de titular para ele no seu clube, empreste-o ao clube mais forte que o ponha a jogar."
+      },
+      "minutesPast": {
+        "title": "Fora da janela de desenvolvimento",
+        "detail": "Os atributos crescem pouco depois dos {endAge}. A partir daqui, o treino sobretudo redistribui o que já existe."
+      },
+      "profHigh": {
+        "title": "{attribute} {value}",
+        "detail": "As notas do fm-scoring apontam o Profissionalismo como o atributo oculto que mais conta para a evolução. Este nível ajuda o jogador a tirar o máximo do seu PA."
+      },
+      "profLow": {
+        "title": "{level, select, low {{attribute} baixo ({value})} other {{attribute} médio ({value})}}",
+        "detail": "As notas do fm-scoring apontam o Profissionalismo como o atributo oculto que mais conta para a evolução. A Tutoria é a forma de o FM mudar a personalidade: ponha o jogador num grupo de tutoria com jogadores experientes de Profissionalismo alto (o fm-scoring inclui um filtro de pesquisa de jogadores para tutores)."
+      },
+      "det": {
+        "title": "{attribute} {value}",
+        "detail": "O treino nunca mexe na Determinação. A Tutoria é a forma de mudar a personalidade. Exporte com a vista Hidden Attributes para ver o Profissionalismo."
+      },
+      "schedule": {
+        "title": "Ponha as sessões de desenvolvimento num só dia",
+        "detail": "Só o Trabalho com posse da bola, o Trabalho ofensivo e defensivo com bola, a Condição física, o Treino físico pesado e o Desenvolvimento individual fazem crescer atributos. Todas as outras sessões não fizeram crescer o CA mais do que o descanso, e repetir uma sessão acrescenta pouco. Um tester juntou as sessões de desenvolvimento num só dia para manter dias inteiros de Descanso, que não têm verificações de lesões no treino. Isso baixou o risco de lesão no treino de 13,8% para 4,0% com quase a mesma evolução."
+      }
+    },
+    "source": "Da investigação sobre o treino no FM27 reunida no <link>fm-scoring</link>: o teste de treino do harvestgreen22, os testes de planos de treino do próprio autor do fm-scoring e um tester que analisou o código de treino do FM27.",
+    "younger": "A maior parte aplica-se a jogadores mais novos.",
+    "odds": "A evolução é aleatória de mês para mês, por isso veja isto como probabilidades, não como promessa."
+  }
+}

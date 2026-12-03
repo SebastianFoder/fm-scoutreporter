@@ -1,0 +1,70 @@
+{
+  "title": "設定",
+  "tabs": {
+    "weights": "ウェイト",
+    "columns": "列",
+    "look": "外観",
+    "app": "アプリ"
+  },
+  "look": {
+    "theme": "テーマ",
+    "attributeColours": "能力値の色"
+  },
+  "theme": {
+    "label": "テーマ",
+    "light": "ライト",
+    "dark": "ダーク",
+    "system": "システム"
+  },
+  "profiles": {
+    "profile": "プロファイル",
+    "name": "名前",
+    "namePlaceholder": "プロファイル名",
+    "createNew": "新規作成",
+    "default": "デフォルト",
+    "newName": "新しいプロファイル",
+    "copyName": "{name}のコピー"
+  },
+  "weights": {
+    "intro": "各能力値が選手のスコアにどれだけ影響するかを設定します。スコアは入力に合わせて更新されます。FM27 の役割プロファイルは FM Match Lab のポジション研究（13b）でベンチマークされています。",
+    "weighted": "{count, number}項目にウェイト",
+    "weighting": "ウェイト方式",
+    "linear": "線形（FM27 ベンチマーク）",
+    "emphasized": "強調（ウェイトを2乗）",
+    "benchmark": "ベンチマーク済みの FM27 役割ウェイト（FM Match Lab <link>Study 13b</link>）。",
+    "profileDescriptions": {
+      "fm27-cb": "FM Match Lab の FM27 ベンチマーク（<link>Study 13b</link>）：センターバック。",
+      "fm27-wb": "FM Match Lab の FM27 ベンチマーク（<link>Study 13b</link>）：サイドバックとウィングバック。",
+      "fm27-dm": "FM Match Lab の FM27 ベンチマーク（<link>Study 13b</link>）：守備的ミッドフィルダー。セントラルミッドフィルダーにも使用。",
+      "fm27-10": "FM Match Lab の FM27 ベンチマーク（<link>Study 13b</link>）：攻撃的ミッドフィルダーとウィング。",
+      "fm27-9": "FM Match Lab の FM27 ベンチマーク（<link>Study 13b</link>）：ストライカー。",
+      "fm27-gk": "FM Match Lab の FM27 ベンチマーク（<link>Study 13b</link>）：ゴールキーパー。"
+    },
+    "resetToBenchmark": "ベンチマークに戻す",
+    "linearNote": "線形は FM27 ベンチマークと「年齢比」の調整方法と同じです。",
+    "json": {
+      "title": "JSONのインポート / エクスポート",
+      "label": "プロファイルJSON",
+      "placeholder": "エクスポートしたプロファイルJSONがここに表示されます。インポートするにはここにJSONを貼り付けてください。",
+      "invalid": "無効なプロファイルJSONです"
+    }
+  },
+  "columns": {
+    "intro": "選手リストと比較画面に列として表示する能力値です。異なる組み合わせをプロファイルとして保存できます。",
+    "shown": "{count, number}項目を表示"
+  },
+  "colours": {
+    "intro": "各色に必要な能力値（1～20）です。色はライト／ダークテーマに合わせて変わります。",
+    "band": "区分",
+    "minValue": "最小値",
+    "preview": "プレビュー（1～20）",
+    "bands": {
+      "excellent": "非常に高い能力値",
+      "good": "高い能力値",
+      "average": "平均的な能力値",
+      "low": "低い能力値"
+    },
+    "minValueLabel": "{band}の最小値",
+    "below": "<b>{value, number}</b>未満"
+  }
+}

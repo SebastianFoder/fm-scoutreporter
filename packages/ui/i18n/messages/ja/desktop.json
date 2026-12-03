@@ -1,0 +1,178 @@
+{
+  "scanLabel": {
+    "sample": "サンプルスキャン",
+    "dated": "{date}のスキャン"
+  },
+  "scanButton": {
+    "group": "Football Manager をスキャン",
+    "scanning": "スキャン中 {progress, number, percent}",
+    "search": "検索をスキャン",
+    "club": "クラブをスキャン",
+    "clubTitle": "監督を務めるクラブをスキャン（クラブスタッフ、期限付移籍で加入・放出中の選手を含む）",
+    "searchTitle": "FMの選手検索またはスタッフ検索の結果と自クラブを保持（F9）",
+    "save": "セーブをスキャン",
+    "saveTitle": "セーブ内のすべての選手とスタッフを保持"
+  },
+  "counts": {
+    "players": "{count, plural, one {選手#人} other {選手#人}}",
+    "staff": "{count, plural, one {スタッフ#人} other {スタッフ#人}}",
+    "playersAndStaff": "{players, plural, one {選手#人} other {選手#人}}、{staff, plural, one {スタッフ#人} other {スタッフ#人}}"
+  },
+  "home": {
+    "notDesktop": {
+      "title": "デスクトップアプリ",
+      "body": "このページは、Football Manager のセーブを直接読み取る Scout Reporter デスクトップアプリ用です。ウェブサイトでは代わりにCSVエクスポートをインポートしてください。<link>セットアップガイド</link>をご覧ください。"
+    },
+    "title": "Football Manager をスキャン",
+    "intro": "「クラブをスキャン」は、期限付移籍の加入・放出を含めて自クラブを保持します。<b>検索をスキャン</b>{hotkey, select, on {（またはF9、FMの中でも可）} other {（またはホットキーを有効にした後のF9、FMの中でも可）}}：Football Manager で選手検索またはスタッフ検索を開いてフィルターを設定すると、FMが見つけた人物と自クラブを取り込みます。<b>セーブをスキャン</b>：セーブ内のすべての選手とスタッフ。検索は不要です。すべての画面（選手、ベスト11、チーム、スタッフ）がスキャンに対応します。ゲーム内のデータは一切変更されません。F9キー、隠し能力値、アップデートは<settings>設定</settings>にあります。",
+    "phase": "{phase, select, importing {スキャンを保存中…} writing {スキャンを書き込み中…} clubs {クラブを読み込み中…} people {人物を読み込み中…} other {メモリを読み込み中…}}",
+    "errors": {
+      "notRunning": "Football Manager が起動していません",
+      "noAccess": "Football Manager が管理者として実行されています",
+      "notLoaded": "セーブがまだ読み込まれていません",
+      "nothingFound": "選手が見つかりません",
+      "tooMuchUnread": "スキャンが不完全です",
+      "noClub": "監督を務めるクラブの記録が見つかりません",
+      "noSearch": "Football Manager に検索が見つかりません",
+      "busy": "スキャンはすでに実行中です",
+      "missingReader": "リーダーが見つかりません",
+      "failed": "スキャンに失敗しました"
+    },
+    "scanWholeSave": "または、代わりに<link>セーブ全体をスキャン</link>します。",
+    "doneSearch": "<b>{players, plural, one {選手#人} other {選手#人}}</b>と{staff, plural, one {スタッフ#人} other {スタッフ#人}}を保持しました：FMの検索（{search}）と自クラブ{hasClub, select, yes {（{club}）} other {}}。<playersLink>選手</playersLink>、<squadLink>チーム</squadLink>、<growthLink>成長</growthLink>を開いてください。",
+    "doneFull": "<b>{players, plural, one {選手#人} other {選手#人}}</b>と{staff, plural, one {スタッフ#人} other {スタッフ#人}}をスキャンしました{hasClub, select, yes {（自クラブ：{club}）} other {}}。<playersLink>選手</playersLink>、<squadLink>チーム</squadLink>、<growthLink>成長</growthLink>を開いてください。",
+    "loading": "スキャンを各画面に読み込み中…",
+    "clubLoaded": "{club}を読み込みました（期限付移籍の加入・放出とクラブスタッフを含む）。",
+    "partial": "画面の動作を軽く保つため、このスキャンのうち{totalPlayers, plural, one {選手#人} other {選手#人}}中{players, number}人、{totalStaff, plural, one {スタッフ#人} other {スタッフ#人}}中{staff, number}人を表示しています：自クラブと{loadedFrom}を、CA の高い順に。「成長」は常に両方のスキャンの全選手を比較します。",
+    "loadedFrom": {
+      "playersSearch": "FMの選手検索の選手（{count, number}人が該当）",
+      "playersBest": "スカウトする価値のある選手",
+      "staffSearch": "FMのスタッフ検索のスタッフ（{count, number}人が該当）",
+      "staffBest": "雇う価値のあるスタッフ"
+    },
+    "version": {
+      "title": "認識できない Football Manager のバージョン",
+      "body": "このスキャンは FM {version} のものですが、リーダーは{game}向けに作られています。数値を信頼する前に何人かの選手をゲームと照らし合わせ、Scout Reporter のアップデートを確認してください。",
+      "unknown": "（不明なバージョン）"
+    },
+    "loadError": "スキャンを読み込めませんでした",
+    "stored": {
+      "title": "保存済みスキャン",
+      "kept": "<link>成長</link>で比較できるよう、最新の{retention}件とスター付きのスキャンが保持されます。",
+      "disk": "ディスク使用量：{size}。",
+      "openFolder": "フォルダーを開く",
+      "loadSample": "サンプルスキャンを読み込む",
+      "empty": "まだスキャンがありません。「検索をスキャン」か「セーブをスキャン」を押すか、サンプルスキャンを読み込んで試してみてください。"
+    },
+    "details": {
+      "noClub": "クラブなし",
+      "scanned": "{time}にスキャン",
+      "search": "FMの検索（{search}）と自クラブ",
+      "wholeSave": "セーブ全体",
+      "fmSearch": "FMの検索：{search}"
+    },
+    "about": {
+      "title": "このアプリについて",
+      "version": "Scout Reporter デスクトップ {version}。Windows 上の Football Manager 27（27.0）と 26（26.3）に対応（Steam、Epic、Game Pass）。",
+      "reader": "リーダーは Football Manager のメモリを読み取るだけで、ゲームやセーブを変更することはありません。mavarobli 氏の <link>FMSuperScout</link>（MITライセンス）を元にしています。ありがとうございます！",
+      "credits": "FM27 の役割ウェイトは <matchLab>FM Match Lab</matchLab>、年齢ベンチマーク・CA コスト・スタッフのウェイトは <scoring>jamiebolden/fm-scoring</scoring>、トレーニングの研究は harvestgreen22 氏によるものです。"
+    }
+  },
+  "scanRow": {
+    "star": "{label}にスターを付ける",
+    "unstar": "{label}のスターを外す",
+    "starredTitle": "スター付き：新しいスキャンのために削除されることはありません",
+    "starTitle": "スター：新しいスキャンのためにこのスキャンを削除しない",
+    "rename": "{label}の名前を変更",
+    "renameTitle": "名前を変更",
+    "inUse": "使用中",
+    "inUseClub": "自クラブのみ",
+    "versionDiffers": "バージョンが異なります",
+    "nameFor": "{label}の名前",
+    "useClub": "自クラブのみ読み込む",
+    "use": "使用",
+    "delete": "{label}を削除"
+  },
+  "settings": {
+    "loading": "設定を読み込み中…",
+    "scanning": "スキャン",
+    "hidden": {
+      "title": "CA、PA、隠し能力値を使用",
+      "body": "オン：各画面で全選手の現在の能力、潜在能力、プロらしさを使います。潜在能力スコアにはこれらが必要です。オフ：通常のFMエクスポートと同様に除外され、「成長」には能力値の変化のみが表示されます。"
+    },
+    "hotkey": {
+      "title": "F9でどこからでも検索をスキャン",
+      "body": "アプリの実行中は、F9で「検索をスキャン」を実行します（FMの中でも可）。その間、他のアプリではF9を使えません。"
+    },
+    "database": "データベース",
+    "databases": {
+      "men": "男子",
+      "women": "女子",
+      "both": "両方"
+    },
+    "keep": "保持数",
+    "keepSuffix": "件",
+    "retentionNote": "スター付きのスキャンはこれとは別に保持され、空きを作るために削除されることはありません。検索のスキャンは数MB、セーブ全体は約140MBです。",
+    "updates": "アップデート",
+    "checkUpdates": {
+      "title": "アップデートを確認",
+      "body": "アプリの起動時と数時間ごとに、GitHub に最新バージョンを問い合わせます。あなたやセーブに関する情報は一切送信されません。アップデートしても、設定、スキャン、ウェイト、フォーメーションは保持されます。"
+    },
+    "checking": "確認中…",
+    "checkNow": "今すぐ確認",
+    "updateAvailable": "バージョン {latest} が公開されています（現在 {current}）。上部のバーをご覧ください。",
+    "upToDate": "最新バージョン（{current}）です。",
+    "version": "バージョン {current}。",
+    "privacy": "プライバシー",
+    "usageStats": {
+      "title": "匿名の利用統計を送信",
+      "body": "どの画面が開かれたかを数え、何が使われているかを把握します。送信先は開発者自身の統計サーバーで、Cookie は使わず、セーブ、スキャン、選手、あなたを特定できる情報は一切含みません。"
+    }
+  },
+  "update": {
+    "installing": "Scout Reporter {version} をインストール中です。アプリはまもなく閉じて再起動します。",
+    "downloading": "Scout Reporter {version} をダウンロード中… {progress, number, percent}",
+    "available": "Scout Reporter {version} が公開されました",
+    "availableDetail": "（現在 {current}）。アップデートしても、設定、スキャン、ウェイト、フォーメーションは保持されます。",
+    "updateNow": "今すぐ更新",
+    "whatsNew": "新機能",
+    "downloadYourself": "手動でダウンロード",
+    "hide": "{version} より新しいバージョンが出るまで非表示"
+  },
+  "growth": {
+    "title": "成長",
+    "notDesktop": "「成長」は保存済みスキャンを比較する機能で、Scout Reporter デスクトップアプリに含まれています。",
+    "intro": "セーブの2つのスキャンの間で、各選手がどれだけ成長したかを表示します。定期的に（ゲーム内で数か月ごとに）スキャンして、自分の若手を追いかけ、世界中のブレイク選手を見つけましょう。",
+    "twoNeeded": {
+      "title": "スキャンが2つ必要です",
+      "body": "「成長」は2つのスキャンを比較します。現在{count, number}件です。セーブを進めてから、もう一度<link>スキャン</link>してください。"
+    },
+    "from": "比較元",
+    "to": "比較先",
+    "option": "{label}（{count, plural, one {選手#人} other {選手#人}}）",
+    "gainedAtLeast": "最低上昇量",
+    "ca": "CA",
+    "any": "すべて",
+    "maxAge": "最高年齢",
+    "search": "検索",
+    "searchPlaceholder": "選手またはクラブ",
+    "clubScans": "クラブのスキャンには、監督を務めるクラブ（期限付移籍を含む）だけが入っています。「成長」は両方のスキャンにいる選手を比較します。セーブ全体を追うには、<link>スキャンページ</link>で「セーブをスキャン」を使ってください。",
+    "searchScans": "FMの検索のスキャンには、その検索の選手と自クラブが入っているため、「成長」は両方のスキャンにいる選手が対象です。自クラブはすべてのスキャンに入っています。セーブ内の全選手を追うには、<link>スキャンページ</link>で「セーブをスキャン」を使ってください。",
+    "sameScan": {
+      "title": "同じスキャンが2回選ばれています",
+      "body": "異なる2つのスキャンを選んでください。"
+    },
+    "compareError": "スキャンを比較できませんでした",
+    "comparing": "スキャンを比較中…",
+    "summary": "{total, plural, one {選手#人} other {選手#人}}{hasDays, select, yes {（ゲーム内{days, plural, one {#日間} other {#日間}}）} other {}}{newPlayers, select, search {、ほかに{newCount, plural, one {後のスキャンにのみいる選手#人} other {後のスキャンにのみいる選手#人}}} full {、ほかに以前のスキャンがない{newCount, plural, one {新しい選手#人（ユース加入または新たに読み込んだリーグ）} other {新しい選手#人（ユース加入または新たに読み込んだリーグ）}}} other {}}。",
+    "updating": "更新中…",
+    "columns": {
+      "ca": "CA",
+      "caChange": "CA の変化",
+      "paChange": "PA の変化",
+      "biggestChanges": "最大の変化"
+    },
+    "firstOnly": "最初の{max, number}人を表示中：他の選手を見るにはフィルターを絞り込んでください",
+    "showMore": "さらに{count, number}人を表示"
+  }
+}

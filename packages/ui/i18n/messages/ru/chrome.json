@@ -1,0 +1,27 @@
+{
+  "homeLabel": "Scout Reporter: главная",
+  "mainNav": "Главное меню",
+  "nav": {
+    "players": "Игроки",
+    "squad": "Состав",
+    "staff": "Персонал",
+    "howToUse": "Как пользоваться",
+    "desktopApp": "Приложение для ПК",
+    "scans": "Сканы",
+    "growth": "Рост"
+  },
+  "playerCount": {
+    "title": "Импортированные игроки, общие для обоих режимов",
+    "imported": "{hasTotal, select, yes {{shown} из {total}} other {{shown}}} {count, plural, one {игрок импортирован} few {игрока импортировано} many {игроков импортировано} other {игрока импортировано}}",
+    "scanned": "{hasTotal, select, yes {{shown} из {total}} other {{shown}}} {count, plural, one {игрок просканирован} few {игрока просканировано} many {игроков просканировано} other {игрока просканировано}}"
+  },
+  "language": {
+    "title": "Язык",
+    "label": "Язык: {language}"
+  },
+  "footer": {
+    "setupGuide": "Инструкция по настройке",
+    "faq": "Вопросы и ответы",
+    "compare": "Сравнение инструментов"
+  }
+}

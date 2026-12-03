@@ -1,0 +1,165 @@
+{
+  "nav": {
+    "hub": "Tüm araçlar",
+    "genie": "Genie Scout ile",
+    "fmrte": "FMRTE ile"
+  },
+  "checked": "Son kontrol: {date}. Fiyatlar ve desteklenen sürümler değişir; bir şey için ödeme yapmadan önce her aracın kendi sitesine bak.",
+  "disclosure": "Bu sayfayı Scout Reporter'ın yapımcısı yazdı. Diğer araçlarla ilgili bilgiler, aşağıda bağlantısı verilen kendi sitelerinden alındı.",
+  "inShort": "Kısaca",
+  "tableTitle": "Yan yana",
+  "faqTitle": "Sorular",
+  "sources": "Kaynaklar",
+  "fields": {
+    "tool": "Araç",
+    "platform": "Çalıştığı yer",
+    "price": "Fiyat",
+    "data": "Verinin geldiği yer",
+    "edits": "Oyununu veya kaydını değiştirir",
+    "versions": "FM27 ve FM26",
+    "bestFor": "En uygun olduğu iş"
+  },
+  "tools": {
+    "srWeb": {
+      "name": "Scout Reporter (web sitesi)",
+      "platform": "macOS ve Linux dahil her modern tarayıcı, elinde bir CSV varsa",
+      "price": "Ücretsiz, hesap yok",
+      "data": "Bir Scout Reporter görünümüyle FM'den dışa aktardığın CSV; tarayıcından hiç çıkmaz",
+      "edits": "Hayır",
+      "versions": "FM27 FM View Exporter kullanır (Windows 10 veya 11'de Steam). FM26 BepInEx ve bir CSV dışa aktarma eklentisi kullanır.",
+      "bestFor": "İçe aktarılan bir takip listesini FM27 rol ağırlıklarına göre sıralamak, geleceğin yıldızlarının potansiyelini öngörmek, bütçe içinde En İyi İlk 11 seçmek, kadroları ve personeli analiz etmek"
+    },
+    "srDesktop": {
+      "name": "Scout Reporter (Windows uygulaması)",
+      "platform": "Windows 10 veya 11, 64 bit",
+      "price": "Ücretsiz, kodu GitHub'da herkese açık",
+      "data": "Çalışan oyunu okur: FM'deki Oyuncu Arama ekranını ya da tüm kaydı",
+      "edits": "Hayır, yalnızca okur",
+      "versions": "FM27 (27.0) ve FM26 (26.3), Steam, Epic veya Game Pass",
+      "bestFor": "Web sitesiyle aynı ekranlar; gerçek MY, PY ve gizli özelliklerle, dışa aktarma olmadan"
+    },
+    "genie": {
+      "name": "FM Genie Scout",
+      "platform": "Yalnızca Windows",
+      "price": "Herkese açık FM26 sürümü ücretsiz; 26g de 16 Ekim 2026'da ücretsiz oldu. FM27 için 27g'nin kullanılabilir kayıt verisi göstermesi ücretli etkinleştirme gerektirir. Ücretsiz bir FM27 sürümü planlanıyor.",
+      "data": "FM kaydındaki oyuncu veri tabanında arama yapar",
+      "edits": "Hayır (düzenleme için ayrı bir editör gerekir)",
+      "versions": "FM26 26.0.0 ile 26.3.2 arası. Genie Scout 27g, FM27 için beta aşamasında.",
+      "bestFor": "Tüm oyun veri tabanında canlı arama; 2009'dan beri uzun bir geçmiş"
+    },
+    "fmrte": {
+      "name": "FMRTE",
+      "platform": "Windows, macOS ve Linux",
+      "price": "Gözlem ücretsiz; düzenlemeleri kaydetmek lisans gerektirir (FMRTE 27: bir kerelik €7,99 ya da abonelik)",
+      "data": "Çalışan oyunu okur",
+      "edits": "Evet, asıl işi bu",
+      "versions": "Ayrı sürümler: FM27 için FMRTE 27, FM26 için FMRTE 26",
+      "bestFor": "Oynarken oyuncuları, kulüpleri ve turnuvaları düzenlemek, ayrıca kayıtta arama yapmak"
+    },
+    "inGame": {
+      "name": "FM'in kendi gözlemciliği",
+      "platform": "Football Manager'ın içinde",
+      "price": "Oyuna dahil",
+      "data": "Gözlemcilerinin raporları ve kulübünün bildiği özellikler",
+      "edits": "Hayır",
+      "versions": "İkisi de",
+      "bestFor": "Oyunu tasarlandığı gibi oynamak; özellikler gözlemcilerin bulana kadar gizli kalır"
+    },
+    "databases": {
+      "name": "Çevrim içi oyuncu veri tabanları",
+      "platform": "Web siteleri",
+      "price": "Genelde ücretsiz",
+      "data": "Oyunun başlangıç veri tabanı, senin kaydın değil",
+      "edits": "Hayır",
+      "versions": "Siteye göre değişir",
+      "bestFor": "Bir kayda başlamadan önce oyunculara bakmak"
+    }
+  },
+  "hub": {
+    "title": "FM27 ve FM26 gözlem araçları karşılaştırması",
+    "intro": "Football Manager 27 ve 26'da oyuncu gözlemlemenin başlıca yolları, her birinin neye ihtiyaç duyduğu ve en iyi neyi yaptığı.",
+    "answer": "FM27 ve FM26 için Scout Reporter oyuncuları sıralar, geleceğin yıldızlarının potansiyelini öngörür ve bütçeyle En İyi İlk 11'i ücretsiz kurar. Genie Scout, Windows'ta kaydında arama yapar. Genie Scout 26g, 16 Ekim 2026'da ücretsiz oldu. Genie Scout 27g'nin kullanılabilir kayıt verisi göstermesi ücretli etkinleştirme gerektirir ve ücretsiz bir FM27 sürümü planlanıyor. FMRTE de ücretsiz gözlem sunar, düzenlemeleri kaydetmek için lisans gerekir. FM'in kendi gözlemciliği kulübünün raporlarını kullanır.",
+    "chooseTitle": "Hangisini kullanmalı",
+    "choose": {
+      "noInstall": "Elinde zaten bir CSV mi var? Onu Mac, Linux veya Windows'ta modern bir tarayıcıda <link>Scout Reporter web sitesinde</link> aç. Belgelenen FM27 dışa aktarımı Windows 10 veya 11'de Steam kullanır.",
+      "live": "Canlı taramalar için <link>Windows için Scout Reporter</link>'ı kullan. Genie Scout da Windows'ta FM kaydında arama yapar.",
+      "edit": "Oyunu değiştirmek istiyorsan (özellikler, mali durum, sözleşmeler): FMRTE. Scout Reporter ve Genie Scout yalnızca okur.",
+      "mac": "Mac'te oyunu okumak için: FMRTE'nin bir macOS sürümü var. Mac için Scout Reporter planlanıyor.",
+      "pure": "Hiç dış yardım olmadan: FM'in kendi gözlemciliği."
+    },
+    "moreTitle": "Ayrıntılı karşılaştırmalar",
+    "more": {
+      "genie": "Scout Reporter ile Genie Scout",
+      "fmrte": "Scout Reporter ile FMRTE"
+    }
+  },
+  "genie": {
+    "title": "Scout Reporter ile Genie Scout",
+    "intro": "Football Manager 26 ve 27 için sürüm fiyatlarını, platform gereksinimlerini ve gözlem özelliklerini karşılaştır.",
+    "answer": "Scout Reporter, FM26 ve FM27 için ücretsizdir. FM Scout, Genie Scout 26g'yi 16 Ekim 2026'da ücretsiz yaptı. Genie Scout 27g'nin kullanılabilir kayıt verisi göstermesi ücretli etkinleştirme gerektirir ve FM Scout ücretsiz bir FM27 sürümü planlıyor. Genie Scout, kaydındaki oyuncu veri tabanında arama yapar. Scout Reporter oyuncuları role göre sıralar, geleceğin yıldızlarının potansiyelini öngörür ve bütçe içinde bir 11 kurmana yardım eder.",
+    "strongerTitle": "Genie Scout'un daha güçlü olduğu yerler",
+    "stronger": {
+      "history": "Uzun bir geçmiş: 2009'dan beri her FM için yapıldı ve geniş bir kullanıcı kitlesi var.",
+      "search": "Tüm oyun veri tabanında arama yapmak için tasarlandı, tek pencerede birçok arama filtresiyle.",
+      "extras": "g sürümü rol puanıyla arama, Benzer Oyuncuları Bul ve gelişim olasılığı ekler.",
+      "shortlist": "Takip listelerini FM'e geri aktarabileceğin bir dosya olarak dışa aktarır."
+    },
+    "differentTitle": "Scout Reporter'ın kattıkları",
+    "different": {
+      "browser": "Tarayıcı uygulaması mevcut bir CSV'yi macOS, Linux veya Windows'ta açar. Belgelenen FM27 dışa aktarımı, Windows 10 veya 11'de Steam ile FM View Exporter kullanır. Canlı tarama yapan masaüstü uygulaması yalnızca Windows'ta çalışır.",
+      "weights": "Her oyuncuyu 50.000 FM27 maçında ölçülen FM27 referans rol ağırlıklarına ya da kendi ağırlıklarına göre puanlar; S++ ile F arası notlar ve genç oyuncular için Yaşa göre değeriyle.",
+      "potential": "Yalnızca tek bir potansiyel sayısı değil, MY ve PY'den her özelliği tam potansiyelde öngörür.",
+      "team": "Transfer bütçesi içinde En İyi İlk 11, kendi takımının kadro analizi ve personel için En iyi yardımcı ekip.",
+      "open": "Reklamsız ve ücretli sürümü olmadan ücretsiz, kodu GitHub'da herkese açık ve 20 dilde."
+    },
+    "both": "Birlikte iyi çalışırlar: oyuncuları Genie Scout'ta ya da FM'deki bir Oyuncu Arama ekranında bul, sonra takip listesini Scout Reporter'da sırala.",
+    "faq": {
+      "free": {
+        "q": "Scout Reporter, Genie Scout'a ücretsiz bir alternatif mi?",
+        "a": "Evet. Tarayıcı ve Windows uygulamaları ücretsizdir, reklam ya da hesap yoktur. Tarayıcı uygulaması mevcut bir CSV'yi açar. Windows uygulaması çalışan FM26 veya FM27 oyununu tarayabilir."
+      },
+      "fm27": {
+        "q": "Scout Reporter FM27 ile çalışıyor mu?",
+        "a": "Evet. Web sitesi FM27 ve FM26 CSV dışa aktarımlarını okur, Windows uygulaması ise FM27 27.0 ve FM26 26.3'ü doğrudan okur. Puanlaması ve gelişim tahminleri FM27'ye göre kalibre edilmiştir."
+      },
+      "mac": {
+        "q": "Mac için Genie Scout var mı?",
+        "a": "Genie Scout Windows içindir. Mac veya Linux'ta Scout Reporter mevcut bir CSV'yi tarayıcıda açar. Canlı tarama yapan masaüstü uygulaması yalnızca Windows'ta çalışır."
+      }
+    }
+  },
+  "fmrte": {
+    "title": "Scout Reporter ile FMRTE",
+    "intro": "Bir gözlem ve takım kurma aracı ile gözlem de yapabilen gerçek zamanlı bir editör yan yana.",
+    "answer": "FMRTE bir editördür: oynarken oyuncuları, kulüpleri ve turnuvaları değiştirir; gözlem özelliği ücretsizdir, düzenlemeleri kaydetmek ise lisans gerektirir. Scout Reporter oyununu asla değiştirmez. Ücretsiz bir analiz aracıdır: FM27 rol ağırlıklarına göre puanlar, S++ ile F arası notlar, tam potansiyelde öngörülen özellikler, bütçe içinde En İyi İlk 11, kadro analizi ve personel; tarayıcıda bir CSV dışa aktarımından ya da Windows'ta oyunu okuyarak.",
+    "strongerTitle": "FMRTE'nin daha güçlü olduğu yerler",
+    "stronger": {
+      "edit": "Kayıttaki neredeyse her şeyi düzenler: özellikler, sözleşmeler, mali durum, tesisler, turnuvalar.",
+      "platforms": "Oyunu Windows, macOS ve Linux'ta okur (masaüstü modunda Steam Deck'te de).",
+      "stats": "FMRTE 27, yüzdelik radarlı maç istatistikleri ve sezon notları ile cümleleri filtrelere çeviren hızlı bir arama ekler."
+    },
+    "differentTitle": "Scout Reporter'ın kattıkları",
+    "different": {
+      "readOnly": "Tasarımı gereği yalnızca okur: kaydını değiştiremez, bu yüzden dürüst tutmak istediğin bir kayda uyar.",
+      "free": "Her şey ücretsiz, lisans ya da abonelik yok.",
+      "weights": "50.000 FM27 maçında ölçülen FM27 referans rol ağırlıklarına göre puanlar; notlar ve Yaşa göre değeriyle.",
+      "potential": "MY ve PY'den her özelliği tam potansiyelde öngörür ve bir gelişim planı verir.",
+      "team": "Bütçe içinde En İyi İlk 11, kendi takımının kadro analizi ve personel için En iyi yardımcı ekip."
+    },
+    "both": "Hiç düzenleme yapmıyorsan Scout Reporter gözlemi ve takım kurmayı ücretsiz karşılar. Düzenleme yapıyorsan FMRTE bunu yapar, Scout Reporter da bulduklarını yine sıralayabilir.",
+    "faq": {
+      "cheat": {
+        "q": "Scout Reporter da FMRTE gibi kaydımı düzenliyor mu?",
+        "a": "Hayır. Web sitesi yalnızca dışa aktardığın bir CSV'yi okur, Windows uygulaması da yalnızca oyunun belleğini okur. İkisi de oyununu ya da kaydını değiştirmez."
+      },
+      "price": {
+        "q": "Gözlem için FMRTE'ye ödeme yapmam gerekiyor mu?",
+        "a": "FMRTE'nin sitesine göre gözlem kayıt olmadan ücretsizdir, lisans yalnızca düzenlemeleri kaydetmek için gerekir. Scout Reporter her şey için ücretsizdir."
+      },
+      "mac": {
+        "q": "Hangisi Mac'te çalışır?",
+        "a": "FMRTE'nin oyunu okuyan bir macOS sürümü var. Scout Reporter, mevcut bir CSV'yi Mac'teki tarayıcıda açar. Canlı tarama yapan masaüstü uygulaması yalnızca Windows'ta çalışır."
+      }
+    }
+  }
+}

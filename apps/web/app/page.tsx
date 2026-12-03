@@ -89,7 +89,7 @@ export default async function Home() {
           <p className="mt-0.5 text-sm text-muted">{t("desktop.body")}</p>
         </div>
         <Link href="/download" className="btn h-8 shrink-0 border border-line px-2.5 text-[13px] hover:bg-paper">
-          {t("desktop.cta")} <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+          {t("desktop.cta")} <ArrowRight className="h-3.5 w-3.5 rtl:-scale-x-100" aria-hidden />
         </Link>
       </aside>
 
@@ -103,9 +103,9 @@ export default async function Home() {
           <table className="data-table">
             <thead>
               <tr>
-                <th className="px-4 py-2 text-left">{t("sections.section")}</th>
-                <th className="hidden px-4 py-2 text-left md:table-cell">{t("sections.whatItDoes")}</th>
-                <th className="hidden px-4 py-2 text-left sm:table-cell">{t("sections.needs")}</th>
+                <th className="px-4 py-2 text-start">{t("sections.section")}</th>
+                <th className="hidden px-4 py-2 text-start md:table-cell">{t("sections.whatItDoes")}</th>
+                <th className="hidden px-4 py-2 text-start sm:table-cell">{t("sections.needs")}</th>
                 <th className="px-4 py-2">
                   <span className="sr-only">{t("sections.open")}</span>
                 </th>
@@ -133,13 +133,13 @@ export default async function Home() {
                     {t(`modes.${m.key}.blurb`)}
                   </td>
                   <td className="hidden px-4 py-3.5 align-top text-sm sm:table-cell">{t(`modes.${m.key}.needs`)}</td>
-                  <td className="px-4 py-3.5 text-right align-top">
+                  <td className="px-4 py-3.5 text-end align-top">
                     <Link
                       href={m.href}
                       aria-label={t(`modes.${m.key}.cta`)}
                       className="btn h-8 border border-line px-2.5 text-[13px] hover:bg-paper"
                     >
-                      {t("sections.open")} <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+                      {t("sections.open")} <ArrowRight className="h-3.5 w-3.5 rtl:-scale-x-100" aria-hidden />
                     </Link>
                   </td>
                 </tr>
@@ -172,7 +172,7 @@ export default async function Home() {
           <h2 id="start" className="section-title mb-2">
             {t("start.title")}
           </h2>
-          <ol className="list-decimal space-y-1.5 pl-5 text-[15px] marker:text-muted">
+          <ol className="list-decimal space-y-1.5 ps-5 text-[15px] marker:text-muted">
             <li>{t("start.exporter")}</li>
             <li>{t("start.view")}</li>
             <li>

@@ -1,0 +1,35 @@
+{
+  "close": "إغلاق",
+  "cancel": "إلغاء",
+  "save": "حفظ",
+  "reset": "إعادة تعيين",
+  "delete": "حذف",
+  "duplicate": "تكرار",
+  "import": "استيراد",
+  "export": "تصدير",
+  "loading": "جارٍ التحميل…",
+  "modal": {
+    "close": "إغلاق النافذة"
+  },
+  "pagination": {
+    "range": "<b>{from, number}–{to, number}</b> من {total, number}",
+    "rows": "الصفوف",
+    "all": "الكل",
+    "goTo": "انتقل إلى",
+    "go": "انتقال",
+    "first": "الأولى",
+    "prev": "السابقة",
+    "next": "التالية",
+    "last": "الأخيرة"
+  },
+  "grade": {
+    "label": "التقدير {grade}",
+    "title": "التقدير {grade} ({score} على مقياس 1–20)",
+    "titleWithLabel": "{label}: التقدير {grade} ({score} على مقياس 1–20)"
+  },
+  "estimated": {
+    "ranged": "درجة تقديرية: {ranged, number} من نطاق الاستكشاف (احتُسبت القيمة الوسطى)",
+    "unknown": "درجة تقديرية: {unknown, number} غير معروفة (احتُسبت 0)",
+    "both": "درجة تقديرية: {ranged, number} من نطاق الاستكشاف (احتُسبت القيمة الوسطى)، و{unknown, number} غير معروفة (احتُسبت 0)"
+  }
+}

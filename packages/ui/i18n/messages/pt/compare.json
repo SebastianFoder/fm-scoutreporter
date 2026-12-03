@@ -1,0 +1,165 @@
+{
+  "nav": {
+    "hub": "Todas as ferramentas",
+    "genie": "vs Genie Scout",
+    "fmrte": "vs FMRTE"
+  },
+  "checked": "Última verificação: {date}. Os preços e as versões suportadas mudam, por isso consulte o site de cada ferramenta antes de pagar por alguma coisa.",
+  "disclosure": "Esta página foi escrita pelo criador do Scout Reporter. Os factos sobre as outras ferramentas vêm dos sites delas, com ligações abaixo.",
+  "inShort": "Em resumo",
+  "tableTitle": "Lado a lado",
+  "faqTitle": "Perguntas",
+  "sources": "Fontes",
+  "fields": {
+    "tool": "Ferramenta",
+    "platform": "Funciona em",
+    "price": "Preço",
+    "data": "De onde vêm os dados",
+    "edits": "Altera o seu jogo ou jogo guardado",
+    "versions": "FM27 e FM26",
+    "bestFor": "Ideal para"
+  },
+  "tools": {
+    "srWeb": {
+      "name": "Scout Reporter (site)",
+      "platform": "Qualquer navegador moderno, incluindo em macOS e Linux, com um CSV já exportado",
+      "price": "Grátis, sem conta",
+      "data": "Um CSV que exporta do FM com uma vista do Scout Reporter; nunca sai do seu navegador",
+      "edits": "Não",
+      "versions": "O FM27 usa o FM View Exporter (Steam no Windows 10 ou 11). O FM26 usa o BepInEx e um plugin de exportação CSV.",
+      "bestFor": "Ordenar uma lista preferencial importada pelos pesos dos papéis do FM27, projetar o potencial de prodígios, escolher um Melhor 11 dentro de um orçamento e analisar plantéis e equipa técnica"
+    },
+    "srDesktop": {
+      "name": "Scout Reporter (app para Windows)",
+      "platform": "Windows 10 ou 11, 64 bits",
+      "price": "Grátis, código público no GitHub",
+      "data": "Lê o jogo em execução: a sua pesquisa de jogadores do FM ou o jogo guardado inteiro",
+      "edits": "Não, apenas lê",
+      "versions": "FM27 (27.0) e FM26 (26.3), Steam, Epic ou Game Pass",
+      "bestFor": "Os mesmos ecrãs do site com CA, PA e atributos ocultos reais, e sem exportação"
+    },
+    "genie": {
+      "name": "FM Genie Scout",
+      "platform": "Só Windows",
+      "price": "A edição pública para o FM26 é grátis, e a 26g passou a ser grátis a 16 de outubro de 2026. Para o FM27, a 27g precisa de ativação paga para mostrar dados utilizáveis do jogo guardado. Está prevista uma edição grátis para o FM27.",
+      "data": "Pesquisa a base de dados de jogadores do seu jogo guardado do FM",
+      "edits": "Não (editar exige um editor à parte)",
+      "versions": "FM26 26.0.0 a 26.3.2. O Genie Scout 27g está em beta para o FM27.",
+      "bestFor": "Pesquisar em tempo real toda a base de dados do jogo, com um longo historial desde 2009"
+    },
+    "fmrte": {
+      "name": "FMRTE",
+      "platform": "Windows, macOS e Linux",
+      "price": "A observação é grátis; guardar alterações exige licença (FMRTE 27: 7,99 € uma vez, ou uma subscrição)",
+      "data": "Lê o jogo em execução",
+      "edits": "Sim, é a sua principal função",
+      "versions": "Edições separadas: FMRTE 27 para o FM27, FMRTE 26 para o FM26",
+      "bestFor": "Editar jogadores, clubes e competições enquanto joga, além de pesquisar no jogo guardado"
+    },
+    "inGame": {
+      "name": "A observação do próprio FM",
+      "platform": "Dentro do Football Manager",
+      "price": "Incluída no jogo",
+      "data": "Os relatórios dos seus olheiros e os atributos que o seu clube conhece",
+      "edits": "Não",
+      "versions": "Ambos",
+      "bestFor": "Jogar como o jogo foi pensado, com os atributos escondidos até os seus olheiros os descobrirem"
+    },
+    "databases": {
+      "name": "Bases de dados de jogadores online",
+      "platform": "Sites",
+      "price": "Normalmente grátis",
+      "data": "A base de dados inicial do jogo, não o seu jogo guardado",
+      "edits": "Não",
+      "versions": "Depende do site",
+      "bestFor": "Consultar jogadores antes de começar um jogo"
+    }
+  },
+  "hub": {
+    "title": "Ferramentas de observação para o FM27 e FM26 comparadas",
+    "intro": "As principais formas de observar jogadores no Football Manager 27 e 26, o que cada uma precisa e em que é melhor.",
+    "answer": "Para o FM27 e o FM26, o Scout Reporter ordena jogadores, projeta o potencial de prodígios e monta um Melhor 11 com orçamento, de graça. O Genie Scout pesquisa o seu jogo guardado no Windows. O Genie Scout 26g passou a ser grátis a 16 de outubro de 2026. O Genie Scout 27g exige ativação paga para mostrar dados utilizáveis do jogo guardado, e está prevista uma edição grátis para o FM27. O FMRTE também observa de graça, com licença para guardar alterações. A observação do próprio FM usa os relatórios do seu clube.",
+    "chooseTitle": "Qual usar",
+    "choose": {
+      "noInstall": "Já tem um CSV? Abra-o no <link>site do Scout Reporter</link> num navegador moderno em Mac, Linux ou Windows. A exportação documentada do FM27 usa a Steam no Windows 10 ou 11.",
+      "live": "Para leituras em tempo real, use o <link>Scout Reporter para Windows</link>. O Genie Scout também pesquisa o seu jogo guardado do FM no Windows.",
+      "edit": "Quer alterar o jogo (atributos, finanças, contratos): FMRTE. O Scout Reporter e o Genie Scout apenas leem.",
+      "mac": "Num Mac, para ler o jogo: o FMRTE tem uma versão para macOS. Está previsto o Scout Reporter para Mac.",
+      "pure": "Sem qualquer ajuda externa: a observação do próprio FM."
+    },
+    "moreTitle": "Comparações detalhadas",
+    "more": {
+      "genie": "Scout Reporter vs Genie Scout",
+      "fmrte": "Scout Reporter vs FMRTE"
+    }
+  },
+  "genie": {
+    "title": "Scout Reporter vs Genie Scout",
+    "intro": "Compare os preços das edições, os requisitos de plataforma e as funcionalidades de observação para o Football Manager 26 e 27.",
+    "answer": "O Scout Reporter é grátis para o FM26 e o FM27. A FM Scout tornou o Genie Scout 26g grátis a 16 de outubro de 2026. O Genie Scout 27g exige ativação paga para mostrar dados utilizáveis do jogo guardado, e a FM Scout prevê uma edição grátis para o FM27. O Genie Scout pesquisa a base de dados de jogadores do seu jogo guardado. O Scout Reporter ordena jogadores por papel, projeta o potencial de prodígios e ajuda a montar um onze dentro de um orçamento.",
+    "strongerTitle": "Onde o Genie Scout é mais forte",
+    "stronger": {
+      "history": "Um longo historial: existe para todos os FM desde 2009 e tem uma grande base de utilizadores.",
+      "search": "Feito para pesquisar toda a base de dados do jogo, com muitos filtros de pesquisa numa só janela.",
+      "extras": "A edição g acrescenta pesquisa por avaliação de papel, Find Similar Players e uma probabilidade de desenvolvimento.",
+      "shortlist": "Exporta listas preferenciais num ficheiro que pode voltar a importar no FM."
+    },
+    "differentTitle": "O que o Scout Reporter acrescenta",
+    "different": {
+      "browser": "A app no navegador abre um CSV já exportado em macOS, Linux ou Windows. A exportação documentada do FM27 usa o FM View Exporter com a Steam no Windows 10 ou 11. A app para PC com leitura em tempo real só funciona no Windows.",
+      "weights": "Pontua cada jogador com os pesos de referência dos papéis do FM27, medidos em 50 000 jogos do FM27, ou com os seus próprios pesos, com notas de S++ a F e vs Idade para jogadores jovens.",
+      "potential": "Projeta cada atributo no potencial máximo a partir do CA e do PA, não apenas um número de potencial.",
+      "team": "Melhor 11 dentro de um orçamento de transferências, análise do seu próprio plantel e Melhor equipa técnica para os técnicos.",
+      "open": "Grátis, sem anúncios e sem edição paga, o código é público no GitHub e está em 20 idiomas."
+    },
+    "both": "Funcionam bem juntos: encontre jogadores no Genie Scout ou numa pesquisa de jogadores do FM e depois ordene a lista preferencial no Scout Reporter.",
+    "faq": {
+      "free": {
+        "q": "O Scout Reporter é uma alternativa grátis ao Genie Scout?",
+        "a": "Sim. A app no navegador e a app para Windows são grátis, sem anúncios nem conta. A app no navegador abre um CSV já exportado. A app para Windows consegue ler o FM26 ou o FM27 em execução."
+      },
+      "fm27": {
+        "q": "O Scout Reporter funciona com o FM27?",
+        "a": "Sim. O site lê exportações CSV do FM27 e do FM26, e a app para Windows lê diretamente o FM27 27.0 e o FM26 26.3. As pontuações e as estimativas de evolução estão calibradas no FM27."
+      },
+      "mac": {
+        "q": "Existe Genie Scout para Mac?",
+        "a": "O Genie Scout é para Windows. Em Mac ou Linux, o Scout Reporter abre um CSV já exportado no navegador. A sua app para PC com leitura em tempo real é só para Windows."
+      }
+    }
+  },
+  "fmrte": {
+    "title": "Scout Reporter vs FMRTE",
+    "intro": "Uma ferramenta de observação e de construção de equipa ao lado de um editor em tempo real que também observa.",
+    "answer": "O FMRTE é um editor: altera jogadores, clubes e competições enquanto joga, e a observação é grátis, mas guardar alterações exige licença. O Scout Reporter nunca altera o seu jogo. É uma ferramenta de análise grátis: pontuações com os pesos dos papéis do FM27, notas de S++ a F, atributos projetados no potencial máximo, um Melhor 11 dentro de um orçamento, análise do plantel e equipa técnica, no navegador a partir de uma exportação CSV ou no Windows a ler o jogo.",
+    "strongerTitle": "Onde o FMRTE é mais forte",
+    "stronger": {
+      "edit": "Edita quase tudo no jogo guardado: atributos, contratos, finanças, instalações, competições.",
+      "platforms": "Lê o jogo em Windows, macOS e Linux (e na Steam Deck em modo de ambiente de trabalho).",
+      "stats": "O FMRTE 27 acrescenta estatísticas de jogo com radares de percentis e notas da época, e uma pesquisa rápida que transforma frases em filtros."
+    },
+    "differentTitle": "O que o Scout Reporter acrescenta",
+    "different": {
+      "readOnly": "Só de leitura por natureza: não consegue alterar o seu jogo guardado, por isso serve para um jogo que quer manter honesto.",
+      "free": "Tudo é grátis, sem licença nem subscrição.",
+      "weights": "Pontua com os pesos de referência dos papéis do FM27, medidos em 50 000 jogos do FM27, com notas e vs Idade.",
+      "potential": "Projeta cada atributo no potencial máximo a partir do CA e do PA, e dá um plano de desenvolvimento.",
+      "team": "Melhor 11 dentro de um orçamento, análise do seu próprio plantel e Melhor equipa técnica para os técnicos."
+    },
+    "both": "Se nunca edita, o Scout Reporter trata da observação e da construção da equipa de graça. Se edita, o FMRTE faz isso e o Scout Reporter continua a poder ordenar o que encontrar.",
+    "faq": {
+      "cheat": {
+        "q": "O Scout Reporter edita o meu jogo guardado como o FMRTE?",
+        "a": "Não. O site apenas lê um CSV que exporta, e a app para Windows apenas lê a memória do jogo. Nenhum dos dois altera o seu jogo ou o jogo guardado."
+      },
+      "price": {
+        "q": "Preciso de pagar o FMRTE para observar?",
+        "a": "Segundo o site do FMRTE, a observação é grátis, sem registo, e a licença só é precisa para guardar alterações. O Scout Reporter é grátis para tudo."
+      },
+      "mac": {
+        "q": "Qual funciona num Mac?",
+        "a": "O FMRTE tem uma versão para macOS que lê o jogo. O Scout Reporter abre um CSV já exportado num navegador no Mac. A sua app para PC com leitura em tempo real é só para Windows."
+      }
+    }
+  }
+}

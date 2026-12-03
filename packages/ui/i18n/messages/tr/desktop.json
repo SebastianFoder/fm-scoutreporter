@@ -1,0 +1,178 @@
+{
+  "scanLabel": {
+    "sample": "Örnek tarama",
+    "dated": "Tarama: {date}"
+  },
+  "scanButton": {
+    "group": "Football Manager'ı tara",
+    "scanning": "Taranıyor {progress, number, percent}",
+    "search": "Aramayı tara",
+    "club": "Kulübü tara",
+    "clubTitle": "Yönettiğin kulübü tara; kulüp personeli ve kiralık gelen veya giden oyuncular dahil",
+    "searchTitle": "FM'in Oyuncu Arama veya Personel Arama ekranındaki kişileri ve kulübünü al (F9)",
+    "save": "Kaydı tara",
+    "saveTitle": "Kayıttaki tüm oyuncuları ve personeli al"
+  },
+  "counts": {
+    "players": "{count, plural, one {# oyuncu} other {# oyuncu}}",
+    "staff": "{count, plural, one {# personel} other {# personel}}",
+    "playersAndStaff": "{players, plural, one {# oyuncu} other {# oyuncu}} ve {staff, plural, one {# personel} other {# personel}}"
+  },
+  "home": {
+    "notDesktop": {
+      "title": "Masaüstü uygulaması",
+      "body": "Bu sayfa, Football Manager kaydını doğrudan okuyan Scout Reporter masaüstü uygulamasına ait. Sitede bunun yerine bir CSV dışa aktarımı içe aktar: <link>kurulum rehberine</link> bak."
+    },
+    "title": "Football Manager'ı tara",
+    "intro": "Kulübü tara, kiralıklar dahil kulübünü alır. <b>Aramayı tara</b> {hotkey, select, on {(ya da F9, FM içindeyken de)} other {(ya da kısayol açıldıktan sonra F9, FM içindeyken de)}}: Football Manager'da Oyuncu Arama veya Personel Arama ekranını aç, filtrelerini ayarla; uygulama FM'in bulduğu kişileri ve kendi kulübünü alır. <b>Kaydı tara</b>: kayıttaki tüm oyuncular ve personel, arama gerekmez. Tüm ekranlar (Oyuncular, En İyi İlk 11, Kadro, Personel) taramayla çalışır. Oyununda hiçbir şey değişmez. F9 tuşu, gizli özellikler ve güncellemeler <settings>Ayarlar</settings> altında.",
+    "phase": "{phase, select, importing {Tarama kaydediliyor…} writing {Tarama yazılıyor…} clubs {Kulüpler okunuyor…} people {Kişiler okunuyor…} other {Bellek okunuyor…}}",
+    "errors": {
+      "notRunning": "Football Manager çalışmıyor",
+      "noAccess": "Football Manager yönetici olarak çalışıyor",
+      "notLoaded": "Henüz kayıt yüklenmedi",
+      "nothingFound": "Oyuncu bulunamadı",
+      "tooMuchUnread": "Tarama eksik",
+      "noClub": "Yönetilen kulüp kaydı bulunamadı",
+      "noSearch": "Football Manager'da arama bulunamadı",
+      "busy": "Zaten bir tarama sürüyor",
+      "missingReader": "Okuyucu eksik",
+      "failed": "Tarama başarısız oldu"
+    },
+    "scanWholeSave": "Ya da bunun yerine <link>tüm kaydı tara</link>.",
+    "doneSearch": "<b>{players, plural, one {# oyuncu} other {# oyuncu}}</b> ve {staff, plural, one {# personel} other {# personel}} alındı: FM araman ({search}) ve kulübün{hasClub, select, yes { ({club})} other {}}. <playersLink>Oyuncular</playersLink>, <squadLink>Kadro</squadLink> veya <growthLink>Gelişim</growthLink> sayfasını aç.",
+    "doneFull": "<b>{players, plural, one {# oyuncu} other {# oyuncu}}</b> ve {staff, plural, one {# personel} other {# personel}} tarandı{hasClub, select, yes {, kulübün: {club}} other {}}. <playersLink>Oyuncular</playersLink>, <squadLink>Kadro</squadLink> veya <growthLink>Gelişim</growthLink> sayfasını aç.",
+    "loading": "Tarama ekranlara yükleniyor…",
+    "clubLoaded": "Yüklendi: {club}, kiralıklar ve kulüp personeli dahil.",
+    "partial": "Ekranlar bu taramadaki {totalPlayers, plural, one {# oyuncudan} other {# oyuncudan}} {players, number} tanesini ve {totalStaff, plural, one {# personelden} other {# personelden}} {staff, number} tanesini tutuyor: ekranlar hızlı kalsın diye kulübün ve {loadedFrom}, en yüksek MY önce. Gelişim her zaman iki taramadaki tüm oyuncuları karşılaştırır.",
+    "loadedFrom": {
+      "playersSearch": "FM'in oyuncu aramasındaki oyuncular ({count, number} bulundu)",
+      "playersBest": "gözlemlemeye değer oyuncular",
+      "staffSearch": "FM'in personel aramasındaki personel ({count, number} bulundu)",
+      "staffBest": "işe almaya değer personel"
+    },
+    "version": {
+      "title": "Tanınmayan Football Manager sürümü",
+      "body": "Bu tarama FM {version} sürümünden geldi, ancak okuyucu {game} için yapıldı. Sayılara güvenmeden önce birkaç oyuncuyu oyunla karşılaştır ve bir Scout Reporter güncellemesi olup olmadığına bak.",
+      "unknown": "(bilinmeyen sürüm)"
+    },
+    "loadError": "Tarama yüklenemedi",
+    "stored": {
+      "title": "Kayıtlı taramalar",
+      "kept": "<link>Gelişim</link> karşılaştırabilsin diye en yeni {retention} tarama ve yıldızlı olanlar saklanır.",
+      "disk": "Diskte {size} yer kaplıyorlar.",
+      "openFolder": "Klasörü aç",
+      "loadSample": "Örnek taramayı yükle",
+      "empty": "Henüz tarama yok. Aramayı tara veya Kaydı tara düğmesine bas ya da göz atmak için örnek taramayı yükle."
+    },
+    "details": {
+      "noClub": "kulüp yok",
+      "scanned": "tarandı: {time}",
+      "search": "FM araman ({search}) ve kulübün",
+      "wholeSave": "tüm kayıt",
+      "fmSearch": "FM araması: {search}"
+    },
+    "about": {
+      "title": "Hakkında",
+      "version": "Scout Reporter masaüstü {version}. Windows'ta Steam, Epic veya Game Pass'ten Football Manager 27 (27.0) ve 26 (26.3) desteklenir.",
+      "reader": "Okuyucu yalnızca Football Manager'ın belleğini okur; oyununu ya da kaydını asla değiştirmez. mavarobli'nin <link>FMSuperScout</link> projesinden uyarlanmıştır (MIT lisansı). Teşekkürler!",
+      "credits": "FM27 rol ağırlıkları <matchLab>FM Match Lab</matchLab>'den; yaş referansları, MY maliyetleri ve personel ağırlıkları <scoring>jamiebolden/fm-scoring</scoring>'den; antrenman araştırması harvestgreen22'den."
+    }
+  },
+  "scanRow": {
+    "star": "Yıldızla: {label}",
+    "unstar": "Yıldızı kaldır: {label}",
+    "starredTitle": "Yıldızlı: yeni taramalara yer açmak için asla silinmez",
+    "starTitle": "Yıldızla: bu tarama yenilerine yer açmak için asla silinmez",
+    "rename": "Yeniden adlandır: {label}",
+    "renameTitle": "Yeniden Adlandır",
+    "inUse": "Kullanımda",
+    "inUseClub": "Yalnızca kulübüm",
+    "versionDiffers": "sürüm farklı",
+    "nameFor": "Ad: {label}",
+    "useClub": "Yalnızca kulübümü yükle",
+    "use": "Kullan",
+    "delete": "Sil: {label}"
+  },
+  "settings": {
+    "loading": "Ayarlar yükleniyor…",
+    "scanning": "Tarama",
+    "hidden": {
+      "title": "MY, PY ve gizli özellikleri kullan",
+      "body": "Açık: ekranlar her oyuncunun mevcut ve potansiyel yeteneğini ve Potansiyel puanlarının ihtiyaç duyduğu Profesyonelliği alır. Kapalı: normal bir FM dışa aktarımındaki gibi dışarıda bırakılırlar ve Gelişim yalnızca özellik değişimlerini gösterir."
+    },
+    "hotkey": {
+      "title": "F9 aramanı her yerden tarar",
+      "body": "Uygulama çalışırken F9, FM içindeyken de Aramayı tara işlevini görür. Bu sırada diğer uygulamalar F9'u almaz."
+    },
+    "database": "Veritabanı",
+    "databases": {
+      "men": "Erkekler",
+      "women": "Kadınlar",
+      "both": "İkisi de"
+    },
+    "keep": "Sakla:",
+    "keepSuffix": "tarama",
+    "retentionNote": "Yıldızlı taramalar bunlara ek olarak saklanır ve yer açmak için asla silinmez. Bir arama taraması birkaç MB, tüm kayıt yaklaşık 140 MB yer kaplar.",
+    "updates": "Güncellemeler",
+    "checkUpdates": {
+      "title": "Güncellemeleri denetle",
+      "body": "Uygulama açıldığında ve birkaç saatte bir GitHub'a en yeni sürümü sorar. Sen veya kaydın hakkında hiçbir şey gönderilmez. Güncelleme ayarlarını, taramalarını, ağırlıklarını ve dizilişlerini korur."
+    },
+    "checking": "Denetleniyor…",
+    "checkNow": "Şimdi denetle",
+    "updateAvailable": "Sürüm {latest} çıktı (sendeki: {current}): üstteki çubuğa bak.",
+    "upToDate": "En yeni sürüme sahipsin ({current}).",
+    "version": "Sürüm {current}.",
+    "privacy": "Gizlilik",
+    "usageStats": {
+      "title": "Anonim kullanım istatistikleri gönder",
+      "body": "Neyin kullanıldığını görmek için hangi ekranların açıldığını sayar. Geliştiricinin kendi istatistik sunucusuna gider, çerez kullanmaz ve kaydını, taramalarını, oyuncularını ya da seni tanımlayan hiçbir şeyi içermez."
+    }
+  },
+  "update": {
+    "installing": "Scout Reporter {version} kuruluyor. Uygulama kapanıp birazdan yeniden açılacak.",
+    "downloading": "Scout Reporter {version} indiriliyor… {progress, number, percent}",
+    "available": "Scout Reporter {version} çıktı",
+    "availableDetail": "(sendeki: {current}). Güncelleme ayarlarını, taramalarını, ağırlıklarını ve dizilişlerini korur.",
+    "updateNow": "Şimdi güncelle",
+    "whatsNew": "Yenilikler",
+    "downloadYourself": "Kendin indir",
+    "hide": "{version} sürümünden yenisi çıkana kadar gizle"
+  },
+  "growth": {
+    "title": "Gelişim",
+    "notDesktop": "Gelişim, kayıtlı taramaları karşılaştırır ve Scout Reporter masaüstü uygulamasının bir parçasıdır.",
+    "intro": "Kaydındaki iki tarama arasında her oyuncunun ne kadar geliştiği. Gençlerini takip etmek ve dünya çapında patlama yapan oyuncuları yakalamak için düzenli tara (birkaç oyun ayında bir).",
+    "twoNeeded": {
+      "title": "İki tarama gerekli",
+      "body": "Gelişim iki taramayı karşılaştırır. Sende {count, number} tane var. Kaydında daha ileride yeniden <link>tara</link>."
+    },
+    "from": "Başlangıç",
+    "to": "Bitiş",
+    "option": "{label} ({count, plural, one {# oyuncu} other {# oyuncu}})",
+    "gainedAtLeast": "En az artış",
+    "ca": "MY",
+    "any": "herhangi",
+    "maxAge": "En fazla yaş",
+    "search": "Ara",
+    "searchPlaceholder": "Oyuncu veya kulüp",
+    "clubScans": "Bir kulüp taraması yalnızca yönetilen kulübü, kiralıklarıyla birlikte içerir. Gelişim iki taramada da bulunan oyuncuları karşılaştırır. Tüm kaydı takip etmek için <link>Taramalar sayfasında</link> Kaydı tara'yı kullan.",
+    "searchScans": "FM aramanın taraması o aramadaki oyuncuları ve kendi kulübünü içerir, bu yüzden Gelişim iki taramada da bulunan oyuncuları kapsar. Kendi kulübün her taramada vardır. Kayıttaki tüm oyuncuları takip etmek için <link>Taramalar sayfasında</link> Kaydı tara'yı kullan.",
+    "sameScan": {
+      "title": "Aynı tarama iki kez",
+      "body": "İki farklı tarama seç."
+    },
+    "compareError": "Taramalar karşılaştırılamadı",
+    "comparing": "Taramalar karşılaştırılıyor…",
+    "summary": "{total, plural, one {# oyuncu} other {# oyuncu}}{hasDays, select, yes {, {days, plural, one {# oyun günü} other {# oyun günü}} içinde} other {}}{newPlayers, select, search {, ayrıca {newCount, plural, one {yalnızca sonraki taramada olan # oyuncu} other {yalnızca sonraki taramada olan # oyuncu}}} full {, ayrıca önceki taraması olmayan {newCount, plural, one {# yeni oyuncu (altyapı alımı veya yeni yüklenen lig)} other {# yeni oyuncu (altyapı alımları veya yeni yüklenen ligler)}}} other {}}.",
+    "updating": "Güncelleniyor…",
+    "columns": {
+      "ca": "MY",
+      "caChange": "MY değişimi",
+      "paChange": "PY değişimi",
+      "biggestChanges": "En büyük değişimler"
+    },
+    "firstOnly": "İlk {max, number} gösteriliyor: diğerlerini görmek için filtreleri daralt",
+    "showMore": "{count, number} tane daha göster"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "homeLabel": "Scout Reporter ホーム",
+  "mainNav": "メイン",
+  "nav": {
+    "players": "選手",
+    "squad": "チーム",
+    "staff": "スタッフ",
+    "howToUse": "使い方",
+    "desktopApp": "デスクトップアプリ",
+    "scans": "スキャン",
+    "growth": "成長"
+  },
+  "playerCount": {
+    "title": "インポートした選手（両モード共通）",
+    "imported": "{hasTotal, select, yes {{shown}/{total}} other {{shown}}}人の{count, plural, one {選手} other {選手}}をインポート済み",
+    "scanned": "{hasTotal, select, yes {{shown}/{total}} other {{shown}}}人の{count, plural, one {選手} other {選手}}をスキャン済み"
+  },
+  "language": {
+    "title": "言語",
+    "label": "言語：{language}"
+  },
+  "footer": {
+    "setupGuide": "セットアップガイド",
+    "faq": "よくある質問",
+    "compare": "ツール比較"
+  }
+}

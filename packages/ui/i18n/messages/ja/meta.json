@@ -1,0 +1,68 @@
+{
+  "site": {
+    "title": "Scout Reporter：FM27・FM26 選手スカウトツール",
+    "description": "無料の Football Manager 27・26 スカウトツール。選手CSVエクスポートをインポートして選手を採点・評価・比較し、CA と PA からワンダーキッドを見つけ、予算内でベスト11を選べます。ブラウザで動作します。"
+  },
+  "pages": {
+    "players": {
+      "title": "選手：採点・ランク付けとFMワンダーキッド探し",
+      "description": "Football Manager 27 または 26 の選手CSVエクスポートをインポートし、能力値の加重平均で全選手をランク付け。CA と PA から算出する潜在能力スコアでワンダーキッドを発見できます。FM27 ベンチマークの役割プロファイル、評価ランク、年齢比、並べての比較にも対応。"
+    },
+    "player": {
+      "title": "選手",
+      "description": "インポートした Football Manager の選手：スコア、能力値、FM27 の役割、育成プラン。"
+    },
+    "playersCompare": {
+      "title": "選手を比較",
+      "description": "選択した Football Manager の選手を、ハイライトした能力値で比較。能力値ごとに金・銀・銅を表示します。"
+    },
+    "bestXi": {
+      "title": "FM27・FM26 のベスト11選出ツール",
+      "description": "Football Manager の選手エクスポートから、4-2-3-1、4-3-3、4-4-2、3-5-2 などで最高スコアの11人を、移籍予算の総額の下限と上限の範囲内で選びます。"
+    },
+    "squad": {
+      "title": "FM27・FM26 のチーム分析",
+      "description": "Football Manager のチームをインポートしてフォーメーションを選ぶと、ファーストチームとセカンドチーム、層が薄い・弱いポジション、高齢化した先発、昇格の準備ができた若手、スカウトリストからの補強候補がわかります。"
+    },
+    "staff": {
+      "title": "スタッフスカウト：FM26 のコーチ、スカウト、ディレクターをランク付け",
+      "description": "FM26 のスタッフ検索エクスポートをインポートし、すべてのコーチ、スカウト、アナリスト、ディレクターを各スタッフ役割でランク付け。FM26 の言葉による評価は1～20に変換されます。"
+    },
+    "backroom": {
+      "title": "ベストスタッフ編成：FM26 のスタッフチームを選ぶ",
+      "description": "必要なスタッフ役割を選ぶと、Scout Reporter が FM26 のスタッフエクスポートから最強のスタッフを雇います。各トレーニンググループのコーチ、スカウト、アナリスト、医療スタッフを、同じ人を2回使わずに選びます。"
+    },
+    "howToUse": {
+      "title": "FM27・FM26 の選手をCSVにエクスポートする方法",
+      "description": "FM View Exporter または BepInEx で Football Manager 27・26 の選手リストをCSVにエクスポートし、Scout Reporter ビューを導入してファイルをインポートする手順ガイド。"
+    },
+    "howToPlayers": {
+      "title": "Scout Reporter のFM選手の採点方法",
+      "description": "Scout Reporter が Football Manager の選手を採点する仕組み：能力値の加重平均、FM27 ベンチマークの役割プロファイル、年齢比、潜在能力、S++ から F までの評価スケール。"
+    },
+    "howToWonderkids": {
+      "title": "Scout Reporter のワンダーキッド潜在能力の推定方法",
+      "description": "Scout Reporter が FM27・FM26 の選手の能力値を PA まで推定する仕組み：CA コストへの適合、FM27 のトレーニングデータに基づくポジション別の成長、「現在」「潜在能力」「全盛期比」の読み方。"
+    },
+    "faq": {
+      "title": "よくある質問：FM27・FM26 のスカウト、エクスポート、スコア",
+      "description": "Scout Reporter についての回答：Football Manager 27・26 の選手のCSVエクスポート、使うべきビュー、プライバシー、スコア・評価・年齢比の仕組み、CA と PA からのワンダーキッド探し、ベスト11、スタッフのスカウト。"
+    },
+    "download": {
+      "title": "Windows 用デスクトップアプリ",
+      "description": "Windows 版 Scout Reporter をダウンロード。Football Manager 27・26 の選手検索に表示された選手を、本当の CA、PA、隠し能力値とともにゲームから直接読み取り、Scout Reporter の全画面で採点します。ビューファイルもCSVエクスポートも不要です。"
+    },
+    "compare": {
+      "title": "FM27・FM26 スカウトツール比較",
+      "description": "Football Manager 27・26 向けの Scout Reporter、Genie Scout、FMRTE、FM本体のスカウトを比較：対応プラットフォーム、価格、データの取得元、セーブデータを変更するか、どれを使うべきか。"
+    },
+    "compareGenie": {
+      "title": "FM27・FM26 の Scout Reporter と Genie Scout の比較",
+      "description": "FM27・FM26 向けの Scout Reporter と Genie Scout を比較。無料の Genie Scout 26g、27g の有料アクティベーション、Windows でのリアルタイムスキャン、Mac や Linux でのCSVスカウトについて。"
+    },
+    "compareFmrte": {
+      "title": "Scout Reporter と FMRTE の比較：セーブを編集せずにスカウト",
+      "description": "Football Manager 27・26 向けに Scout Reporter と FMRTE を比較：無料の読み取り専用スカウト・チーム編成ツールと、リアルタイムエディター。対応プラットフォーム、価格、データの取得元、それぞれの強み。"
+    }
+  }
+}

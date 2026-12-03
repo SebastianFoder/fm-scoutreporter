@@ -1,0 +1,89 @@
+{
+  "selectedCount": "{count, plural, one {# dipilih} other {# dipilih}}",
+  "home": {
+    "intro": "Beri skor, urutkan dan bandingkan pemain. Dengan CA dan PA (pindaian, atau ekspor Hidden Attributes), Potensi dan vs Usia menemukan wonderkid: urutkan berdasarkan Potensi untuk melihat siapa yang bisa menjadi yang terbaik. Profil peran FM27 (diukur dengan studi posisi FM Match Lab) tersedia di Bobot.",
+    "scoredWith": "Dinilai dengan <link>{profile}</link>",
+    "myPlayersTitle": "Pemainmu adalah pemain di impor skuadmu",
+    "showMyPlayers": "Tampilkan pemainku ({count})",
+    "weights": "Bobot",
+    "columns": "Kolom",
+    "compareSelected": "Bandingkan pilihan ({count})",
+    "emptyDesktop": "Belum ada pemain. Di FM, buka Pencarian Pemain lalu tekan <kbd>F9</kbd> atau Pindai pencarian.",
+    "empty": "Belum ada CSV yang diimpor. Pilih file CSV di atas, atau muat data uji untuk melihat-lihat."
+  },
+  "list": {
+    "searchLabel": "Cari pemain berdasarkan nama",
+    "searchPlaceholder": "Cari nama: depan, tengah atau belakang",
+    "clearSearch": "Hapus pencarian",
+    "noMatch": "Tidak ada pemain yang cocok dengan “{query}”",
+    "select": "Pilih",
+    "selectPlayer": "Pilih {name}",
+    "openInNewTab": "Buka di tab baru",
+    "openPlayerInNewTab": "Buka {name} di tab baru",
+    "loading": "Memuat tabel…",
+    "columns": {
+      "position": "Pos",
+      "score": "Skor",
+      "vsAge": "vs Usia",
+      "vsAgeTitle": "Rata-rata berbobot dibandingkan tolok ukur FM27 untuk usia pemain",
+      "potentialTitle": "Skor dengan atribut yang diproyeksikan ke PA (ekspor Hidden Attributes)",
+      "valueTitle": "Rentang nilai transfer FM (diurutkan menurut nilai tengahnya)"
+    }
+  },
+  "profile": {
+    "subtitle": "{position} · {age, plural, one {# tahun} other {# tahun}} · {eu, select, yes {Warga Negara UE} other {Non-UE}}",
+    "grades": "Nilai",
+    "now": "Sekarang",
+    "noValuation": "Tanpa valuasi",
+    "noWage": "Tanpa data gaji",
+    "contractExpires": "Kontrak berakhir",
+    "id": "ID",
+    "attributeView": "Tampilan atribut",
+    "current": "Saat ini",
+    "fullPotential": "Potensi penuh",
+    "estimated": "Perkiraan atribut pada PA {pa} (dari CA {ca}), memakai biaya CA FM27.",
+    "capped": "Setiap atribut yang bisa dilatih sudah mencapai batas sebelum PA tercapai."
+  },
+  "attributes": {
+    "deltaTitle": "+{delta} dari saat ini"
+  },
+  "positionMap": {
+    "label": "Posisi: {position}"
+  },
+  "panel": {
+    "fullPage": "Halaman penuh",
+    "close": "Tutup panel pemain",
+    "closeTitle": "Tutup (Esc)"
+  },
+  "notFound": {
+    "title": "Pemain tidak ditemukan",
+    "body": "Pemain ini tidak ada di data yang sedang diimpor. Impor CSV di <link>halaman Pemain</link> lalu coba lagi."
+  },
+  "compare": {
+    "title": "Bandingkan pemain",
+    "intro": "Pilih pemain untuk dibandingkan. Emas, perak dan perunggu diberikan per baris di antara pemain yang dipilih.",
+    "clearSelection": "Hapus pilihan",
+    "selectFirst": "Pilih {count} pertama",
+    "choosePlayers": "Pilih pemain",
+    "searchLabel": "Cari pemain",
+    "searchPlaceholder": "Cari berdasarkan nama, posisi, atau ID…",
+    "noMatch": "Tidak ada pemain yang cocok dengan pencarian itu.",
+    "range": "{from}–{to} dari {total}",
+    "prev": "Sebelumnya",
+    "next": "Berikutnya",
+    "removePlayer": "Hapus {name}",
+    "comparison": "Perbandingan",
+    "comparisonTitle": "Perbandingan <muted>({count})</muted>",
+    "summary": "Skor + {count, plural, one {# atribut} other {# atribut}}",
+    "metric": "Metrik",
+    "weightedScore": "Skor berbobot",
+    "legend": "Keterangan",
+    "best": "Terbaik",
+    "medals": {
+      "gold": "Ke-1",
+      "silver": "Ke-2",
+      "bronze": "Ke-3"
+    },
+    "empty": "Pilih minimal 2 pemain untuk mulai membandingkan."
+  }
+}

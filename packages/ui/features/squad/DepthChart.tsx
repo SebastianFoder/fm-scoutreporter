@@ -41,7 +41,7 @@ export function DepthChart({
             </Tag>
           )}
         </PlayerChip>
-        {f?.playingTime && <span className="pl-[2.6rem] text-[12px] text-muted">{f.playingTime}</span>}
+        {f?.playingTime && <span className="ps-[2.6rem] text-[12px] text-muted">{f.playingTime}</span>}
       </span>
     );
   };
@@ -58,13 +58,13 @@ export function DepthChart({
         <table className="data-table">
           <thead>
             <tr>
-              <th className="px-3 py-2 text-left">{t("depth.columns.pos")}</th>
-              <th className="px-3 py-2 text-left">{t("depth.columns.starter")}</th>
-              <th className="px-3 py-2 text-left">{t("depth.columns.cover")}</th>
-              <th className="px-3 py-2 text-right" title={t("depth.columns.dropTitle")}>
+              <th className="px-3 py-2 text-start">{t("depth.columns.pos")}</th>
+              <th className="px-3 py-2 text-start">{t("depth.columns.starter")}</th>
+              <th className="px-3 py-2 text-start">{t("depth.columns.cover")}</th>
+              <th className="px-3 py-2 text-end" title={t("depth.columns.dropTitle")}>
                 {t("depth.columns.drop")}
               </th>
-              <th className="px-3 py-2 text-left" title={t("depth.columns.alsoPlaysTitle")}>
+              <th className="px-3 py-2 text-start" title={t("depth.columns.alsoPlaysTitle")}>
                 {t("depth.columns.alsoPlays")}
               </th>
             </tr>
@@ -78,7 +78,7 @@ export function DepthChart({
                 </td>
                 <td className="px-3 py-2 align-top">{cell(r.starter, t("depth.starterAt", { spot: slots[i].spot }))}</td>
                 <td className="px-3 py-2 align-top">{cell(r.backup, t("depth.coverAt", { spot: slots[i].spot }))}</td>
-                <td className="px-3 py-2 text-right align-top text-sm">
+                <td className="px-3 py-2 text-end align-top text-sm">
                   {r.starter && r.backup ? (
                     <Delta value={r.backup.score - r.starter.score} warnAt={DROP_OFF_GAP} />
                   ) : (

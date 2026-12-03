@@ -36,5 +36,13 @@ test("every language's URL for a page", () => {
   const paths = localizedPaths("/faq");
   assert.equal(paths.en, "/faq");
   assert.equal(paths.nb, "/nb/faq");
-  assert.equal(Object.keys(paths).length, 9);
+  assert.equal(paths.zh, "/zh/faq");
+  assert.equal(paths["es-419"], "/es-419/faq");
+  assert.equal(Object.keys(paths).length, 20);
+});
+
+test("a language with a region in its code", () => {
+  assert.equal(localizePath("/players", "es-419"), "/es-419/players");
+  assert.equal(stripLocale("/es-419/players"), "/players");
+  assert.equal(stripLocale("/es/players"), "/players");
 });

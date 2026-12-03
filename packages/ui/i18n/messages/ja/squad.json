@@ -1,0 +1,236 @@
+{
+  "title": "チーム分析",
+  "intro": "チームをインポートして使っているフォーメーションを選ぶと、ファーストチームとセカンドチーム、層が薄い・弱いポジション、衰えが近い選手、昇格できる若手がわかります。",
+  "import": {
+    "title": "チームをインポート",
+    "titleCount": "{count, plural, one {チームの選手#人} other {チームの選手#人}}",
+    "description": "チーム画面を <squad>Squad</squad> または <hidden>Squad Hidden Attributes</hidden> ビュー（潜在能力を追加）でエクスポートしてください。スカウトのインポートとは別に保存されます。",
+    "noColumns": "このインポートにはチーム用の列がないため、期限付移籍、負傷、選手ステータス、チームシートは確認されません。"
+  },
+  "noImport": {
+    "desktop": "まだチームがありません。どのスキャンでも自クラブの選手も読み込まれます。",
+    "web": "まだチームがインポートされていません。上でチームのCSVを選ぶか、テストデータを読み込んで試してみてください。",
+    "usePlayerImportPrompt": "チームを選手のインポートとしてエクスポート済みですか？",
+    "usePlayerImport": "選手のインポート（{count, plural, one {#人} other {#人}}）をチームとして使う"
+  },
+  "setup": {
+    "title": "設定",
+    "reset": "リセット",
+    "availability": "出場可否",
+    "includeLoans": "期限付移籍中の選手を含める",
+    "loanHint": "{count}人が他クラブへ期限付移籍中です。",
+    "excludeInjured": "負傷中の選手を除外",
+    "injuredHint": "現在{count}人が負傷中です。オン：今日組める11人を表示します。"
+  },
+  "cannotFill": {
+    "title": "チームでこのフォーメーションを埋められません。",
+    "body": "{positions}を本職とする選手がいないため、11人がそろいません。エクスポートの本職ポジションのみが対象です。"
+  },
+  "footnote": "各ポジションはその役割（1～20、S++～Fの評価付き）で採点され、そこを本職とする選手のみが対象です。ファーストチームは合計スコアが最も高い11人、セカンドチームは残りの選手から選んだベストの11人なので、各選手がカバーするのは1ポジションです。",
+  "unknownPlayer": "不明",
+  "ageShort": "{age}歳",
+  "nobody": "なし",
+  "injured": "負傷中",
+  "ability": "能力",
+  "stars": {
+    "label": "{hasLabel, select, yes {{label}：5つ星中{value}} other {5つ星中{value}}}",
+    "title": "{hasLabel, select, yes {{label}：星{value}} other {星{value}}}"
+  },
+  "days": {
+    "weeks": "{count}週",
+    "days": "{count}日"
+  },
+  "overview": {
+    "title": "チーム概要",
+    "firstXi": "ファーストチーム",
+    "firstXiAtPotential": "潜在能力到達時のファーストチーム",
+    "firstXiAverage": "ファーストチーム平均",
+    "secondXi": "セカンドチーム",
+    "secondXiAverage": "セカンドチーム平均",
+    "averageAge": "{age}歳",
+    "unfilled": "{count}枠空き",
+    "squadSize": "<num>{count}</num><text>{count, plural, one {人} other {人}}、{age}歳{unavailable, plural, =0 {} other {、#人出場不可}}</text>",
+    "teamSheet": "FMのチームシート",
+    "teamSheetMatch": "<num>{matching}</num><text>/ {count}人がこの11人と一致</text>",
+    "pitchChoice": "ピッチに表示する11人",
+    "legend": {
+      "high": "要改善",
+      "medium": "要注意",
+      "click": "ポジションをクリックするとメモを表示します。"
+    },
+    "notesAtPosition": "{count, plural, =0 {このポジションに特記事項はありません。} one {このポジションのメモ#件} other {このポジションのメモ#件}}",
+    "showAll": "すべて表示",
+    "nothingToFix": "改善点はありません：すべての先発が11人の平均に近く、1.5未満の差の控えがいます。",
+    "groups": {
+      "fix": {
+        "title": "改善",
+        "blurb": "今すぐ影響するポジション：穴、弱点、層の薄さ。"
+      },
+      "manage": {
+        "title": "管理",
+        "blurb": "11人と合っていない選手ステータス。次の契約交渉で整理しましょう。"
+      },
+      "develop": {
+        "title": "育成",
+        "blurb": "先発を追い越しそうな若手と、いつでも代われる後継者。"
+      }
+    },
+    "pitchEntry": "{spot}：{hasPlayer, select, yes {{name}、{score}} other {なし}}{replacing, select, none {} other {（{replacing}に代えて）}}{issue, select, high {、要改善} medium {、要注意} other {}}",
+    "stampLabel": "{spot}の{name}",
+    "injuredBadge": "故障",
+    "inBadge": "新"
+  },
+  "findings": {
+    "headline": {
+      "empty": "プレーできる選手なし",
+      "weak": "弱点",
+      "no-cover": "控えなし",
+      "drop-off": "層が薄い",
+      "ageing": "高齢の先発",
+      "successor": "後継者が準備完了",
+      "prospect": "有望選手",
+      "status-benched": "先発を約束済み",
+      "status-starting": "低いステータスで先発"
+    },
+    "severity": {
+      "high": "高",
+      "medium": "中"
+    },
+    "empty": {
+      "evidence": "チームに本職の{position}がいません{count, plural, one {} other {（#枠の空き）}}。",
+      "advice": "獲得するか、選手をこのポジションに再訓練しましょう。"
+    },
+    "weak": {
+      "evidence": "11人の平均との差 <delta></delta>",
+      "advice": "最優先で補強すべき場所です。"
+    },
+    "noCover": {
+      "evidence": "本職の控えなし",
+      "advice": "負傷や出場停止の際は、本職でない選手を起用することになります。"
+    },
+    "dropOff": {
+      "advice": "控えは1段階下のレベルです。層を厚くする補強を検討しましょう。"
+    },
+    "ageing": {
+      "atPotential": "潜在能力到達時 {score}",
+      "adviceSuccessor": "{name}は{age}歳です。後継者はすでに近いレベルにいます。",
+      "adviceNone": "{name}は{age}歳で、23歳以下に近いレベルの選手がいません。後継者を計画しましょう。"
+    },
+    "prospect": {
+      "vs": "対",
+      "starsAdvice": "コーチは、この選手の潜在能力を{starter}の能力（{ability}★）と潜在能力（{potential}★）より高く評価しています。出場機会を与えましょう。",
+      "projectedLabel": "潜在能力到達時の予測",
+      "atPotentialVs": "潜在能力到達時、対",
+      "starterAtPotential": "潜在能力到達時の先発",
+      "starterToday": "現在の先発",
+      "projectedAdvice": "{starter}{own, select, yes {の潜在能力到達時} other {}}を{gap}上回る予測です。出場機会を与えましょう。"
+    },
+    "statusBenched": {
+      "secondOnly": "セカンドチームのみ",
+      "neither": "どちらの11人にも入っていない",
+      "advice": "選手ステータス「{status}」は先発の座を約束しています。出場機会を増やすか、ステータスを下げましょう。"
+    },
+    "statusStarting": {
+      "advice": "低いステータスでここに先発しています。次の契約交渉で引き上げましょう。"
+    }
+  },
+  "teamSheet": {
+    "title": "FMのチームシートの変更点",
+    "summary": "FMの先発のうち{matching}人がそのまま残ります{moves, plural, =0 {} other {（#人はポジション変更）}}。",
+    "columns": {
+      "out": "OUT：現在FMで先発",
+      "in": "IN：この11人",
+      "gain": "このポジションでの上積み"
+    },
+    "out": "OUT",
+    "in": "IN",
+    "outDetail": "{picked, select, yes {FMでは{pickedAt}} other {FMで先発}}{natural, select, no {、{position}は本職ではない} other {}}",
+    "extraStarter": "なし：先発が1人多い",
+    "replacedBy": "交代先",
+    "nobodyPlaysThere": "この11人にここでプレーする選手はいません",
+    "newPosition": "新しいポジション",
+    "alsoMoves": "その他の移動：",
+    "to": "→"
+  },
+  "depth": {
+    "title": "選手層",
+    "intro": "全ポジションの先発と控え{potential, select, yes {（潜在能力到達時）} other {}}。控えはセカンドチームから選ばれるので、1人が2つのポジションを兼ねることはありません。",
+    "columns": {
+      "pos": "ポジ",
+      "starter": "先発",
+      "cover": "控え",
+      "drop": "差",
+      "dropTitle": "控えのスコアから先発のスコアを引いた差",
+      "alsoPlays": "ここも本職",
+      "alsoPlaysTitle": "このポジションが本職の他の選手（高い順）。XI：他で先発。2nd：他で控え。"
+    },
+    "starterAt": "{spot}の先発",
+    "coverAt": "{spot}の控え",
+    "otherTitle": "{name}、{score}{xi, select, first {、他で先発} second {、他で控え} other {}}",
+    "firstBadge": "XI",
+    "secondBadge": "2nd",
+    "more": "+{count}"
+  },
+  "rest": {
+    "title": "チームのその他の選手",
+    "intro": "どちらの11人にも入っていない{count, plural, one {#人の選手} other {#人の選手}}を、先発に最も近いポジションで表示します。",
+    "columns": {
+      "bestFit": "最適ポジション",
+      "score": "スコア",
+      "vsStarter": "先発比",
+      "vsStarterTitle": "そのポジションの先発とのスコア差",
+      "potentialTitle": "潜在能力到達時のそのポジションでのスコア",
+      "coachRating": "コーチ評価",
+      "coachRatingTitle": "コーチレポート：チーム内での現在の能力と潜在能力",
+      "happiness": "満足度",
+      "missed": "欠場",
+      "missedTitle": "負傷による欠場期間"
+    },
+    "groups": {
+      "prospect": {
+        "title": "有望選手",
+        "blurb": "先発を追い越しそうな選手。出場機会を与えましょう。"
+      },
+      "young": {
+        "title": "育成中",
+        "blurb": "21歳以下。期限付移籍に出すか、トレーニング用に残しましょう。"
+      },
+      "surplus": {
+        "title": "余剰戦力",
+        "blurb": "育成年齢を過ぎ、どちらの11人にも入っていない選手。売却するか層の厚みとして残しましょう。"
+      },
+      "no-fit": {
+        "title": "ポジションなし",
+        "blurb": "このフォーメーションに本職のポジションがありません。"
+      },
+      "away": {
+        "title": "出場不可",
+        "blurb": "負傷中または期限付移籍中。"
+      }
+    },
+    "showAll": "{count}人すべて表示",
+    "showFewer": "表示を減らす",
+    "onLoan": "期限付移籍中",
+    "scoreAt": "{spot}でのスコア",
+    "score": "スコア",
+    "atFullPotential": "潜在能力到達時"
+  },
+  "upgrades": {
+    "title": "スカウトのインポートからの補強候補",
+    "intro": "各ポジションで、同じ役割において最も弱い先発より0.5以上高いスカウト済みの選手。",
+    "allInSquad": "選手のインポートの全員がすでにチームにいます。",
+    "teaser": "スカウトリストの中で11人を強化できる選手。",
+    "importHint": "<link>選手</link>でスカウトのエクスポート（選手検索）をインポートすると、各ポジションを強化できる選手がわかります。",
+    "columns": {
+      "pos": "ポジ",
+      "starter": "自チームの先発",
+      "best": "スカウト済みのベスト補強候補"
+    },
+    "times": "×{count}",
+    "none": "{positions}の補強候補はインポートにいません。"
+  },
+  "trialMissing": {
+    "title": "その選手はスカウトのインポートにいません。",
+    "body": "「チームで試す」は、選手のインポートにいてまだチームにいない選手で使えます。その選手のデータを読み込んでから、もう一度お試しください。"
+  }
+}

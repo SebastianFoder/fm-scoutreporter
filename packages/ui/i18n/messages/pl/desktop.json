@@ -1,0 +1,178 @@
+{
+  "scanLabel": {
+    "sample": "Przykładowy skan",
+    "dated": "Skan z {date}"
+  },
+  "scanButton": {
+    "group": "Skanuj Football Managera",
+    "scanning": "Skanowanie {progress, number, percent}",
+    "search": "Skanuj wyszukiwanie",
+    "club": "Skanuj klub",
+    "clubTitle": "Skanuj prowadzony klub, razem ze sztabem i zawodnikami wypożyczonymi do i z klubu",
+    "searchTitle": "Zachowaj osoby z Wyszukiwania zawodników lub Wyszukiwania personelu w FM, plus twój klub (F9)",
+    "save": "Skanuj zapis",
+    "saveTitle": "Zachowaj każdego zawodnika i pracownika z zapisu"
+  },
+  "counts": {
+    "players": "{count, plural, one {# zawodnik} few {# zawodników} many {# zawodników} other {# zawodnika}}",
+    "staff": "{count, plural, one {# pracownik} few {# pracowników} many {# pracowników} other {# pracownika}}",
+    "playersAndStaff": "{players, plural, one {# zawodnik} few {# zawodników} many {# zawodników} other {# zawodnika}} i {staff, plural, one {# pracownik} few {# pracowników} many {# pracowników} other {# pracownika}}"
+  },
+  "home": {
+    "notDesktop": {
+      "title": "Aplikacja na komputer",
+      "body": "Ta strona należy do aplikacji Scout Reporter na komputer, która odczytuje zapis Football Managera bezpośrednio. Na stronie internetowej zaimportuj zamiast tego eksport CSV: zobacz <link>przewodnik konfiguracji</link>."
+    },
+    "title": "Skanuj Football Managera",
+    "intro": "Skanuj klub zachowuje twój klub, razem z wypożyczeniami w obie strony. <b>Skanuj wyszukiwanie</b> {hotkey, select, on {(lub F9, także w FM)} other {(lub F9 po włączeniu skrótu, także w FM)}}: otwórz Wyszukiwanie zawodników lub Wyszukiwanie personelu w Football Managerze, ustaw filtry, a aplikacja weźmie osoby znalezione przez FM oraz twój klub. <b>Skanuj zapis</b>: każdy zawodnik i pracownik z zapisu, bez wyszukiwania. Każdy ekran (Zawodnicy, Najlepsza 11, Zespół, Sztab) działa na skanie. Nic w twojej grze nie jest zmieniane. Klawisz F9, ukryte atrybuty i aktualizacje znajdziesz w <settings>Ustawieniach</settings>.",
+    "phase": "{phase, select, importing {Zapisywanie skanu…} writing {Zapisywanie skanu…} clubs {Odczytywanie klubów…} people {Odczytywanie osób…} other {Odczytywanie pamięci…}}",
+    "errors": {
+      "notRunning": "Football Manager nie jest uruchomiony",
+      "noAccess": "Football Manager działa jako administrator",
+      "notLoaded": "Nie wczytano jeszcze zapisu",
+      "nothingFound": "Nie znaleziono zawodników",
+      "tooMuchUnread": "Skan niepełny",
+      "noClub": "Nie znaleziono danych prowadzonego klubu",
+      "noSearch": "Nie znaleziono wyszukiwania w Football Managerze",
+      "busy": "Skan już trwa",
+      "missingReader": "Brak czytnika",
+      "failed": "Skan nie powiódł się"
+    },
+    "scanWholeSave": "Albo <link>zeskanuj cały zapis</link>.",
+    "doneSearch": "Zachowano <b>{players, plural, one {# zawodnika} few {# zawodników} many {# zawodników} other {# zawodnika}}</b> i {staff, plural, one {# pracownika} few {# pracowników} many {# pracowników} other {# pracownika}}: twoje wyszukiwanie FM ({search}) oraz twój klub{hasClub, select, yes {, {club}} other {}}. Otwórz <playersLink>Zawodników</playersLink>, <squadLink>Zespół</squadLink> lub <growthLink>Rozwój</growthLink>.",
+    "doneFull": "Zeskanowano <b>{players, plural, one {# zawodnika} few {# zawodników} many {# zawodników} other {# zawodnika}}</b> i {staff, plural, one {# pracownika} few {# pracowników} many {# pracowników} other {# pracownika}}{hasClub, select, yes {, twój klub: {club}} other {}}. Otwórz <playersLink>Zawodników</playersLink>, <squadLink>Zespół</squadLink> lub <growthLink>Rozwój</growthLink>.",
+    "loading": "Wczytywanie skanu do ekranów…",
+    "clubLoaded": "Wczytano {club}, razem z wypożyczeniami w obie strony i sztabem klubu.",
+    "partial": "Ekrany zawierają {players, number} z {totalPlayers, plural, one {# zawodnika} few {# zawodników} many {# zawodników} other {# zawodnika}} i {staff, number} z {totalStaff, plural, one {# pracownika} few {# pracowników} many {# pracowników} other {# pracownika}} z tego skanu: twój klub plus {loadedFrom}, od najwyższego CA, aby ekrany działały szybko. Rozwój zawsze porównuje wszystkich zawodników z obu skanów.",
+    "loadedFrom": {
+      "playersSearch": "zawodnicy z wyszukiwania zawodników FM (znaleziono: {count, number})",
+      "playersBest": "zawodnicy warci obserwacji",
+      "staffSearch": "pracownicy z wyszukiwania personelu FM (znaleziono: {count, number})",
+      "staffBest": "pracownicy warci zatrudnienia"
+    },
+    "version": {
+      "title": "Nierozpoznana wersja Football Managera",
+      "body": "Ten skan pochodzi z FM {version}, a czytnik został zrobiony dla {game}. Porównaj kilku zawodników z grą, zanim zaufasz liczbom, i poszukaj aktualizacji Scout Reportera.",
+      "unknown": "(nieznana wersja)"
+    },
+    "loadError": "Nie udało się wczytać skanu",
+    "stored": {
+      "title": "Zapisane skany",
+      "kept": "Zachowywane są najnowsze ({retention}) oraz oznaczone gwiazdką, aby <link>Rozwój</link> mógł je porównać.",
+      "disk": "Zajmują {size} na dysku.",
+      "openFolder": "Otwórz folder",
+      "loadSample": "Wczytaj przykładowy skan",
+      "empty": "Brak skanów. Naciśnij Skanuj wyszukiwanie lub Skanuj zapis albo wczytaj przykładowy skan, aby się rozejrzeć."
+    },
+    "details": {
+      "noClub": "bez klubu",
+      "scanned": "zeskanowano {time}",
+      "search": "twoje wyszukiwanie FM ({search}) i twój klub",
+      "wholeSave": "cały zapis",
+      "fmSearch": "Wyszukiwanie FM: {search}"
+    },
+    "about": {
+      "title": "O aplikacji",
+      "version": "Scout Reporter desktop {version}. Obsługuje Football Manager 27 (27.0) i 26 (26.3) na Windows, ze Steama, Epic lub Game Pass.",
+      "reader": "Czytnik tylko odczytuje pamięć Football Managera; nigdy nie zmienia gry ani zapisu. Jest zaadaptowany z <link>FMSuperScout</link> autorstwa mavarobli (licencja MIT). Dziękujemy!",
+      "credits": "Wagi ról FM27 od <matchLab>FM Match Lab</matchLab>; punkty odniesienia wieku, koszty CA i wagi sztabu z <scoring>jamiebolden/fm-scoring</scoring>; badania nad treningiem: harvestgreen22."
+    }
+  },
+  "scanRow": {
+    "star": "Oznacz gwiazdką: {label}",
+    "unstar": "Usuń gwiazdkę: {label}",
+    "starredTitle": "Z gwiazdką: nigdy nie jest usuwany, by zrobić miejsce na nowe skany",
+    "starTitle": "Gwiazdka: nigdy nie usuwaj tego skanu, by zrobić miejsce na nowe",
+    "rename": "Zmień nazwę: {label}",
+    "renameTitle": "Zmień nazwę",
+    "inUse": "W użyciu",
+    "inUseClub": "Tylko mój klub",
+    "versionDiffers": "inna wersja",
+    "nameFor": "Nazwa dla: {label}",
+    "useClub": "Wczytaj tylko mój klub",
+    "use": "Użyj",
+    "delete": "Usuń: {label}"
+  },
+  "settings": {
+    "loading": "Wczytywanie ustawień…",
+    "scanning": "Skanowanie",
+    "hidden": {
+      "title": "Używaj CA, PA i ukrytych atrybutów",
+      "body": "Włączone: ekrany dostają obecne i potencjalne umiejętności oraz Profesjonalizm każdego zawodnika, których potrzebują wyniki Potencjału. Wyłączone: są pomijane, jak w zwykłym eksporcie z FM, a Rozwój pokazuje tylko zmiany atrybutów."
+    },
+    "hotkey": {
+      "title": "F9 skanuje wyszukiwanie z dowolnego miejsca",
+      "body": "Gdy aplikacja działa, F9 uruchamia Skanuj wyszukiwanie, także w FM. Inne aplikacje w tym czasie nie otrzymują F9."
+    },
+    "database": "Baza danych",
+    "databases": {
+      "men": "Mężczyźni",
+      "women": "Kobiety",
+      "both": "Obie"
+    },
+    "keep": "Zachowuj",
+    "keepSuffix": "skanów",
+    "retentionNote": "Skany z gwiazdką są zachowywane ponad ten limit i nigdy nie są usuwane, by zrobić miejsce. Skan wyszukiwania zajmuje kilka MB, cały zapis około 140 MB.",
+    "updates": "Aktualizacje",
+    "checkUpdates": {
+      "title": "Sprawdzaj aktualizacje",
+      "body": "Pyta GitHuba o najnowszą wersję przy starcie aplikacji i co kilka godzin. Nic o tobie ani twoim zapisie nie jest wysyłane. Aktualizacja zachowuje ustawienia, skany, wagi i formacje."
+    },
+    "checking": "Sprawdzanie…",
+    "checkNow": "Sprawdź teraz",
+    "updateAvailable": "Dostępna jest wersja {latest} (masz {current}): zobacz pasek u góry.",
+    "upToDate": "Masz najnowszą wersję ({current}).",
+    "version": "Wersja {current}.",
+    "privacy": "Prywatność",
+    "usageStats": {
+      "title": "Wysyłaj anonimowe statystyki użycia",
+      "body": "Liczy, które ekrany są otwierane, aby wiedzieć, co jest używane. Dane trafiają na własny serwer statystyk autora, bez plików cookie, i nigdy nie zawierają twojego zapisu, skanów, zawodników ani niczego, co cię identyfikuje."
+    }
+  },
+  "update": {
+    "installing": "Instalowanie Scout Reporter {version}. Aplikacja zamknie się i za chwilę uruchomi ponownie.",
+    "downloading": "Pobieranie Scout Reporter {version}… {progress, number, percent}",
+    "available": "Dostępny jest Scout Reporter {version}",
+    "availableDetail": "(masz {current}). Aktualizacja zachowuje ustawienia, skany, wagi i formacje.",
+    "updateNow": "Aktualizuj teraz",
+    "whatsNew": "Co nowego",
+    "downloadYourself": "Pobierz samodzielnie",
+    "hide": "Ukryj do wersji nowszej niż {version}"
+  },
+  "growth": {
+    "title": "Rozwój",
+    "notDesktop": "Rozwój porównuje zapisane skany i jest częścią aplikacji Scout Reporter na komputer.",
+    "intro": "O ile poprawił się każdy zawodnik między dwoma skanami twojego zapisu. Skanuj regularnie (co kilka miesięcy w grze), aby śledzić swoich juniorów i wyłapywać zawodników, którzy eksplodują formą na całym świecie.",
+    "twoNeeded": {
+      "title": "Potrzebne są dwa skany",
+      "body": "Rozwój porównuje dwa skany. Masz {count, number}. <link>Zeskanuj</link> ponownie później w swoim zapisie."
+    },
+    "from": "Od",
+    "to": "Do",
+    "option": "{label} ({count, plural, one {# zawodnik} few {# zawodników} many {# zawodników} other {# zawodnika}})",
+    "gainedAtLeast": "Zysk co najmniej",
+    "ca": "CA",
+    "any": "dowolny",
+    "maxAge": "Maks. wiek",
+    "search": "Szukaj",
+    "searchPlaceholder": "Zawodnik lub klub",
+    "clubScans": "Skan klubu zawiera tylko prowadzony klub, razem z jego wypożyczeniami. Rozwój porównuje zawodników obecnych w obu skanach. Użyj Skanuj zapis na <link>stronie Skany</link>, aby śledzić cały zapis.",
+    "searchScans": "Skan wyszukiwania FM zawiera zawodników z tego wyszukiwania i twój klub, więc Rozwój obejmuje zawodników obecnych w obu skanach. Twój klub jest w każdym skanie. Aby śledzić każdego zawodnika w zapisie, użyj Skanuj zapis na <link>stronie Skany</link>.",
+    "sameScan": {
+      "title": "Dwa razy ten sam skan",
+      "body": "Wybierz dwa różne skany."
+    },
+    "compareError": "Nie udało się porównać skanów",
+    "comparing": "Porównywanie skanów…",
+    "summary": "{total, plural, one {# zawodnik} few {# zawodników} many {# zawodników} other {# zawodnika}}{hasDays, select, yes { w ciągu {days, plural, one {# dnia w grze} few {# dni w grze} many {# dni w grze} other {# dnia w grze}}} other {}}{newPlayers, select, search {, oraz {newCount, plural, one {# zawodnik obecny tylko w późniejszym skanie} few {# zawodników obecnych tylko w późniejszym skanie} many {# zawodników obecnych tylko w późniejszym skanie} other {# zawodnika obecnego tylko w późniejszym skanie}}} full {, oraz {newCount, plural, one {# nowy zawodnik (nabór juniorów lub nowo wczytana liga)} few {# nowych zawodników (nabory juniorów lub nowo wczytane ligi)} many {# nowych zawodników (nabory juniorów lub nowo wczytane ligi)} other {# nowego zawodnika (nabory juniorów lub nowo wczytane ligi)}} bez wcześniejszego skanu} other {}}.",
+    "updating": "Aktualizowanie…",
+    "columns": {
+      "ca": "CA",
+      "caChange": "Zmiana CA",
+      "paChange": "Zmiana PA",
+      "biggestChanges": "Największe zmiany"
+    },
+    "firstOnly": "Pokazano pierwszych {max, number}: zawęź filtry, aby zobaczyć innych",
+    "showMore": "Pokaż {count, number} więcej"
+  }
+}

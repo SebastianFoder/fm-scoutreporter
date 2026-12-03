@@ -1,0 +1,70 @@
+{
+  "title": "Ayarlar",
+  "tabs": {
+    "weights": "Ağırlıklar",
+    "columns": "Sütunlar",
+    "look": "Görünüm",
+    "app": "Uygulama"
+  },
+  "look": {
+    "theme": "Tema",
+    "attributeColours": "Özellik renkleri"
+  },
+  "theme": {
+    "label": "Tema",
+    "light": "Açık",
+    "dark": "Koyu",
+    "system": "Sistem"
+  },
+  "profiles": {
+    "profile": "Profil",
+    "name": "Ad",
+    "namePlaceholder": "Profil adı",
+    "createNew": "Yeni Oluştur",
+    "default": "Varsayılan",
+    "newName": "Yeni Profil",
+    "copyName": "{name} Kopyası"
+  },
+  "weights": {
+    "intro": "Her özelliğin oyuncunun puanına ne kadar etki ettiği. Puanlar sen yazdıkça güncellenir. FM27 rol profilleri FM Match Lab'in mevki çalışmasıyla (13b) referanslanmıştır.",
+    "weighted": "{count, number} ağırlıklı",
+    "weighting": "Ağırlıklandırma",
+    "linear": "Doğrusal (FM27 referansı)",
+    "emphasized": "Vurgulu (ağırlıkların karesi)",
+    "benchmark": "Referanslı FM27 rol ağırlıkları (FM Match Lab <link>Çalışma 13b</link>).",
+    "profileDescriptions": {
+      "fm27-cb": "FM Match Lab FM27 referansı (<link>Çalışma 13b</link>): stoperler.",
+      "fm27-wb": "FM Match Lab FM27 referansı (<link>Çalışma 13b</link>): bekler ve kanat bekler.",
+      "fm27-dm": "FM Match Lab FM27 referansı (<link>Çalışma 13b</link>): defansif orta sahalar, merkez orta sahalar için de kullanılır.",
+      "fm27-10": "FM Match Lab FM27 referansı (<link>Çalışma 13b</link>): ofansif orta sahalar ve kanat oyuncuları.",
+      "fm27-9": "FM Match Lab FM27 referansı (<link>Çalışma 13b</link>): santraforlar.",
+      "fm27-gk": "FM Match Lab FM27 referansı (<link>Çalışma 13b</link>): kaleciler."
+    },
+    "resetToBenchmark": "Referansa sıfırla",
+    "linearNote": "Doğrusal, FM27 referanslarının ve “Yaşa göre” değerinin kalibre edildiği yöntemle aynıdır.",
+    "json": {
+      "title": "JSON içe / dışa aktar",
+      "label": "Profil JSON'u",
+      "placeholder": "Dışa aktarılan profil JSON'u burada görünür. İçe aktarmak için JSON'u buraya yapıştır.",
+      "invalid": "Geçersiz profil JSON'u"
+    }
+  },
+  "columns": {
+    "intro": "Oyuncu listesinde ve karşılaştırmada sütun olarak gösterilen özellikler. Farklı setleri profil olarak kaydet.",
+    "shown": "{count, number} gösteriliyor"
+  },
+  "colours": {
+    "intro": "Bir özelliğin (1 ile 20 arası) her renk için ulaşması gereken değer. Renkler açık veya koyu temaya uyar.",
+    "band": "Aralık",
+    "minValue": "En düşük değer",
+    "preview": "Önizleme, 1'den 20'ye",
+    "bands": {
+      "excellent": "Mükemmel özellik",
+      "good": "İyi özellik",
+      "average": "Ortalama özellik",
+      "low": "Düşük özellik"
+    },
+    "minValueLabel": "{band}: en düşük değer",
+    "below": "<b>{value, number}</b> altı"
+  }
+}

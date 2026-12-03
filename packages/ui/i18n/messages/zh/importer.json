@@ -1,0 +1,26 @@
+{
+  "panel": {
+    "label": "导入",
+    "clear": "清除导入",
+    "loadTestData": "加载测试数据",
+    "chooseFile": "选择 CSV 文件"
+  },
+  "messages": {
+    "storageFull": "导入的数据只在此标签页中有效：浏览器存储已满或被阻止。请释放空间或允许存储，以便在不同标签页和下次访问时保留数据。",
+    "testDataFailed": "无法加载测试数据。",
+    "parseFailed": "无法解析 CSV。请检查文件格式。",
+    "noStaffColumns": "此文件中未找到职员属性。请在职员搜索中使用 Scout Reporter Staff 视图导出（球员导出文件请在球员页面导入）。",
+    "noSquadPlayers": "此文件中未找到带位置的球员。请使用 Scout Reporter Standard 或 Hidden Attributes 视图导出你的阵容。",
+    "noScanSquad": "此次扫描中未找到你俱乐部的球员。"
+  },
+  "players": {
+    "title": "导入球员 CSV",
+    "imported": "已导入 {count, plural, one {# 名球员} other {# 名球员}}",
+    "description": "Scout Reporter 视图的 FM26（<code>;</code>）或 FM27（<code>,</code>）导出文件。列按名称匹配。视图文件：<standard>Standard</standard> 或 <hidden>Hidden Attributes</hidden>（增加{professionalism}、CA、PA）。"
+  },
+  "staff": {
+    "title": "导入职员 CSV",
+    "imported": "已导入 {count, plural, one {# 名职员} other {# 名职员}}",
+    "description": "使用 <link>Scout Reporter Staff 视图</link>导出一次职员搜索。列按名称匹配；FM26 的文字评级和 1–20 数字均可识别。与你的球员导入分开保存。"
+  }
+}

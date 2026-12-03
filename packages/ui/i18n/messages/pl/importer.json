@@ -1,0 +1,26 @@
+{
+  "panel": {
+    "label": "Import",
+    "clear": "Wyczyść import",
+    "loadTestData": "Wczytaj dane testowe",
+    "chooseFile": "Wybierz plik CSV"
+  },
+  "messages": {
+    "storageFull": "Import wczytany tylko w tej karcie: pamięć przeglądarki jest pełna lub zablokowana. Zwolnij miejsce lub zezwól na zapis, aby zachować dane między kartami i wizytami.",
+    "testDataFailed": "Nie udało się wczytać danych testowych.",
+    "parseFailed": "Nie udało się odczytać pliku CSV. Sprawdź format pliku.",
+    "noStaffColumns": "W tym pliku nie ma atrybutów sztabu. Wyeksportuj go z wyszukiwania personelu z widokiem Scout Reporter Staff (eksporty zawodników trafiają do Zawodników).",
+    "noSquadPlayers": "W tym pliku nie ma zawodników z pozycjami. Wyeksportuj swój zespół z widokiem Scout Reporter Standard lub Hidden Attributes.",
+    "noScanSquad": "W tym skanie nie znaleziono zawodników twojego klubu."
+  },
+  "players": {
+    "title": "Importuj CSV zawodników",
+    "imported": "{count, plural, one {Zaimportowano # zawodnika} few {Zaimportowano # zawodników} many {Zaimportowano # zawodników} other {Zaimportowano # zawodnika}}",
+    "description": "Eksport widoku Scout Reporter z FM26 (<code>;</code>) lub FM27 (<code>,</code>). Kolumny są dopasowywane po nazwie. Plik widoku: <standard>Standard</standard> lub <hidden>Hidden Attributes</hidden> (dodaje {professionalism}, CA, PA)."
+  },
+  "staff": {
+    "title": "Importuj CSV sztabu",
+    "imported": "{count, plural, one {Zaimportowano # pracownika} few {Zaimportowano # pracowników} many {Zaimportowano # pracowników} other {Zaimportowano # pracownika}}",
+    "description": "Wyeksportuj wyszukiwanie personelu z <link>widokiem Scout Reporter Staff</link>. Kolumny są dopasowywane po nazwie; działają zarówno słowa z FM26, jak i liczby 1–20. Przechowywane osobno od importu zawodników."
+  }
+}

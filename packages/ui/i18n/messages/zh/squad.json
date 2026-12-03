@@ -1,0 +1,236 @@
+{
+  "title": "阵容分析",
+  "intro": "导入你的阵容，选择你使用的阵型，即可看到主力阵容和次佳阵容、阵容哪里人手不足或实力薄弱、谁正在老去，以及哪些年轻球员可以顶上。",
+  "import": {
+    "title": "导入你的阵容",
+    "titleCount": "{count, plural, one {阵容中有 # 名球员} other {阵容中有 # 名球员}}",
+    "description": "用 <squad>Squad</squad> 或 <hidden>Squad Hidden Attributes</hidden> 视图（增加潜力）导出你的阵容界面。与球探数据导入分开保存。",
+    "noColumns": "此导入没有阵容相关的列，因此不会检查租借、伤病、球队状态和 FM 首发名单。"
+  },
+  "noImport": {
+    "desktop": "还没有阵容。每次扫描也会读取你自己俱乐部的球员。",
+    "web": "尚未导入阵容。在上方选择你的阵容 CSV，或加载测试数据先看看。",
+    "usePlayerImportPrompt": "已经把阵容作为球员导入导出过了？",
+    "usePlayerImport": "将球员导入（{count, plural, one {# 名球员} other {# 名球员}}）用作你的阵容"
+  },
+  "setup": {
+    "title": "设置",
+    "reset": "重置",
+    "availability": "可出场情况",
+    "includeLoans": "计入外租中的球员",
+    "loanHint": "{count} 人正外租至其他俱乐部。",
+    "excludeInjured": "排除受伤球员",
+    "injuredHint": "目前 {count} 人受伤。开启后：显示你今天能派出的阵容。"
+  },
+  "cannotFill": {
+    "title": "你的阵容无法填满这个阵型。",
+    "body": "没有人的擅长位置是 {positions}，因此阵容缺人。只计算导出文件中的擅长位置。"
+  },
+  "footnote": "每个位置按其角色评分（1–20，并附 S++ 到 F 的评级），且只计入将该位置列为擅长位置的球员。主力阵容是总分最高的十一人；次佳阵容是其余球员中最好的十一人，因此每名球员只负责一个位置。",
+  "unknownPlayer": "未知",
+  "ageShort": "{age}岁",
+  "nobody": "无人",
+  "injured": "受伤",
+  "ability": "能力",
+  "stars": {
+    "label": "{hasLabel, select, yes {{label}：{value} 星（满分 5 星）} other {{value} 星（满分 5 星）}}",
+    "title": "{hasLabel, select, yes {{label}：{value} 星} other {{value} 星}}"
+  },
+  "days": {
+    "weeks": "{count} 周",
+    "days": "{count} 天"
+  },
+  "overview": {
+    "title": "阵容概览",
+    "firstXi": "主力阵容",
+    "firstXiAtPotential": "潜力兑现后的主力阵容",
+    "firstXiAverage": "主力阵容平均分",
+    "secondXi": "次佳阵容",
+    "secondXiAverage": "次佳阵容平均分",
+    "averageAge": "{age} 岁",
+    "unfilled": "{count} 个空缺",
+    "squadSize": "<num>{count}</num><text>{count, plural, one {名球员} other {名球员}}，平均 {age} 岁{unavailable, plural, =0 {} other {，# 人无法出场}}</text>",
+    "teamSheet": "FM 首发名单",
+    "teamSheetMatch": "<num>{matching}</num><text>/ {count} 人与此阵容一致</text>",
+    "pitchChoice": "场上阵容",
+    "legend": {
+      "high": "需要解决",
+      "medium": "值得关注",
+      "click": "点击一个位置查看其说明。"
+    },
+    "notesAtPosition": "{count, plural, =0 {此位置没有需要注意的地方。} one {此位置有 # 条说明} other {此位置有 # 条说明}}",
+    "showAll": "全部显示",
+    "nothingToFix": "没有需要解决的问题：每名首发都接近阵容平均分，且替补与其差距都小于 1.5。",
+    "groups": {
+      "fix": {
+        "title": "解决",
+        "blurb": "眼下就在拖后腿的位置：空缺、短板和替补不足。"
+      },
+      "manage": {
+        "title": "管理",
+        "blurb": "与阵容不符的球队状态。下次合同谈判时调整。"
+      },
+      "develop": {
+        "title": "培养",
+        "blurb": "将超越首发的年轻球员，以及随时可以接班的继任者。"
+      }
+    },
+    "pitchEntry": "{spot}：{hasPlayer, select, yes {{name}，{score}} other {无人}}{replacing, select, none {} other {，替换 {replacing}}}{issue, select, high {，需要解决} medium {，值得关注} other {}}",
+    "stampLabel": "{name}，位置 {spot}",
+    "injuredBadge": "伤",
+    "inBadge": "入"
+  },
+  "findings": {
+    "headline": {
+      "empty": "无人可踢",
+      "weak": "短板",
+      "no-cover": "无替补",
+      "drop-off": "替补不足",
+      "ageing": "首发老化",
+      "successor": "继任者就绪",
+      "prospect": "潜力股",
+      "status-benched": "承诺首发却未首发",
+      "status-starting": "低球队状态却首发"
+    },
+    "severity": {
+      "high": "高",
+      "medium": "中"
+    },
+    "empty": {
+      "evidence": "阵容中没有擅长 {position} 的球员{count, plural, one {} other {，需填补 # 个位置}}。",
+      "advice": "签下一名，或让一名球员改练这个位置。"
+    },
+    "weak": {
+      "evidence": "相对阵容平均分 <delta></delta>",
+      "advice": "最先需要升级的位置。"
+    },
+    "noCover": {
+      "evidence": "没有擅长此位置的替补",
+      "advice": "一旦伤病或停赛，就只能让人打非擅长位置。"
+    },
+    "dropOff": {
+      "advice": "替补差了一个档次。值得引进一名补充阵容深度的球员。"
+    },
+    "ageing": {
+      "atPotential": "潜力兑现后 {score}",
+      "adviceSuccessor": "{name} 已 {age} 岁；继任者已经很接近了。",
+      "adviceNone": "{name} 已 {age} 岁，且没有 23 岁或以下的球员接近其水平。请规划继任者。"
+    },
+    "prospect": {
+      "vs": "对比",
+      "starsAdvice": "教练认为其潜力高于 {starter} 的能力（{ability}★）和潜力（{potential}★）。给他上场时间。",
+      "projectedLabel": "潜力完全兑现后的预测",
+      "atPotentialVs": "潜力兑现后，对比",
+      "starterAtPotential": "首发潜力兑现后",
+      "starterToday": "首发当前",
+      "projectedAdvice": "预测比 {starter} 高 {gap}{own, select, yes {（按其自身潜力）} other {}}。给他上场时间。"
+    },
+    "statusBenched": {
+      "secondOnly": "仅在次佳阵容",
+      "neither": "不在任何一套阵容中",
+      "advice": "其球队状态为 {status}，承诺了首发位置。多让他出场，或降低其球队状态。"
+    },
+    "statusStarting": {
+      "advice": "以较低的球队状态在此首发。下次合同谈判时提升其状态。"
+    }
+  },
+  "teamSheet": {
+    "title": "对你 FM 首发名单的调整",
+    "summary": "你在 FM 中的首发有 {matching} 人保住位置{moves, plural, =0 {} other {，其中 # 人换了位置}}。",
+    "columns": {
+      "out": "换下：目前 FM 中的首发",
+      "in": "换上：此阵容",
+      "gain": "此位置的提升"
+    },
+    "out": "换下",
+    "in": "换上",
+    "outDetail": "{picked, select, yes {FM 中踢 {pickedAt}} other {FM 中首发}}{natural, select, no {，{position} 并非擅长位置} other {}}",
+    "extraStarter": "无人：多出的一名首发",
+    "replacedBy": "替换为",
+    "nobodyPlaysThere": "此阵容中没有人踢这个位置",
+    "newPosition": "新位置",
+    "alsoMoves": "同时调整：",
+    "to": "改踢"
+  },
+  "depth": {
+    "title": "阵容深度表",
+    "intro": "每个位置的首发和替补{potential, select, yes {（潜力完全兑现后）} other {}}。替补来自次佳阵容，因此没有人同时替补两个位置。",
+    "columns": {
+      "pos": "位置",
+      "starter": "首发",
+      "cover": "替补",
+      "drop": "差距",
+      "dropTitle": "替补得分减去首发得分",
+      "alsoPlays": "也能踢这里",
+      "alsoPlaysTitle": "其他擅长此位置的球员，按得分排序。XI：在别处首发。2nd：在别处替补。"
+    },
+    "starterAt": "{spot} 首发",
+    "coverAt": "{spot} 替补",
+    "otherTitle": "{name}，{score}{xi, select, first {，在别处首发} second {，在别处替补} other {}}",
+    "firstBadge": "XI",
+    "secondBadge": "2nd",
+    "more": "+{count}"
+  },
+  "rest": {
+    "title": "阵容其余球员",
+    "intro": "{count, plural, one {# 名球员} other {# 名球员}}不在任何一套阵容中，按其最接近首发的位置列出。",
+    "columns": {
+      "bestFit": "最适合",
+      "score": "得分",
+      "vsStarter": "对比首发",
+      "vsStarterTitle": "得分减去该位置首发的得分",
+      "potentialTitle": "潜力完全兑现后在该位置的得分",
+      "coachRating": "教练评价",
+      "coachRatingTitle": "教练报告：相对你阵容的当前能力和潜力",
+      "happiness": "满意度",
+      "missed": "缺阵",
+      "missedTitle": "因伤缺阵时间"
+    },
+    "groups": {
+      "prospect": {
+        "title": "潜力股",
+        "blurb": "将超越首发。给他们上场时间。"
+      },
+      "young": {
+        "title": "培养中",
+        "blurb": "21 岁或以下。外租或留队训练。"
+      },
+      "surplus": {
+        "title": "多余",
+        "blurb": "已过培养年龄，且不在任何一套阵容中。出售或留作阵容深度。"
+      },
+      "no-fit": {
+        "title": "此阵型无位置",
+        "blurb": "在此阵型中没有擅长位置。"
+      },
+      "away": {
+        "title": "无法出场",
+        "blurb": "受伤或外租中。"
+      }
+    },
+    "showAll": "全部显示（{count}）",
+    "showFewer": "收起",
+    "onLoan": "外租中",
+    "scoreAt": "{spot} 得分",
+    "score": "得分",
+    "atFullPotential": "潜力完全兑现后"
+  },
+  "upgrades": {
+    "title": "球探导入中的升级人选",
+    "intro": "在每个位置、同一角色下，比你最弱的首发至少高 0.5 分的被考察球员。",
+    "allInSquad": "你球员导入中的所有人都已在阵容中。",
+    "teaser": "你的球探名单中谁能提升阵容。",
+    "importHint": "在<link>球员</link>中导入球探导出文件（一次球员搜索），即可看到谁能提升每个位置。",
+    "columns": {
+      "pos": "位置",
+      "starter": "你的首发",
+      "best": "最佳升级人选"
+    },
+    "times": "×{count}",
+    "none": "你的导入中没有 {positions} 的升级人选。"
+  },
+  "trialMissing": {
+    "title": "该球员不在你的球探导入中。",
+    "body": "“放入阵容试试”只适用于球员导入中、尚未在你阵容里的球员。请加载他们所在的数据后重试。"
+  }
+}

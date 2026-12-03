@@ -1,0 +1,138 @@
+{
+  "roles": {
+    "names": {
+      "coach-attacking-tactical": "Trener: ofensywny taktyczny",
+      "coach-attacking-technical": "Trener: ofensywny techniczny",
+      "coach-defending-tactical": "Trener: defensywny taktyczny",
+      "coach-defending-technical": "Trener: defensywny techniczny",
+      "coach-possession-tactical": "Trener: z piłką taktyczny",
+      "coach-possession-technical": "Trener: z piłką techniczny"
+    },
+    "summaries": {
+      "manager": "Ocena umiejętności, motywowanie, kierowanie zespołem i wiedza taktyczna, potem atrybuty trenerskie.",
+      "assistant-manager": "Ocena umiejętności, motywowanie i kierowanie zespołem: do raportów, rozmów motywacyjnych i rad w trakcie meczu.",
+      "director-of-football": "Ocena umiejętności i potencjału. Zdolności biznesowe (również brane pod uwagę) są ukryte, więc nie są oceniane.",
+      "head-of-youth": "Ocena potencjału i praca z juniorami decydują o jakości naboru juniorów (kod FM24). Ocena umiejętności tylko uściśla podgląd naboru. Jego ukryty Profesjonalizm wpływa na Profesjonalizm naboru: sprawdź go ręcznie.",
+      "coach-attacking-tactical": "Trenuje Opanowanie, Błyskotliwość i Grę bez piłki.",
+      "coach-attacking-technical": "Trenuje Dośrodkowania, Wykańczanie akcji i Strzały z dystansu.",
+      "coach-defending-tactical": "Trenuje Agresję, Koncentrację i Ustawianie się.",
+      "coach-defending-technical": "Trenuje Krycie i Odbiór piłki.",
+      "coach-possession-tactical": "Trenuje Przewidywanie, Decyzje, Współpracę i Przegląd sytuacji.",
+      "coach-possession-technical": "Trenuje Drybling, Przyjęcie piłki, Grę głową, Podania i Technikę.",
+      "coach-goalkeeping": "Trenuje wszystkie atrybuty bramkarskie, także te o nazwach z pola, których używają bramkarze.",
+      "coach-fitness": "Trenuje atrybuty fizyczne i Pracowitość, czyli największą część wagi każdej pozycji.",
+      "coach-set-pieces": "Trenuje Rzuty rożne, Rzuty wolne, Długie wrzuty i Rzuty karne.",
+      "scout": "Ocena umiejętności i potencjału, potem wiedza taktyczna.",
+      "performance-analyst": "Analiza danych, potem ocena umiejętności i wiedza taktyczna.",
+      "physio": "Zdolności medyczne, wsparte nauką sportową i atrybutami psychicznymi.",
+      "sports-scientist": "Nauka sportowa, wsparta kondycją, zdolnościami medycznymi i atrybutami psychicznymi."
+    },
+    "groups": {
+      "management": "Zarządzanie",
+      "recruitmentAndAnalysis": "Rekrutacja i analiza"
+    }
+  },
+  "freeAgent": "Wolny agent",
+  "preferredJob": "Preferowana posada",
+  "bestRole": "Najlepsza rola",
+  "rating": {
+    "word": "{word} ({range})",
+    "exact": "{value} ({word})"
+  },
+  "score": {
+    "title": "{role}: {score} ({word})",
+    "partial": "{role}: {score} ({word}). W eksporcie było {percent, number, percent} wagi tej roli"
+  },
+  "noImport": {
+    "desktop": "Brak sztabu. W FM otwórz Wyszukiwanie personelu i naciśnij <kbd>F9</kbd> lub Skanuj wyszukiwanie."
+  },
+  "list": {
+    "title": "Sztab",
+    "bestBackroom": "Najlepszy sztab",
+    "intro": "Szereguj trenerów, scoutów, analityków i dyrektorów z eksportu wyszukiwania personelu FM26. Słowne oceny FM26 są przeliczane z powrotem na skalę 1–20, a każdy członek sztabu jest oceniany w każdej roli sztabu.",
+    "noImport": "Nie zaimportowano jeszcze sztabu. W FM otwórz wyszukiwanie personelu, zaimportuj widok Staff, zaznacz osoby i wyeksportuj plik CSV, a potem zaimportuj go powyżej.",
+    "filters": "Filtry",
+    "rankBy": "Szereguj według",
+    "allJobs": "Wszystkie posady",
+    "search": "Szukaj",
+    "searchPlaceholder": "Nazwisko lub klub",
+    "freeAgentsOnly": "Tylko wolni agenci",
+    "myClubTitle": "Sztab klubu {club}",
+    "showMine": "Pokaż mój sztab ({count, number})",
+    "ratingsAs": "Oceny jako",
+    "words": "Słowa",
+    "numbers": "1–20",
+    "count": "<b>{shown, number}</b> z {total, number} członków sztabu",
+    "jobScoredAsOne": "<b>{job}:</b> oceniany jako {role}.",
+    "jobScoredAsBest": "<b>{job}:</b> oceniany według najlepszej z ról: {roles}.",
+    "jobShowingWeighted": "{count, plural, one {Pokazano # atrybut ważony} few {Pokazano # atrybuty ważone} many {Pokazano # atrybutów ważonych} other {Pokazano # atrybutu ważonego}} przez fm-scoring dla tej posady.",
+    "jobBoldWeighted": "{count, plural, one {Pogrubiona kolumna to # atrybut ważony} few {Pogrubione kolumny to # atrybuty ważone} many {Pogrubione kolumny to # atrybutów ważonych} other {Pogrubione kolumny to # atrybutu ważonego}} przez fm-scoring dla tej posady.",
+    "jobNoWeights": "<b>{job}:</b> fm-scoring nie ma wag dla tej posady, więc pokazano wszystkie atrybuty, a Preferowana posada nie ma wyniku.",
+    "showAllAttributes": "Pokaż wszystkie atrybuty",
+    "rankRole": "<b>{role}:</b> {summary} Atrybuty ważone są pogrubione.",
+    "name": "Nazwisko",
+    "job": "Posada",
+    "scoreTitle": "Ważony wynik roli w skali 1–20. * = brakowało części atrybutów roli.",
+    "attributeWeight": "{label} (waga {weight, number})",
+    "method": {
+      "title": "Jak oceniany jest sztab",
+      "words": "FM26 pokazuje atrybuty sztabu jako słowa. Każde słowo obejmuje stały przedział dawnej skali 1–20 i jest oceniane jego środkiem (gdy eksport zawiera dokładne liczby, używane są one):",
+      "roles": "Wynik roli to średnia ważona atrybutów, których używa dana rola, według 17 ról sztabu i wag z <link>fm-scoring</link>: społecznościowej tabeli ocen sztabu, przemianowanej dla FM27 i sprawdzonej z kluczowymi atrybutami, które FM27 wyróżnia w profilach sztabu. Trenerzy są podzieleni na dziewięć grup treningowych FM, każda oceniana według swoich dwóch atrybutów trenerskich oraz dyscypliny, determinacji, motywowania, kierowania zespołem i pracy z juniorami. Ogólny Trener jest oceniany według swojej najlepszej grupy dla zawodników z pola. Zdolność do adaptacji, Ocena umiejętności sztabu i Negocjacje nie mają wagi w żadnej roli. Filtrowanie według preferowanej posady pokazuje tylko atrybuty ważone dla tej posady. Najlepsza rola uwzględnia tylko role, dla których większość ważonych atrybutów była w eksporcie. Wyniki ról dostają takie same oceny od S++ do F jak wyniki zawodników, z tymi samymi progami na skali 1–20."
+    }
+  },
+  "detail": {
+    "preferredJob": "Preferowana posada: {job}",
+    "age": "Wiek {age, number}",
+    "preferredScore": "Preferowana posada: {role} {score}",
+    "bestScore": "Najlepsza rola: {role} {score}",
+    "preferred": "(preferowana)",
+    "barsNote": "Paski od 0 do 20. * oznacza, że w eksporcie brakowało części atrybutów roli.",
+    "notInExport": "Brak w eksporcie"
+  },
+  "backroom": {
+    "title": "Najlepszy sztab",
+    "staffList": "Lista sztabu",
+    "intro": "Wybierz potrzebne role i liczbę osób w każdej. Scout Reporter zatrudni kombinację osób o najwyższym łącznym wyniku ról, nigdy nie używając tej samej osoby dwa razy. Zablokuj osoby, które już zatrudniłeś, i usuń każdego, kto ci odmówi, aby dostać następny najlepszy wybór na to miejsce.",
+    "noImport": "Nie zaimportowano jeszcze sztabu. Wybierz plik CSV sztabu powyżej lub wczytaj dane testowe, aby się rozejrzeć.",
+    "reset": "Resetuj",
+    "preset": "Gotowy zestaw",
+    "custom": "Własny",
+    "oneFewer": "O jedną osobę mniej: {role}",
+    "oneMore": "O jedną osobę więcej: {role}",
+    "roleCount": "{role}: {count, number}",
+    "preferredJobOnly": "Tylko osoby, których preferowana posada to ta rola",
+    "preferredJobOnlyHint": "W FM pracownicy mogą odrzucić inne posady.",
+    "empty": {
+      "title": "Nie wybrano ról.",
+      "body": "Dodaj co najmniej jedną rolę po lewej lub wybierz gotowy zestaw."
+    },
+    "short": {
+      "title": "Za mało osób na wszystkie role.",
+      "role": "{role}: potrzeba {wanted, number}, {eligible, plural, one {kwalifikuje się #} few {kwalifikują się #} many {kwalifikuje się #} other {kwalifikuje się #}}.",
+      "explain": "{filtered, select, yes {Osoba się kwalifikuje, gdy większość atrybutów roli jest w eksporcie, przechodzi filtry i nie jest wykluczona, a jedna osoba może obsadzić tylko jedną rolę.} other {Osoba się kwalifikuje, gdy większość atrybutów roli jest w eksporcie, a jedna osoba może obsadzić tylko jedną rolę.}}"
+    },
+    "excluded": "Wykluczeni:",
+    "allowAgainTitle": "Dopuść tę osobę ponownie",
+    "allowAgain": "(dopuść ponownie)",
+    "clearAll": "Wyczyść wszystko",
+    "footer": "Każda rola jest oceniana wagami sztabu z fm-scoring (zobacz <link>Sztab</link>). Pokazany sztab ma najwyższy łączny wynik spośród wszystkich sposobów obsadzenia ról różnymi osobami, więc mocny, wszechstronny pracownik trafia tam, gdzie wnosi najwięcej, a nie do pierwszej roli, która go chce. Osoby, którym brakuje większości atrybutów roli, nie są do niej brane pod uwagę.",
+    "result": {
+      "title": "Twój sztab",
+      "summary": "{count, plural, one {# osoba} few {# osoby} many {# osób} other {# osoby}} · Średni wynik",
+      "averageLabel": "Średni wynik sztabu",
+      "offJob": "· {count, plural, one {# w roli innej niż preferowana posada} few {# w roli innej niż preferowana posada} many {# w roli innej niż preferowana posada} other {# w roli innej niż preferowana posada}} (posada na szaro)",
+      "locked": "· {count, plural, one {# zablokowana} few {# zablokowane} many {# zablokowanych} other {# zablokowanej}}",
+      "unlockAll": "Odblokuj wszystkich",
+      "score": "Wynik",
+      "scoreTitle": "Wynik roli w skali FM 1–20",
+      "lockOrRemove": "Zablokuj lub usuń",
+      "offJobTitle": "To nie jego preferowana posada: może odrzucić tę rolę",
+      "unlock": "Odblokuj: {name}",
+      "lockIn": "Zablokuj: {name}",
+      "lockedTitle": "Zablokowany: zostaje na tym miejscu, gdy reszta jest wybierana ponownie. Kliknij, aby odblokować.",
+      "lockTitle": "Zablokuj: zostaw na tym miejscu (np. po podpisaniu umowy), gdy reszta jest wybierana ponownie",
+      "exclude": "Wyklucz: {name} i wybierz ponownie",
+      "excludeTitle": "Usuń i wybierz ponownie (np. gdy negocjacje kontraktu się nie powiodły)"
+    }
+  }
+}

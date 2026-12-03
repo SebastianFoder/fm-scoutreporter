@@ -11,6 +11,7 @@ import { feeStatus } from "@scoutreporter/core/scouting/fee";
 import { useFixed } from "@scoutreporter/ui/features/best-xi/PitchLineup";
 import { FeeText } from "@scoutreporter/ui/features/scouting/FeeText";
 import { Delta, PlayerChip } from "./SquadBits";
+import { Ltr } from "@scoutreporter/ui/components/Ltr";
 
 /** Players search for a squad slot: its natural position, its role, and the starter as the reference. */
 export function targetSearchHref(setting: SlotSetting, role: Role, starterId: string | null): string {
@@ -80,9 +81,9 @@ export function SquadUpgrades({
           <table className="data-table">
             <thead>
               <tr>
-                <th className="px-3 py-2 text-left">{t("upgrades.columns.pos")}</th>
-                <th className="px-3 py-2 text-left">{t("upgrades.columns.starter")}</th>
-                <th className="px-3 py-2 text-left">{t("upgrades.columns.best")}</th>
+                <th className="px-3 py-2 text-start">{t("upgrades.columns.pos")}</th>
+                <th className="px-3 py-2 text-start">{t("upgrades.columns.starter")}</th>
+                <th className="px-3 py-2 text-start">{t("upgrades.columns.best")}</th>
               </tr>
             </thead>
             <tbody>
@@ -93,7 +94,7 @@ export function SquadUpgrades({
                 return (
                   <tr key={u.key}>
                     <td className="whitespace-nowrap px-3 py-2 align-top text-sm font-semibold">
-                      {SLOT_LABEL[setting.slot]}
+                      <Ltr>{SLOT_LABEL[setting.slot]}</Ltr>
                       {u.indices.length > 1 && <span className="font-normal text-muted"> {t("upgrades.times", { count: u.indices.length })}</span>}
                       <Link
                         href={targetSearchHref(setting, role, u.starter?.id ?? null)}
@@ -131,7 +132,7 @@ export function SquadUpgrades({
                                     <FeeText fee={feeStatus(raw)} text={raw.transferValueRange} />
                                   </span>
                                 )}
-                                <span className="ml-auto inline-flex gap-1">
+                                <span className="ms-auto inline-flex gap-1">
                                   {u.starter && (
                                     <Link
                                       href={compareHref(setting, role, u.starter.id, c.id)}

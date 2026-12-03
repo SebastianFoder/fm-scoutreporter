@@ -1,0 +1,17 @@
+{
+  "setup": {
+    "title": "Przewodnik konfiguracji",
+    "description": "Wykonaj te kroki, aby wyeksportować listę zawodników z Football Manager 27 lub 26 i zaimportować ją do aplikacji.",
+    "link": "Przejdź do importu"
+  },
+  "players": {
+    "title": "Zawodnicy",
+    "description": "Oceniaj i szereguj zawodników według ważonej średniej ich atrybutów. Bez punktu odniesienia: importujesz i gotowe.",
+    "link": "Przejdź do Zawodników"
+  },
+  "wonderkids": {
+    "title": "Wielkie talenty",
+    "description": "Szacuj atrybuty przy pełnym potencjale z eksportu widoku Hidden Attributes (CA, PA, Profesjonalizm) i szereguj talenty według zweryfikowanych ról FM27.",
+    "link": "Przejdź do Zawodników"
+  }
+}

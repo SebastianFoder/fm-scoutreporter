@@ -1,0 +1,101 @@
+{
+  "title": "Veelgestelde vragen",
+  "intro": "Exporteren uit FM27 en FM26, privacy en hoe de scores werken. Kom je er niet uit? De <link>installatiegids</link> loopt elke stap door.",
+  "groups": {
+    "start": "Aan de slag",
+    "privacy": "Privacy",
+    "scores": "Scores en cijfers",
+    "wonderkids": "Wonderkinderen, Beste elf en selecties",
+    "staff": "Staf"
+  },
+  "items": {
+    "what": {
+      "q": "Wat is Scout Reporter?",
+      "a": "Scout Reporter is een gratis scoutingtool voor Football Manager. Je importeert een CSV-export van een spelerslijst uit FM27 of FM26, en het beoordeelt elke speler op gewogen eigenschappen, geeft cijfers van S++ tot F, vergelijkt spelers naast elkaar, schat de eigenschappen van wonderkinderen bij volledig potentieel en kiest een Beste elf binnen een budget."
+    },
+    "versions": {
+      "q": "Werkt het met FM27 en FM26?",
+      "a": "Ja. Beide spellen exporteren dezelfde eigenschappen via de Scout Reporter-weergaven, dus imports uit beide werken in elke modus. FM27 exporteert met FM View Exporter; FM26 exporteert met BepInEx en de plug-in FM26 Player CSV Export. De beoordelingsprofielen en groeischattingen zijn gekalibreerd op gegevens uit FM27.",
+      "more": "Installatiegids voor beide versies"
+    },
+    "export": {
+      "q": "Hoe exporteer ik spelers uit Football Manager naar CSV?",
+      "a": "Installeer een exporter-plug-in (FM View Exporter voor FM27, of BepInEx met de plug-in FM26 Player CSV Export), download een Scout Reporter-weergavebestand en zet het in je map met FM-weergaven. Klik in de Speler-database met rechts op een kolomkop, kies Weergave importeren, selecteer de weergave, filter de spelers die je wilt en druk op F9. Importeer daarna de CSV hier.",
+      "more": "Stapsgewijze exportgids"
+    },
+    "view": {
+      "q": "Welk weergavebestand moet ik gebruiken?",
+      "a": "De Hidden Attributes-weergave wordt aanbevolen: die exporteert elke eigenschap plus de verborgen Professionalisme, Huidig niveau (HN) en Potentieel niveau (PN), waarmee Potentieel-scores voor het vinden van wonderkinderen beschikbaar worden. De Standard-weergave exporteert alleen de zichtbare eigenschappen, wat genoeg is voor de spelerslijst en Beste elf."
+    },
+    "platforms": {
+      "q": "Werkt het op Mac of Linux?",
+      "a": "De website draait in elke moderne browser. De export gebeurt in Football Manager zelf: FM View Exporter voor FM27 heeft de Steam-versie op Windows 10 of 11 nodig, en de FM26-gids bevat de Steam-startoptie die nodig is om BepInEx onder Linux te draaien."
+    },
+    "free": {
+      "q": "Is Scout Reporter gratis?",
+      "a": "Ja. Het is gratis te gebruiken, zonder account of registratie, en de broncode is openbaar op GitHub."
+    },
+    "upload": {
+      "q": "Wordt mijn CSV of savebestand ergens geüpload?",
+      "a": "Nee. De CSV wordt in je browser gelezen en beoordeeld en nooit naar een server gestuurd. De laatste import wordt bewaard in de lokale opslag van je browser, zodat hij een herlaadbeurt overleeft, samen met je profielen voor gewichten, markeringen en drempels. Een nieuw bestand importeren vervangt hem, en sitegegevens wissen verwijdert hem."
+    },
+    "analytics": {
+      "q": "Verzamelen jullie statistieken?",
+      "a": "Alleen anonieme paginaweergaven, verstuurd naar een eigen Umami-server: welke pagina's worden geopend, de verwijzende site, en de browser, het besturingssysteem en het land. Er worden geen cookies geplaatst, en niets uit je CSV, scans of spelers wordt ooit meegestuurd. In de desktop-app kun je dit uitzetten onder Instellingen, App, Anonieme gebruiksstatistieken versturen."
+    },
+    "scoring": {
+      "q": "Hoe worden spelers beoordeeld?",
+      "a": "Elke eigenschap krijgt een gewicht. De score van een speler is het gewogen gemiddelde van zijn eigenschappen op de schaal van 1 tot 20 van FM, en de score op 100 punten deelt dat gemiddelde door 13 (een degelijke prof) en vermenigvuldigt met 100. Pas de gewichten aan en de lijst wordt meteen opnieuw gerangschikt.",
+      "more": "Hoe spelers worden beoordeeld"
+    },
+    "benchmarks": {
+      "q": "Wat zijn de FM27-benchmarkrolprofielen?",
+      "a": "Zes gewichtsprofielen, Centrale Verdediger, Vleugelverdediger / Aanvallend ingestelde vleugelverdediger, Verdedigende middenvelder / Centrale Middenvelder, Aanvaller / Vleugelaanvaller (10), Spits (9) en Keeper, gebouwd op Study 13b van FM Match Lab, die over 50.000 FM27-wedstrijden mat wat elke eigenschap op elke positie waard is. Snelheid en Versnelling wegen overal het zwaarst, Sprongkracht telt het meest voor centrale verdedigers en spitsen, Behendigheid en Reflexen voor keepers, en de meeste technische en mentale eigenschappen tellen nauwelijks mee. Je kunt ze aanpassen en op elk moment terugzetten naar de benchmark. De tabel voor t.o.v. leeftijd komt nog steeds van fm-scoring, waarvan de app eerder de rolgewichten gebruikte."
+    },
+    "grades": {
+      "q": "Wat betekenen de cijfers van S++ tot F?",
+      "a": "Cijfers lezen het gewogen gemiddelde op de schaal van 1 tot 20 en gaan per 0,5 omhoog: S++ begint bij {top}, {lowestGrade} bij {lowest}, en alles daaronder is een F. De topleeftijdbenchmark van {prime}, een sterke Championship-speler of een bescheiden Premier League-speler op zijn hoogtepunt, is een {primeGrade}."
+    },
+    "vsAge": {
+      "q": "Wat betekent t.o.v. leeftijd?",
+      "a": "t.o.v. leeftijd deelt de score van een speler door de FM27-benchmark voor zijn leeftijd, van {youngestBenchmark} op {youngestAge} tot {prime} op 24 jaar en ouder. 100% betekent dat de speler op koers ligt om op zijn hoogtepunt een sterke Championship-speler of een bescheiden Premier League-speler te worden, dus het is de eerlijkste manier om jonge spelers met elkaar te vergelijken."
+    },
+    "wonderkids": {
+      "q": "Hoe vindt Scout Reporter wonderkinderen?",
+      "a": "Met een Hidden Attributes-export benadert het HN als een per positie gewogen som van eigenschappen, berekent het hoeveel eigenschapspunten het verschil tussen HN en PN oplevert en verdeelt het die over de eigenschappen die nog kunnen groeien, volgens hoe snel elke eigenschap groeide in een FM27-trainingstest. Daarna rangschikt het talenten op de FM27-rollen bij volledig potentieel. Filter op leeftijd, Professionalisme en beste rol.",
+      "more": "Hoe de potentieelschatting werkt"
+    },
+    "potential": {
+      "q": "Haalt een speler het getoonde potentieel echt?",
+      "a": "Niet per se. De schatting is het plafond als de speler zijn PN bereikt. Professionalisme, speeltijd, training en begeleiding bepalen hoeveel daarvan hij haalt. Daarom bevat elke spelerspagina een ontwikkelplan met een individuele focus, een trainingsrol en de sessies die het meest uitmaken."
+    },
+    "bestXi": {
+      "q": "Hoe werkt de keuze van de Beste elf?",
+      "a": "Kies een van de {formationCount} standaardformaties van FM, of bouw je eigen formatie op een tactiekveld zoals in FM en sla die op, en Scout Reporter kiest de elf spelers uit je import met de hoogste totaalscore, waarbij elke positie wordt beoordeeld op een gewichtsprofiel naar keuze (standaard de FM27-benchmarkrollen). Je kunt een minimale en maximale totale transferwaarde instellen en spelers uitsluiten om de op een na beste optie te zien.",
+      "more": "Beste elf openen"
+    },
+    "squad": {
+      "q": "Hoe werkt de selectieanalyse?",
+      "a": "Importeer de Scout Reporter Squad-weergave (of de Squad Hidden Attributes-weergave) op je selectiescherm, exporteer die en importeer de CSV in Selectieanalyse. Hij wordt apart van je spelersimport bewaard, zodat je scoutingslijst geladen blijft. Kies je formatie en het stelt je sterkste elf samen, daarna de sterkste elf uit alle overige spelers als vervanging, en markeert posities die niemand speelt, basisspelers ver onder het teamgemiddelde, posities zonder vervanger of met een grote terugval naar de vervanger, en basisspelers van 31 jaar of ouder (34 voor keepers). De Squad-weergave exporteert ook je opstelling, Elftalstatus, blessures en de sterbeoordelingen van de trainer: verhuurde spelers worden weggelaten (geblesseerde ook als je dat kiest), spelers met een belofte van een basisplaats die buiten de elf vallen en spelers met een lage status die starten worden gemarkeerd, je basiself uit FM wordt vergeleken met de voorgestelde, en talenten die de trainer duidelijk hoger inschat dan een basisspeler worden aangewezen. Met de verborgen weergave komen die talenten in plaats daarvan uit doorgerekende eigenschappen. Bevat je spelersimport scoutingsdoelen, dan toont het welke daarvan je zwakste basisspeler op elke positie zouden verslaan.",
+      "more": "Selectieanalyse openen"
+    },
+    "staffScouting": {
+      "q": "Hoe scout ik staf?",
+      "a": "Importeer de Scout Reporter Staff-weergave in een stafzoekopdracht in FM (klik met rechts op een kolomkop en dan op Weergave importeren), selecteer de stafleden en exporteer een CSV op dezelfde manier als bij spelers. Importeer die CSV onder Staf. Hij wordt apart van je spelersimport bewaard, zodat beide tegelijk geladen kunnen zijn.",
+      "more": "Staf openen"
+    },
+    "staffWords": {
+      "q": "FM26 toont stafeigenschappen als woorden. Hoe worden die beoordeeld?",
+      "a": "Elk woord dekt een vast bereik van de oude schaal van 1 tot 20: Ongeschikt 1 tot 3, Redelijk 4 tot 6, Capabel 7 tot 9, Gemiddelde 10 tot 11, Goed 12 tot 14, Zeer goed 15 tot 17, Uitmuntend 18 tot 19 en Elite 20. Scout Reporter beoordeelt elk woord op het midden van zijn bereik en gebruikt exacte getallen als een export die heeft."
+    },
+    "staffRoles": {
+      "q": "Hoe worden de scores voor stafrollen berekend?",
+      "a": "Elke rol is een gewogen gemiddelde van zijn eigenschappen, met de 17 stafrollen en gewichten van fm-scoring, gecontroleerd aan de hand van de kerneigenschappen die FM27 op stafprofielen uitlicht. Trainers worden verdeeld over de negen trainingsgroepen van FM (elk beoordeeld op de twee bijbehorende trainingseigenschappen plus Discipline, Vastberadenheid, Motiveren, People-management en Werken met jonge spelers), naast manager, assistent-manager, directeur voetbalzaken, hoofd jeugdopleiding, scout, prestaties-analist, fysiotherapeut en sportwetenschapper. Elke rolscore krijgt hetzelfde cijferstempel van S++ tot F als spelersscores. Filter op voorkeursbaan om alleen de eigenschappen te zien waarop die baan gewogen wordt, of open een staflid om elke rol gerangschikt te zien."
+    },
+    "backroom": {
+      "q": "Hoe kiest Beste technische staf mijn stafleden?",
+      "a": "Kies hoeveel je van elke stafrol nodig hebt, of begin met een voorinstelling (volledige technische staf, trainingsstaf, wervingsteam, medisch team). Beste technische staf vult elke rol uit je stafimport met de combinatie met de hoogste totale rolscore, zonder iemand twee keer te gebruiken, zodat een allrounder komt waar hij het meest toevoegt. Je kunt het beperken tot transfervrije stafleden, tot stafleden van wie de voorkeursbaan de rol is, en iedereen uitsluiten om de op een na beste keuze te zien.",
+      "more": "Beste technische staf openen"
+    }
+  }
+}

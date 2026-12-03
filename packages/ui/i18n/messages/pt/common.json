@@ -1,0 +1,35 @@
+{
+  "close": "Fechar",
+  "cancel": "Cancelar",
+  "save": "Guardar",
+  "reset": "Repor",
+  "delete": "Eliminar",
+  "duplicate": "Duplicar",
+  "import": "Importar",
+  "export": "Exportar",
+  "loading": "A carregar…",
+  "modal": {
+    "close": "Fechar janela"
+  },
+  "pagination": {
+    "range": "<b>{from, number}–{to, number}</b> de {total, number}",
+    "rows": "Linhas",
+    "all": "Todas",
+    "goTo": "Ir para",
+    "go": "Ir",
+    "first": "Primeira",
+    "prev": "Anterior",
+    "next": "Seguinte",
+    "last": "Última"
+  },
+  "grade": {
+    "label": "Nota {grade}",
+    "title": "Nota {grade} ({score} na escala de 1 a 20)",
+    "titleWithLabel": "{label}: nota {grade} ({score} na escala de 1 a 20)"
+  },
+  "estimated": {
+    "ranged": "Pontuação estimada: {ranged, number} a partir de um intervalo de observação (usado o ponto médio)",
+    "unknown": "Pontuação estimada: {unknown, number} desconhecidos (contam como 0)",
+    "both": "Pontuação estimada: {ranged, number} a partir de um intervalo de observação (usado o ponto médio), {unknown, number} desconhecidos (contam como 0)"
+  }
+}

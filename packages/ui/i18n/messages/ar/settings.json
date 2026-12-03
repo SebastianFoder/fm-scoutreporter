@@ -1,0 +1,70 @@
+{
+  "title": "الإعدادات",
+  "tabs": {
+    "weights": "الأوزان",
+    "columns": "الأعمدة",
+    "look": "المظهر",
+    "app": "التطبيق"
+  },
+  "look": {
+    "theme": "السمة",
+    "attributeColours": "ألوان الخصائص"
+  },
+  "theme": {
+    "label": "السمة",
+    "light": "فاتح",
+    "dark": "داكن",
+    "system": "النظام"
+  },
+  "profiles": {
+    "profile": "الملف",
+    "name": "الاسم",
+    "namePlaceholder": "اسم الملف",
+    "createNew": "إنشاء جديد",
+    "default": "الافتراضي",
+    "newName": "ملف جديد",
+    "copyName": "نسخة من {name}"
+  },
+  "weights": {
+    "intro": "مقدار ما تحتسبه كل خاصية في درجة اللاعب. تتحدث الدرجات أثناء الكتابة. ملفات أدوار FM27 معايَرة على دراسة المراكز من FM Match Lab (13b).",
+    "weighted": "{count, number} موزونة",
+    "weighting": "الترجيح",
+    "linear": "خطي (معيار FM27)",
+    "emphasized": "مُعزَّز (الأوزان مربّعة)",
+    "benchmark": "أوزان أدوار FM27 المعايَرة (FM Match Lab <link>الدراسة 13b</link>).",
+    "profileDescriptions": {
+      "fm27-cb": "معيار FM27 من FM Match Lab (<link>الدراسة 13b</link>): قلوب الدفاع.",
+      "fm27-wb": "معيار FM27 من FM Match Lab (<link>الدراسة 13b</link>): الأظهرة والأظهرة المتقدمة.",
+      "fm27-dm": "معيار FM27 من FM Match Lab (<link>الدراسة 13b</link>): لاعبو الوسط الدفاعي، ويُستخدم أيضًا للاعبي خط الوسط.",
+      "fm27-10": "معيار FM27 من FM Match Lab (<link>الدراسة 13b</link>): لاعبو الوسط الهجومي والأجنحة.",
+      "fm27-9": "معيار FM27 من FM Match Lab (<link>الدراسة 13b</link>): المهاجمون.",
+      "fm27-gk": "معيار FM27 من FM Match Lab (<link>الدراسة 13b</link>): حراس المرمى."
+    },
+    "resetToBenchmark": "إعادة إلى المعيار",
+    "linearNote": "الخطي يطابق طريقة معايرة معايير FM27 و«مقابل العمر».",
+    "json": {
+      "title": "استيراد / تصدير JSON",
+      "label": "ملف JSON للملف الشخصي",
+      "placeholder": "سيظهر ملف JSON المصدَّر هنا. الصق JSON هنا لاستيراده.",
+      "invalid": "ملف JSON غير صالح"
+    }
+  },
+  "columns": {
+    "intro": "الخصائص التي تعرضها قائمة اللاعبين والمقارنة كأعمدة. احفظ مجموعات مختلفة كملفات.",
+    "shown": "{count, number} معروضة"
+  },
+  "colours": {
+    "intro": "القيمة التي تحتاجها الخاصية (من 1 إلى 20) لكل لون. تتبع الألوان السمة الفاتحة أو الداكنة.",
+    "band": "الفئة",
+    "minValue": "أدنى قيمة",
+    "preview": "معاينة، من 1 إلى 20",
+    "bands": {
+      "excellent": "خاصية ممتازة",
+      "good": "خاصية جيدة",
+      "average": "خاصية متوسطة",
+      "low": "خاصية ضعيفة"
+    },
+    "minValueLabel": "أدنى قيمة لـ {band}",
+    "below": "أقل من <b>{value, number}</b>"
+  }
+}

@@ -118,6 +118,23 @@ function mergeTerms(languages: string[]): LanguageTerms {
   };
 }
 
+/**
+ * The sides in a position's brackets, in English: "LZ" → "LC". Most languages use one letter per
+ * side; Turkish uses up to two ("SğSlM" is Sğ, Sl and M: "RLC"), so the longest known code goes first.
+ */
+function englishSides(value: string, sides: Record<string, string>): string {
+  const codes = Object.keys(sides).sort((a, b) => b.length - a.length);
+  let rest = value.trim().toUpperCase();
+  let out = "";
+  while (rest) {
+    const code = codes.find((c) => rest.startsWith(c));
+    const taken = code ?? [...rest][0];
+    out += code ? sides[code] : taken;
+    rest = rest.slice(taken.length);
+  }
+  return out;
+}
+
 /** "OM (LZ), ST (Z)" → "AM (LC), ST (C)". A token that isn't a position is kept as it is. */
 export function englishPosition(value: string, terms: Pick<LanguageTerms, "roles" | "sides">): string {
   return value
@@ -127,7 +144,7 @@ export function englishPosition(value: string, terms: Pick<LanguageTerms, "roles
       const m = token.match(/^([^\s()]+)\s*(?:\(([^)]*)\))?$/u);
       if (!m) return token;
       const roles = m[1].split("/").map((r) => terms.roles[r.toUpperCase()] ?? r);
-      const sides = m[2] === undefined ? undefined : [...m[2].trim()].map((c) => terms.sides[c.toUpperCase()] ?? c).join("");
+      const sides = m[2] === undefined ? undefined : englishSides(m[2], terms.sides);
       return sides === undefined ? roles.join("/") : `${roles.join("/")} (${sides})`;
     })
     .join(", ");
@@ -163,18 +180,20 @@ export function englishMoney(value: string, money: MoneyTerms): string {
       break;
     }
   }
-  // Longest first, so "Mio." is replaced before "M", and "백만" (million) before "만", could match part of it.
-  for (const [local, unit] of [...money.units].sort((a, b) => b[0].length - a[0].length)) {
-    if (/^\d/.test(unit)) {
+  // All units in one pass, so a unit already made English is not read again: Indonesian "Jt" is M
+  // (million) and its "M" is B (miliar), so "€1.2Jt" must not become "€1.2M" and then "€1.2B".
+  // Longest first, so "Mio." is matched before "M", and "백만" (million) before "만".
+  const units = new Map(money.units);
+  if (units.size > 0) {
+    const locals = [...units.keys()].sort((a, b) => b.length - a.length).map(escape).join("|");
+    s = s.replace(new RegExp(`(\\d[\\d.,]*)\\s*(${locals})(?![\\p{L}])`, "gu"), (_, n: string, local: string) => {
+      const unit = units.get(local)!;
+      if (!/^\d/.test(unit)) return `${n}${unit}`;
       // A multiplier: "1.47만" is 1.47 × 10,000, "1.200만" is 1,200 × 10,000 (FM writes about three
       // significant digits, so a separator before exactly three digits groups thousands).
-      s = s.replace(new RegExp(`(\\d[\\d.,]*)\\s*${escape(local)}(?![\\p{L}])`, "gu"), (_, n: string) => {
-        const number = /^\d{1,3}([.,]\d{3})+$/.test(n) ? n.replace(/[.,]/g, "") : n.replace(",", ".");
-        return shortAmount(Number(number) * Number(unit));
-      });
-    } else {
-      s = s.replace(new RegExp(`(\\d)\\s*${escape(local)}(?![\\p{L}])`, "gu"), `$1${unit}`);
-    }
+      const number = /^\d{1,3}([.,]\d{3})+$/.test(n) ? n.replace(/[.,]/g, "") : n.replace(",", ".");
+      return shortAmount(Number(number) * Number(unit));
+    });
   }
   s = s.replace(/\s*–\s*/g, " - ");
   return period ? `${s} ${period}` : s;
@@ -215,12 +234,14 @@ function englishHeaders(headers: string[], terms: LanguageTerms): string[] {
 
 /**
  * The team sheet column: a position the player is picked at ("V (R)" → "D (R)"), or a bench spot,
- * which every language writes as a short code and a number ("S1", "E1", "R1", "A1"; Danish just "U").
- * Bench spots become "S1", "S2"... as in English ("S" alone when there is no number).
+ * which languages write as a code or word and a number ("S1", "E1", "补1", Japanese "交 1", Arabic
+ * "بديل 1"; Danish just "U"). A word and a number is never a position (those have no numbers); a
+ * code alone is the bench when it isn't a position. Bench spots become "S1", "S2"... as in English
+ * ("S" alone when there is no number).
  */
 export function englishPicked(value: string, terms: Pick<LanguageTerms, "roles" | "sides">): string {
   const v = value.trim();
-  const bench = v.match(/^(\p{L}{1,3})(\d{0,2})$/u);
+  const bench = v.match(/^(\p{L}+)\s?(\d{1,2})$/u) ?? v.match(/^(\p{L}{1,3})()$/u);
   if (bench) {
     const role = terms.roles[bench[1].toUpperCase()] ?? bench[1].toUpperCase();
     if (bench[2] !== "" || !ENGLISH_ROLES.has(role)) return `S${bench[2]}`;
@@ -249,19 +270,23 @@ export function englishExport(csv: string): string {
   const english = englishHeaders(headers, terms);
   const kinds = english.map((h) => {
     const key = headerKey(h);
+    // Before the position columns, which include it: Picked also holds bench spots ("E1", "补1").
+    if (key === "picked") return "picked";
     if (POSITION_COLUMNS.has(key)) return "position";
     if (MONEY_COLUMNS.has(key)) return "money";
     if (YES_NO_COLUMNS.has(key)) return "yesNo";
     if (STATUS_COLUMNS.has(key)) return "status";
     if (RATING_COLUMNS.has(key)) return "rating";
     if (INFO_COLUMNS.has(key)) return "info";
-    if (key === "picked") return "picked";
     return null;
   });
   const na = new Set(terms.na);
 
   const rows = lines.slice(1).map((line) =>
-    splitCsvLine(line, delimiter).map((cell, i) => {
+    splitCsvLine(line, delimiter).map((raw, i) => {
+      // FM's Chinese puts zero-width spaces (U+200B) in words as line-break hints; a value may keep
+      // them, the words we look up don't.
+      const cell = raw.replace(/\u200B/g, "");
       if (na.has(cell)) return "N/A";
       switch (kinds[i]) {
         case "position":

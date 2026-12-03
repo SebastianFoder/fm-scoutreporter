@@ -1,0 +1,36 @@
+{
+  "title": "Windows için Scout Reporter",
+  "intro": "Bu sitenin tüm ekranları, artı <b>Aramayı tara</b>: Football Manager'da bir Oyuncu Arama ayarla, <kbd>F9</kbd> tuşuna bas; FM'in bulduğu oyuncular kendi kadronla birlikte birkaç saniye sonra Oyuncular, En İyi İlk 11, Kadro ve Personel ekranlarında. Görünüm dosyası da CSV dışa aktarımı da gerekmez.",
+  "screenshotAlt": "Oyuncu listesi: her oyuncu senin ağırlıklarına veya bir FM27 rolüne göre puanlanmış",
+  "get": {
+    "title": "İndir",
+    "button": "Windows için indir",
+    "version": "Sürüm {version}",
+    "versionDate": "Sürüm {version}, {date}",
+    "file": "{file}, {size} MB",
+    "releaseNotes": "Sürüm notları ve sağlama toplamı",
+    "allVersions": "Tüm sürümler",
+    "fallback": "Kurulum dosyası GitHub'da yayımlanıyor: <link>Scout Reporter masaüstü sürümleri</link>. En yenisinden <b>{file}</b> dosyasını indir.",
+    "requirements": "Windows 10 veya 11, 64 bit. Steam, Epic veya Game Pass'ten Football Manager 27 (27.0) veya 26 (26.3). Mac sürümü planlanıyor."
+  },
+  "install": {
+    "title": "Kurulum",
+    "run": "İndirdiğin kurulum dosyasını çalıştır.",
+    "smartScreen": "Kurulum dosyası henüz kod imzalı değil, bu yüzden Windows SmartScreen bilinmeyen bir yayımcıdan geldiğini söyler. <b>Ek bilgi</b>'ye, ardından <b>Yine de çalıştır</b>'a tıkla.",
+    "location": "Nereye kurulacağını seç. Başlat menüsüne bir giriş ve masaüstüne bir kısayol ekler."
+  },
+  "use": {
+    "title": "Kullanım",
+    "start": "Football Manager'ı başlat ve kaydını yükle. Scout Reporter'ı yanında açık tut.",
+    "search": "FM'de <b>Oyuncu Arama</b> (veya Personel Arama) ekranını aç ve filtrelerini ayarla; örneğin yalnızca sana katılacak oyuncuları görmek için Oyuncunun İlgisi: İlgili.",
+    "scan": "<kbd>F9</kbd> tuşuna (FM içindeyken de çalışır) ya da uygulamadaki <b>Aramayı tara</b> düğmesine bas. Aramadaki oyuncular ve kendi kulübün her ekranda görünür. <b>Kaydı tara</b> ise tüm kaydı okur, arama gerekmez.",
+    "hidden": "Görmek istemiyorsan <b>MY, PY ve gizli özellikleri kullan</b> seçeneğini kapat. Gelişim sayfasında ilerlemeyi takip etmek için birkaç oyun ayında bir yeniden tara.",
+    "admin": "Football Manager yönetici olarak çalışıyorsa Scout Reporter'ı da yönetici olarak çalıştır."
+  },
+  "safe": {
+    "title": "Güvenli mi?",
+    "reader": "Uygulama yalnızca Football Manager'ın belleğini okur; oyununu ya da kaydını asla değiştirmez. İnternete sorduğu tek şey GitHub'da daha yeni bir sürüm olup olmadığıdır (bunu kapatabilirsin); sen veya kaydın hakkında hiçbir şey gönderilmez. Taramalar bilgisayarında, <code>{path}</code> altında kalır. Kod <github>GitHub</github>'da açık ve her sürüm orada GitHub Actions ile derlenir. Bellek okuyucu <fmss>FMSuperScout</fmss>'tan uyarlanmıştır (MIT lisansı).",
+    "updates": "Büyük bir Football Manager yamasından sonra okuyucunun güncellenmesi gerekebilir. Uygulama, oyun sürümün yapıldığı sürümden farklıysa uyarır ve yeni sürüm çıktığında haber verir: <b>Şimdi güncelle</b> onu kurar; ayarların, taramaların, ağırlıkların ve dizilişlerin korunur."
+  },
+  "website": "Hiçbir şey kurmak istemiyor musun? <link>Siteyi bir CSV dışa aktarımıyla kullan</link>."
+}

@@ -1,0 +1,203 @@
+{
+  "tabs": {
+    "label": "Przewodniki",
+    "setup": "Konfiguracja",
+    "players": "Zawodnicy",
+    "wonderkids": "Wielkie talenty"
+  },
+  "step": {
+    "expand": "Rozwiń",
+    "collapse": "Zwiń"
+  },
+  "views": {
+    "hidden": {
+      "name": "Widok Hidden Attributes",
+      "label": "Zalecany",
+      "detail": "Wszystkie atrybuty oraz ukryte Profesjonalizm, CA i PA. Odblokowuje wyniki Potencjału do szukania wielkich talentów."
+    },
+    "standard": {
+      "name": "Widok Standard",
+      "label": "Tylko atrybuty",
+      "detail": "Wszystkie widoczne atrybuty. Wystarczy do listy zawodników i Najlepszej 11."
+    },
+    "download": "Pobierz: {name}",
+    "both": "Oba widoki eksportują te same atrybuty, więc importy z każdego działają wszędzie. Możesz zainstalować oba i przełączać się między nimi w FM."
+  },
+  "setup": {
+    "gameVersion": "Wersja gry",
+    "installView": {
+      "title": "Zainstaluj widok",
+      "download": "Pobierz jeden lub oba pliki widoków:",
+      "moveTo": "Przenieś je do:"
+    },
+    "export": {
+      "title": "Wyeksportuj zawodników z {game}",
+      "importView": "Kliknij prawym przyciskiem dowolny nagłówek kolumny i wybierz <b>Importuj widok</b>",
+      "importDownloaded": "Zaimportuj widok pobrany w kroku {step} (Hidden Attributes lub Standard)",
+      "selectView": "Wybierz ten widok z listy <b>Własne widoki</b> (w prawym górnym rogu listy zawodników)"
+    },
+    "importCsv": {
+      "title": "Zaimportuj plik CSV",
+      "goTo": "Przejdź do <link>importu na tej stronie</link> i kliknij <b>Wybierz plik CSV</b>.",
+      "navigateTo": "Przejdź do:",
+      "done": "Gotowe. Miłego scoutingu!"
+    },
+    "fm27": {
+      "install": {
+        "title": "Zainstaluj FM View Exporter",
+        "intro": "Polecamy <link>FM View Exporter</link>. Eksportuje dowolną listę zawodników w FM27 (zespół, bazę danych zawodników lub listę życzeń) do CSV jednym klawiszem i zawiera BepInEx, więc nie trzeba instalować nic więcej. Wymaga FM27 na Steamie i Windows 10 lub 11.",
+        "setupTitle": "1.1 Opcja A: instalator (zalecana)",
+        "setupDownload": "Pobierz <code>{file}</code> ze <link>strony Releases</link> i uruchom go.",
+        "setupFind": "Instalator znajdzie FM27 w twoich bibliotekach Steama. Jeśli nie, wskaż folder zawierający <code>{file}</code>.",
+        "setupInstall": "Zostaw format wyjściowy CSV i styl CSV z domyślnym separatorem przecinka, a potem kliknij <b>Install</b>.",
+        "setupUpdate": "Aby później zaktualizować, uruchom nowy instalator i kliknij Update. Twoje ustawienia zostaną zachowane.",
+        "manualTitle": "1.2 Opcja B: instalacja ręczna",
+        "manualDownload": "Pobierz <code>{file}</code> ze <link>strony Releases</link> i otwórz folder instalacji FM27:",
+        "manualSteam": "Steam: kliknij prawym przyciskiem FM27 → Zarządzaj → Przeglądaj pliki lokalne",
+        "manualExtract": "Wypakuj zawartość pliku ZIP (nie sam plik ZIP) do tego folderu. Powinno to wyglądać tak:",
+        "firstLaunchTitle": "1.3 Pierwsze uruchomienie",
+        "firstLaunch": "Uruchom FM27. Pierwsze uruchomienie trwa kilka minut, bo BepInEx się konfiguruje; kolejne mają normalną szybkość. Aby sprawdzić, czy wtyczka się wczytała, otwórz ten plik w folderze gry i poszukaj linii z <sb>FM View Exporter</sb>:"
+      },
+      "export": {
+        "open": "Otwórz zapis FM27 i przejdź do <b>Rekrutacja → Baza danych zawodników</b> (zespół lub lista życzeń też zadziała)",
+        "filter": "Zawęź listę do potrzebnych zawodników. Eksporter bierze każdy wiersz listy, nie tylko te widoczne na ekranie.",
+        "press": "Naciśnij <sb>F9</sb> i nic nie klikaj, dopóki nie skończy. Wtyczka sama przewija listę; duże wyszukiwania mogą potrwać kilka minut."
+      },
+      "pickFile": "Wybierz najnowszy plik, np. <code>{file}</code>, i zaimportuj.",
+      "help": {
+        "title": "Rozwiązywanie problemów",
+        "f9Title": "F9 nic nie robi",
+        "f9": "Sprawdź <code>{file}</code> w folderze gry. „No player list found” oznacza, że po naciśnięciu F9 nie była otwarta żadna tabela zawodników.",
+        "startTitle": "Gra się nie uruchamia",
+        "start": "Zmień nazwę lub usuń <code>{file}</code> w folderze gry, aby uruchomić grę bez modów, albo odinstaluj przez instalator. Twoje zapisy nie są naruszone.",
+        "antivirusTitle": "Ostrzeżenie antywirusa",
+        "antivirus": "Niektóre antywirusy oznaczają instalator, bo nie jest jeszcze podpisany cyfrowo i instaluje BepInEx. Jeśli wolisz, użyj ręcznej instalacji z pliku ZIP."
+      }
+    },
+    "fm26": {
+      "bepinex": {
+        "title": "Zainstaluj BepInEx",
+        "downloadTitle": "1.1 Pobierz BepInEx",
+        "download": "Wejdź na <link>BepInExPack_FootballManager26</link>, kliknij Download i rozpakuj plik.",
+        "copyTitle": "1.2 Skopiuj pliki do folderu FM26",
+        "openFolder": "Otwórz folder instalacji FM26.",
+        "steam": "Steam: kliknij prawym przyciskiem FM26 → Właściwości → Zainstalowane pliki → Przeglądaj",
+        "paste": "Wklej tam rozpakowane pliki. Folder powinien wyglądać tak:",
+        "linuxTitle": "1.3 Tylko Linux: ustaw opcje uruchamiania",
+        "linux": "Kliknij prawym przyciskiem FM26 w Steamie → Właściwości → Opcje uruchamiania i wklej:",
+        "firstLaunchTitle": "1.4 Pierwsze uruchomienie",
+        "firstLaunch": "Uruchom FM26 raz, aby BepInEx się zainicjował. Zanim przejdziesz dalej, sprawdź, czy istnieje teraz folder <code>{folder}</code>."
+      },
+      "plugin": {
+        "title": "Zainstaluj wtyczkę",
+        "download": "Pobierz wtyczkę z <link>FM26 Player CSV Export</link>.",
+        "copy": "Skopiuj <code>{file}</code> z pliku ZIP do:"
+      },
+      "export": {
+        "open": "Otwórz zapis FM26 i przejdź do <b>Rekrutacja → Baza danych zawodników</b>",
+        "select": "Zaznacz zawodników, których chcesz wyeksportować",
+        "press": "Naciśnij <sb>F9</sb>, aby wyeksportować"
+      },
+      "selectFile": "Wybierz wyeksportowany plik i zaimportuj."
+    }
+  },
+  "players": {
+    "use": {
+      "title": "Jak korzystać z listy zawodników",
+      "intro": "Zawodnicy pozwalają zaimportować eksport zawodników i od razu uszeregować ich według średniej ważonej atrybutów FM26. Nie potrzeba punktu odniesienia: wystarczy zaimportować i ocenić.",
+      "download": {
+        "title": "1. Pobierz widok",
+        "intro": "Pobierz widok i umieść go w folderze widoków FM26 lub FM27:",
+        "more": "Pełne instrukcje instalacji eksportera dla każdej wersji gry znajdziesz w <link>przewodniku konfiguracji</link>."
+      },
+      "export": {
+        "title": "2. Wyeksportuj zawodników z FM",
+        "open": "Otwórz zapis i przejdź do <b>Rekrutacja → Baza danych zawodników</b>",
+        "importView": "Kliknij prawym przyciskiem nagłówek kolumny → <b>Importuj widok</b> i wczytaj widok",
+        "selectView": "Wybierz widok z listy Własne widoki",
+        "press": "Zaznacz potrzebnych zawodników i naciśnij <sb>F9</sb>"
+      },
+      "import": {
+        "title": "3. Zaimportuj plik CSV",
+        "goTo": "Przejdź do <link>Zawodników</link>, kliknij <b>Wybierz plik CSV</b> i otwórz folder wyjściowy eksportera:",
+        "after": "Zawodnicy są oceniani i sortowani zaraz po imporcie."
+      },
+      "tune": {
+        "title": "4. Dostosuj wagi i kolumny",
+        "body": "Kliknij <b>Wagi</b>, aby otworzyć Ustawienia na wagach i określić, ile liczy się każdy atrybut. Lista zawodników obok na bieżąco zmienia kolejność. Kliknij <b>Kolumny</b>, aby wybrać atrybuty wyróżnione w tabeli. Oba, a także kolory atrybutów, znajdziesz też pod przyciskiem <b>Ustawienia</b> na górze."
+      },
+      "compare": {
+        "title": "5. Porównaj zawodników",
+        "body": "Zaznacz na liście dwóch lub więcej zawodników i kliknij <b>Porównaj wybranych</b>, aby otworzyć zestawienie atrybutów obok siebie."
+      }
+    },
+    "math": {
+      "title": "Jak oceniani są zawodnicy",
+      "intro": "Scout Reporter ocenia zawodników średnią ważoną surowych wartości atrybutów FM26 (skala 1–20), a potem przelicza tę średnią na skalę 100-punktową.",
+      "weighted": {
+        "title": "Ważona średnia atrybutów",
+        "body": "Każdemu atrybutowi przypisujesz wagę (0 = pomiń, więcej = ważniejszy). Wynik to średnia ważona wartości wszystkich atrybutów o niezerowej wadze. Każdy profil wybiera sposób ważenia:",
+        "modes": "<b>Liniowe</b> odpowiada temu, jak skalibrowano punkty odniesienia FM27, i jest domyślne dla nowych profili. <b>Wzmocnione</b> podnosi wagi do kwadratu, więc podwojenie wagi więcej niż podwaja jej wpływ; profile utworzone przed tą opcją je zachowują."
+      },
+      "benchmarks": {
+        "title": "Profile wzorcowe FM27",
+        "body": "Wagi obejmują sześć profili ról (Środkowy obrońca, Boczny obrońca / Boczny wysunięty obrońca, Defensywny pomocnik / Środkowy pomocnik, Atakujący / Skrzydłowy (10), Wysunięty napastnik (9) i Bramkarz) zbudowanych na podstawie <study>badania 13b FM Match Lab</study>, które zmierzyło, ile wart jest jeden poziom każdego atrybutu na każdej pozycji w 50 000 meczów FM27. Każda rola zachowuje atrybuty potwierdzone przez badanie, przeskalowane tak, by najcenniejszy ważył 10: szybkość i przyspieszenie wszędzie, skoczność głównie u środkowych obrońców i napastników, wykańczanie akcji i siła u napastników, zwinność i refleks u bramkarzy. Większość atrybutów technicznych i psychicznych prawie nie ma znaczenia w badaniu, więc role je pomijają. <arena>Test pozycji FM-Arena</arena> autorstwa Purity na innej taktyce pokazuje ten sam wzorzec. Przebieg badania na Catenaccio i <tactics>test harvestgreen22 na czterech taktykach</tactics> (1,05 miliona meczów) szeregują atrybuty niemal tak samo, a od ustawienia zależą tylko szybkość, wytrzymałość i zwinność, więc jeden zestaw wag pasuje do każdej formacji. <update>Badanie 30 Match Lab</update> wykazało, że FM27 27.1 prawie nie zmienił wyników, więc badanie nadal obowiązuje, choć atrybuty podań i strzałów mogą się nieco przesunąć. Przed v1.24 role używały wag FM27 z <scoring>fm-scoring</scoring>, które nadal dostarczają tabelę vs wiek. Edytuj je dowolnie; „Przywróć punkt odniesienia” przywraca oryginały."
+      },
+      "vsAge": {
+        "title": "vs wiek i Potencjał",
+        "vsAge": "<b>vs wiek</b> dzieli średnią ważoną przez punkt odniesienia FM27 dla wieku zawodnika (od 10,3 w wieku 15 lat do 13,8 w wieku 24+). 100% oznacza, że zawodnik jest na dobrej drodze, by w najlepszym wieku być mocnym zawodnikiem Championship / słabszym zawodnikiem Premier League.",
+        "potential": "Z eksportem Hidden Attributes pojawia się kolumna <b>Potencjał</b>: ten sam wynik z atrybutami prognozowanymi na PA. <link>Jak działa szacowanie potencjału</link> wyjaśnia prognozę."
+      },
+      "grades": {
+        "title": "Oceny",
+        "body": "Każdy wynik dostaje literową ocenę, jak w FM od A+ do F, a ponad A+ także S, S+ i S++ dla prawdziwej elity. Oceny odczytują średnią ważoną w skali 1–20 i zmieniają się co 0,5. Punkt odniesienia najlepszego wieku (13,8, mocny zawodnik Championship / słabszy zawodnik Premier League w najlepszym wieku) to ocena {grade}. Młodzi zawodnicy mają niskie oceny Teraz i wysokie Potencjału, więc porównuj ich oceną Potencjału lub vs wiek.",
+        "scale": "Skala ocen",
+        "under": "poniżej {value}"
+      },
+      "normalisation": {
+        "title": "Normalizacja do 100 punktów",
+        "body": "Średnia ważona leży na skali atrybutów FM 1–20. Jest normalizowana tak, że średnia ważona <sb>13</sb> (uznawana za solidnego zawodowca) odpowiada dokładnie <sb>100</sb>. Wyniki powyżej 100 oznaczają zawodników powyżej średniej dla twojego profilu wag; poniżej 100 to poniżej średniej."
+      },
+      "categories": {
+        "title": "Kategorie atrybutów",
+        "body": "Atrybuty są podzielone na cztery kategorie (Technika, Psychiczne, Fizyczne i Gra na bramce), zgodnie z podziałem w FM26. W jednym profilu możesz ważyć atrybuty z każdej kategorii, więc zestaw wag dla bramkarza może obejmować atrybuty fizyczne i psychiczne obok bramkarskich."
+      },
+      "detail": {
+        "title": "Szczegóły zawodnika i porównanie",
+        "body": "Kliknięcie zawodnika otwiera pełną kartę atrybutów z wartościami oznaczonymi kolorami (doskonałe / dobre / przeciętne / niskie) według ustawień motywu. Widok porównania stawia dwóch lub więcej zawodników obok siebie z wyróżnionymi różnicami, dzięki czemu łatwo zobaczyć, gdzie jeden zawodnik przewyższa drugiego w kontekście twoich potrzeb dla danej roli."
+      }
+    }
+  },
+  "wonderkids": {
+    "use": {
+      "title": "Jak znaleźć wielkie talenty",
+      "export": {
+        "title": "1. Wyeksportuj widokiem Hidden Attributes",
+        "body": "Zaimportuj widok Hidden Attributes w FM i wyeksportuj jak zwykle. Dodaje ukryte <b>Profesjonalizm</b>, <b>CA</b> i <b>PA</b>. Eksporty z widoku Standard lub zawodnicy bez CA/PA są nadal oceniani według obecnych atrybutów."
+      },
+      "import": {
+        "title": "2. Zaimportuj i posortuj",
+        "body": "Zaimportuj go w <link>Zawodnikach</link> i posortuj według <b>Potencjału</b> (wynik przy pełnym potencjale na wybranym profilu wag) lub <b>vs wiek</b> (jak bardzo wyprzedzają teraz swój wiek)."
+      },
+      "inspect": {
+        "title": "3. Przyjrzyj się talentowi",
+        "body": "Kliknij zawodnika i przełącz na <b>Pełny potencjał</b>, aby zobaczyć szacowane atrybuty przy PA wraz z przyrostem każdego atrybutu. <b>Plan rozwoju</b> poniżej podpowiada punkt ciężkości treningu indywidualnego, rolę treningową, zajęcia rozwojowe i trenerów, którzy wycisną z niego najwięcej."
+      }
+    },
+    "math": {
+      "title": "Jak działa szacowanie pełnego potencjału",
+      "ca": {
+        "title": "CA to suma atrybutów ważona kosztami",
+        "body": "Każdy punkt atrybutu kosztuje określoną dla pozycji ilość CA (tabela kosztów CA FM27 z fm-scoring, np. Decyzje 10 i Zwinność 8 u bramkarza). W eksporcie Hidden Attributes 109 bramkarzy CA niemal dokładnie pasuje do sumy ważonej kosztami (r = 0,99, błąd ≈ 2,5 CA). Dopasowanie jest kalibrowane na nowo przy każdym imporcie zawierającym CA."
+      },
+      "growth": {
+        "title": "Rozkład wzrostu",
+        "body": "Dodatkowe punkty są rozkładane na atrybuty, które mogą jeszcze rosnąć, każdy proporcjonalnie do zapasu do 20 i do tego, jak szybko rósł w teście treningowym FM27 harvestgreen22 (18-latek trenujący przez sezon, zebrane w fm-scoring). Obrońcy, boczni wysunięci obrońcy i DM rosną jak przy planach defensywnej pracy z piłką, środkowi pomocnicy jak przy mieszance, a skrzydłowi, AM i napastnicy jak przy planach ofensywnej pracy z piłką. Bramkarzy nie testowano: ich atrybuty trenowane przez trenera bramkarzy rosną w tempie atrybutów trenowanych u zawodników z pola. Atrybuty fizyczne zwalniają po 21. roku życia (¾ tempa do 24, potem 0,4), u bramkarzy trzy lata później. Determinacja, Agresja, Waleczność i skłonności bramkarskie się nie zmieniają, a zawodnikom z pola nigdy nie rosną atrybuty bramkarskie. Zawodnicy grający na wielu pozycjach używają średniego kosztu i wzrostu swoich pozycji."
+      },
+      "reading": {
+        "title": "Jak czytać liczby",
+        "body": "<b>Teraz</b> i <b>Potencjał</b> to najlepszy wynik w roli wzorcowej FM27 (1–20). <b>vs najlepszy wiek</b> porównuje wynik potencjału z 13,8, czyli wzorcem w pełni rozwiniętego zawodnika. To szacunek sufitu: profesjonalizm, minuty i trening decydują, ile PA zawodnik osiągnie."
+      }
+    }
+  }
+}

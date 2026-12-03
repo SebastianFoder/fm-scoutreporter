@@ -1,0 +1,27 @@
+{
+  "homeLabel": "Scout Reporter startpagina",
+  "mainNav": "Hoofdmenu",
+  "nav": {
+    "players": "Spelers",
+    "squad": "Selectie",
+    "staff": "Staf",
+    "howToUse": "Handleiding",
+    "desktopApp": "Desktop-app",
+    "scans": "Scans",
+    "growth": "Groei"
+  },
+  "playerCount": {
+    "title": "Geïmporteerde spelers, gedeeld door beide modi",
+    "imported": "{hasTotal, select, yes {{shown} van {total}} other {{shown}}} {count, plural, one {speler} other {spelers}} geïmporteerd",
+    "scanned": "{hasTotal, select, yes {{shown} van {total}} other {{shown}}} {count, plural, one {speler} other {spelers}} gescand"
+  },
+  "language": {
+    "title": "Taal",
+    "label": "Taal: {language}"
+  },
+  "footer": {
+    "setupGuide": "Installatiegids",
+    "faq": "FAQ",
+    "compare": "Tools vergelijken"
+  }
+}

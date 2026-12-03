@@ -1,0 +1,101 @@
+{
+  "title": "Najczęściej zadawane pytania",
+  "intro": "Eksport z FM27 i FM26, prywatność i jak działają wyniki. Nadal masz problem? <link>Przewodnik konfiguracji</link> prowadzi przez każdy krok.",
+  "groups": {
+    "start": "Pierwsze kroki",
+    "privacy": "Prywatność",
+    "scores": "Wyniki i oceny",
+    "wonderkids": "Wielkie talenty, Najlepsza 11 i zespoły",
+    "staff": "Sztab"
+  },
+  "items": {
+    "what": {
+      "q": "Czym jest Scout Reporter?",
+      "a": "Scout Reporter to darmowe narzędzie scoutingowe do Football Managera. Importujesz wyeksportowaną do CSV listę zawodników z FM27 lub FM26, a on ocenia każdego zawodnika według ważonych atrybutów, przyznaje oceny od S++ do F, porównuje zawodników obok siebie, szacuje atrybuty wielkich talentów przy pełnym potencjale i wybiera Najlepszą 11 w ramach budżetu."
+    },
+    "versions": {
+      "q": "Czy działa z FM27 i FM26?",
+      "a": "Tak. Obie gry eksportują te same atrybuty przez widoki Scout Reporter, więc importy z każdej z nich działają we wszystkich trybach. FM27 eksportuje przez FM View Exporter, FM26 przez BepInEx z wtyczką FM26 Player CSV Export. Profile oceniania i szacunki rozwoju są skalibrowane na danych z FM27.",
+      "more": "Przewodnik konfiguracji dla obu wersji"
+    },
+    "export": {
+      "q": "Jak wyeksportować zawodników z Football Managera do CSV?",
+      "a": "Zainstaluj wtyczkę eksportującą (FM View Exporter dla FM27 albo BepInEx z wtyczką FM26 Player CSV Export), pobierz plik widoku Scout Reporter i umieść go w folderze widoków FM. W Bazie danych zawodników kliknij prawym przyciskiem nagłówek kolumny, wybierz Importuj widok, wskaż widok, odfiltruj potrzebnych zawodników i naciśnij F9. Potem zaimportuj plik CSV tutaj.",
+      "more": "Przewodnik eksportu krok po kroku"
+    },
+    "view": {
+      "q": "Którego pliku widoku użyć?",
+      "a": "Zalecany jest widok Hidden Attributes: eksportuje wszystkie atrybuty oraz ukryte Profesjonalizm, Obecne umiejętności (CA) i Potencjał (PA), co odblokowuje wyniki Potencjału do szukania wielkich talentów. Widok Standard eksportuje tylko widoczne atrybuty, co wystarcza do listy zawodników i Najlepszej 11."
+    },
+    "platforms": {
+      "q": "Czy działa na Macu lub Linuksie?",
+      "a": "Strona działa w każdej nowoczesnej przeglądarce. Eksport odbywa się w Football Managerze: FM View Exporter dla FM27 wymaga wersji ze Steama na Windows 10 lub 11, a przewodnik FM26 zawiera opcję uruchamiania Steama potrzebną, by uruchomić BepInEx pod Linuksem."
+    },
+    "free": {
+      "q": "Czy Scout Reporter jest darmowy?",
+      "a": "Tak. Korzystanie jest darmowe, bez konta i rejestracji, a kod źródłowy jest publiczny na GitHubie."
+    },
+    "upload": {
+      "q": "Czy mój plik CSV lub zapis jest gdzieś wysyłany?",
+      "a": "Nie. Plik CSV jest odczytywany i oceniany w twojej przeglądarce i nigdy nie trafia na serwer. Ostatni import jest przechowywany w pamięci lokalnej przeglądarki, więc przetrwa odświeżenie strony, razem z twoimi profilami wag, wyróżnień i progów. Import nowego pliku go zastępuje, a wyczyszczenie danych strony go usuwa."
+    },
+    "analytics": {
+      "q": "Czy zbieracie jakieś dane analityczne?",
+      "a": "Tylko anonimowe odsłony stron, wysyłane na własny serwer Umami: które strony są otwierane, strona odsyłająca oraz przeglądarka, system i kraj. Nie są ustawiane żadne ciasteczka i nigdy nie trafia tam nic z twojego pliku CSV, skanów ani zawodników. W aplikacji na komputer możesz to wyłączyć w Ustawienia, Aplikacja, Wysyłaj anonimowe statystyki użycia."
+    },
+    "scoring": {
+      "q": "Jak oceniani są zawodnicy?",
+      "a": "Każdy atrybut ma wagę. Wynik zawodnika to średnia ważona jego atrybutów w skali FM od 1 do 20, a wynik 100-punktowy dzieli tę średnią przez 13 (solidny zawodowiec) i mnoży przez 100. Zmień wagi, a lista od razu się przeszereguje.",
+      "more": "Jak oceniani są zawodnicy"
+    },
+    "benchmarks": {
+      "q": "Czym są profile ról FM27?",
+      "a": "To sześć profili wag: Środkowy obrońca, Boczny obrońca / Boczny wysunięty obrońca, Defensywny pomocnik / Środkowy pomocnik, Atakujący / Skrzydłowy (10), Wysunięty napastnik (9) i Bramkarz, zbudowanych na podstawie badania 13b FM Match Lab, które zmierzyło, ile wart jest każdy atrybut na każdej pozycji w 50 000 meczów FM27. Szybkość i przyspieszenie prowadzą wszędzie, skoczność liczy się najbardziej u środkowych obrońców i napastników, zwinność i refleks u bramkarzy, a większość atrybutów technicznych i psychicznych prawie nie ma znaczenia. W każdej chwili możesz je edytować i przywrócić do wartości wzorcowych. Tabela vs wiek nadal pochodzi z fm-scoring, którego wag ról aplikacja używała wcześniej."
+    },
+    "grades": {
+      "q": "Co oznaczają oceny od S++ do F?",
+      "a": "Oceny odczytują średnią ważoną w skali od 1 do 20 i zmieniają się co 0,5: S++ zaczyna się od {top}, {lowestGrade} od {lowest}, a wszystko niżej to F. Punkt odniesienia {prime}, czyli mocny zawodnik Championship lub słabszy zawodnik Premier League w najlepszym wieku, to ocena {primeGrade}."
+    },
+    "vsAge": {
+      "q": "Co oznacza vs wiek?",
+      "a": "vs wiek dzieli wynik zawodnika przez punkt odniesienia FM27 dla jego wieku, od {youngestBenchmark} w wieku {youngestAge} do {prime} w wieku 24 lat i więcej. 100% oznacza, że zawodnik jest na dobrej drodze, by w najlepszym wieku być mocnym zawodnikiem Championship lub słabszym zawodnikiem Premier League, więc to najuczciwszy sposób porównywania młodych zawodników ze sobą."
+    },
+    "wonderkids": {
+      "q": "Jak Scout Reporter znajduje wielkie talenty?",
+      "a": "Z eksportem Hidden Attributes dopasowuje CA jako ważoną według pozycji sumę atrybutów, oblicza, ile punktów atrybutów daje różnica między CA a PA, i rozkłada je na atrybuty, które mogą jeszcze rosnąć, zgodnie z tym, jak szybko każdy rósł w teście treningowym FM27. Następnie szereguje perspektywicznych zawodników według ról FM27 przy pełnym potencjale. Filtruj według wieku, profesjonalizmu i najlepszej roli.",
+      "more": "Jak działa szacowanie potencjału"
+    },
+    "potential": {
+      "q": "Czy zawodnik naprawdę osiągnie pokazany potencjał?",
+      "a": "Niekoniecznie. Szacunek to sufit, jeśli zawodnik osiągnie swoje PA. Profesjonalizm, czas gry, trening i szkolenie decydują, ile z tego osiągnie, dlatego każda strona zawodnika zawiera plan rozwoju z treningiem indywidualnym, rolą treningową i najważniejszymi zajęciami."
+    },
+    "bestXi": {
+      "q": "Jak działa wybór Najlepszej 11?",
+      "a": "Wybierz jedną z {formationCount} gotowych formacji FM albo zbuduj własną na boisku taktycznym w stylu FM i ją zapisz, a Scout Reporter wybierze z twojego importu jedenastu zawodników o najwyższym łącznym wyniku, oceniając każdą pozycję wybranym profilem wag (domyślnie role FM27). Możesz ustawić minimalną i maksymalną łączną wartość transferową oraz wykluczać zawodników, by zobaczyć następną najlepszą opcję.",
+      "more": "Otwórz Najlepszą 11"
+    },
+    "squad": {
+      "q": "Jak działa analiza zespołu?",
+      "a": "Zaimportuj widok Scout Reporter Squad (lub Squad Hidden Attributes) na ekranie zespołu, wyeksportuj go i zaimportuj plik CSV w analizie zespołu. Jest przechowywany osobno od importu zawodników, więc twoja lista scoutingowa pozostaje wczytana. Wybierz formację, a narzędzie zbuduje twoją najmocniejszą jedenastkę, potem najmocniejszą jedenastkę z pozostałych jako zmienników, i oznaczy pozycje, na których nikt nie gra, podstawowych zawodników wyraźnie poniżej średniej drużyny, pozycje bez zmiennika lub z dużym spadkiem jakości na zmienniku oraz podstawowych zawodników w wieku 31 lat lub więcej (34 u bramkarzy). Widok Squad eksportuje też twój skład meczowy, status w drużynie, kontuzje i oceny gwiazdkowe trenera: wypożyczeni zawodnicy są pomijani (kontuzjowani też, jeśli chcesz), oznaczani są zawodnicy z obietnicą miejsca w składzie, którzy nie łapią się do jedenastki, oraz zawodnicy o niskim statusie, którzy grają w podstawie, twoja jedenastka z FM jest porównywana z proponowaną, a wskazywani są juniorzy, których trener ocenia wyraźnie wyżej niż podstawowego zawodnika. Z widokiem ukrytym tacy perspektywiczni zawodnicy pochodzą z prognozowanych atrybutów. Jeśli twój import zawodników zawiera cele scoutingowe, pokazuje tych, którzy byliby lepsi od twojego najsłabszego podstawowego zawodnika na każdej pozycji.",
+      "more": "Otwórz analizę zespołu"
+    },
+    "staffScouting": {
+      "q": "Jak szukać członków sztabu?",
+      "a": "Zaimportuj widok Scout Reporter Staff w wyszukiwaniu personelu w FM (kliknij prawym przyciskiem nagłówek kolumny, potem Importuj widok), zaznacz osoby i wyeksportuj plik CSV tak samo jak zawodników. Zaimportuj ten plik CSV w zakładce Sztab. Jest przechowywany osobno od importu zawodników, więc oba mogą być wczytane jednocześnie.",
+      "more": "Otwórz Sztab"
+    },
+    "staffWords": {
+      "q": "FM26 pokazuje atrybuty sztabu jako słowa. Jak są oceniane?",
+      "a": "Każde słowo obejmuje stały przedział dawnej skali od 1 do 20: Nieodpowiednie od 1 do 3, Rozsądne od 4 do 6, Zadowalające od 7 do 9, Przeciętne od 10 do 11, Dobre od 12 do 14, Bardzo dobre od 15 do 17, Wyróżniające od 18 do 19 i Elitarne 20. Scout Reporter ocenia każde słowo środkiem jego przedziału, a dokładnych liczb używa, gdy eksport je zawiera."
+    },
+    "staffRoles": {
+      "q": "Jak obliczane są wyniki ról sztabu?",
+      "a": "Każda rola to średnia ważona jej atrybutów, według 17 ról sztabu i wag z fm-scoring, sprawdzonych z kluczowymi atrybutami, które FM27 wyróżnia w profilach sztabu. Trenerzy są podzieleni na dziewięć grup treningowych FM (każda oceniana według swoich dwóch atrybutów trenerskich oraz dyscypliny, determinacji, motywowania, kierowania zespołem i pracy z juniorami), obok menedżera, asystenta menedżera, dyrektora ds. sportowych, koordynatora pionu juniorów, scouta, analityka gry, fizjoterapeuty i naukowca sportowego. Każdy wynik roli dostaje taką samą ocenę od S++ do F jak wyniki zawodników. Filtruj według preferowanej posady, aby zobaczyć tylko atrybuty ważone dla tej posady, albo otwórz członka sztabu, aby zobaczyć wszystkie role w kolejności."
+    },
+    "backroom": {
+      "q": "Jak Najlepszy sztab wybiera moich pracowników?",
+      "a": "Wybierz, ilu członków sztabu w każdej roli potrzebujesz, albo zacznij od gotowego zestawu (cały sztab, sztab szkoleniowy, zespół ds. rekrutacji, pion medyczny). Najlepszy sztab obsadza każdą rolę z twojego importu sztabu kombinacją o najwyższym łącznym wyniku ról, nigdy nie używając tej samej osoby dwa razy, więc wszechstronny pracownik trafia tam, gdzie wnosi najwięcej. Możesz ograniczyć wybór do wolnych agentów, do osób, których preferowana posada to dana rola, i wykluczyć dowolną osobę, aby zobaczyć następny najlepszy wybór.",
+      "more": "Otwórz Najlepszy sztab"
+    }
+  }
+}

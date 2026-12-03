@@ -26,6 +26,7 @@ import { DepthChart } from "./DepthChart";
 import { SquadRest } from "./SquadRest";
 import { SquadUpgrades } from "./SquadUpgrades";
 import { SquadTrial } from "./SquadTrial";
+import { ltr } from "@scoutreporter/ui/components/Ltr";
 
 const STORAGE_KEY = "squadAnalysisSettings";
 
@@ -311,7 +312,7 @@ export default function SquadClient() {
                 <Notice title={t("cannotFill.title")}>
                   {t("cannotFill.body", {
                     positions: [
-                      ...new Set(analysis.slots.flatMap((r, i) => (r.starter ? [] : [SLOT_LABEL[settings.slots[i].slot]]))),
+                      ...new Set(analysis.slots.flatMap((r, i) => (r.starter ? [] : [ltr(SLOT_LABEL[settings.slots[i].slot])]))),
                     ].join(", "),
                   })}
                 </Notice>

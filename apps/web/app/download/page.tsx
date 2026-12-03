@@ -98,7 +98,7 @@ export default async function DownloadPage() {
         <h2 id="install-title" className="section-title">
           {t("install.title")}
         </h2>
-        <ol className="list-decimal space-y-1.5 pl-5 text-[15px] marker:text-muted">
+        <ol className="list-decimal space-y-1.5 ps-5 text-[15px] marker:text-muted">
           <li>{t("install.run")}</li>
           <li>{t.rich("install.smartScreen", TAGS)}</li>
           <li>{t("install.location")}</li>
@@ -109,7 +109,7 @@ export default async function DownloadPage() {
         <h2 id="use-title" className="section-title">
           {t("use.title")}
         </h2>
-        <ol className="list-decimal space-y-1.5 pl-5 text-[15px] marker:text-muted">
+        <ol className="list-decimal space-y-1.5 ps-5 text-[15px] marker:text-muted">
           <li>{t("use.start")}</li>
           <li>{t.rich("use.search", TAGS)}</li>
           <li>{t.rich("use.scan", TAGS)}</li>

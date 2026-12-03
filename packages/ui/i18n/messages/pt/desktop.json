@@ -1,0 +1,178 @@
+{
+  "scanLabel": {
+    "sample": "Leitura de exemplo",
+    "dated": "Leitura de {date}"
+  },
+  "scanButton": {
+    "group": "Ler o Football Manager",
+    "scanning": "A ler {progress, number, percent}",
+    "search": "Ler pesquisa",
+    "club": "Ler clube",
+    "clubTitle": "Ler o clube que treina, incluindo a equipa técnica do clube e os jogadores emprestados por ou ao clube",
+    "searchTitle": "Guardar as pessoas da Pesquisa de jogadores ou da Pesquisa de Equipa Técnica do FM, mais o seu clube (F9)",
+    "save": "Ler jogo",
+    "saveTitle": "Guardar todos os jogadores e membros de equipa técnica do jogo guardado"
+  },
+  "counts": {
+    "players": "{count, plural, one {# jogador} other {# jogadores}}",
+    "staff": "{count, plural, one {# técnico} other {# técnicos}}",
+    "playersAndStaff": "{players, plural, one {# jogador} other {# jogadores}} e {staff, plural, one {# técnico} other {# técnicos}}"
+  },
+  "home": {
+    "notDesktop": {
+      "title": "App para PC",
+      "body": "Esta página pertence à app para PC do Scout Reporter, que lê diretamente o seu jogo guardado do Football Manager. No site, importe antes uma exportação CSV: veja o <link>guia de configuração</link>."
+    },
+    "title": "Ler o Football Manager",
+    "intro": "Ler clube guarda o seu clube, incluindo os empréstimos nos dois sentidos. <b>Ler pesquisa</b> {hotkey, select, on {(ou F9, também dentro do FM)} other {(ou F9 depois de ativar a tecla, também dentro do FM)}}: abra a Pesquisa de jogadores ou a Pesquisa de Equipa Técnica no Football Manager, defina os filtros e a app fica com as pessoas que o FM encontrou, mais o seu clube. <b>Ler jogo</b>: todos os jogadores e membros de equipa técnica do jogo guardado, sem pesquisa. Todos os ecrãs (Jogadores, Melhor 11, Plantel, Equipa Técnica) funcionam com a leitura. Nada no seu jogo é alterado. A tecla F9, os atributos ocultos e as atualizações estão em <settings>Definições</settings>.",
+    "phase": "{phase, select, importing {A guardar a leitura…} writing {A escrever a leitura…} clubs {A ler clubes…} people {A ler pessoas…} other {A ler a memória…}}",
+    "errors": {
+      "notRunning": "O Football Manager não está aberto",
+      "noAccess": "O Football Manager está a correr como administrador",
+      "notLoaded": "Ainda não há nenhum jogo carregado",
+      "nothingFound": "Nenhum jogador encontrado",
+      "tooMuchUnread": "Leitura incompleta",
+      "noClub": "Não foram encontrados dados do clube que treina",
+      "noSearch": "Nenhuma pesquisa encontrada no Football Manager",
+      "busy": "Já está a decorrer uma leitura",
+      "missingReader": "Leitor em falta",
+      "failed": "A leitura falhou"
+    },
+    "scanWholeSave": "Ou <link>leia o jogo guardado inteiro</link>.",
+    "doneSearch": "<b>{players, plural, one {# jogador} other {# jogadores}}</b> e {staff, plural, one {# técnico} other {# técnicos}} guardados: a sua pesquisa do FM ({search}) mais o seu clube{hasClub, select, yes {, {club}} other {}}. Abra <playersLink>Jogadores</playersLink>, <squadLink>Plantel</squadLink> ou <growthLink>Evolução</growthLink>.",
+    "doneFull": "<b>{players, plural, one {# jogador} other {# jogadores}}</b> e {staff, plural, one {# técnico} other {# técnicos}} lidos{hasClub, select, yes {, o seu clube: {club}} other {}}. Abra <playersLink>Jogadores</playersLink>, <squadLink>Plantel</squadLink> ou <growthLink>Evolução</growthLink>.",
+    "loading": "A carregar a leitura nos ecrãs…",
+    "clubLoaded": "{club} carregado, incluindo os empréstimos nos dois sentidos e a equipa técnica do clube.",
+    "partial": "Os ecrãs têm {players, number} de {totalPlayers, plural, one {# jogador} other {# jogadores}} e {staff, number} de {totalStaff, plural, one {# técnico} other {# técnicos}} desta leitura: o seu clube mais {loadedFrom}, por ordem de CA, para manter os ecrãs rápidos. A Evolução compara sempre todos os jogadores das duas leituras.",
+    "loadedFrom": {
+      "playersSearch": "os jogadores da pesquisa de jogadores do FM ({count, number} encontrados)",
+      "playersBest": "os jogadores que vale a pena observar",
+      "staffSearch": "os técnicos da pesquisa de equipa técnica do FM ({count, number} encontrados)",
+      "staffBest": "os técnicos que vale a pena contratar"
+    },
+    "version": {
+      "title": "Versão do Football Manager não reconhecida",
+      "body": "Esta leitura veio do FM {version}, mas o leitor foi feito para o {game}. Compare alguns jogadores com o jogo antes de confiar nos números e procure uma atualização do Scout Reporter.",
+      "unknown": "(versão desconhecida)"
+    },
+    "loadError": "Não foi possível carregar a leitura",
+    "stored": {
+      "title": "Leituras guardadas",
+      "kept": "São mantidas as {retention} mais recentes, mais as marcadas com estrela, para que a <link>Evolução</link> as possa comparar.",
+      "disk": "Ocupam {size} no disco.",
+      "openFolder": "Abrir pasta",
+      "loadSample": "Carregar leitura de exemplo",
+      "empty": "Ainda não há leituras. Prima Ler pesquisa ou Ler jogo, ou carregue a leitura de exemplo para explorar."
+    },
+    "details": {
+      "noClub": "sem clube",
+      "scanned": "lido {time}",
+      "search": "a sua pesquisa do FM ({search}) e o seu clube",
+      "wholeSave": "jogo guardado inteiro",
+      "fmSearch": "Pesquisa do FM: {search}"
+    },
+    "about": {
+      "title": "Sobre",
+      "version": "Scout Reporter para PC {version}. Compatível com o Football Manager 27 (27.0) e 26 (26.3) no Windows, da Steam, Epic ou Game Pass.",
+      "reader": "O leitor apenas lê a memória do Football Manager; nunca altera o seu jogo nem o jogo guardado. É adaptado do <link>FMSuperScout</link> de mavarobli (licença MIT). Obrigado!",
+      "credits": "Pesos dos papéis do FM27 do <matchLab>FM Match Lab</matchLab>; referências de idade, custos de CA e pesos da equipa técnica de <scoring>jamiebolden/fm-scoring</scoring>; estudo de treino de harvestgreen22."
+    }
+  },
+  "scanRow": {
+    "star": "Marcar {label} com estrela",
+    "unstar": "Tirar estrela de {label}",
+    "starredTitle": "Com estrela: nunca é eliminada para dar lugar a novas leituras",
+    "starTitle": "Estrela: nunca eliminar esta leitura para dar lugar a novas",
+    "rename": "Mudar o nome de {label}",
+    "renameTitle": "Mudar o nome",
+    "inUse": "Em uso",
+    "inUseClub": "Só o meu clube",
+    "versionDiffers": "versão diferente",
+    "nameFor": "Nome para {label}",
+    "useClub": "Carregar só o meu clube",
+    "use": "Usar",
+    "delete": "Eliminar {label}"
+  },
+  "settings": {
+    "loading": "A carregar as definições…",
+    "scanning": "Leitura",
+    "hidden": {
+      "title": "Usar CA, PA e atributos ocultos",
+      "body": "Ligado: os ecrãs recebem a capacidade atual e potencial e o Profissionalismo de cada jogador, de que as pontuações de Potencial precisam. Desligado: ficam de fora, como numa exportação normal do FM, e a Evolução mostra só as alterações de atributos."
+    },
+    "hotkey": {
+      "title": "F9 lê a sua pesquisa em qualquer lado",
+      "body": "Enquanto a app estiver aberta, F9 faz Ler pesquisa, também dentro do FM. Entretanto, as outras apps não recebem o F9."
+    },
+    "database": "Base de dados",
+    "databases": {
+      "men": "Masculina",
+      "women": "Feminina",
+      "both": "Ambas"
+    },
+    "keep": "Manter",
+    "keepSuffix": "leituras",
+    "retentionNote": "As leituras com estrela são mantidas além destas e nunca são eliminadas para dar lugar a outras. Uma leitura de pesquisa ocupa alguns MB, um jogo guardado inteiro cerca de 140 MB.",
+    "updates": "Atualizações",
+    "checkUpdates": {
+      "title": "Procurar atualizações",
+      "body": "Pergunta ao GitHub pela versão mais recente quando a app arranca e de poucas em poucas horas. Nada sobre si ou o seu jogo é enviado. A atualização mantém as suas definições, leituras, pesos e formações."
+    },
+    "checking": "A verificar…",
+    "checkNow": "Verificar agora",
+    "updateAvailable": "Saiu a versão {latest} (tem a {current}): veja a barra no topo.",
+    "upToDate": "Tem a versão mais recente ({current}).",
+    "version": "Versão {current}.",
+    "privacy": "Privacidade",
+    "usageStats": {
+      "title": "Enviar estatísticas de uso anónimas",
+      "body": "Conta que ecrãs são abertos, para ver o que é usado. Vai para o servidor de estatísticas do próprio programador, não usa cookies e nunca inclui o seu jogo, leituras, jogadores nem nada que o identifique."
+    }
+  },
+  "update": {
+    "installing": "A instalar o Scout Reporter {version}. A app fecha e volta a abrir dentro de momentos.",
+    "downloading": "A transferir o Scout Reporter {version}… {progress, number, percent}",
+    "available": "Saiu o Scout Reporter {version}",
+    "availableDetail": "(tem a {current}). A atualização mantém as suas definições, leituras, pesos e formações.",
+    "updateNow": "Atualizar agora",
+    "whatsNew": "Novidades",
+    "downloadYourself": "Transferir manualmente",
+    "hide": "Ocultar até haver uma versão mais recente do que a {version}"
+  },
+  "growth": {
+    "title": "Evolução",
+    "notDesktop": "A Evolução compara leituras guardadas e faz parte da app para PC do Scout Reporter.",
+    "intro": "Quanto melhorou cada jogador entre duas leituras do seu jogo. Leia com regularidade (de poucos em poucos meses no jogo) para acompanhar os seus jovens e descobrir jogadores em explosão no mundo inteiro.",
+    "twoNeeded": {
+      "title": "São precisas duas leituras",
+      "body": "A Evolução compara duas leituras. Tem {count, number}. <link>Leia</link> de novo mais tarde no seu jogo."
+    },
+    "from": "De",
+    "to": "Até",
+    "option": "{label} ({count, plural, one {# jogador} other {# jogadores}})",
+    "gainedAtLeast": "Ganhou pelo menos",
+    "ca": "CA",
+    "any": "qualquer",
+    "maxAge": "Idade máx.",
+    "search": "Pesquisar",
+    "searchPlaceholder": "Jogador ou clube",
+    "clubScans": "Uma leitura de clube tem apenas o clube que treina, incluindo os empréstimos. A Evolução compara os jogadores presentes nas duas leituras. Use Ler jogo na <link>página Leituras</link> para acompanhar o jogo guardado inteiro.",
+    "searchScans": "Uma leitura da sua pesquisa do FM tem os jogadores dessa pesquisa e o seu próprio clube, por isso a Evolução abrange os jogadores que estão nas duas leituras. O seu clube está em todas as leituras. Para acompanhar todos os jogadores do jogo guardado, use Ler jogo na <link>página Leituras</link>.",
+    "sameScan": {
+      "title": "A mesma leitura duas vezes",
+      "body": "Escolha duas leituras diferentes."
+    },
+    "compareError": "Não foi possível comparar as leituras",
+    "comparing": "A comparar leituras…",
+    "summary": "{total, plural, one {# jogador} other {# jogadores}}{hasDays, select, yes { em {days, plural, one {# dia de jogo} other {# dias de jogo}}} other {}}{newPlayers, select, search {, mais {newCount, plural, one {# jogador que só está na leitura mais recente} other {# jogadores que só estão na leitura mais recente}}} full {, mais {newCount, plural, one {# jogador novo (jovem da formação ou liga recém-carregada) sem leitura anterior} other {# jogadores novos (jovens da formação ou ligas recém-carregadas) sem leitura anterior}}} other {}}.",
+    "updating": "A atualizar…",
+    "columns": {
+      "ca": "CA",
+      "caChange": "Variação CA",
+      "paChange": "Variação PA",
+      "biggestChanges": "Maiores alterações"
+    },
+    "firstOnly": "A mostrar os primeiros {max, number}: restrinja os filtros para ver outros",
+    "showMore": "Mostrar mais {count, number}"
+  }
+}

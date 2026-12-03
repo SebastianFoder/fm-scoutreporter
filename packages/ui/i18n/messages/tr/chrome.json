@@ -1,0 +1,27 @@
+{
+  "homeLabel": "Scout Reporter ana sayfa",
+  "mainNav": "Ana menü",
+  "nav": {
+    "players": "Oyuncular",
+    "squad": "Kadro",
+    "staff": "Personel",
+    "howToUse": "Nasıl kullanılır",
+    "desktopApp": "Masaüstü uygulaması",
+    "scans": "Taramalar",
+    "growth": "Gelişim"
+  },
+  "playerCount": {
+    "title": "İçe aktarılan oyuncular, iki modda da ortak",
+    "imported": "{hasTotal, select, yes {{shown} / {total}} other {{shown}}} {count, plural, one {oyuncu} other {oyuncu}} içe aktarıldı",
+    "scanned": "{hasTotal, select, yes {{shown} / {total}} other {{shown}}} {count, plural, one {oyuncu} other {oyuncu}} tarandı"
+  },
+  "language": {
+    "title": "Dil",
+    "label": "Dil: {language}"
+  },
+  "footer": {
+    "setupGuide": "Kurulum rehberi",
+    "faq": "SSS",
+    "compare": "Araçları karşılaştır"
+  }
+}

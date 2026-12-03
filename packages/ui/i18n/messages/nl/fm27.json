@@ -1,0 +1,96 @@
+{
+  "roles": {
+    "title": "FM27-rollen",
+    "scale": "score 0–20",
+    "barTitle": "{hasPotential, select, yes {{role}: nu {current}, potentieel {potential}} other {{role}: nu {current}}}",
+    "legend": "Legenda",
+    "now": "Nu",
+    "ageBenchmark": "Benchmark leeftijd {age}: {value}",
+    "prime": "Topleeftijd {value}",
+    "vsAge": "t.o.v. leeftijd",
+    "potentialVsPrime": "Potentieel t.o.v. topleeftijd"
+  },
+  "plan": {
+    "title": "Ontwikkelplan",
+    "builtFor": "{atPa, select, yes {Gericht op de beste rol bij PN: {role} ({score})} other {Gericht op de beste rol: {role} ({score})}}",
+    "focusLabel": "Individuele trainingsfocus",
+    "focus": {
+      "quickness": "Snelheid",
+      "goalkeeperReason": "Behendigheid en Reflexen wegen het zwaarst voor keepers. Een tester van de FM27-trainingscode vond deze gecombineerde focus het best voor keepers die daar prioriteit aan geven.",
+      "quicknessReason": "Snelheid en Versnelling horen bij de zwaarste gewichten in elke veldspelersrol. In de test van harvestgreen22 bracht de focus ze van ongeveer +1,6 naar +2,7 per seizoen. Huidige Snelheid {pace}, Versnelling {acceleration}.",
+      "attributeReason": "Snelheid en Versnelling staan al op {pace} en {acceleration}, dus de focus Snelheid voegt weinig meer toe. Bij {attribute} valt voor de score als {role} het meest te winnen.",
+      "quicknessFallbackReason": "Snelheid en Versnelling horen bij de zwaarste gewichten in elke veldspelersrol."
+    },
+    "trainingRoleLabel": "Trainingsrol",
+    "trainingRole": {
+      "goalkeeper": "Laat beide trainingsrollen leeg",
+      "goalkeeperReason": "Een tester van de FM27-trainingscode haalde de meeste groei bij keepers zonder rol en met de gecombineerde focus hierboven.",
+      "outfield": "{role, select, defensive {Verdedigende middenvelder zonder balbezit, niets met balbezit} other {Aanvallende middenvelder zonder balbezit, niets met balbezit}}",
+      "outfieldReason": "Een tester van de FM27-trainingscode haalde de sterkste HN-groei bij jonge veldspelers met alleen een rol zonder balbezit, samen met Snelheid: Verdedigende middenvelder voor verdedigers, vleugelverdedigers en VM's, Aanvallende middenvelder voor alle anderen. Anticiperen groeide het meest. Dit komt uit de gecontroleerde tests van één tester."
+    },
+    "sessions": {
+      "title": "Ontwikkelsessies voor de score als {role}",
+      "more": "meer {attributes}",
+      "nothingExtra": "niets extra",
+      "barLabel": "{session}: {percent} van de beste sessie",
+      "note": "Groei van de rolscore per sessie in de FM27-test van harvestgreen22, toegepast op de eigenschappen van deze speler, als deel van de beste. \"Meer\" geeft aan wat een sessie extra opbouwt ten opzichte van de gemiddelde ontwikkelsessie.",
+      "goalkeeper": "Keepers zaten niet in de sessietest. De keeperstrainer traint het meeste wat een keeper nodig heeft, dus zet je beste daarop."
+    },
+    "coaching": {
+      "title": "Training die het meest telt",
+      "subtitle": "Deel van de resterende groei als {role} dat elke trainingsgroep traint",
+      "coach": "trainer: {attributes}",
+      "barLabel": "{group}: {percent}"
+    },
+    "notes": "Opmerkingen",
+    "items": {
+      "role": {
+        "title": "Ontwikkelen als {role}",
+        "detail": "De beste rol vandaag is {bestRole} ({bestScore}), maar de eigenschappen bij PN passen beter bij {potentialRole} ({potentialScore})."
+      },
+      "gapClose": {
+        "title": "Dicht bij het plafond",
+        "detail": "Nog maar {gap} HN tussen HN {ca} en PN {pa}. Training bepaalt nu vooral waar de HN naartoe gaat, niet hoeveel er is, dus richt die op de eigenschappen die de rol nodig heeft."
+      },
+      "gapUnlikely": {
+        "title": "Haalt PN waarschijnlijk niet",
+        "detail": "Nog {gap} HN te gaan op {age}-jarige leeftijd, en na {endAge} groeien eigenschappen weinig meer. Waardeer de speler dichter bij zijn huidige niveau."
+      },
+      "gapLeft": {
+        "title": "Nog {gap} HN om in te groeien",
+        "detail": "{goalkeeper, select, yes {HN {ca} op weg naar PN {pa}, met nog ongeveer {seasons, plural, one {# seizoen} other {# seizoenen}} echte ontwikkeling (de groei neemt bij keepers sterk af na {endAge}).} other {HN {ca} op weg naar PN {pa}, met nog ongeveer {seasons, plural, one {# seizoen} other {# seizoenen}} echte ontwikkeling (de groei neemt sterk af na {endAge}).}}"
+      },
+      "minutesPeak": {
+        "title": "Topjaren voor ontwikkeling",
+        "detail": "Van 16 tot 18 groeien eigenschappen het snelst. Speelminuten en de kwaliteit van de tegenstanders voeden allebei de HN-groei, dus minuten in het eerste of bij een huurclub zijn beter dan jeugdvoetbal zodra de speler een plek kan vasthouden. Voor de O18 gebruikt de maker van fm-scoring het minimale schema (geen tactische sessies)."
+      },
+      "minutesSenior": {
+        "title": "Heeft minuten in het eerste nodig",
+        "detail": "Gespeelde minuten en de kwaliteit van de tegenstanders bepalen hoeveel HN een speler wint. Is er bij je club geen basisplaats voor hem, verhuur hem dan aan de sterkste club die hem laat starten."
+      },
+      "minutesPast": {
+        "title": "Voorbij de ontwikkelingsfase",
+        "detail": "Na {endAge} groeien eigenschappen weinig meer. Training vormt vanaf nu vooral om wat er al is."
+      },
+      "profHigh": {
+        "title": "{attribute} {value}",
+        "detail": "Volgens de notities van fm-scoring is Professionalisme de verborgen eigenschap die het meest telt voor groei. Dit niveau helpt een speler het meeste uit zijn PN te halen."
+      },
+      "profLow": {
+        "title": "{level, select, low {Lage {attribute} ({value})} other {Gemiddelde {attribute} ({value})}}",
+        "detail": "Volgens de notities van fm-scoring is Professionalisme de verborgen eigenschap die het meest telt voor groei. Met mentorschap verandert FM de persoonlijkheid: zet de speler in een mentorgroep met ervaren spelers met veel Professionalisme (fm-scoring heeft een spelerszoekfilter voor mentoren)."
+      },
+      "det": {
+        "title": "{attribute} {value}",
+        "detail": "Training verandert Vastberadenheid nooit. Mentorschap is de manier om de persoonlijkheid te veranderen. Exporteer met de Hidden Attributes-weergave om Professionalisme te zien."
+      },
+      "schedule": {
+        "title": "Zet de ontwikkelsessies op één dag",
+        "detail": "Alleen Balbezit: balwerk, Aanvallend en Verdedigend balwerk, Conditie, Zware conditietraining en Individuele ontwikkeling laten eigenschappen groeien. Elke andere sessie liet de HN niet meer groeien dan rust, en een sessie herhalen voegt weinig toe. Eén tester propte de ontwikkelsessies in één dag om volledige rustdagen te houden, waarop geen trainingsblessures kunnen ontstaan. Dat verlaagde het risico op trainingsblessures van 13,8% naar 4,0% bij bijna dezelfde groei."
+      }
+    },
+    "source": "Uit het FM27-trainingsonderzoek verzameld in <link>fm-scoring</link>: de trainingstest van harvestgreen22, de eigen schematests van de maker van fm-scoring en een tester die de trainingscode van FM27 heeft doorgenomen.",
+    "younger": "Het meeste geldt voor jongere spelers.",
+    "odds": "Groei is van maand tot maand willekeurig, dus zie dit als de kansen, niet als een belofte."
+  }
+}

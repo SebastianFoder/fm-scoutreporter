@@ -149,7 +149,7 @@ export default function BackroomClient() {
           title={t("backroom.title")}
           aside={
             <Link href="/staff" className="btn h-9 border border-line bg-surface px-3 text-sm hover:bg-paper">
-              <ArrowLeft className="h-4 w-4" aria-hidden /> {t("backroom.staffList")}
+              <ArrowLeft className="h-4 w-4 rtl:-scale-x-100" aria-hidden /> {t("backroom.staffList")}
             </Link>
           }
         >
@@ -189,7 +189,7 @@ export default function BackroomClient() {
                       const p = BACKROOM_PRESETS.find((x) => x.id === e.target.value);
                       if (p) setCounts(() => p.counts);
                     }}
-                    className="field h-9 pl-2.5 text-sm text-ink"
+                    className="field h-9 ps-2.5 text-sm text-ink"
                   >
                     {BACKROOM_PRESETS.map((p) => (
                       <option key={p.id} value={p.id}>
@@ -323,7 +323,7 @@ export default function BackroomClient() {
                       <span className="sr-only">{t("backroom.allowAgain")}</span>
                     </button>
                   ))}
-                  <button type="button" className="link ml-1 text-[13px]" onClick={() => update({ excluded: [] })}>
+                  <button type="button" className="link ms-1 text-[13px]" onClick={() => update({ excluded: [] })}>
                     {t("backroom.clearAll")}
                   </button>
                 </div>
@@ -409,10 +409,10 @@ function BackroomResultPanel({
         <table className="data-table">
           <thead>
             <tr>
-              <th className="px-2.5 py-2 text-left">{tFm("terms.role")}</th>
-              <th className="px-2.5 py-2 text-left">{tFm("terms.staff")}</th>
-              <th className="px-2.5 py-2 text-left">{t("preferredJob")}</th>
-              <th className="px-2.5 py-2 text-right" title={t("backroom.result.scoreTitle")}>
+              <th className="px-2.5 py-2 text-start">{tFm("terms.role")}</th>
+              <th className="px-2.5 py-2 text-start">{tFm("terms.staff")}</th>
+              <th className="px-2.5 py-2 text-start">{t("preferredJob")}</th>
+              <th className="px-2.5 py-2 text-end" title={t("backroom.result.scoreTitle")}>
                 {t("backroom.result.score")}
               </th>
               <th className="px-2.5 py-2">
@@ -427,7 +427,7 @@ function BackroomResultPanel({
               return (
                 <Fragment key={g}>
                   <tr>
-                    <th colSpan={5} scope="colgroup" className="bg-paper px-2.5 py-1.5 text-left text-[13px] font-semibold text-ink">
+                    <th colSpan={5} scope="colgroup" className="bg-paper px-2.5 py-1.5 text-start text-[13px] font-semibold text-ink">
                       {roleText.group(g)}
                     </th>
                   </tr>
@@ -444,7 +444,7 @@ function BackroomResultPanel({
                           <button
                             type="button"
                             onClick={() => onOpen(p.member.uniqueId, p.role.id)}
-                            className="cursor-pointer text-left font-semibold hover:text-accent hover:underline"
+                            className="cursor-pointer text-start font-semibold hover:text-accent hover:underline"
                           >
                             {p.member.name}
                           </button>
@@ -459,10 +459,10 @@ function BackroomResultPanel({
                         >
                           {p.member.preferredJob || "–"}
                         </td>
-                        <td className="px-2.5 py-1.5 text-right">
+                        <td className="px-2.5 py-1.5 text-end">
                           <ScoreCell score={{ role: p.role, score: p.score, coverage: p.coverage }} />
                         </td>
-                        <td className="px-1.5 py-1 text-right">
+                        <td className="px-1.5 py-1 text-end">
                           <span className="inline-flex items-center gap-0.5">
                             <Button
                               color={p.locked ? "primary" : "alt"}

@@ -110,7 +110,7 @@
       "weights": "Bewertet jeden Spieler anhand der FM27-Benchmark-Rollengewichte, gemessen über 50.000 FM27-Matches, oder anhand Ihrer eigenen Gewichte, mit S++ bis F-Klassen und vs. Alter für junge Spieler.",
       "potential": "Projiziert jedes Attribut anhand von CA und PA auf das volle Potenzial, statt nur eine Potenzialzahl anzugeben.",
       "team": "Beste Elf innerhalb eines Transferbudgets, Kaderanalyse Ihres eigenen Teams und Bester Mitarbeiterstab.",
-      "open": "Kostenlos, ohne Werbung und ohne kostenpflichtige Ausgabe, mit öffentlich auf GitHub verfügbarem Code und in 9 Sprachen."
+      "open": "Kostenlos, ohne Werbung und ohne kostenpflichtige Ausgabe, mit öffentlich auf GitHub verfügbarem Code und in 20 Sprachen."
     },
     "both": "Beide ergänzen sich: Finden Sie Spieler in Genie Scout oder über die FM-Spielersuche und ordnen Sie die Shortlist anschließend in Scout Reporter.",
     "faq": {

@@ -1,0 +1,17 @@
+{
+  "players": {
+    "title": "Którego bramkarza dodałbyś do listy życzeń?",
+    "body": "Wybierz „{testData}” i użyj profilu wag {role}. Z dwóch 18-letnich bramkarzy {currentLeader} ma dziś wynik {currentScore}, a {prospect} {prospectScore}. Posortuj według Potencjału, a {prospect} wychodzi na prowadzenie, {prospectPotential} do {leaderPotential}. Dodaj {currentLeader} do listy życzeń, jeśli ma grać od razu, a {prospect} obserwuj jako opcję na dłuższą metę. Potencjał to szacunek przy pełnym rozwoju.",
+    "guide": "Jak szacowany jest potencjał wielkich talentów"
+  },
+  "bestXi": {
+    "title": "Zbuduj najlepszą 11 w ramach budżetu",
+    "body": "Wybierz „{testData}” i zostaw domyślne 4-2-3-1 z obecnymi wynikami i środkiem przedziału wartości transferu. Najmocniejsza 11 kosztuje szacunkowo {unlimitedCost} i ma średnią {unlimitedScore} na 20. Przy limicie {budget} narzędzie znajduje 11 za {cappedCost} ze średnią {cappedScore}. W ramach tego limitu obserwuj {leftWinger} na lewe skrzydło, a {rightWinger} przesuń na prawe.",
+    "guide": "Jak liczone są wyniki ról"
+  },
+  "squad": {
+    "title": "Gdzie zespół potrzebuje wzmocnień?",
+    "body": "Wybierz „{testData}” i zostaw domyślne 4-2-3-1. Przegląd zespołu wskazuje słabe zaplecze na lewym środku obrony. Podstawowy {starter} ma wynik {starterScore} na 20, a rezerwowy {backup} {backupScore}. Poszukaj rotacyjnego środkowego obrońcy, który załata tę pozycję.",
+    "guide": "Jak wyeksportować swój zespół"
+  }
+}

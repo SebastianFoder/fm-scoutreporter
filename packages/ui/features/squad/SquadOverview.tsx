@@ -11,6 +11,7 @@ import { Pitch, spotStyle, useFixed } from "@scoutreporter/ui/features/best-xi/P
 import type { Finding, SelectionComparison, Severity, SquadAnalysis } from "@scoutreporter/core/squad/analysis";
 import { isInjured, type SquadFields } from "@scoutreporter/core/squad/squad-fields";
 import { Delta, PlayerChip, SpotBadge, Stars, Tag, lastName } from "./SquadBits";
+import { Ltr, ltr } from "@scoutreporter/ui/components/Ltr";
 
 /** Titles and blurbs are in squad.overview.groups.<id>. */
 type Group = { id: "fix" | "manage" | "develop"; match: (f: Finding) => boolean };
@@ -127,7 +128,7 @@ export function SquadOverview({
       )}
 
       <div className="grid xl:grid-cols-[23rem_minmax(0,1fr)]">
-        <div className="border-b border-line p-4 xl:border-b-0 xl:border-r">
+        <div className="border-b border-line p-4 xl:border-b-0 xl:border-e">
           <SegmentedControl
             label={t("pitchChoice")}
             size="sm"
@@ -343,7 +344,7 @@ function FindingRow({
       {isInjured(fields.get(id)) && <Tag tone="red">{tSquad("injured")}</Tag>}
     </PlayerChip>
   );
-  const arrow = <ArrowRight className="h-3.5 w-3.5 shrink-0 text-muted" aria-hidden />;
+  const arrow = <ArrowRight className="h-3.5 w-3.5 shrink-0 text-muted rtl:-scale-x-100" aria-hidden />;
 
   let evidence: ReactNode = null;
   let advice: ReactNode = null;
@@ -351,7 +352,7 @@ function FindingRow({
     case "empty":
       evidence = (
         <span className="text-muted">
-          {t("empty.evidence", { position: SLOT_LABEL[slots[f.index].slot], count: f.count })}
+          {t("empty.evidence", { position: ltr(SLOT_LABEL[slots[f.index].slot]), count: f.count })}
         </span>
       );
       advice = t("empty.advice");
@@ -529,8 +530,8 @@ function TeamSheetChanges({
               const gain = ch.in && ch.out?.score != null ? ch.in.score - ch.out.score : null;
               return (
                 <tr key={k} className="border-t border-line first:border-t-0">
-                  <td className="w-0 py-2 pl-4 pr-2 align-middle">{spot ? <SpotBadge spot={spot} /> : <SpotBadgeSquad />}</td>
-                  <td className="py-2 pr-2 align-middle">
+                  <td className="w-0 py-2 ps-4 pe-2 align-middle">{spot ? <SpotBadge spot={spot} /> : <SpotBadgeSquad />}</td>
+                  <td className="py-2 pe-2 align-middle">
                     {ch.out ? (
                       <span className="flex flex-col gap-0.5">
                         <span className="flex items-center gap-1.5">
@@ -540,12 +541,12 @@ function TeamSheetChanges({
                           </PlayerChip>
                         </span>
                         {(!ch.samePosition || ch.out.score === null) && (
-                          <span className="pl-[2.6rem] text-[12px] text-muted">
+                          <span className="ps-[2.6rem] text-[12px] text-muted">
                             {t("outDetail", {
                               picked: ch.out.pickedAt ? "yes" : "no",
-                              pickedAt: ch.out.pickedAt ? SLOT_LABEL[ch.out.pickedAt] : "",
+                              pickedAt: ch.out.pickedAt ? ltr(SLOT_LABEL[ch.out.pickedAt]) : "",
                               natural: ch.out.score === null && spot ? "no" : "yes",
-                              position: spot ? SLOT_LABEL[slots[ch.index!].slot] : "",
+                              position: spot ? ltr(SLOT_LABEL[slots[ch.index!].slot]) : "",
                             })}
                           </span>
                         )}
@@ -555,9 +556,9 @@ function TeamSheetChanges({
                     )}
                   </td>
                   <td className="w-0 px-1 py-2 align-middle">
-                    <ArrowRight className="h-4 w-4 text-muted" aria-label={t("replacedBy")} />
+                    <ArrowRight className="h-4 w-4 text-muted rtl:-scale-x-100" aria-label={t("replacedBy")} />
                   </td>
-                  <td className="py-2 pr-2 align-middle">
+                  <td className="py-2 pe-2 align-middle">
                     {ch.in ? (
                       <span className="flex items-center gap-1.5">
                         <Tag tone="positive">{t("in")}</Tag>
@@ -567,7 +568,7 @@ function TeamSheetChanges({
                       <span className="text-[13px] text-muted">{t("nobodyPlaysThere")}</span>
                     )}
                   </td>
-                  <td className="w-0 whitespace-nowrap py-2 pl-2 pr-4 text-right align-middle">
+                  <td className="w-0 whitespace-nowrap py-2 ps-2 pe-4 text-end align-middle">
                     {gain !== null ? (
                       <Delta value={gain} warnAt={99} className="font-semibold" />
                     ) : (
@@ -586,8 +587,8 @@ function TeamSheetChanges({
           {selection.moves.map((m) => (
             <span key={m.id} className="inline-flex items-center gap-1.5">
               <span className="font-semibold text-ink">{name(m.id)}</span>
-              {m.from && SLOT_LABEL[m.from]}
-              <ArrowRight className="h-3.5 w-3.5" aria-label={t("to")} />
+              {m.from && <Ltr>{SLOT_LABEL[m.from]}</Ltr>}
+              <ArrowRight className="h-3.5 w-3.5 rtl:-scale-x-100" aria-label={t("to")} />
               <SpotBadge spot={slots[m.index].spot} />
             </span>
           ))}

@@ -1,0 +1,68 @@
+{
+  "site": {
+    "title": "Scout Reporter: alat pemanduan bakat pemain FM27 dan FM26",
+    "description": "Alat pemanduan bakat gratis untuk Football Manager 27 dan 26. Impor ekspor CSV pemain untuk memberi skor, nilai dan membandingkan pemain, menemukan wonderkid dari CA dan PA, dan memilih XI Terbaik sesuai anggaran. Berjalan di perambanmu."
+  },
+  "pages": {
+    "players": {
+      "title": "Pemain: beri skor, urutkan dan temukan wonderkid FM",
+      "description": "Impor ekspor CSV pemain Football Manager 27 atau 26 dan urutkan setiap pemain berdasarkan atribut berbobot, dengan skor Potensi dari CA dan PA untuk menemukan wonderkid. Profil peran tolok ukur FM27, nilai huruf, vs Usia dan perbandingan berdampingan."
+    },
+    "player": {
+      "title": "Pemain",
+      "description": "Pemain Football Manager dari impormu: skor, atribut, peran FM27 dan rencana pengembangan."
+    },
+    "playersCompare": {
+      "title": "Bandingkan pemain",
+      "description": "Bandingkan pemain Football Manager pilihan pada atribut yang disorot, dengan emas, perak dan perunggu per atribut."
+    },
+    "bestXi": {
+      "title": "Pemilih XI Terbaik untuk FM27 dan FM26",
+      "description": "Pilih sebelas pemain dengan skor tertinggi dari ekspor pemain Football Manager untuk 4-2-3-1, 4-3-3, 4-4-2, 3-5-2 dan lainnya, dengan anggaran transfer total minimum dan maksimum."
+    },
+    "squad": {
+      "title": "Analisis skuad untuk FM27 dan FM26",
+      "description": "Impor skuad Football Manager-mu, pilih formasimu dan lihat sebelas pertama dan kedua, posisi yang tipis atau lemah, pemain inti yang menua, pemain muda yang siap naik dan peningkatan dari daftar pemanduan bakatmu."
+    },
+    "staff": {
+      "title": "Pemantau staf: urutkan pelatih, pemandu bakat dan direktur FM26",
+      "description": "Impor ekspor Pencarian Staf FM26 dan urutkan setiap pelatih, pemandu bakat, analis dan direktur di setiap peran staf, dengan penilaian kata FM26 dipetakan kembali ke skala 1 sampai 20."
+    },
+    "backroom": {
+      "title": "Staf pendukung terbaik: pilih tim staf FM26-mu",
+      "description": "Pilih peran staf yang kamu butuhkan dan Scout Reporter merekrut staf pendukung terbaik dari ekspor staf FM26-mu: pelatih untuk setiap kelompok latihan, pemandu bakat, analis dan staf medis, tanpa memakai siapa pun dua kali."
+    },
+    "howToUse": {
+      "title": "Cara mengekspor pemain FM27 dan FM26 ke CSV",
+      "description": "Panduan langkah demi langkah untuk mengekspor daftar pemain Football Manager 27 atau 26 ke CSV dengan FM View Exporter atau BepInEx, memasang tampilan Scout Reporter, dan mengimpor filenya."
+    },
+    "howToPlayers": {
+      "title": "Cara Scout Reporter memberi skor pemain FM",
+      "description": "Cara Scout Reporter memberi skor pemain Football Manager: rata-rata atribut berbobot, profil peran tolok ukur FM27, vs Usia, Potensi, dan skala nilai S++ sampai F."
+    },
+    "howToWonderkids": {
+      "title": "Cara Scout Reporter memperkirakan potensi wonderkid",
+      "description": "Cara Scout Reporter memproyeksikan atribut pemain FM27 atau FM26 ke PA-nya: pencocokan biaya CA, perkembangan berdasarkan posisi dari data latihan FM27, dan cara membaca Sekarang, Potensi dan vs masa puncak."
+    },
+    "faq": {
+      "title": "FAQ: pemanduan bakat, ekspor dan skor FM27 dan FM26",
+      "description": "Jawaban tentang Scout Reporter: mengekspor pemain Football Manager 27 dan 26 ke CSV, tampilan mana yang dipakai, privasi, cara kerja skor, nilai dan vs Usia, menemukan wonderkid dari CA dan PA, XI Terbaik dan memantau staf."
+    },
+    "download": {
+      "title": "Aplikasi desktop untuk Windows",
+      "description": "Unduh Scout Reporter untuk Windows: aplikasi ini membaca pemain di Pencarian Pemain Football Manager 27 atau 26-mu langsung dari game, dengan CA, PA dan atribut tersembunyi yang asli, dan memberi skor mereka di setiap layar Scout Reporter. Tanpa file tampilan, tanpa ekspor CSV."
+    },
+    "compare": {
+      "title": "Perbandingan alat pemanduan bakat FM27 dan FM26",
+      "description": "Scout Reporter, Genie Scout, FMRTE dan pemanduan bakat bawaan FM dibandingkan untuk Football Manager 27 dan 26: platform, harga, asal data, apakah mengubah save-mu, dan mana yang dipakai."
+    },
+    "compareGenie": {
+      "title": "Scout Reporter vs Genie Scout untuk FM27 dan FM26",
+      "description": "Bandingkan Scout Reporter dan Genie Scout untuk FM27 dan FM26, termasuk Genie Scout 26g yang gratis, aktivasi berbayar untuk 27g, pindaian langsung di Windows dan pemanduan bakat lewat CSV di Mac atau Linux."
+    },
+    "compareFmrte": {
+      "title": "Scout Reporter vs FMRTE: memandu bakat tanpa mengedit save-mu",
+      "description": "Scout Reporter dan FMRTE dibandingkan untuk Football Manager 27 dan 26: alat pemanduan bakat dan penyusunan tim gratis yang hanya membaca, dibandingkan dengan editor real-time. Platform, harga, sumber data dan keunggulan masing-masing."
+    }
+  }
+}

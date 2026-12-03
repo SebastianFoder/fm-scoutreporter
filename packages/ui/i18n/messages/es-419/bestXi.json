@@ -1,0 +1,115 @@
+{
+  "intro": "Elige los once jugadores con mayor puntuación de tu importación para una formación, con un mínimo y un máximo opcionales para lo que cuesta el XI en total.",
+  "noImport": {
+    "desktop": "Aún no hay jugadores. En FM, abre una Búsqueda de jugador y presiona <kbd>F9</kbd> o Escanear búsqueda.",
+    "web": "Aún no importaste ningún CSV. Elige un archivo CSV arriba o carga los datos de prueba para darle un vistazo."
+  },
+  "setup": {
+    "title": "Ajustes",
+    "reset": "Restablecer",
+    "minBudget": "Presupuesto mín. ({currency})",
+    "maxBudget": "Presupuesto máx. ({currency})",
+    "noMinimum": "Sin mínimo",
+    "noLimit": "Sin límite",
+    "budgetInvalid": "Escribe un monto como 15M, 750K o 2500000. Los presupuestos ilegibles se ignoran.",
+    "budgetHint": "Total para el XI. Escribe montos como 15M o 750K.",
+    "valuation": "Un jugador cuesta",
+    "valuations": {
+      "low": "Parte baja del rango",
+      "mid": "Punto medio del rango",
+      "high": "Parte alta del rango"
+    },
+    "includeUnknownFee": "Incluir jugadores con traspaso desconocido ({count, number})",
+    "includeUnknownFeeHint": "Solo importa con presupuesto. FM exporta €0 o nada cuando no tiene valoración, y eso no es un traspaso gratis, así que quedan fuera de un XI con presupuesto salvo que los incluyas. Incluidos, cuentan como {amount} y se marcan como Desconocido."
+  },
+  "notices": {
+    "budgetsCross": {
+      "title": "El presupuesto mínimo es mayor que el máximo.",
+      "body": "Ningún XI puede costar al menos {min} y como máximo {max}."
+    },
+    "slots": {
+      "title": "No hay jugadores suficientes para completar esta formación.",
+      "body": "No queda ningún jugador válido para: {positions}. Solo cuentan las posiciones naturales de la exportación.",
+      "leftOut": "Se dejan fuera los jugadores excluidos y, con presupuesto, los de traspaso desconocido."
+    },
+    "budget": {
+      "title": "Ningún XI entra en este presupuesto.",
+      "range": "Con estos ajustes, el XI más barato posible cuesta {min} y el más caro {max}.",
+      "wider": "Prueba con un presupuesto más amplio."
+    }
+  },
+  "excluded": {
+    "label": "Excluidos:",
+    "allowAgain": "Volver a permitir a este jugador",
+    "allowAgainHidden": "(volver a permitir)",
+    "clearAll": "Borrar todo"
+  },
+  "footnote": "Cada posición la ocupa un jugador que la tenga como posición natural, puntuado con el rol de esa posición (1–20). El XI que se muestra tiene la mayor puntuación total de todas las combinaciones que entran en el presupuesto.",
+  "unpriced": "{count, plural, one {Se deja fuera # jugador} other {Se dejan fuera # jugadores}} porque la exportación no da precio (por ejemplo, «No a la venta»).",
+  "unknownFeeLeftOut": "{count, plural, one {# jugador con traspaso desconocido queda fuera} other {# jugadores con traspaso desconocido quedan fuera}} de este XI con presupuesto.",
+  "unknownFeeIncluded": "{count, plural, one {# jugador con traspaso desconocido cuenta} other {# jugadores con traspaso desconocido cuentan}} como 0 en el presupuesto.",
+  "result": {
+    "title": "Mejor XI",
+    "summary": "Puntuación promedio <b>{average}</b>{basis, select, potential { a pleno potencial} other {}} · Costo <b>{cost}</b>{budget, select, range { (presupuesto de {min} a {max})} max { de {max}} min { (al menos {min})} other {}} · Sueldos <b>{wages} p/s</b>{unknownWages, plural, =0 {} one { (# sin contrato)} other { (# sin contrato)}}",
+    "notOptimal": "La búsqueda se quedó sin tiempo antes de demostrar que este es el mejor XI posible. Uno mejor podría sumar como máximo {gap} a la puntuación total de {total}.",
+    "pitchLabel": "El XI en el campo",
+    "columns": {
+      "pos": "Pos",
+      "score": "Puntuación",
+      "scoreTitle": "Puntuación del rol en la escala 1–20 de FM",
+      "valueTitle": "Valor de traspaso en la exportación",
+      "counted": "Computado",
+      "countedTitle": "Lo que cuenta para el presupuesto: {valuation, select, low {parte baja del rango} high {parte alta del rango} other {punto medio del rango}}",
+      "exclude": "Excluir"
+    },
+    "excludeLabel": "Excluir a {name} y volver a elegir",
+    "excludeTitle": "Excluir y volver a elegir",
+    "total": "Total",
+    "perWeek": "{amount} p/s",
+    "unknownFees": "{count, plural, one {# elegido tiene traspaso desconocido:} other {# elegidos tienen traspaso desconocido:}} el costo no los cuenta, así que el total real puede ser mayor.",
+    "feeUnknown": "Desconocido",
+    "feeUnknownTitle": "La exportación no da traspaso para este jugador; cuenta como 0",
+    "freeAgentTitle": "Agente libre: sin club en el escaneo"
+  },
+  "formation": {
+    "custom": "Personalizada",
+    "yours": "Tus formaciones",
+    "presets": "Predeterminadas de FM",
+    "moveTo": "Mover {from} a {spot} ({position})",
+    "emptySpot": "Lugar libre {spot} ({position})",
+    "moveHere": "Mover {from} aquí",
+    "goalkeeperFixed": "Portero (fijo)",
+    "selected": "{spot} ({position}) seleccionado: elige un lugar al que moverlo o vuelve a hacer clic para cancelar",
+    "dragOrSelect": "{spot} ({position}): arrastra o selecciona para mover",
+    "keeperStays": "El portero se queda en el arco",
+    "dragTitle": "{position}: arrastra a otro lugar o sobre una posición para intercambiarlas",
+    "hint": {
+      "dropSwap": "Suelta para intercambiar {from} y {to}.",
+      "dropMove": "Suelta para mover {from} a {to}.",
+      "dropCancel": "Suelta sobre un lugar libre, o en cualquier otra parte para cancelar.",
+      "moving": "Moviendo {spot}: haz clic en un lugar (o en otra posición para intercambiarlas), o de nuevo en {spot} para cancelar.",
+      "idle": "Arrastra una posición a otro lugar, o sobre otra posición para intercambiarlas."
+    },
+    "delete": "Eliminar «{name}»",
+    "namePlaceholder": "Ponle nombre a esta formación",
+    "myPlaceholder": "Mi {formation}",
+    "nameLabel": "Nombre de esta formación",
+    "save": "Guardar",
+    "scoredAs": "Puntuado como",
+    "roleFor": "Rol para {spot}, {position}",
+    "auto": "Auto: {role}",
+    "rolesFrom": "Los roles son tus perfiles de pesos de <link>Jugadores</link>."
+  },
+  "basis": {
+    "label": "Puntuar a los jugadores por",
+    "potential": "Pleno potencial",
+    "potentialTitle": "Atributos proyectados a su CP",
+    "needsTitle": "Necesita CA y CP: exporta con la vista {view}",
+    "needs": "Pleno potencial necesita la vista {view}."
+  },
+  "pitch": {
+    "nobody": "Nadie",
+    "nobodyTitle": "{spot}: nadie en el plantel juega de {position}",
+    "entryTitle": "{name}, {spot} ({position}), {score}"
+  }
+}

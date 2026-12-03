@@ -1,0 +1,96 @@
+{
+  "roles": {
+    "title": "FM27 角色",
+    "scale": "评分 0–20",
+    "barTitle": "{hasPotential, select, yes {{role}：当前 {current}，潜力 {potential}} other {{role}：当前 {current}}}",
+    "legend": "图例",
+    "now": "当前",
+    "ageBenchmark": "{age} 岁基准 {value}",
+    "prime": "巅峰 {value}",
+    "vsAge": "同龄对比",
+    "potentialVsPrime": "潜力与巅峰对比"
+  },
+  "plan": {
+    "title": "培养计划",
+    "builtFor": "{atPa, select, yes {按达到潜在能力时的最佳角色制定：{role}（{score}）} other {按最佳角色制定：{role}（{score}）}}",
+    "focusLabel": "个人训练重点",
+    "focus": {
+      "quickness": "速度",
+      "goalkeeperReason": "灵活和反应在门将评分中权重最高。一位研究 FM27 训练代码的测试者发现，对于优先提升这两项的门将，这个组合重点效果最好。",
+      "quicknessReason": "速度和爆发力在每个场上角色中都是权重最高的属性之一。在 harvestgreen22 的测试中，这个训练重点让它们每赛季的增长从约 +1.6 提高到 +2.7。当前速度 {pace}，爆发力 {acceleration}。",
+      "attributeReason": "速度和爆发力已经达到 {pace} 和 {acceleration}，“速度”训练重点能带来的提升已经不多。{attribute} 是 {role} 评分提升空间最大的属性。",
+      "quicknessFallbackReason": "速度和爆发力在每个场上角色中都是权重最高的属性之一。"
+    },
+    "trainingRoleLabel": "训练角色",
+    "trainingRole": {
+      "goalkeeper": "两个训练角色都不指定",
+      "goalkeeperReason": "一位研究 FM27 训练代码的测试者发现，门将不指定角色、配合上面的组合重点时成长最多。",
+      "outfield": "{role, select, defensive {无球阶段设为后腰，有球阶段不设置} other {无球阶段设为前腰，有球阶段不设置}}",
+      "outfieldReason": "一位研究 FM27 训练代码的测试者发现，年轻场上球员只设置无球阶段角色、并搭配速度训练重点时，当前能力增长最快：后卫、边翼卫和后腰设为后腰，其他球员设为前腰。预判增长最多。这一结论来自一位测试者的对照测试。"
+    },
+    "sessions": {
+      "title": "提升 {role} 评分的培养训练",
+      "more": "更多 {attributes}",
+      "nothingExtra": "无额外提升",
+      "barLabel": "{session}：最佳训练的 {percent}",
+      "note": "根据 harvestgreen22 的 FM27 测试，将每项训练带来的角色评分增长套用到该球员的属性上，并以最佳训练为基准换算成比例。“更多”列出该训练相比普通培养训练额外提升的属性。",
+      "goalkeeper": "门将不在这项训练测试范围内。门将需要的大部分属性由门将教练负责训练，请安排你最好的门将教练。"
+    },
+    "coaching": {
+      "title": "最重要的执教项目",
+      "subtitle": "各执教组别所训练的剩余 {role} 成长占比",
+      "coach": "执教：{attributes}",
+      "barLabel": "{group}：{percent}"
+    },
+    "notes": "说明",
+    "items": {
+      "role": {
+        "title": "培养为{role}",
+        "detail": "目前最佳角色是 {bestRole}（{bestScore}），但达到潜在能力时的属性更适合 {potentialRole}（{potentialScore}）。"
+      },
+      "gapClose": {
+        "title": "接近上限",
+        "detail": "当前能力 {ca} 与潜在能力 {pa} 只差 {gap}。现在训练主要决定能力点分配到哪里，而不是有多少，所以请把训练对准该角色需要的属性。"
+      },
+      "gapUnlikely": {
+        "title": "难以达到潜在能力",
+        "detail": "{age} 岁时还差 {gap} 点当前能力，而 {endAge} 岁之后属性增长很少。评估身价时应更接近其当前能力。"
+      },
+      "gapLeft": {
+        "title": "还有 {gap} 点当前能力可成长",
+        "detail": "{goalkeeper, select, yes {当前能力 {ca}，潜在能力 {pa}，大约还有 {seasons, plural, one {# 个赛季} other {# 个赛季}}的有效成长期（门将 {endAge} 岁后成长明显放缓）。} other {当前能力 {ca}，潜在能力 {pa}，大约还有 {seasons, plural, one {# 个赛季} other {# 个赛季}}的有效成长期（{endAge} 岁后成长明显放缓）。}}"
+      },
+      "minutesPeak": {
+        "title": "成长黄金期",
+        "detail": "16 到 18 岁是属性增长最快的阶段。出场时间和对手水平都会促进当前能力增长，所以一旦球员能站稳位置，一线队或租借的出场时间比青年队比赛更有价值。对于 U18 球队，fm-scoring 的作者使用最精简的训练日程（不安排战术训练）。"
+      },
+      "minutesSenior": {
+        "title": "需要一线队出场时间",
+        "detail": "出场时间和对手水平决定球员能增长多少当前能力。如果你的俱乐部没有他的首发位置，就把他租借到愿意让他首发的最强俱乐部。"
+      },
+      "minutesPast": {
+        "title": "已过成长期",
+        "detail": "{endAge} 岁之后属性增长很少。此后的训练主要是重新分配已有的能力。"
+      },
+      "profHigh": {
+        "title": "{attribute} {value}",
+        "detail": "fm-scoring 的笔记指出，职业是对成长影响最大的隐藏属性。这个水平有助于球员充分发挥潜在能力。"
+      },
+      "profLow": {
+        "title": "{level, select, low {{attribute}偏低（{value}）} other {{attribute}一般（{value}）}}",
+        "detail": "fm-scoring 的笔记指出，职业是对成长影响最大的隐藏属性。在 FM 中，辅导是改变个性的方式：把球员放进有高职业属性老将的辅导小组（fm-scoring 提供了寻找导师的球员搜索筛选）。"
+      },
+      "det": {
+        "title": "{attribute} {value}",
+        "detail": "训练永远不会改变意志力。辅导是改变个性的方式。使用隐藏属性视图导出即可看到职业。"
+      },
+      "schedule": {
+        "title": "把培养训练安排在同一天",
+        "detail": "只有控球训练、进攻球感训练、防守球感训练、体能、高强度体能训练和个人培养会提升属性。其他训练对当前能力的提升都不超过休息，重复同一训练的额外收益也很少。一位测试者把培养训练集中在一天，以保留完整的休息日，休息日不会有训练受伤判定。这样训练受伤风险从 13.8% 降到 4.0%，成长几乎不变。"
+      }
+    },
+    "source": "来自 <link>fm-scoring</link> 收集的 FM27 训练研究：harvestgreen22 的训练测试、fm-scoring 作者自己的训练日程测试，以及一位研究过 FM27 训练代码的测试者。",
+    "younger": "大部分内容适用于更年轻的球员。",
+    "odds": "成长每个月都有随机性，请把这些当作概率，而不是保证。"
+  }
+}

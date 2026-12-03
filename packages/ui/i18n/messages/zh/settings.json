@@ -1,0 +1,70 @@
+{
+  "title": "设置",
+  "tabs": {
+    "weights": "权重",
+    "columns": "列",
+    "look": "外观",
+    "app": "应用"
+  },
+  "look": {
+    "theme": "主题",
+    "attributeColours": "属性颜色"
+  },
+  "theme": {
+    "label": "主题",
+    "light": "浅色",
+    "dark": "深色",
+    "system": "跟随系统"
+  },
+  "profiles": {
+    "profile": "方案",
+    "name": "名称",
+    "namePlaceholder": "方案名称",
+    "createNew": "新建",
+    "default": "默认",
+    "newName": "新方案",
+    "copyName": "{name} 副本"
+  },
+  "weights": {
+    "intro": "每项属性在球员评分中所占的比重。评分会随输入实时更新。FM27 角色方案以 FM Match Lab 的位置研究（13b）为基准。",
+    "weighted": "已加权 {count, number} 项",
+    "weighting": "加权方式",
+    "linear": "线性（FM27 基准）",
+    "emphasized": "强调（权重平方）",
+    "benchmark": "经基准测试的 FM27 角色权重（FM Match Lab <link>研究 13b</link>）。",
+    "profileDescriptions": {
+      "fm27-cb": "FM Match Lab FM27 基准（<link>研究 13b</link>）：中后卫。",
+      "fm27-wb": "FM Match Lab FM27 基准（<link>研究 13b</link>）：边后卫和边翼卫。",
+      "fm27-dm": "FM Match Lab FM27 基准（<link>研究 13b</link>）：后腰，也用于中前卫。",
+      "fm27-10": "FM Match Lab FM27 基准（<link>研究 13b</link>）：前腰和边锋。",
+      "fm27-9": "FM Match Lab FM27 基准（<link>研究 13b</link>）：前锋。",
+      "fm27-gk": "FM Match Lab FM27 基准（<link>研究 13b</link>）：门将。"
+    },
+    "resetToBenchmark": "重置为基准",
+    "linearNote": "线性与 FM27 基准和“同龄对比”的校准方式一致。",
+    "json": {
+      "title": "导入 / 导出 JSON",
+      "label": "方案 JSON",
+      "placeholder": "导出的方案 JSON 会显示在这里。在此粘贴 JSON 即可导入。",
+      "invalid": "方案 JSON 无效"
+    }
+  },
+  "columns": {
+    "intro": "球员列表和比较中作为列显示的属性。可将不同组合保存为方案。",
+    "shown": "已显示 {count, number} 项"
+  },
+  "colours": {
+    "intro": "属性值（1 到 20）达到各颜色所需的数值。颜色会跟随浅色或深色主题。",
+    "band": "档位",
+    "minValue": "最低值",
+    "preview": "预览，1 到 20",
+    "bands": {
+      "excellent": "出色属性",
+      "good": "良好属性",
+      "average": "一般属性",
+      "low": "较低属性"
+    },
+    "minValueLabel": "{band}最低值",
+    "below": "低于 <b>{value, number}</b>"
+  }
+}

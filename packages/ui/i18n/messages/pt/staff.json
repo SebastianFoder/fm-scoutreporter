@@ -1,0 +1,138 @@
+{
+  "roles": {
+    "names": {
+      "coach-attacking-tactical": "Preparador: táctica ofensiva",
+      "coach-attacking-technical": "Preparador: técnica ofensiva",
+      "coach-defending-tactical": "Preparador: táctica defensiva",
+      "coach-defending-technical": "Preparador: técnica defensiva",
+      "coach-possession-tactical": "Preparador: táctica de posse",
+      "coach-possession-technical": "Preparador: técnica de posse"
+    },
+    "summaries": {
+      "manager": "Avaliação da capacidade, motivação, gestão de pessoal e conhecimento táctico, depois os atributos de treino.",
+      "assistant-manager": "Avaliação da capacidade, motivação e gestão de pessoal para relatórios, palestras e conselhos durante o jogo.",
+      "director-of-football": "Avaliação da capacidade e do potencial. Negócios (também usado) é oculto, por isso não é pontuado.",
+      "head-of-youth": "A avaliação do potencial e o trabalho com jovens definem a qualidade da fornada de juniores (código do FM24). A avaliação da capacidade só torna a antevisão da fornada mais exata. O Profissionalismo oculto do coordenador influencia o da fornada: verifique-o à mão.",
+      "coach-attacking-tactical": "Treina Compostura, Imprevisibilidade e Sem Bola.",
+      "coach-attacking-technical": "Treina Cruzamentos, Finalização e Remates de Longe.",
+      "coach-defending-tactical": "Treina Agressividade, Concentração e Posicionamento.",
+      "coach-defending-technical": "Treina Marcação e Desarme.",
+      "coach-possession-tactical": "Treina Antecipação, Decisões, Trabalho de Equipa e Visão de Jogo.",
+      "coach-possession-technical": "Treina Finta, Primeiro Toque, Cabeceamento, Passe e Técnica.",
+      "coach-goalkeeping": "Treina todos os atributos de guarda-redes, incluindo os de nome de jogador de campo que os guarda-redes usam.",
+      "coach-fitness": "Treina os atributos físicos e o Índice de Trabalho, a maior parte do peso de todas as posições.",
+      "coach-set-pieces": "Treina Cantos, Marcação de Livres, Lançamentos Longos e Marcação de Penáltis.",
+      "scout": "Avaliação da capacidade e do potencial, depois conhecimento táctico.",
+      "performance-analyst": "Análise de dados, depois avaliação da capacidade e conhecimento táctico.",
+      "physio": "Fisioterapia, apoiada pela ciência do desporto e pelos atributos mentais.",
+      "sports-scientist": "Ciência do desporto, apoiada pela aptidão física, fisioterapia e atributos mentais."
+    },
+    "groups": {
+      "management": "Direção",
+      "recruitmentAndAnalysis": "Recrutamento e análise"
+    }
+  },
+  "freeAgent": "Livre",
+  "preferredJob": "Função Preferida",
+  "bestRole": "Melhor papel",
+  "rating": {
+    "word": "{word} ({range})",
+    "exact": "{value} ({word})"
+  },
+  "score": {
+    "title": "{role}: {score} ({word})",
+    "partial": "{role}: {score} ({word}). {percent, number, percent} do peso deste papel estava na exportação"
+  },
+  "noImport": {
+    "desktop": "Ainda não há equipa técnica. No FM, abra uma Pesquisa de Equipa Técnica e prima <kbd>F9</kbd> ou Ler pesquisa."
+  },
+  "list": {
+    "title": "Equipa Técnica",
+    "bestBackroom": "Melhor equipa técnica",
+    "intro": "Ordene treinadores, olheiros, analistas e diretores a partir de uma exportação de uma pesquisa de equipa técnica do FM26. As classificações em palavras do FM26 são convertidas para a escala de 1–20 e cada membro da equipa técnica é pontuado em cada papel.",
+    "noImport": "Ainda não importou nenhuma equipa técnica. No FM, abra uma pesquisa de equipa técnica, importe a vista Staff, selecione os técnicos e exporte um CSV; depois importe-o acima.",
+    "filters": "Filtros",
+    "rankBy": "Ordenar por",
+    "allJobs": "Todas as funções",
+    "search": "Pesquisar",
+    "searchPlaceholder": "Nome ou clube",
+    "freeAgentsOnly": "Só livres",
+    "myClubTitle": "Equipa técnica: {club}",
+    "showMine": "Mostrar a minha equipa técnica ({count, number})",
+    "ratingsAs": "Classificações em",
+    "words": "Palavras",
+    "numbers": "1–20",
+    "count": "<b>{shown, number}</b> de {total, number} técnicos",
+    "jobScoredAsOne": "<b>{job}:</b> pontuado como {role}.",
+    "jobScoredAsBest": "<b>{job}:</b> pontuado no seu melhor papel entre {roles}.",
+    "jobShowingWeighted": "A mostrar {count, plural, one {o # atributo} other {os # atributos}} que o fm-scoring pondera para esta função.",
+    "jobBoldWeighted": "As colunas a negrito são {count, plural, one {o # atributo} other {os # atributos}} que o fm-scoring pondera para esta função.",
+    "jobNoWeights": "<b>{job}:</b> o fm-scoring não tem pesos para esta função, por isso todos os atributos são mostrados e a Função Preferida não tem pontuação.",
+    "showAllAttributes": "Mostrar todos os atributos",
+    "rankRole": "<b>{role}:</b> {summary} Os atributos ponderados estão a negrito.",
+    "name": "Nome",
+    "job": "Função",
+    "scoreTitle": "Pontuação ponderada do papel na escala de 1–20. * = faltavam alguns atributos do papel.",
+    "attributeWeight": "{label} (peso {weight, number})",
+    "method": {
+      "title": "Como a equipa técnica é pontuada",
+      "words": "O FM26 mostra os atributos da equipa técnica como palavras. Cada palavra cobre um intervalo fixo da antiga escala de 1–20 e é pontuada pelo ponto médio (quando uma exportação tem números exatos, usam-se esses):",
+      "roles": "A pontuação de um papel é a média ponderada dos atributos que esse papel usa, com os 17 papéis da equipa técnica e os pesos do <link>fm-scoring</link>: uma grelha de avaliação de técnicos da comunidade, renomeada para o FM27 e verificada com os atributos-chave que o FM27 destaca nos perfis dos técnicos. Os preparadores dividem-se nos nove grupos de treino do FM, cada um pontuado nos seus dois atributos de treino mais disciplina, determinação, motivação, gestão de pessoal e trabalho com jovens. Um Preparador genérico é pontuado no seu melhor grupo de campo. Adaptabilidade, Avaliação da capacidade da equipa técnica e Capacidade Negocial não pesam em nenhum papel. Filtrar pela função preferida mostra só os atributos que essa função pondera. O melhor papel só conta papéis em que a maioria dos atributos ponderados estava na exportação. As pontuações dos papéis recebem as mesmas notas de S++ a F que as pontuações dos jogadores, nos mesmos degraus de 1–20."
+    }
+  },
+  "detail": {
+    "preferredJob": "Função preferida: {job}",
+    "age": "Idade {age, number}",
+    "preferredScore": "Função preferida: {role} {score}",
+    "bestScore": "Melhor papel: {role} {score}",
+    "preferred": "(preferida)",
+    "barsNote": "As barras vão de 0 a 20. * significa que faltavam na exportação alguns atributos do papel.",
+    "notInExport": "Não está na exportação"
+  },
+  "backroom": {
+    "title": "Melhor equipa técnica",
+    "staffList": "Lista da equipa técnica",
+    "intro": "Escolha os papéis de que precisa e quantos de cada. O Scout Reporter contrata a combinação de técnicos com a pontuação total mais alta, sem nunca usar a mesma pessoa duas vezes. Fixe os técnicos que já contratou e remova quem o recusar para obter a melhor escolha seguinte para esse lugar.",
+    "noImport": "Ainda não importou nenhuma equipa técnica. Escolha um CSV de equipa técnica acima ou carregue os dados de teste para explorar.",
+    "reset": "Repor",
+    "preset": "Predefinição",
+    "custom": "Personalizado",
+    "oneFewer": "Menos um {role}",
+    "oneMore": "Mais um {role}",
+    "roleCount": "{role}: {count, number}",
+    "preferredJobOnly": "Só técnicos cuja função preferida é o papel",
+    "preferredJobOnlyHint": "No FM, os técnicos podem recusar outras funções.",
+    "empty": {
+      "title": "Nenhum papel escolhido.",
+      "body": "Adicione pelo menos um papel à esquerda ou escolha uma predefinição."
+    },
+    "short": {
+      "title": "Não há técnicos suficientes para todos os papéis.",
+      "role": "{role}: {wanted, number} pretendidos, {eligible, plural, one {# qualifica-se} other {# qualificam-se}}.",
+      "explain": "{filtered, select, yes {Um técnico qualifica-se quando a maioria dos atributos do papel está na exportação, passa os filtros e não está excluído, e cada pessoa só pode ocupar um papel.} other {Um técnico qualifica-se quando a maioria dos atributos do papel está na exportação, e cada pessoa só pode ocupar um papel.}}"
+    },
+    "excluded": "Excluídos:",
+    "allowAgainTitle": "Voltar a permitir esta pessoa",
+    "allowAgain": "(voltar a permitir)",
+    "clearAll": "Limpar tudo",
+    "footer": "Cada papel é pontuado com os pesos de equipa técnica do fm-scoring (ver <link>Equipa Técnica</link>). A equipa técnica mostrada tem a pontuação total mais alta de todas as formas de preencher os papéis com pessoas diferentes, por isso um técnico forte em tudo vai para onde acrescenta mais, e não para o primeiro papel que o quer. Técnicos a quem falta a maioria dos atributos de um papel não são considerados para ele.",
+    "result": {
+      "title": "A sua equipa técnica",
+      "summary": "{count, plural, one {# técnico} other {# técnicos}} · Pontuação média",
+      "averageLabel": "Pontuação média da equipa técnica",
+      "offJob": "· {count, plural, one {# num papel que não é a sua função preferida} other {# em papéis que não são a sua função preferida}} (função a cinzento)",
+      "locked": "· {count, plural, one {# fixo} other {# fixos}}",
+      "unlockAll": "Soltar todos",
+      "score": "Pontuação",
+      "scoreTitle": "Pontuação do papel na escala de 1–20 do FM",
+      "lockOrRemove": "Fixar ou remover",
+      "offJobTitle": "Não é a sua função preferida: pode recusar este papel",
+      "unlock": "Soltar {name}",
+      "lockIn": "Fixar {name}",
+      "lockedTitle": "Fixo: fica neste lugar quando o resto é escolhido de novo. Clique para soltar.",
+      "lockTitle": "Fixar: manter neste lugar (por exemplo, depois de contratado) quando o resto é escolhido de novo",
+      "exclude": "Excluir {name} e escolher de novo",
+      "excludeTitle": "Remover e escolher de novo (por exemplo, se as negociações de contrato falharam)"
+    }
+  }
+}

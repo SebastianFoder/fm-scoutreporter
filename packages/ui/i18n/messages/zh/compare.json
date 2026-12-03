@@ -1,0 +1,165 @@
+{
+  "nav": {
+    "hub": "所有工具",
+    "genie": "对比 Genie Scout",
+    "fmrte": "对比 FMRTE"
+  },
+  "checked": "最后核实于 {date}。价格和支持的版本会有变化，付费前请先查看各工具的官方网站。",
+  "disclosure": "本页由 Scout Reporter 的开发者撰写。其他工具的信息来自它们各自的官方网站，链接见下方。",
+  "inShort": "简而言之",
+  "tableTitle": "并排对比",
+  "faqTitle": "常见问题",
+  "sources": "来源",
+  "fields": {
+    "tool": "工具",
+    "platform": "运行平台",
+    "price": "价格",
+    "data": "数据来源",
+    "edits": "是否修改游戏或存档",
+    "versions": "FM27 和 FM26",
+    "bestFor": "最适合"
+  },
+  "tools": {
+    "srWeb": {
+      "name": "Scout Reporter（网页版）",
+      "platform": "任何现代浏览器，包括 macOS 和 Linux，需要已有的 CSV",
+      "price": "免费，无需账号",
+      "data": "用 Scout Reporter 视图从 FM 导出的 CSV，数据始终不会离开你的浏览器",
+      "edits": "否",
+      "versions": "FM27 使用 FM View Exporter（Windows 10 或 11 上的 Steam 版）。FM26 使用 BepInEx 和 CSV 导出插件。",
+      "bestFor": "按 FM27 角色权重为导入的候选名单排名、预测天才新星潜力、在预算内挑选最佳十一人，以及分析阵容和职员"
+    },
+    "srDesktop": {
+      "name": "Scout Reporter（Windows 应用）",
+      "platform": "Windows 10 或 11，64 位",
+      "price": "免费，代码在 GitHub 公开",
+      "data": "读取正在运行的游戏：你的 FM 球员搜索，或整个存档",
+      "edits": "否，只读取",
+      "versions": "FM27（27.0）和 FM26（26.3），Steam、Epic 或 Game Pass",
+      "bestFor": "与网页版相同的页面，带有真实的 CA、PA 和隐藏属性，无需导出"
+    },
+    "genie": {
+      "name": "FM Genie Scout",
+      "platform": "仅限 Windows",
+      "price": "公开的 FM26 版本免费，26g 已于 2026 年 10 月 16 日起免费。对于 FM27，27g 需要付费激活才能显示可用的存档数据。免费的 FM27 版本已在计划中。",
+      "data": "搜索你 FM 存档中的球员数据库",
+      "edits": "否（修改需要另外的编辑器）",
+      "versions": "FM26 26.0.0 至 26.3.2。Genie Scout 27g 正处于 FM27 测试阶段。",
+      "bestFor": "实时搜索整个游戏数据库，自 2009 年起拥有长期积累"
+    },
+    "fmrte": {
+      "name": "FMRTE",
+      "platform": "Windows、macOS 和 Linux",
+      "price": "球探功能免费；保存修改需要许可证（FMRTE 27：一次性 €7.99，或订阅）",
+      "data": "读取正在运行的游戏",
+      "edits": "是，这是它的主要用途",
+      "versions": "分为不同版本：FMRTE 27 对应 FM27，FMRTE 26 对应 FM26",
+      "bestFor": "在游戏过程中修改球员、俱乐部和赛事，还能搜索存档"
+    },
+    "inGame": {
+      "name": "FM 自带的球探系统",
+      "platform": "Football Manager 游戏内",
+      "price": "随游戏附带",
+      "data": "你的球探报告以及俱乐部已知的属性",
+      "edits": "否",
+      "versions": "两者都支持",
+      "bestFor": "按设计初衷体验游戏，属性在球探发现之前保持隐藏"
+    },
+    "databases": {
+      "name": "在线球员数据库",
+      "platform": "网站",
+      "price": "通常免费",
+      "data": "游戏的初始数据库，而非你的存档",
+      "edits": "否",
+      "versions": "取决于网站",
+      "bestFor": "开始存档前查询球员"
+    }
+  },
+  "hub": {
+    "title": "FM27 和 FM26 球探工具对比",
+    "intro": "在 Football Manager 27 和 26 中考察球员的主要方式，各自需要什么、最擅长什么。",
+    "answer": "对于 FM27 和 FM26，Scout Reporter 可以免费为球员排名、预测天才新星潜力，并在预算内组建最佳十一人。Genie Scout 在 Windows 上搜索你的存档。Genie Scout 26g 已于 2026 年 10 月 16 日起免费。Genie Scout 27g 需要付费激活才能显示可用的存档数据，免费的 FM27 版本已在计划中。FMRTE 的球探功能同样免费，保存修改则需要许可证。FM 自带的球探系统使用你俱乐部的球探报告。",
+    "chooseTitle": "该用哪个",
+    "choose": {
+      "noInstall": "已经有 CSV？在 Mac、Linux 或 Windows 的现代浏览器中，用 <link>Scout Reporter 网站</link>打开即可。文档中的 FM27 导出方式需要 Windows 10 或 11 上的 Steam 版。",
+      "live": "要实时扫描，请使用 <link>Scout Reporter Windows 版</link>。Genie Scout 也能在 Windows 上搜索你的 FM 存档。",
+      "edit": "想修改游戏（属性、财政、合同）：FMRTE。Scout Reporter 和 Genie Scout 只读取。",
+      "mac": "在 Mac 上读取游戏：FMRTE 有 macOS 版本。Scout Reporter Mac 版已在计划中。",
+      "pure": "完全不借助外部工具：FM 自带的球探系统。"
+    },
+    "moreTitle": "详细对比",
+    "more": {
+      "genie": "Scout Reporter 对比 Genie Scout",
+      "fmrte": "Scout Reporter 对比 FMRTE"
+    }
+  },
+  "genie": {
+    "title": "Scout Reporter 对比 Genie Scout",
+    "intro": "对比 Football Manager 26 和 27 的版本价格、平台要求和球探功能。",
+    "answer": "Scout Reporter 对 FM26 和 FM27 免费。FM Scout 已于 2026 年 10 月 16 日起免费提供 Genie Scout 26g。Genie Scout 27g 需要付费激活才能显示可用的存档数据，FM Scout 计划推出免费的 FM27 版本。Genie Scout 搜索你存档中的球员数据库。Scout Reporter 按角色为球员排名、预测天才新星潜力，并帮助你在预算内组建十一人。",
+    "strongerTitle": "Genie Scout 的优势",
+    "stronger": {
+      "history": "历史悠久：自 2009 年起每一代 FM 都有对应版本，用户群庞大。",
+      "search": "专为搜索整个游戏数据库而设计，一个窗口内就有大量搜索筛选条件。",
+      "extras": "g 版本增加了按角色评分搜索、查找相似球员以及成长概率。",
+      "shortlist": "可将候选名单导出为文件，再导入回 FM。"
+    },
+    "differentTitle": "Scout Reporter 的特色",
+    "different": {
+      "browser": "浏览器版可在 macOS、Linux 或 Windows 上打开已有的 CSV。文档中的 FM27 导出方式需要在 Windows 10 或 11 的 Steam 版上使用 FM View Exporter。实时扫描的桌面版仅支持 Windows。",
+      "weights": "按在 50,000 场 FM27 比赛中测得的 FM27 基准角色权重，或你自己的权重，为每名球员评分，提供 S++ 到 F 的等级，并为年轻球员提供同龄对比。",
+      "potential": "根据 CA 和 PA 预测每项属性完全成长后的数值，而不只是一个潜力数字。",
+      "team": "在转会预算内组建最佳十一人、分析你自己的阵容，以及为职员挑选最佳教练组。",
+      "open": "免费，无广告，也没有付费版本，代码在 GitHub 公开，支持 20 种语言。"
+    },
+    "both": "两者可以很好地配合：先在 Genie Scout 或 FM 球员搜索中找到球员，再在 Scout Reporter 中为候选名单排名。",
+    "faq": {
+      "free": {
+        "q": "Scout Reporter 是 Genie Scout 的免费替代品吗？",
+        "a": "是的。浏览器版和 Windows 版都免费，无广告，无需账号。浏览器版可打开已有的 CSV。Windows 版可以扫描正在运行的 FM26 或 FM27。"
+      },
+      "fm27": {
+        "q": "Scout Reporter 支持 FM27 吗？",
+        "a": "支持。网站可读取 FM27 和 FM26 的 CSV 导出，Windows 版可直接读取 FM27 27.0 和 FM26 26.3。其评分和成长估算均基于 FM27 校准。"
+      },
+      "mac": {
+        "q": "Genie Scout 有 Mac 版吗？",
+        "a": "Genie Scout 仅支持 Windows。在 Mac 或 Linux 上，Scout Reporter 可以在浏览器中打开已有的 CSV。其实时扫描桌面版仅支持 Windows。"
+      }
+    }
+  },
+  "fmrte": {
+    "title": "Scout Reporter 对比 FMRTE",
+    "intro": "一款球探与组队工具，对比一款同样能做球探的实时编辑器。",
+    "answer": "FMRTE 是一款编辑器：可以在你游戏时修改球员、俱乐部和赛事，其球探功能免费，保存修改则需要许可证。Scout Reporter 绝不会修改你的游戏。它是一款免费的分析工具：按 FM27 角色权重评分、S++ 到 F 的等级、完全成长后的属性预测、预算内的最佳十一人、阵容分析和职员分析，既可在浏览器中使用 CSV 导出，也可在 Windows 上直接读取游戏。",
+    "strongerTitle": "FMRTE 的优势",
+    "stronger": {
+      "edit": "几乎可以修改存档中的一切：属性、合同、财政、设施、赛事。",
+      "platforms": "可在 Windows、macOS 和 Linux 上读取游戏（还支持桌面模式下的 Steam Deck）。",
+      "stats": "FMRTE 27 新增了带百分位雷达图和赛季评级的比赛数据，以及可将句子转换为筛选条件的快速搜索。"
+    },
+    "differentTitle": "Scout Reporter 的特色",
+    "different": {
+      "readOnly": "设计上只读：无法修改你的存档，适合想保持公平的存档。",
+      "free": "所有功能免费，无需许可证或订阅。",
+      "weights": "按在 50,000 场 FM27 比赛中测得的 FM27 基准角色权重评分，提供等级和同龄对比。",
+      "potential": "根据 CA 和 PA 预测每项属性完全成长后的数值，并给出培养计划。",
+      "team": "预算内的最佳十一人、你自己阵容的分析，以及为职员挑选最佳教练组。"
+    },
+    "both": "如果你从不修改游戏，Scout Reporter 可以免费满足球探和组队需求。如果你要修改，FMRTE 负责修改，Scout Reporter 仍可为你找到的球员排名。",
+    "faq": {
+      "cheat": {
+        "q": "Scout Reporter 会像 FMRTE 那样修改我的存档吗？",
+        "a": "不会。网站只读取你导出的 CSV，Windows 版只读取游戏内存。两者都不会更改你的游戏或存档。"
+      },
+      "price": {
+        "q": "用 FMRTE 做球探需要付费吗？",
+        "a": "根据 FMRTE 官网，球探功能免费且无需注册，只有保存修改时才需要许可证。Scout Reporter 的所有功能都免费。"
+      },
+      "mac": {
+        "q": "哪个能在 Mac 上使用？",
+        "a": "FMRTE 有可读取游戏的 macOS 版本。Scout Reporter 可以在 Mac 浏览器中打开已有的 CSV。其实时扫描桌面版仅支持 Windows。"
+      }
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "title": "Scout Reporter untuk Windows",
+  "intro": "Setiap layar situs web ini, plus <b>Pindai pencarian</b>: siapkan Pencarian Pemain di Football Manager, tekan <kbd>F9</kbd>, dan pemain yang ditemukan FM, bersama skuadmu sendiri, sudah ada di Pemain, XI Terbaik, Skuad dan Staf beberapa detik kemudian. Tanpa file tampilan dan tanpa ekspor CSV.",
+  "screenshotAlt": "Daftar pemain: setiap pemain diberi skor berdasarkan bobotmu atau peran FM27",
+  "get": {
+    "title": "Unduh",
+    "button": "Unduh untuk Windows",
+    "version": "Versi {version}",
+    "versionDate": "Versi {version}, {date}",
+    "file": "{file}, {size} MB",
+    "releaseNotes": "Catatan rilis dan checksum",
+    "allVersions": "Semua versi",
+    "fallback": "Penginstal diterbitkan di GitHub: <link>rilis Scout Reporter desktop</link>. Unduh <b>{file}</b> dari rilis terbaru.",
+    "requirements": "Windows 10 atau 11, 64-bit. Football Manager 27 (27.0) atau 26 (26.3), dari Steam, Epic atau Game Pass. Versi Mac sedang direncanakan."
+  },
+  "install": {
+    "title": "Pasang",
+    "run": "Jalankan penginstal yang sudah kamu unduh.",
+    "smartScreen": "Penginstal belum ditandatangani secara digital, jadi Windows SmartScreen menyebutnya dari penerbit tidak dikenal. Klik <b>More info</b>, lalu <b>Run anyway</b>.",
+    "location": "Pilih lokasi pemasangan. Penginstal menambahkan entri di menu Start dan pintasan di desktop."
+  },
+  "use": {
+    "title": "Pakai",
+    "start": "Jalankan Football Manager dan muat save-mu. Biarkan Scout Reporter terbuka di sampingnya.",
+    "search": "Di FM, buka <b>Pencarian Pemain</b> (atau Pencarian Staf) dan atur filtermu, misalnya Minat Pemain: Tertarik, untuk melihat hanya pemain yang mau bergabung denganmu.",
+    "scan": "Tekan <kbd>F9</kbd> (bisa di dalam FM) atau <b>Pindai pencarian</b> di aplikasi. Pemain dari pencarian dan klubmu sendiri muncul di setiap layar. <b>Pindai save</b> membaca seluruh save, tanpa perlu pencarian.",
+    "hidden": "Matikan <b>Pakai CA, PA dan atribut tersembunyi</b> jika kamu tidak ingin melihatnya. Pindai lagi setiap beberapa bulan dalam game untuk mengikuti perkembangan di halaman Perkembangan.",
+    "admin": "Jika Football Manager berjalan sebagai administrator, jalankan Scout Reporter sebagai administrator juga."
+  },
+  "safe": {
+    "title": "Apakah aman?",
+    "reader": "Aplikasi hanya membaca memori Football Manager; tidak pernah mengubah game atau save-mu. Satu-satunya yang ditanyakan ke internet adalah apakah GitHub punya versi lebih baru (bisa kamu matikan); tidak ada data tentangmu atau save-mu yang dikirim. Pindaian tetap di PC-mu, di <code>{path}</code>. Kodenya terbuka di <github>GitHub</github>, dan setiap rilis dibuat di sana oleh GitHub Actions. Pembaca memori diadaptasi dari <fmss>FMSuperScout</fmss> (lisensi MIT).",
+    "updates": "Setelah patch besar Football Manager, pembaca mungkin perlu diperbarui. Aplikasi memberi peringatan saat versi game-mu berbeda dari versi yang menjadi acuannya, dan memberi tahu saat ada versi baru: <b>Perbarui sekarang</b> memasangnya dan tetap menyimpan pengaturan, pindaian, bobot dan formasimu."
+  },
+  "website": "Tidak ingin memasang apa pun? <link>Pakai situs web dengan ekspor CSV</link>."
+}

@@ -110,7 +110,7 @@
       "weights": "Vurderer hver spiller efter FM27’s benchmarkede rollevægte målt over 50.000 FM27-kampe eller efter dine egne vægte, med karakterer fra S++ til F og vs. alder for unge spillere.",
       "potential": "Beregner hver egenskab ved fuldt potentiale ud fra CA og PA, frem for kun ét potentialetal.",
       "team": "Bedste 11 inden for et transferbudget, trupanalyse af dit eget hold og Bedste stab.",
-      "open": "Gratis uden reklamer og uden betalingsudgave, med offentlig kode på GitHub og på 9 sprog."
+      "open": "Gratis uden reklamer og uden betalingsudgave, med offentlig kode på GitHub og på 20 sprog."
     },
     "both": "De fungerer godt sammen: Find spillere i Genie Scout eller via spillersøgningen i FM, og rangér derefter shortlisten i Scout Reporter.",
     "faq": {

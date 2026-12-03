@@ -1,0 +1,101 @@
+{
+  "title": "Pertanyaan yang sering diajukan",
+  "intro": "Ekspor dari FM27 dan FM26, privasi, dan cara kerja skor. Masih bingung? <link>Panduan penyiapan</link> menjelaskan setiap langkah.",
+  "groups": {
+    "start": "Memulai",
+    "privacy": "Privasi",
+    "scores": "Skor dan nilai",
+    "wonderkids": "Wonderkid, XI Terbaik dan skuad",
+    "staff": "Staf"
+  },
+  "items": {
+    "what": {
+      "q": "Apa itu Scout Reporter?",
+      "a": "Scout Reporter adalah alat pemanduan bakat gratis untuk Football Manager. Kamu mengimpor ekspor CSV daftar pemain dari FM27 atau FM26, lalu alat ini memberi skor setiap pemain berdasarkan atribut berbobot, memberi nilai S++ sampai F, membandingkan pemain berdampingan, memperkirakan atribut wonderkid pada potensi penuh dan memilih XI Terbaik sesuai anggaran."
+    },
+    "versions": {
+      "q": "Apakah bisa dipakai dengan FM27 dan FM26?",
+      "a": "Ya. Kedua game mengekspor atribut yang sama lewat tampilan Scout Reporter, jadi impor dari keduanya bisa dipakai di setiap mode. FM27 mengekspor dengan FM View Exporter; FM26 mengekspor dengan BepInEx dan plugin FM26 Player CSV Export. Profil penilaian dan perkiraan perkembangan dikalibrasi dengan data FM27.",
+      "more": "Panduan penyiapan untuk kedua versi"
+    },
+    "export": {
+      "q": "Bagaimana cara mengekspor pemain dari Football Manager ke CSV?",
+      "a": "Pasang plugin pengekspor (FM View Exporter untuk FM27, atau BepInEx dengan plugin FM26 Player CSV Export), unduh file tampilan Scout Reporter dan taruh di folder views FM-mu. Di Database Pemain, klik kanan judul kolom, pilih Impor Tampilan, pilih tampilannya, filter pemain yang kamu inginkan lalu tekan F9. Setelah itu impor CSV-nya di sini.",
+      "more": "Panduan ekspor langkah demi langkah"
+    },
+    "view": {
+      "q": "File tampilan mana yang sebaiknya dipakai?",
+      "a": "Tampilan Hidden Attributes disarankan: tampilan ini mengekspor setiap atribut plus Profesionalisme, Kemampuan Saat Ini (CA) dan Kemampuan Potensial (PA) yang tersembunyi, sehingga skor Potensi untuk menemukan wonderkid bisa dipakai. Tampilan Standard hanya mengekspor atribut yang terlihat, dan itu cukup untuk daftar pemain dan XI Terbaik."
+    },
+    "platforms": {
+      "q": "Apakah bisa dipakai di Mac atau Linux?",
+      "a": "Situs web berjalan di peramban modern apa pun. Ekspornya dilakukan di dalam Football Manager: FM View Exporter untuk FM27 butuh versi Steam di Windows 10 atau 11, dan panduan FM26 menyertakan opsi peluncuran Steam yang dibutuhkan untuk menjalankan BepInEx di Linux."
+    },
+    "free": {
+      "q": "Apakah Scout Reporter gratis?",
+      "a": "Ya. Gratis dipakai, tanpa akun atau pendaftaran, dan kode sumbernya terbuka di GitHub."
+    },
+    "upload": {
+      "q": "Apakah CSV atau file save-ku diunggah ke suatu tempat?",
+      "a": "Tidak. CSV dibaca dan diberi skor di perambanmu dan tidak pernah dikirim ke server. Impor terakhir disimpan di penyimpanan lokal perambanmu agar tetap ada setelah dimuat ulang, bersama profil bobot, sorotan dan ambang batasmu. Mengimpor file baru akan menggantinya, dan menghapus data situs akan menghapusnya."
+    },
+    "analytics": {
+      "q": "Apakah kalian mengumpulkan data analitik?",
+      "a": "Hanya tampilan halaman anonim, yang dikirim ke server Umami yang di-host sendiri: halaman mana yang dibuka, situs perujuk, serta peramban, OS dan negara. Tidak ada cookie yang dipasang, dan tidak ada apa pun dari CSV, pindaian atau pemainmu yang disertakan. Di aplikasi desktop kamu bisa mematikannya di Pengaturan, Aplikasi, Kirim statistik penggunaan anonim."
+    },
+    "scoring": {
+      "q": "Bagaimana pemain diberi skor?",
+      "a": "Setiap atribut mendapat bobot. Skor pemain adalah rata-rata berbobot atributnya pada skala 1 sampai 20 FM, dan skor 100 poin membagi rata-rata itu dengan 13 (pemain profesional yang solid) lalu mengalikannya dengan 100. Ubah bobotnya dan urutan daftar langsung berubah.",
+      "more": "Cara pemain diberi skor"
+    },
+    "benchmarks": {
+      "q": "Apa itu profil peran tolok ukur FM27?",
+      "a": "Enam profil bobot, Bek Tengah, Bek Sayap / Pemain Sayap Belakang, Gelandang Bertahan / Gelandang Tengah, Penyerang / Pemain Sayap (10), Striker (9) dan Kiper, yang dibuat dari Study 13b FM Match Lab, yang mengukur nilai setiap atribut di setiap posisi dari 50.000 pertandingan FM27. Laju dan akselerasi unggul di mana-mana, jangkauan lompat paling berarti untuk bek tengah dan striker, kelincahan dan refleks untuk kiper, dan sebagian besar atribut teknis dan mental hampir tidak berpengaruh. Kamu bisa mengeditnya dan mengembalikannya ke tolok ukur kapan saja. Tabel vs Usia masih berasal dari fm-scoring, yang bobot perannya dipakai aplikasi sebelumnya."
+    },
+    "grades": {
+      "q": "Apa arti nilai S++ sampai F?",
+      "a": "Nilai membaca rata-rata berbobot pada skala 1 sampai 20 dan naik setiap 0,5: S++ mulai dari {top}, {lowestGrade} dari {lowest}, dan yang lebih rendah adalah F. Tolok ukur puncak {prime}, pemain papan atas Championship atau papan bawah Liga Premier di masa puncaknya, mendapat {primeGrade}."
+    },
+    "vsAge": {
+      "q": "Apa arti vs Usia?",
+      "a": "vs Usia membagi skor pemain dengan tolok ukur FM27 untuk usianya, dari {youngestBenchmark} pada usia {youngestAge} sampai {prime} pada usia 24 ke atas. 100% berarti pemain itu berada di jalur untuk menjadi pemain papan atas Championship atau papan bawah Liga Premier di masa puncaknya, jadi ini cara paling adil untuk membandingkan pemain muda satu sama lain."
+    },
+    "wonderkids": {
+      "q": "Bagaimana Scout Reporter menemukan wonderkid?",
+      "a": "Dengan ekspor Hidden Attributes, CA dicocokkan sebagai jumlah atribut berbobot posisi, lalu dihitung berapa poin atribut yang bisa dibeli dari selisih CA dan PA, dan poin itu disebar ke atribut yang masih bisa berkembang, mengikuti seberapa cepat masing-masing berkembang dalam uji latihan FM27. Lalu prospek diurutkan berdasarkan peran FM27 pada potensi penuh. Filter menurut usia, profesionalisme dan peran terbaik.",
+      "more": "Cara kerja perkiraan potensi"
+    },
+    "potential": {
+      "q": "Apakah pemain benar-benar akan mencapai potensi yang ditampilkan?",
+      "a": "Belum tentu. Perkiraan itu adalah batas atas jika pemain mencapai PA-nya. Profesionalisme, menit bermain, latihan dan kepelatihan menentukan seberapa banyak yang tercapai, karena itulah setiap halaman pemain menyertakan rencana pengembangan dengan fokus individu, peran latihan dan sesi yang paling penting."
+    },
+    "bestXi": {
+      "q": "Bagaimana cara kerja pemilih XI Terbaik?",
+      "a": "Pilih salah satu dari {formationCount} formasi bawaan FM, atau buat sendiri di lapangan taktik bergaya FM lalu simpan, dan Scout Reporter memilih sebelas pemain dari impormu dengan skor gabungan tertinggi, dengan setiap posisi dinilai berdasarkan profil bobot pilihanmu (peran tolok ukur FM27 secara bawaan). Kamu bisa mengatur nilai transfer total minimum dan maksimum, dan mengecualikan pemain untuk melihat pilihan terbaik berikutnya.",
+      "more": "Buka XI Terbaik"
+    },
+    "squad": {
+      "q": "Bagaimana cara kerja analisis Skuad?",
+      "a": "Impor tampilan Scout Reporter Squad (atau tampilan Squad Hidden Attributes) di layar skuadmu, ekspor, lalu impor CSV-nya di analisis Skuad. Disimpan terpisah dari impor pemainmu, jadi daftar pemanduan bakatmu tetap dimuat. Pilih formasimu dan alat ini menyusun sebelas terkuatmu, lalu sebelas terkuat dari pemain sisanya sebagai pelapis, dan menandai posisi yang tidak diisi siapa pun, pemain inti yang jauh di bawah rata-rata tim, posisi tanpa pelapis atau dengan penurunan besar ke pelapisnya, dan pemain inti berusia 31 tahun ke atas (34 untuk kiper). Tampilan Squad juga mengekspor susunan tim, status skuad, cedera dan bintang penilaian pelatih: pemain yang sedang dipinjamkan tidak disertakan (yang cedera juga jika kamu pilih), pemain yang dijanjikan tempat utama tapi tidak masuk sebelas dan pemain berstatus rendah yang menjadi inti ditandai, sebelas pertama FM-mu dibandingkan dengan yang disarankan, dan pemain muda yang dinilai pelatih jauh di atas pemain inti ditunjukkan. Dengan tampilan tersembunyi, prospek itu berasal dari atribut yang diproyeksikan. Jika impor pemainmu berisi target pemanduan bakat, alat ini menampilkan siapa yang akan mengalahkan pemain inti terlemahmu di setiap posisi.",
+      "more": "Buka analisis Skuad"
+    },
+    "staffScouting": {
+      "q": "Bagaimana cara memantau staf?",
+      "a": "Impor tampilan Scout Reporter Staff di Pencarian Staf FM (klik kanan judul kolom, lalu Impor Tampilan), pilih stafnya dan ekspor CSV dengan cara yang sama seperti pemain. Impor CSV itu di Staf. Disimpan terpisah dari impor pemainmu, jadi keduanya bisa dimuat bersamaan.",
+      "more": "Buka Staf"
+    },
+    "staffWords": {
+      "q": "FM26 menampilkan atribut staf sebagai kata. Bagaimana kata itu dinilai?",
+      "a": "Setiap kata mencakup rentang tetap dari skala lama 1 sampai 20: Tidak cocok 1 sampai 3, Memadai 4 sampai 6, Kompeten 7 sampai 9, Rata-rata 10 sampai 11, Bagus 12 sampai 14, Sangat Bagus 15 sampai 17, Istimewa 18 sampai 19 dan Elit 20. Scout Reporter menilai setiap kata di tengah rentangnya, dan memakai angka pasti jika ekspor memilikinya."
+    },
+    "staffRoles": {
+      "q": "Bagaimana skor peran staf dihitung?",
+      "a": "Setiap peran adalah rata-rata berbobot dari atributnya, dengan 17 peran staf dan bobot dari fm-scoring, dicocokkan dengan atribut kunci yang disorot FM27 di profil staf. Pelatih dibagi ke dalam sembilan kelompok kepelatihan FM (masing-masing dinilai dari dua atribut kepelatihannya ditambah disiplin, tekad, memotivasi, manajemen SDM dan melatih pemain muda), bersama manajer, asisten manajer, direktur sepak bola, kepala pengembangan pemain muda, pemandu bakat, analis performa, fisioterapis dan ilmuwan olahraga. Setiap skor peran mendapat cap nilai S++ sampai F yang sama dengan skor pemain. Filter menurut pekerjaan pilihan untuk melihat hanya atribut yang diberi bobot untuk pekerjaan itu, atau buka seorang staf untuk melihat semua perannya diurutkan."
+    },
+    "backroom": {
+      "q": "Bagaimana Staf pendukung terbaik memilih stafku?",
+      "a": "Pilih berapa banyak staf yang kamu butuhkan untuk setiap peran, atau mulai dari preset (staf pendukung lengkap, tim kepelatihan, tim rekrutmen, tim medis). Staf pendukung terbaik mengisi setiap peran dari impor stafmu dengan kombinasi yang total skor perannya tertinggi, tanpa memakai satu orang dua kali, jadi staf serba bisa ditempatkan di posisi yang paling menguntungkan. Kamu bisa membatasinya ke agen bebas, ke staf yang pekerjaan pilihannya adalah peran itu, dan mengecualikan siapa pun untuk melihat pilihan terbaik berikutnya.",
+      "more": "Buka Staf pendukung terbaik"
+    }
+  }
+}

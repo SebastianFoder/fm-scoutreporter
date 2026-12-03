@@ -1,0 +1,35 @@
+{
+  "close": "Закрыть",
+  "cancel": "Отмена",
+  "save": "Сохранить",
+  "reset": "Сбросить",
+  "delete": "Удалить",
+  "duplicate": "Дублировать",
+  "import": "Импорт",
+  "export": "Экспорт",
+  "loading": "Загрузка…",
+  "modal": {
+    "close": "Закрыть окно"
+  },
+  "pagination": {
+    "range": "<b>{from, number}–{to, number}</b> из {total, number}",
+    "rows": "Строк",
+    "all": "Все",
+    "goTo": "Перейти к",
+    "go": "Вперёд",
+    "first": "Первая",
+    "prev": "Назад",
+    "next": "Далее",
+    "last": "Последняя"
+  },
+  "grade": {
+    "label": "Оценка {grade}",
+    "title": "Оценка {grade} ({score} по шкале 1–20)",
+    "titleWithLabel": "{label}: оценка {grade} ({score} по шкале 1–20)"
+  },
+  "estimated": {
+    "ranged": "Оценочный балл: {ranged, number} из диапазона скаутов (взята середина)",
+    "unknown": "Оценочный балл: {unknown, number} неизвестно (считается как 0)",
+    "both": "Оценочный балл: {ranged, number} из диапазона скаутов (взята середина), {unknown, number} неизвестно (считается как 0)"
+  }
+}

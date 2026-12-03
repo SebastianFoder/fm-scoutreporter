@@ -1,0 +1,102 @@
+{
+  "intro": "Football Manager 27 veya 26 oyuncu dışa aktarımındaki oyuncuları puanla, sırala ve karşılaştır. Her şey tarayıcında çalışır; CSV bilgisayarından hiç çıkmaz.",
+  "desktop": {
+    "title": "Windows için masaüstü uygulaması",
+    "body": "Dışa aktarmaya gerek yok: FM'deki Oyuncu Arama ekranındaki oyuncuları gerçek MY ve PY ile doğrudan oyundan okur.",
+    "cta": "İndir"
+  },
+  "sections": {
+    "title": "Bölümler",
+    "section": "Bölüm",
+    "whatItDoes": "Ne yapar",
+    "needs": "Gerekenler",
+    "open": "Aç"
+  },
+  "modes": {
+    "players": {
+      "name": "Oyuncular",
+      "blurb": "Oyuncuları kendi özellik ağırlıklarına ya da FM27 rollerine göre puanla ve sırala, karşılaştır ve geleceğin yıldızlarını bul: MY ve PY ile her oyuncu tam potansiyelde bir Potansiyel puanı alır. En İyi İlk 11, bir diziliş için bütçe içinde en güçlü 11'i seçer.",
+      "needs": "Standard veya Hidden Attributes görünümü",
+      "cta": "Oyuncuları aç"
+    },
+    "squad": {
+      "name": "Kadro analizi",
+      "blurb": "Kendi kadronu içe aktar ve dizilişini seç; birinci ve ikinci 11'ini, ince ya da zayıf mevkileri, yaşlanan as oyuncuları, öne çıkmaya hazır gençleri, kadro statüsü sorunlarını ve gözlem içe aktarımındaki daha iyi seçenekleri gör.",
+      "needs": "Squad veya Squad Hidden Attributes görünümü",
+      "cta": "Kadro analizini aç"
+    },
+    "staff": {
+      "name": "Personel",
+      "blurb": "Antrenörleri, gözlemcileri, analistleri ve direktörleri her personel rolünde sırala; FM26'nın kelimeyle verdiği değerler 1–20'ye geri çevrilir. En iyi yardımcı ekip, ihtiyacın olan roller için en güçlü personel grubunu seçer, kimse iki kez kullanılmaz.",
+      "needs": "Staff görünümü",
+      "cta": "Personeli aç"
+    }
+  },
+  "screens": {
+    "players": "Oyuncular",
+    "bestXi": "En İyi İlk 11",
+    "staff": "Personel",
+    "backroom": "En iyi yardımcı ekip"
+  },
+  "moreScreens": "Diğer ekranlar",
+  "screenshots": {
+    "open": "Aç: {title}",
+    "alt": "{title}: {caption}",
+    "squad": {
+      "title": "Kadro analizi",
+      "caption": "Birinci ve ikinci 11'in, ince kalan bölgeler, zayıf halkalar ve kimin oynaması gerektiği."
+    },
+    "players": {
+      "title": "Oyuncu listesi",
+      "caption": "Her oyuncu senin ağırlıklarına ya da bir FM27 rolüne göre puanlanır; notlar, Yaşa göre ve değerle."
+    },
+    "bestXi": {
+      "title": "En İyi İlk 11",
+      "caption": "Her diziliş için, bir transfer bütçesi içinde en iyi 11."
+    },
+    "player": {
+      "title": "Oyuncu paneli",
+      "caption": "Profilini, MY, PY ve özelliklerini yan panelde görmek için bir oyuncuya tıkla."
+    },
+    "staff": {
+      "title": "Personel",
+      "caption": "Antrenörler, gözlemciler ve direktörler 17 personel rolünde puanlanır."
+    },
+    "backroom": {
+      "title": "En iyi yardımcı ekip",
+      "caption": "Her rol için işe alınacak personel, kimse iki kez kullanılmaz."
+    }
+  },
+  "start": {
+    "title": "Oyuncuları FM'den çıkarmak",
+    "exporter": "Bir dışa aktarıcı kur: FM27 için FM View Exporter, FM26 için FM26 Player CSV Export eklentisiyle BepInEx.",
+    "view": "Scout Reporter görünümünü FM'in Oyuncu Veri Tabanı'nda içe aktar (bir sütun başlığına sağ tıkla, ardından Görünüşü İçe Aktar).",
+    "export": "Oyuncuları seç ve CSV dışa aktarmak için <kbd>F9</kbd> tuşuna bas.",
+    "import": "Bu CSV'yi Oyuncular altında içe aktar.",
+    "guide": "Tam kurulum rehberi",
+    "faq": "Sık sorulan sorular"
+  },
+  "views": {
+    "title": "Görünüm dosyaları (.fmf)",
+    "hidden": {
+      "name": "Hidden Attributes görünümü",
+      "summary": "Standard görünüm artı gizli Profesyonellik, MY ve PY. Önerilen."
+    },
+    "standard": {
+      "name": "Standard görünümü",
+      "summary": "Oyuncunun görünen tüm özellikleri."
+    },
+    "squadHidden": {
+      "name": "Squad Hidden Attributes görünümü",
+      "summary": "Squad görünümü artı gizli Profesyonellik, MY ve PY."
+    },
+    "squad": {
+      "name": "Squad görünümü",
+      "summary": "Kadro ekranın: tüm özellikler artı takım listesi, kadro statüsü, sakatlıklar ve antrenör yıldızları. Kadro analizi için."
+    },
+    "staff": {
+      "name": "Staff görünümü",
+      "summary": "Tüm personel özellikleri, tercih edilen meslek, kulüp ve karakter. Personel modu için."
+    }
+  }
+}

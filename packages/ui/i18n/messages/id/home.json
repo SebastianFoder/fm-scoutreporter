@@ -1,0 +1,102 @@
+{
+  "intro": "Beri skor, urutkan dan bandingkan pemain dari ekspor pemain Football Manager 27 atau 26. Semuanya berjalan di perambanmu; CSV tidak pernah keluar dari komputermu.",
+  "desktop": {
+    "title": "Aplikasi desktop untuk Windows",
+    "body": "Lewati ekspor: aplikasi ini membaca pemain di Pencarian Pemain FM-mu langsung dari game, dengan CA dan PA asli.",
+    "cta": "Unduh"
+  },
+  "sections": {
+    "title": "Bagian",
+    "section": "Bagian",
+    "whatItDoes": "Fungsinya",
+    "needs": "Butuh",
+    "open": "Buka"
+  },
+  "modes": {
+    "players": {
+      "name": "Pemain",
+      "blurb": "Beri skor dan urutkan pemain berdasarkan bobot atributmu sendiri atau peran FM27, bandingkan mereka dan temukan wonderkid: dengan CA dan PA, setiap pemain mendapat skor Potensi pada potensi penuh. XI Terbaik memilih sebelas terkuat untuk sebuah formasi sesuai anggaran.",
+      "needs": "Tampilan Standard atau Hidden Attributes",
+      "cta": "Buka Pemain"
+    },
+    "squad": {
+      "name": "Analisis skuad",
+      "blurb": "Impor skuadmu sendiri dan pilih formasimu untuk melihat sebelas pertama dan kedua, posisi yang tipis atau lemah, pemain inti yang menua, pemain muda yang siap naik, masalah status skuad dan peningkatan dari impor pemanduan bakatmu.",
+      "needs": "Tampilan Squad atau Squad Hidden Attributes",
+      "cta": "Buka analisis Skuad"
+    },
+    "staff": {
+      "name": "Staf",
+      "blurb": "Urutkan pelatih, pemandu bakat, analis dan direktur di setiap peran staf, dengan penilaian kata FM26 dipetakan kembali ke 1–20. Staf pendukung terbaik memilih susunan staf terkuat untuk peran yang kamu butuhkan, tanpa memakai siapa pun dua kali.",
+      "needs": "Tampilan Staff",
+      "cta": "Buka Staf"
+    }
+  },
+  "screens": {
+    "players": "Pemain",
+    "bestXi": "XI Terbaik",
+    "staff": "Staf",
+    "backroom": "Staf pendukung terbaik"
+  },
+  "moreScreens": "Layar lainnya",
+  "screenshots": {
+    "open": "Buka {title}",
+    "alt": "{title}: {caption}",
+    "squad": {
+      "title": "Analisis skuad",
+      "caption": "Sebelas pertama dan keduamu, pelapis yang tipis, titik lemah dan siapa yang sebaiknya jadi inti."
+    },
+    "players": {
+      "title": "Daftar pemain",
+      "caption": "Setiap pemain diberi skor berdasarkan bobotmu atau peran FM27, dengan nilai, vs Usia dan harga."
+    },
+    "bestXi": {
+      "title": "XI Terbaik",
+      "caption": "Sebelas terbaik untuk formasi apa pun, sesuai anggaran transfer."
+    },
+    "player": {
+      "title": "Panel pemain",
+      "caption": "Klik pemain mana pun untuk melihat profil, CA, PA dan atributnya di panel samping."
+    },
+    "staff": {
+      "title": "Staf",
+      "caption": "Pelatih, pemandu bakat dan direktur dinilai pada 17 peran staf."
+    },
+    "backroom": {
+      "title": "Staf pendukung terbaik",
+      "caption": "Staf yang perlu direkrut untuk setiap peran, tanpa memakai siapa pun dua kali."
+    }
+  },
+  "start": {
+    "title": "Mengeluarkan pemain dari FM",
+    "exporter": "Pasang pengekspor: FM View Exporter untuk FM27, atau BepInEx dengan plugin FM26 Player CSV Export.",
+    "view": "Impor tampilan Scout Reporter di Database Pemain FM (klik kanan judul kolom, lalu Impor Tampilan).",
+    "export": "Pilih pemain dan tekan <kbd>F9</kbd> untuk mengekspor CSV.",
+    "import": "Impor CSV itu di Pemain.",
+    "guide": "Panduan penyiapan lengkap",
+    "faq": "Pertanyaan yang sering diajukan"
+  },
+  "views": {
+    "title": "File tampilan (.fmf)",
+    "hidden": {
+      "name": "Tampilan Hidden Attributes",
+      "summary": "Tampilan Standard plus Profesionalisme, CA dan PA yang tersembunyi. Disarankan."
+    },
+    "standard": {
+      "name": "Tampilan Standard",
+      "summary": "Semua atribut pemain yang terlihat."
+    },
+    "squadHidden": {
+      "name": "Tampilan Squad Hidden Attributes",
+      "summary": "Tampilan Squad plus Profesionalisme, CA dan PA yang tersembunyi."
+    },
+    "squad": {
+      "name": "Tampilan Squad",
+      "summary": "Layar skuadmu: setiap atribut plus susunan tim, status skuad, cedera dan bintang pelatih. Untuk analisis Skuad."
+    },
+    "staff": {
+      "name": "Tampilan Staff",
+      "summary": "Setiap atribut staf, pekerjaan pilihan, klub dan kepribadian. Untuk mode Staf."
+    }
+  }
+}

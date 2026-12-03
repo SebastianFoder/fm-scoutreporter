@@ -1,0 +1,26 @@
+{
+  "panel": {
+    "label": "Importar",
+    "clear": "Limpar importação",
+    "loadTestData": "Carregar dados de teste",
+    "chooseFile": "Escolher ficheiro CSV"
+  },
+  "messages": {
+    "storageFull": "Importação carregada só neste separador: o armazenamento do navegador está cheio ou bloqueado. Liberte espaço ou permita o armazenamento para manter os dados entre separadores e visitas.",
+    "testDataFailed": "Não foi possível carregar os dados de teste.",
+    "parseFailed": "Não foi possível ler o CSV. Verifique o formato do ficheiro.",
+    "noStaffColumns": "Não foram encontrados atributos de equipa técnica neste ficheiro. Exporte-o de uma pesquisa de equipa técnica com a vista Scout Reporter Staff (as exportações de jogadores vão em Jogadores).",
+    "noSquadPlayers": "Não foram encontrados jogadores com posições neste ficheiro. Exporte o seu plantel com a vista Scout Reporter Standard ou Hidden Attributes.",
+    "noScanSquad": "Não foram encontrados jogadores do seu clube nesta leitura."
+  },
+  "players": {
+    "title": "Importar CSV de jogadores",
+    "imported": "{count, plural, one {# jogador importado} other {# jogadores importados}}",
+    "description": "Exportação do FM26 (<code>;</code>) ou FM27 (<code>,</code>) da vista Scout Reporter. As colunas são associadas pelo nome. Ficheiro da vista: <standard>Standard</standard> ou <hidden>Hidden Attributes</hidden> (acrescenta {professionalism}, CA, PA)."
+  },
+  "staff": {
+    "title": "Importar CSV de equipa técnica",
+    "imported": "{count, plural, one {# membro da equipa técnica importado} other {# membros da equipa técnica importados}}",
+    "description": "Exporte uma pesquisa de equipa técnica com a <link>vista Scout Reporter Staff</link>. As colunas são associadas pelo nome; funcionam tanto as palavras do FM26 como os números de 1 a 20. Fica separado da sua importação de jogadores."
+  }
+}

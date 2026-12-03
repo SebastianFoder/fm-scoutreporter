@@ -1,0 +1,70 @@
+{
+  "title": "Definições",
+  "tabs": {
+    "weights": "Pesos",
+    "columns": "Colunas",
+    "look": "Aparência",
+    "app": "App"
+  },
+  "look": {
+    "theme": "Tema",
+    "attributeColours": "Cores dos atributos"
+  },
+  "theme": {
+    "label": "Tema",
+    "light": "Claro",
+    "dark": "Escuro",
+    "system": "Sistema"
+  },
+  "profiles": {
+    "profile": "Perfil",
+    "name": "Nome",
+    "namePlaceholder": "Nome do perfil",
+    "createNew": "Criar novo",
+    "default": "Predefinido",
+    "newName": "Novo perfil",
+    "copyName": "{name} (cópia)"
+  },
+  "weights": {
+    "intro": "Quanto conta cada atributo para a pontuação de um jogador. As pontuações atualizam-se enquanto escreve. Os perfis de papéis do FM27 são aferidos no estudo de posições do FM Match Lab (13b).",
+    "weighted": "{count, number} ponderados",
+    "weighting": "Ponderação",
+    "linear": "Linear (referência do FM27)",
+    "emphasized": "Acentuada (pesos ao quadrado)",
+    "benchmark": "Pesos aferidos dos papéis do FM27 (FM Match Lab <link>Study 13b</link>).",
+    "profileDescriptions": {
+      "fm27-cb": "Referência do FM27 do FM Match Lab (<link>Study 13b</link>): defesas centrais.",
+      "fm27-wb": "Referência do FM27 do FM Match Lab (<link>Study 13b</link>): defesas laterais e alas.",
+      "fm27-dm": "Referência do FM27 do FM Match Lab (<link>Study 13b</link>): médios defensivos, também usada para médios centro.",
+      "fm27-10": "Referência do FM27 do FM Match Lab (<link>Study 13b</link>): médios ofensivos e extremos.",
+      "fm27-9": "Referência do FM27 do FM Match Lab (<link>Study 13b</link>): pontas-de-lança.",
+      "fm27-gk": "Referência do FM27 do FM Match Lab (<link>Study 13b</link>): guarda-redes."
+    },
+    "resetToBenchmark": "Repor referência",
+    "linearNote": "A ponderação linear corresponde à forma como as referências do FM27 e o “vs Idade” foram calibrados.",
+    "json": {
+      "title": "Importar / exportar JSON",
+      "label": "JSON do perfil",
+      "placeholder": "O JSON do perfil exportado aparece aqui. Cole aqui um JSON para o importar.",
+      "invalid": "JSON de perfil inválido"
+    }
+  },
+  "columns": {
+    "intro": "Os atributos que a lista de jogadores e a comparação mostram como colunas. Guarde conjuntos diferentes como perfis.",
+    "shown": "{count, number} visíveis"
+  },
+  "colours": {
+    "intro": "O valor que um atributo (1 a 20) precisa para cada cor. As cores seguem o tema claro ou escuro.",
+    "band": "Faixa",
+    "minValue": "Valor mín.",
+    "preview": "Pré-visualização, 1 a 20",
+    "bands": {
+      "excellent": "Atributo excelente",
+      "good": "Atributo bom",
+      "average": "Atributo médio",
+      "low": "Atributo baixo"
+    },
+    "minValueLabel": "Valor mínimo: {band}",
+    "below": "Abaixo de <b>{value, number}</b>"
+  }
+}

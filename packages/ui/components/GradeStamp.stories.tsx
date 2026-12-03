@@ -56,7 +56,7 @@ export const InTable: Story = {
         {[17.8, 17.1, 16.6, 15.6, 14.2, 13.1, 12.4, 11.2, 9.8].map((s) => (
           <tr key={s}>
             <td className="px-3 py-2">Player {s.toFixed(1)}</td>
-            <td className="px-3 py-2 text-right font-bold">
+            <td className="px-3 py-2 text-end font-bold">
               <span className="inline-flex items-center justify-end gap-2">
                 {((s / 13) * 100).toFixed(2)}
                 <GradeStamp score={s} />

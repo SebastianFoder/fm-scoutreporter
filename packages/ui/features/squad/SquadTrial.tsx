@@ -12,6 +12,7 @@ import { Button } from "@scoutreporter/ui/components/Button";
 import { useFixed } from "@scoutreporter/ui/features/best-xi/PitchLineup";
 import { FeeText } from "@scoutreporter/ui/features/scouting/FeeText";
 import { Delta, PlayerChip, SpotBadge } from "./SquadBits";
+import { Ltr, ltr } from "@scoutreporter/ui/components/Ltr";
 
 /**
  * One hypothetical signing, side by side with the squad as it is: where they would start, who drops
@@ -40,9 +41,9 @@ export function SquadTrial({
 
   const verdict =
     trial.startsAt !== null
-      ? t("starts", { spot: slots[trial.startsAt].spot, position: SLOT_LABEL[slots[trial.startsAt].slot] })
+      ? t("starts", { spot: slots[trial.startsAt].spot, position: ltr(SLOT_LABEL[slots[trial.startsAt].slot]) })
       : trial.coversAt !== null
-        ? t("covers", { spot: slots[trial.coversAt].spot, position: SLOT_LABEL[slots[trial.coversAt].slot] })
+        ? t("covers", { spot: slots[trial.coversAt].spot, position: ltr(SLOT_LABEL[slots[trial.coversAt].slot]) })
         : t("neither");
 
   return (
@@ -64,11 +65,11 @@ export function SquadTrial({
             <span className="font-semibold">{verdict}</span>
           </p>
           <p className="mt-0.5 text-[13px] text-muted">
-            {raw.position} · {t("age", { age: raw.age })} · {t("fee")} <FeeText fee={feeStatus(raw)} text={raw.transferValueRange} /> ·{" "}
-            {t("wage")} {raw.wage ?? <span className="italic">{t("unknown")}</span>}
+            <Ltr>{raw.position}</Ltr> · {t("age", { age: raw.age })} · {t("fee")} <FeeText fee={feeStatus(raw)} text={raw.transferValueRange} /> ·{" "}
+            {t("wage")} {raw.wage ? <bdi>{raw.wage}</bdi> : <span className="italic">{t("unknown")}</span>}
           </p>
         </div>
-        <Button color="alt" variant="outline" size="md" icon={<Undo2 className="h-4 w-4" aria-hidden />} onClick={onUndo}>
+        <Button color="alt" variant="outline" size="md" icon={<Undo2 className="h-4 w-4 rtl:-scale-x-100" aria-hidden />} onClick={onUndo}>
           {t("undo")}
         </Button>
       </div>
@@ -78,11 +79,11 @@ export function SquadTrial({
           <dt className="col-span-4 text-[12px] text-muted">{t("averages")}</dt>
           <dt className="text-muted">{t("firstXi")}</dt>
           <dd className="tabular-nums">{avg(trial.firstAverage.before)}</dd>
-          <dd className="tabular-nums font-semibold">→ {avg(trial.firstAverage.after)}</dd>
+          <dd className="tabular-nums font-semibold"><span className="inline-block rtl:-scale-x-100">→</span> {avg(trial.firstAverage.after)}</dd>
           <dd>{delta(trial.firstAverage)}</dd>
           <dt className="text-muted">{t("secondXi")}</dt>
           <dd className="tabular-nums">{avg(trial.secondAverage.before)}</dd>
-          <dd className="tabular-nums font-semibold">→ {avg(trial.secondAverage.after)}</dd>
+          <dd className="tabular-nums font-semibold"><span className="inline-block rtl:-scale-x-100">→</span> {avg(trial.secondAverage.after)}</dd>
           <dd>{delta(trial.secondAverage)}</dd>
         </dl>
 
@@ -93,10 +94,10 @@ export function SquadTrial({
             <table className="data-table">
               <thead>
                 <tr>
-                  <th className="px-2 py-1.5 text-left">{t("columns.eleven")}</th>
-                  <th className="px-2 py-1.5 text-left">{t("columns.pos")}</th>
-                  <th className="px-2 py-1.5 text-left">{t("columns.before")}</th>
-                  <th className="px-2 py-1.5 text-left">{t("columns.after")}</th>
+                  <th className="px-2 py-1.5 text-start">{t("columns.eleven")}</th>
+                  <th className="px-2 py-1.5 text-start">{t("columns.pos")}</th>
+                  <th className="px-2 py-1.5 text-start">{t("columns.before")}</th>
+                  <th className="px-2 py-1.5 text-start">{t("columns.after")}</th>
                 </tr>
               </thead>
               <tbody>

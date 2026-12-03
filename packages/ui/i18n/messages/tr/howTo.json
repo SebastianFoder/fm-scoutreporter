@@ -1,0 +1,203 @@
+{
+  "tabs": {
+    "label": "Rehberler",
+    "setup": "Kurulum rehberi",
+    "players": "Oyuncular",
+    "wonderkids": "Geleceğin yıldızları"
+  },
+  "step": {
+    "expand": "Genişlet",
+    "collapse": "Daralt"
+  },
+  "views": {
+    "hidden": {
+      "name": "Hidden Attributes görünümü",
+      "label": "Önerilen",
+      "detail": "Tüm özellikler artı gizli Profesyonellik, MY ve PY. Geleceğin yıldızlarını bulmak için Potansiyel puanlarını açar."
+    },
+    "standard": {
+      "name": "Standard görünümü",
+      "label": "Yalnızca özellikler",
+      "detail": "Görünen tüm özellikler. Oyuncu listesi ve En İyi İlk 11 için yeterli."
+    },
+    "download": "İndir: {name}",
+    "both": "İki görünüm de aynı özellikleri dışa aktarır, bu yüzden ikisinden yapılan içe aktarımlar her yerde çalışır. İkisini de kurup FM'de aralarında geçiş yapabilirsin."
+  },
+  "setup": {
+    "gameVersion": "Oyun sürümü",
+    "installView": {
+      "title": "Görünümü kur",
+      "download": "Görünüm dosyalarından birini ya da ikisini indir:",
+      "moveTo": "Şuraya taşı:"
+    },
+    "export": {
+      "title": "{game} oyununda oyuncuları dışa aktar",
+      "importView": "Herhangi bir sütun başlığına sağ tıkla ve <b>Görünüşü İçe Aktar</b>'ı seç",
+      "importDownloaded": "{step}. adımda indirdiğin görünümü içe aktar (Hidden Attributes veya Standard)",
+      "selectView": "Bu görünümü <b>Özel Görüntülemeler</b> açılır menüsünden seç (oyuncu listesinin sağ üstü)"
+    },
+    "importCsv": {
+      "title": "CSV'yi içe aktar",
+      "goTo": "<link>Bu sitenin içe aktarıcısına</link> git ve <b>CSV dosyası seç</b>'e tıkla.",
+      "navigateTo": "Şu klasöre git:",
+      "done": "Hepsi bu. Gözlem verilerinin tadını çıkar!"
+    },
+    "fm27": {
+      "install": {
+        "title": "FM View Exporter'ı kur",
+        "intro": "<link>FM View Exporter</link>'ı öneriyoruz. FM27'deki herhangi bir oyuncu listesini (kadro, oyuncu veri tabanı veya takip listesi) tek tuşla CSV'ye aktarır ve BepInEx ile birlikte gelir, yani başka bir şey kurmana gerek yok. Steam'de FM27 ve Windows 10 veya 11 gerektirir.",
+        "setupTitle": "1.1 Seçenek A: Kurulum programı (önerilen)",
+        "setupDownload": "<link>Releases sayfasından</link> <code>{file}</code> dosyasını indir ve çalıştır.",
+        "setupFind": "FM27'yi Steam kütüphanelerinde bulur. Bulamazsa <code>{file}</code> dosyasını içeren klasörü seç.",
+        "setupInstall": "Çıktı biçimini CSV'de ve CSV stilini varsayılan virgül ayırıcıda bırak, sonra <b>Install</b>'a tıkla.",
+        "setupUpdate": "Daha sonra güncellemek için yeni kurulumu çalıştır ve Update'e tıkla. Ayarların korunur.",
+        "manualTitle": "1.2 Seçenek B: Elle kurulum",
+        "manualDownload": "<link>Releases sayfasından</link> <code>{file}</code> dosyasını indir ve FM27 kurulum klasörünü aç:",
+        "manualSteam": "Steam: FM27'ye sağ tıkla → Yönet → Yerel dosyalara göz at",
+        "manualExtract": "ZIP'in içeriğini (ZIP'in kendisini değil) bu klasöre çıkar. Şöyle görünmeli:",
+        "firstLaunchTitle": "1.3 İlk açılış",
+        "firstLaunch": "FM27'yi başlat. İlk açılış, BepInEx kendini hazırlarken birkaç dakika sürer; sonraki açılışlar normal hızdadır. Eklentinin yüklendiğini kontrol etmek için oyun klasöründeki şu dosyayı aç ve <sb>FM View Exporter</sb> geçen bir satır ara:"
+      },
+      "export": {
+        "open": "FM27 kaydını aç ve <b>Transfer → Oyuncu Veri Tabanı</b> ekranına git (kadro veya takip listesi de olur)",
+        "filter": "Listeyi istediğin oyunculara kadar daralt. Dışa aktarıcı yalnızca ekrandakileri değil, listedeki her satırı alır.",
+        "press": "<sb>F9</sb> tuşuna bas ve bitene kadar hiçbir şeye tıklama. Eklenti listeyi kendisi kaydırır; büyük aramalar birkaç dakika sürebilir."
+      },
+      "pickFile": "En yeni dosyayı seç, örneğin <code>{file}</code>, ve içe aktar.",
+      "help": {
+        "title": "Sorun giderme",
+        "f9Title": "F9 hiçbir şey yapmıyor",
+        "f9": "Oyun klasöründeki <code>{file}</code> dosyasına bak. “No player list found”, F9'a bastığında açık bir oyuncu tablosu olmadığı anlamına gelir.",
+        "startTitle": "Oyun açılmıyor",
+        "start": "Modsuz başlatmak için oyun klasöründeki <code>{file}</code> dosyasını yeniden adlandır veya sil, ya da kurulum programıyla kaldır. Kayıtların etkilenmez.",
+        "antivirusTitle": "Antivirüs uyarısı",
+        "antivirus": "Bazı virüs tarayıcıları, henüz kod imzalı olmadığı ve BepInEx kurduğu için kurulum programını işaretler. İstersen elle ZIP kurulumunu kullan."
+      }
+    },
+    "fm26": {
+      "bepinex": {
+        "title": "BepInEx'i kur",
+        "downloadTitle": "1.1 BepInEx'i indir",
+        "download": "<link>BepInExPack_FootballManager26</link> sayfasına git, Download'a tıkla ve dosyayı ZIP'ten çıkar.",
+        "copyTitle": "1.2 Dosyaları FM26 klasörüne kopyala",
+        "openFolder": "FM26 kurulum klasörünü aç.",
+        "steam": "Steam: FM26'ya sağ tıkla → Özellikler → Yüklü Dosyalar → Göz at",
+        "paste": "Çıkardığın dosyaları oraya yapıştır. Klasörün şöyle görünmeli:",
+        "linuxTitle": "1.3 Yalnızca Linux: başlatma seçeneklerini ayarla",
+        "linux": "Steam'de FM26'ya sağ tıkla → Özellikler → Başlatma Seçenekleri, ve şunu yapıştır:",
+        "firstLaunchTitle": "1.4 İlk açılış",
+        "firstLaunch": "BepInEx'in kendini hazırlaması için FM26'yı bir kez başlat. Devam etmeden önce <code>{folder}</code> klasörünün oluştuğunu kontrol et."
+      },
+      "plugin": {
+        "title": "Eklentiyi kur",
+        "download": "Eklentiyi <link>FM26 Player CSV Export</link> sayfasından indir.",
+        "copy": "ZIP'teki <code>{file}</code> dosyasını şuraya kopyala:"
+      },
+      "export": {
+        "open": "FM26 kaydını aç ve <b>Transfer → Oyuncu Veri Tabanı</b> ekranına git",
+        "select": "Dışa aktarmak istediğin oyuncuları seç",
+        "press": "Dışa aktarmak için <sb>F9</sb> tuşuna bas"
+      },
+      "selectFile": "Dışa aktardığın dosyayı seç ve içe aktar."
+    }
+  },
+  "players": {
+    "use": {
+      "title": "Oyuncu listesi nasıl kullanılır",
+      "intro": "Oyuncular bölümü bir oyuncu dışa aktarımını içe aktarmanı ve oyuncuları FM26 özelliklerinin ağırlıklı ortalamasına göre anında sıralamanı sağlar. Referans veri gerekmez: içe aktar ve puanla.",
+      "download": {
+        "title": "1. Bir görünüm indir",
+        "intro": "Bir görünüm indir ve FM26 ya da FM27 görünümler klasörüne koy:",
+        "more": "Her oyun sürümü için dışa aktarıcının tam kurulum talimatları <link>kurulum rehberinde</link>."
+      },
+      "export": {
+        "title": "2. Oyuncuları FM'den dışa aktar",
+        "open": "Kaydını aç ve <b>Transfer → Oyuncu Veri Tabanı</b> ekranına git",
+        "importView": "Bir sütun başlığına sağ tıkla → <b>Görünüşü İçe Aktar</b> ve görünümü yükle",
+        "selectView": "Görünümü Özel Görüntülemeler açılır menüsünden seç",
+        "press": "İstediğin oyuncuları seç, sonra <sb>F9</sb> tuşuna bas"
+      },
+      "import": {
+        "title": "3. CSV'yi içe aktar",
+        "goTo": "<link>Oyuncular</link> sayfasına git, <b>CSV dosyası seç</b>'e tıkla ve dışa aktarıcının çıktı klasörüne git:",
+        "after": "Oyuncular içe aktarımdan hemen sonra puanlanır ve sıralanır."
+      },
+      "tune": {
+        "title": "4. Ağırlıkları ve sütunları ayarla",
+        "body": "Ayarlar'ı ağırlıklar bölümünde açmak için <b>Ağırlıklar</b>'a tıkla ve her özelliğin ne kadar sayılacağını belirle. Oyuncu listesi hemen yanında canlı olarak yeniden sıralanır. Tabloda hangi özelliklerin vurgulanacağını seçmek için <b>Sütunlar</b>'a tıkla. İkisi de, özellik renkleriyle birlikte, üstteki <b>Ayarlar</b> düğmesinin altında da var."
+      },
+      "compare": {
+        "title": "5. Oyuncuları karşılaştır",
+        "body": "Listede iki ya da daha fazla oyuncuyu işaretle ve yan yana özellik dökümünü açmak için <b>Seçilenleri karşılaştır</b>'a tıkla."
+      }
+    },
+    "math": {
+      "title": "Oyuncular nasıl puanlanır",
+      "intro": "Scout Reporter oyuncuları ham FM26 özellik değerlerinin (1–20 ölçeği) ağırlıklı ortalamasıyla puanlar, sonra bu ortalamayı 100 puanlık bir ölçeğe çevirir.",
+      "weighted": {
+        "title": "Ağırlıklı özellik ortalaması",
+        "body": "Her özelliğe bir ağırlık verirsin (0 = yok say, daha yüksek = daha önemli). Puan, ağırlığı sıfır olmayan tüm özelliklerin değerlerinin ağırlıklı ortalamasıdır. Her profil bir ağırlıklandırma seçer:",
+        "modes": "<b>Doğrusal</b>, FM27 referanslarının kalibre edildiği yöntemdir ve yeni profillerin varsayılanıdır. <b>Vurgulu</b> ağırlıkların karesini alır, böylece bir ağırlığı ikiye katlamak etkisini iki kattan fazla artırır; bu seçenekten önce oluşturulan profiller onu korur."
+      },
+      "benchmarks": {
+        "title": "FM27 referans profilleri",
+        "body": "Ağırlıklar altı rol profiliyle gelir (Stoper, Bek / Kanat Bek, Defansif Orta Saha / Merkez Orta Saha, Hücumcu / Kanat (10), Santrafor (9) ve Kaleci); bunlar, 50.000 FM27 maçında her özelliğin bir seviyesinin her mevkide ne değerde olduğunu ölçen <study>FM Match Lab'in Çalışma 13b'si</study> temel alınarak oluşturuldu. Her rol, çalışmanın doğruladığı özellikleri tutar ve en değerlisi 10 ağırlık alacak şekilde ölçeklenir: hız ve hızlanma her yerde, hava topu erişimi çoğunlukla stoperler ve santraforlar için, bitiricilik ve güç forvetler için, çeviklik ve refleksler kaleciler için. Teknik ve zihinsel özelliklerin çoğu çalışmada neredeyse hiç etki etmez, bu yüzden roller onları dışarıda bırakır. Purity'nin başka bir taktikle yaptığı <arena>FM-Arena mevki testi</arena> de aynı tabloyu bulur. Çalışmanın Catenaccio denemesi ve harvestgreen22'nin <tactics>dört taktikteki testi</tactics> (1,05 milyon maç) özellikleri neredeyse aynı sıralar; yalnızca hız, dayanıklılık ve çeviklik dizilişe bağlıdır, bu yüzden tek bir ağırlık seti her dizilişe yeter. <update>Match Lab'in Çalışma 30'u</update>, FM27 27.1'in sonuçları pek değiştirmediğini buldu; yani çalışma hâlâ geçerli, ancak pas ve şut özellikleri biraz kayabilir. v1.24'ten önce roller <scoring>fm-scoring</scoring>'in FM27 ağırlıklarını kullanıyordu; Yaşa göre tablosu hâlâ oradan gelir. Onları dilediğin gibi düzenle; “Referansa sıfırla” orijinallerini geri getirir."
+      },
+      "vsAge": {
+        "title": "Yaşa göre ve Potansiyel",
+        "vsAge": "<b>Yaşa göre</b>, ağırlıklı ortalamayı oyuncunun yaşına ait FM27 referansına böler (15 yaşta 10,3'ten 24 yaş ve üstünde 13,8'e kadar). %100, zirvesinde üst düzey bir Championship / alt düzey bir Premier Lig oyuncusu olma yolunda demektir.",
+        "potential": "Hidden Attributes dışa aktarımıyla bir <b>Potansiyel</b> sütunu görünür: aynı puan, PY'ye göre öngörülen özelliklerle. <link>Potansiyel tahmini nasıl çalışır</link> bu öngörüyü açıklar."
+      },
+      "grades": {
+        "title": "Notlar",
+        "body": "Her puan bir harf damgası alır; FM tarzında A+'dan F'ye kadar, gerçekten elit olanlar için de A+'nın üstünde S, S+ ve S++. Notlar 1–20 ölçeğindeki ağırlıklı ortalamaya bakar ve her 0,5'te bir basamak atlar. Zirve referansı (13,8, zirvesindeki üst düzey bir Championship / alt düzey bir Premier Lig oyuncusu) {grade} notudur. Genç oyuncular Şimdi'de düşük, Potansiyel'de yüksek not alır; bu yüzden onları Potansiyel damgasıyla ya da Yaşa göre ile karşılaştır.",
+        "scale": "Not ölçeği",
+        "under": "{value} altı"
+      },
+      "normalisation": {
+        "title": "100 puana çevirme",
+        "body": "Ağırlıklı ortalama, FM'in 1–20 özellik ölçeğindedir. Ağırlıklı ortalaması <sb>13</sb> (sağlam bir profesyonel sayılır) olan bir oyuncu tam <sb>100</sb>'e denk gelecek şekilde çevrilir. 100'ün üstündeki puanlar, ağırlık profilin için ortalamanın üstündeki oyuncuları gösterir; 100'ün altı ortalamanın altı demektir."
+      },
+      "categories": {
+        "title": "Özellik kategorileri",
+        "body": "Özellikler, FM26'nın kendi gruplarıyla aynı dört kategoride toplanır (Teknik, Zihinsel, Fiziksel ve Kalecilik). Aynı profilde her kategoriden özelliklere ağırlık verebilirsin; yani bir kaleci ağırlık seti, kaleciliğe özgü özelliklerin yanında fiziksel ve zihinsel özellikleri de içerebilir."
+      },
+      "detail": {
+        "title": "Oyuncu ayrıntısı ve karşılaştırma",
+        "body": "Bir oyuncuya tıklamak, tema ayarlarına göre renk kodlu değerlerle (mükemmel / iyi / ortalama / düşük) tam özellik sayfasını açar. Karşılaştırma görünümü iki ya da daha fazla oyuncuyu farklar vurgulanmış şekilde yan yana koyar; böylece bir oyuncunun senin rol ihtiyaçların için diğerini nerede geçtiğini kolayca görürsün."
+      }
+    }
+  },
+  "wonderkids": {
+    "use": {
+      "title": "Geleceğin yıldızları nasıl bulunur",
+      "export": {
+        "title": "1. Hidden Attributes görünümüyle dışa aktar",
+        "body": "Hidden Attributes görünümünü FM'de içe aktar ve her zamanki gibi dışa aktar. Gizli <b>Profesyonellik</b>, <b>MY</b> ve <b>PY</b> eklenir. Standard görünüm dışa aktarımları ya da MY/PY'si olmayan oyuncular yine mevcut özelliklerine göre puanlanır."
+      },
+      "import": {
+        "title": "2. İçe aktar ve sırala",
+        "body": "<link>Oyuncular</link> sayfasında içe aktar ve <b>Potansiyel</b>'e (seçtiğin ağırlık profilinde tam potansiyeldeki puan) ya da <b>Yaşa göre</b>'ye (şu an yaşlarının ne kadar önünde oldukları) göre sırala."
+      },
+      "inspect": {
+        "title": "3. Bir adayı incele",
+        "body": "Bir oyuncuya tıkla ve PY'deki tahmini özellikleri, özellik başına kazançla görmek için <b>Tam potansiyel</b>'e geç. Aşağıdaki <b>Gelişim planı</b>, oyuncudan en fazlasını çıkaracak bireysel odağı, antrenman rolünü, gelişim çalışmalarını ve antrenörleri önerir."
+      }
+    },
+    "math": {
+      "title": "Tam potansiyel tahmini nasıl çalışır",
+      "ca": {
+        "title": "MY, maliyetle ağırlıklandırılmış bir özellik toplamıdır",
+        "body": "Her özellik puanı, mevkiye özgü bir miktar MY'ye mal olur (fm-scoring'in FM27 MY maliyet tablosu; örneğin bir kaleci için Karar Alma 10, Çeviklik 8). 109 kaleciden oluşan bir Hidden Attributes dışa aktarımında MY, maliyetle ağırlıklandırılmış toplama neredeyse tam uyar (r = 0,99, hata ≈ 2,5 MY). Bu uyum, MY içeren her içe aktarımda yeniden kalibre edilir."
+      },
+      "growth": {
+        "title": "Gelişimi dağıtmak",
+        "body": "Ek puanlar hâlâ gelişebilen özelliklere dağıtılır; her biri 20'nin altında kalan payına ve harvestgreen22'nin FM27 antrenman testinde ne kadar hızlı geliştiğine göre (bir sezon antrenman yapan 18 yaşında bir oyuncu, fm-scoring'de toplandı). Defanslar, kanat bekler ve defansif orta sahalar defans top çalışması programları gibi, merkez orta sahalar bir karışım gibi, kanat oyuncuları, ofansif orta sahalar ve santraforlar ise hücum top çalışması programları gibi gelişir. Kaleciler test edilmedi: kaleci antrenörünün çalıştırdığı özellikleri, saha oyuncularının antrenörle çalışılan hızında gelişir. Fiziksel özellikler 21'den sonra yavaşlar (24'e kadar ¾ hız, sonra 0,4), kalecilerde üç yıl sonra. Kararlılık, Agresiflik, Cesaret ve kaleci eğilimleri sabit kalır, saha oyuncuları da kalecilik özelliklerini asla geliştirmez. Birden fazla mevkide oynayan oyuncular, mevkilerinin ortalama maliyetini ve gelişimini kullanır."
+      },
+      "reading": {
+        "title": "Sayıları okumak",
+        "body": "<b>Şimdi</b> ve <b>Potansiyel</b>, en iyi FM27 referans rol puanıdır (1–20). <b>Zirveye göre</b>, potansiyel puanı tam gelişmiş referans olan 13,8 ile karşılaştırır. Bu, tavanın bir tahminidir: oyuncunun PY'sinin ne kadarına ulaşacağını profesyonellik, süre ve antrenman belirler."
+      }
+    }
+  }
+}

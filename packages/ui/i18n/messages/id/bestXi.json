@@ -1,0 +1,115 @@
+{
+  "intro": "Memilih sebelas pemain dengan skor tertinggi dari impormu untuk sebuah formasi, dengan batas minimum dan maksimum opsional untuk total harga kesebelasan itu.",
+  "noImport": {
+    "desktop": "Belum ada pemain. Di FM, buka Pencarian Pemain lalu tekan <kbd>F9</kbd> atau Pindai pencarian.",
+    "web": "Belum ada CSV yang diimpor. Pilih file CSV di atas, atau muat data uji untuk melihat-lihat."
+  },
+  "setup": {
+    "title": "Pengaturan",
+    "reset": "Atur ulang",
+    "minBudget": "Anggaran min ({currency})",
+    "maxBudget": "Anggaran maks ({currency})",
+    "noMinimum": "Tanpa minimum",
+    "noLimit": "Tanpa batas",
+    "budgetInvalid": "Masukkan jumlah seperti 15M, 750K atau 2500000. Anggaran yang tidak terbaca diabaikan.",
+    "budgetHint": "Total untuk sebelas pemain. Ketik jumlah seperti 15M atau 750K.",
+    "valuation": "Harga pemain dihitung dari",
+    "valuations": {
+      "low": "Batas bawah rentang",
+      "mid": "Nilai tengah rentang",
+      "high": "Batas atas rentang"
+    },
+    "includeUnknownFee": "Sertakan pemain dengan biaya tidak diketahui ({count, number})",
+    "includeUnknownFeeHint": "Hanya berpengaruh jika ada anggaran. FM mengekspor €0 atau kosong saat tidak punya valuasi, dan itu bukan transfer bebas, jadi mereka tidak dimasukkan ke kesebelasan beranggaran kecuali kamu menyertakannya. Jika disertakan, mereka dihitung sebagai {amount} dan ditandai Tidak diketahui."
+  },
+  "notices": {
+    "budgetsCross": {
+      "title": "Anggaran minimum lebih tinggi dari maksimum.",
+      "body": "Tidak ada kesebelasan yang harganya paling sedikit {min} dan paling banyak {max}."
+    },
+    "slots": {
+      "title": "Pemain tidak cukup untuk mengisi formasi ini.",
+      "body": "Tidak ada pemain yang memenuhi syarat untuk: {positions}. Hanya posisi natural dari ekspor yang dihitung.",
+      "leftOut": "Pemain yang dikecualikan, dan pemain dengan biaya tidak diketahui saat ada anggaran, tidak diikutkan."
+    },
+    "budget": {
+      "title": "Tidak ada kesebelasan yang sesuai anggaran ini.",
+      "range": "Dengan pengaturan ini, kesebelasan termurah seharga {min} dan termahal {max}.",
+      "wider": "Coba anggaran yang lebih longgar."
+    }
+  },
+  "excluded": {
+    "label": "Dikecualikan:",
+    "allowAgain": "Izinkan pemain ini lagi",
+    "allowAgainHidden": "(izinkan lagi)",
+    "clearAll": "Hapus semua"
+  },
+  "footnote": "Setiap posisi diisi satu pemain yang memiliki posisi itu sebagai posisi natural, dinilai dengan peran posisi tersebut (1–20). Kesebelasan yang ditampilkan memiliki total skor tertinggi dari semua kombinasi yang sesuai anggaran.",
+  "unpriced": "{count, plural, one {# pemain tidak diikutkan} other {# pemain tidak diikutkan}} karena ekspor tidak mencantumkan harga (misalnya \"Tidak Dijual\").",
+  "unknownFeeLeftOut": "{count, plural, one {# pemain dengan biaya tidak diketahui tidak diikutkan} other {# pemain dengan biaya tidak diketahui tidak diikutkan}} dalam kesebelasan beranggaran ini.",
+  "unknownFeeIncluded": "{count, plural, one {# pemain dengan biaya tidak diketahui dihitung} other {# pemain dengan biaya tidak diketahui dihitung}} sebagai 0 terhadap anggaran.",
+  "result": {
+    "title": "Kesebelasan terbaik",
+    "summary": "Skor rata-rata <b>{average}</b>{basis, select, potential { pada potensi penuh} other {}} · Harga <b>{cost}</b>{budget, select, range { (anggaran {min} sampai {max})} max { dari {max}} min { (paling sedikit {min})} other {}} · Gaji <b>{wages} p/mgg</b>{unknownWages, plural, =0 {} one { (# tanpa kontrak)} other { (# tanpa kontrak)}}",
+    "notOptimal": "Waktu pencarian habis sebelum terbukti ini kesebelasan terbaik. Kesebelasan yang lebih baik paling banyak menambah {gap} ke total skor {total}.",
+    "pitchLabel": "Kesebelasan di lapangan",
+    "columns": {
+      "pos": "Pos",
+      "score": "Skor",
+      "scoreTitle": "Skor peran pada skala 1–20 FM",
+      "valueTitle": "Nilai transfer di ekspor",
+      "counted": "Dihitung",
+      "countedTitle": "Dihitung terhadap anggaran: {valuation, select, low {batas bawah rentang} high {batas atas rentang} other {nilai tengah rentang}}",
+      "exclude": "Kecualikan"
+    },
+    "excludeLabel": "Kecualikan {name} dan pilih ulang",
+    "excludeTitle": "Kecualikan dan pilih ulang",
+    "total": "Total",
+    "perWeek": "{amount} p/mgg",
+    "unknownFees": "{count, plural, one {# pilihan punya biaya tidak diketahui:} other {# pilihan punya biaya tidak diketahui:}} harga tidak menyertakannya, jadi total sebenarnya bisa lebih tinggi.",
+    "feeUnknown": "Tidak diketahui",
+    "feeUnknownTitle": "Ekspor tidak mencantumkan biaya untuk pemain ini; dihitung 0",
+    "freeAgentTitle": "Agen bebas: tanpa klub di pindaian"
+  },
+  "formation": {
+    "custom": "Kustom",
+    "yours": "Formasimu",
+    "presets": "Preset FM",
+    "moveTo": "Pindahkan {from} ke {spot} ({position})",
+    "emptySpot": "Tempat kosong {spot} ({position})",
+    "moveHere": "Pindahkan {from} ke sini",
+    "goalkeeperFixed": "Kiper (tetap)",
+    "selected": "{spot} ({position}) dipilih: pilih tempat tujuan, atau tekan lagi untuk batal",
+    "dragOrSelect": "{spot} ({position}): seret, atau pilih untuk memindahkan",
+    "keeperStays": "Kiper tetap di gawang",
+    "dragTitle": "{position}: seret ke tempat lain, atau ke posisi lain untuk menukar",
+    "hint": {
+      "dropSwap": "Lepas untuk menukar {from} dan {to}.",
+      "dropMove": "Lepas untuk memindahkan {from} ke {to}.",
+      "dropCancel": "Lepas di sebuah tempat, atau di mana saja untuk batal.",
+      "moving": "Memindahkan {spot}: klik sebuah tempat (atau posisi lain untuk menukar), atau {spot} lagi untuk batal.",
+      "idle": "Seret posisi ke tempat lain, atau ke posisi lain untuk menukarnya."
+    },
+    "delete": "Hapus “{name}”",
+    "namePlaceholder": "Beri nama formasi ini",
+    "myPlaceholder": "{formation} saya",
+    "nameLabel": "Nama untuk formasi ini",
+    "save": "Simpan",
+    "scoredAs": "Dinilai sebagai",
+    "roleFor": "Peran untuk {spot}, {position}",
+    "auto": "Otomatis: {role}",
+    "rolesFrom": "Peran adalah profil bobotmu dari <link>Pemain</link>."
+  },
+  "basis": {
+    "label": "Nilai pemain berdasarkan",
+    "potential": "Potensi penuh",
+    "potentialTitle": "Atribut yang diproyeksikan pada PA",
+    "needsTitle": "Butuh CA dan PA: ekspor dengan tampilan {view}",
+    "needs": "Potensi penuh butuh tampilan {view}."
+  },
+  "pitch": {
+    "nobody": "Tidak ada",
+    "nobodyTitle": "{spot}: tidak ada pemain skuad yang bermain sebagai {position}",
+    "entryTitle": "{name}, {spot} ({position}), {score}"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "setup": {
+    "title": "Panduan penyiapan",
+    "description": "Ikuti langkah-langkah ini untuk mengekspor daftar pemain dari Football Manager 27 atau 26 dan mengimpornya ke aplikasi ini.",
+    "link": "Buka pengimpor"
+  },
+  "players": {
+    "title": "Pemain",
+    "description": "Beri skor dan peringkat pemain berdasarkan rata-rata berbobot atribut mereka. Tanpa data dasar: impor lalu langsung pakai.",
+    "link": "Buka Pemain"
+  },
+  "wonderkids": {
+    "title": "Wonderkid",
+    "description": "Perkirakan atribut potensi penuh dari ekspor tampilan Hidden Attributes (CA, PA, Profesionalisme) dan urutkan prospek pada peran FM27 yang sudah diukur.",
+    "link": "Buka Pemain"
+  }
+}

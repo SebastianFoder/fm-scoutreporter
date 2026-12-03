@@ -1,0 +1,203 @@
+{
+  "tabs": {
+    "label": "Guias",
+    "setup": "Guia de configuração",
+    "players": "Jogadores",
+    "wonderkids": "Prodígios"
+  },
+  "step": {
+    "expand": "Expandir",
+    "collapse": "Recolher"
+  },
+  "views": {
+    "hidden": {
+      "name": "Vista Hidden Attributes",
+      "label": "Recomendada",
+      "detail": "Todos os atributos mais o Profissionalismo, o CA e o PA ocultos. Desbloqueia as pontuações de Potencial, para encontrar prodígios."
+    },
+    "standard": {
+      "name": "Vista Standard",
+      "label": "Só atributos",
+      "detail": "Todos os atributos visíveis. Chega para a lista de jogadores e o Melhor 11."
+    },
+    "download": "Transferir {name}",
+    "both": "As duas vistas exportam os mesmos atributos, por isso as importações de qualquer uma funcionam em todo o lado. Pode instalar as duas e alternar entre elas no FM."
+  },
+  "setup": {
+    "gameVersion": "Versão do jogo",
+    "installView": {
+      "title": "Instalar a vista",
+      "download": "Transfira um ou os dois ficheiros de vista:",
+      "moveTo": "Mova-os para:"
+    },
+    "export": {
+      "title": "Exportar jogadores do {game}",
+      "importView": "Clique com o botão direito em qualquer cabeçalho de coluna e escolha <b>Importar visualização</b>",
+      "importDownloaded": "Importe a vista que transferiu no passo {step} (Hidden Attributes ou Standard)",
+      "selectView": "Selecione essa vista no menu <b>Vistas Personalizadas</b> (no canto superior direito da lista de jogadores)"
+    },
+    "importCsv": {
+      "title": "Importar o CSV",
+      "goTo": "Vá ao <link>importador deste site</link> e clique em <b>Escolher ficheiro CSV</b>.",
+      "navigateTo": "Navegue até:",
+      "done": "Está feito. Aproveite os seus dados de observação!"
+    },
+    "fm27": {
+      "install": {
+        "title": "Instalar o FM View Exporter",
+        "intro": "Recomendamos o <link>FM View Exporter</link>. Exporta qualquer lista de jogadores do FM27 (plantel, base de dados de jogadores ou lista preferencial) para CSV com uma tecla e já traz o BepInEx, por isso não há mais nada para instalar. Precisa do FM27 no Steam e do Windows 10 ou 11.",
+        "setupTitle": "1.1 Opção A: Programa de instalação (recomendado)",
+        "setupDownload": "Transfira <code>{file}</code> da <link>página de Releases</link> e execute-o.",
+        "setupFind": "Encontra o FM27 nas suas bibliotecas do Steam. Se não encontrar, escolha a pasta que contém <code>{file}</code>.",
+        "setupInstall": "Mantenha o formato de saída em CSV e o estilo de CSV no separador predefinido (vírgula), depois clique em <b>Install</b>.",
+        "setupUpdate": "Para atualizar mais tarde, execute o novo instalador e clique em Update. As suas definições são mantidas.",
+        "manualTitle": "1.2 Opção B: Instalação manual",
+        "manualDownload": "Transfira <code>{file}</code> da <link>página de Releases</link> e abra a pasta de instalação do FM27:",
+        "manualSteam": "Steam: clique com o botão direito no FM27 → Gerir → Procurar ficheiros locais",
+        "manualExtract": "Extraia o conteúdo do ZIP (não o ZIP em si) para essa pasta. Deve ficar assim:",
+        "firstLaunchTitle": "1.3 Primeiro arranque",
+        "firstLaunch": "Inicie o FM27. O primeiro arranque demora alguns minutos enquanto o BepInEx se configura; os seguintes têm a velocidade normal. Para confirmar que o plugin carregou, abra este ficheiro na pasta do jogo e procure uma linha que mencione <sb>FM View Exporter</sb>:"
+      },
+      "export": {
+        "open": "Abra o seu jogo guardado do FM27 e vá a <b>Recrutamento → Base de Dados de Jogadores</b> (um plantel ou uma lista preferencial também servem)",
+        "filter": "Filtre a lista até ficar com os jogadores que quer. O exportador apanha todas as linhas da lista, não só as que estão no ecrã.",
+        "press": "Prima <sb>F9</sb> e não clique em nada até terminar. O plugin percorre a lista sozinho; pesquisas grandes podem demorar alguns minutos."
+      },
+      "pickFile": "Escolha o ficheiro mais recente, por exemplo <code>{file}</code>, e importe-o.",
+      "help": {
+        "title": "Resolução de problemas",
+        "f9Title": "O F9 não faz nada",
+        "f9": "Verifique <code>{file}</code> na pasta do jogo. “No player list found” significa que nenhuma tabela de jogadores estava aberta quando premiu F9.",
+        "startTitle": "O jogo não arranca",
+        "start": "Mude o nome ou elimine <code>{file}</code> na pasta do jogo para arrancar sem mods, ou desinstale com o programa de instalação. Os seus jogos guardados não são afetados.",
+        "antivirusTitle": "Aviso do antivírus",
+        "antivirus": "Alguns antivírus assinalam o instalador porque ainda não tem assinatura de código e instala o BepInEx. Se preferir, use a instalação manual pelo ZIP."
+      }
+    },
+    "fm26": {
+      "bepinex": {
+        "title": "Instalar o BepInEx",
+        "downloadTitle": "1.1 Transferir o BepInEx",
+        "download": "Vá a <link>BepInExPack_FootballManager26</link>, clique em Download e descompacte o ficheiro.",
+        "copyTitle": "1.2 Copiar os ficheiros para a pasta do FM26",
+        "openFolder": "Abra a pasta de instalação do FM26.",
+        "steam": "Steam: clique com o botão direito no FM26 → Propriedades → Ficheiros instalados → Procurar",
+        "paste": "Cole lá os ficheiros descompactados. A pasta deve ficar assim:",
+        "linuxTitle": "1.3 Só Linux: definir as opções de arranque",
+        "linux": "Clique com o botão direito no FM26 no Steam → Propriedades → Opções de arranque, e cole:",
+        "firstLaunchTitle": "1.4 Primeiro arranque",
+        "firstLaunch": "Inicie o FM26 uma vez para o BepInEx se inicializar. Confirme que a pasta <code>{folder}</code> já existe antes de continuar."
+      },
+      "plugin": {
+        "title": "Instalar o plugin",
+        "download": "Transfira o plugin em <link>FM26 Player CSV Export</link>.",
+        "copy": "Copie <code>{file}</code> do ZIP para:"
+      },
+      "export": {
+        "open": "Abra o seu jogo guardado do FM26 e vá a <b>Recrutamento → Base de Dados de Jogadores</b>",
+        "select": "Selecione os jogadores que quer exportar",
+        "press": "Prima <sb>F9</sb> para exportar"
+      },
+      "selectFile": "Selecione o ficheiro exportado e importe-o."
+    }
+  },
+  "players": {
+    "use": {
+      "title": "Como usar a lista de jogadores",
+      "intro": "Em Jogadores, importa uma exportação de jogadores e ordena-os de imediato por uma média ponderada dos seus atributos do FM26. Sem referência prévia: importe e pontue.",
+      "download": {
+        "title": "1. Transferir uma vista",
+        "intro": "Transfira uma vista e coloque-a na pasta de vistas do FM26 ou do FM27:",
+        "more": "Veja o <link>guia de configuração</link> para as instruções completas de instalação do exportador para cada versão do jogo."
+      },
+      "export": {
+        "title": "2. Exportar jogadores do FM",
+        "open": "Abra o seu jogo guardado e vá a <b>Recrutamento → Base de Dados de Jogadores</b>",
+        "importView": "Clique com o botão direito num cabeçalho de coluna → <b>Importar visualização</b> e carregue a vista",
+        "selectView": "Selecione a vista no menu Vistas Personalizadas",
+        "press": "Selecione os jogadores que quer e prima <sb>F9</sb>"
+      },
+      "import": {
+        "title": "3. Importar o CSV",
+        "goTo": "Vá a <link>Jogadores</link>, clique em <b>Escolher ficheiro CSV</b> e navegue até à pasta de saída do exportador:",
+        "after": "Os jogadores são pontuados e ordenados logo após a importação."
+      },
+      "tune": {
+        "title": "4. Ajustar pesos e colunas",
+        "body": "Clique em <b>Pesos</b> para abrir as Definições nos pesos e definir quanto conta cada atributo. A lista de jogadores reordena-se em direto ao lado. Clique em <b>Colunas</b> para escolher que atributos ficam em destaque na tabela. Ambos, e as cores dos atributos, estão também no botão <b>Definições</b> no topo."
+      },
+      "compare": {
+        "title": "5. Comparar jogadores",
+        "body": "Marque dois ou mais jogadores na lista e clique em <b>Comparar selecionados</b> para abrir uma comparação de atributos lado a lado."
+      }
+    },
+    "math": {
+      "title": "Como os jogadores são pontuados",
+      "intro": "O Scout Reporter pontua os jogadores com uma média ponderada dos valores brutos dos seus atributos no FM26 (escala de 1–20) e depois normaliza essa média para uma escala de 100 pontos.",
+      "weighted": {
+        "title": "Média ponderada dos atributos",
+        "body": "A cada atributo atribui um peso (0 = ignorar, mais alto = mais importante). A pontuação é a média ponderada dos valores de todos os atributos com peso diferente de zero. Cada perfil escolhe uma ponderação:",
+        "modes": "A <b>Linear</b> é a forma como as referências do FM27 foram calibradas e é a predefinida nos perfis novos. A <b>Acentuada</b> eleva os pesos ao quadrado, por isso duplicar um peso mais do que duplica a sua influência; os perfis criados antes desta opção mantêm-na."
+      },
+      "benchmarks": {
+        "title": "Perfis de referência do FM27",
+        "body": "Os pesos vêm com seis perfis de papéis (Defesa Central, Defesa Lateral / Ala, Médio Defensivo / Médio Centro, Avançado / Extremo (10), Ponta-de-Lança (9) e Guarda-Redes) criados a partir do <study>Study 13b do FM Match Lab</study>, que mediu quanto vale um nível de cada atributo em cada posição ao longo de 50 000 jogos do FM27. Cada papel mantém os atributos que o estudo confirma, escalados para que o mais valioso pese 10: velocidade e aceleração em todo o lado, impulsão sobretudo para defesas centrais e pontas-de-lança, finalização e força para os avançados, agilidade e reflexos para os guarda-redes. A maioria dos atributos técnicos e mentais quase não se nota no estudo, por isso os papéis deixam-nos de fora. O <arena>teste de posições do FM-Arena</arena> do Purity, com outra tática, encontra o mesmo padrão. A ronda de Catenaccio do estudo e o <tactics>teste com quatro táticas</tactics> do harvestgreen22 (1,05 milhões de jogos) ordenam os atributos quase da mesma forma, e só a velocidade, a resistência e a agilidade dependem do sistema, por isso um só conjunto de pesos serve para todas as formações. O <update>Study 30 do Match Lab</update> concluiu que a versão 27.1 do FM27 quase não mudou os resultados, por isso o estudo continua válido, embora os atributos de passe e remate possam mudar um pouco. Antes da v1.24, os papéis usavam os pesos do FM27 do <scoring>fm-scoring</scoring>, que ainda fornecem a tabela de vs Idade. Edite-os à vontade; “Repor referência” restaura os originais."
+      },
+      "vsAge": {
+        "title": "vs Idade e Potencial",
+        "vsAge": "O <b>vs Idade</b> divide a média ponderada pela referência do FM27 para a idade do jogador (10,3 aos 15 até 13,8 aos 24 ou mais). 100% significa estar a caminho de ser um jogador de topo do Championship / de fundo da Premier League no seu auge.",
+        "potential": "Com uma exportação Hidden Attributes aparece uma coluna <b>Potencial</b>: a mesma pontuação com os atributos projetados até ao PA. <link>Como funciona a estimativa do potencial</link> explica a projeção."
+      },
+      "grades": {
+        "title": "Notas",
+        "body": "Cada pontuação recebe uma nota por letra, ao estilo do FM, de A+ até F, mais S, S+ e S++ acima de A+ para a verdadeira elite. As notas leem a média ponderada na escala de 1–20 e sobem a cada 0,5. A referência de auge (13,8, um jogador de topo do Championship / de fundo da Premier League no seu auge) é um {grade}. Os jovens têm notas baixas em Agora e altas em Potencial, por isso compare-os pela nota de Potencial ou pelo vs Idade.",
+        "scale": "Escala de notas",
+        "under": "abaixo de {value}"
+      },
+      "normalisation": {
+        "title": "Normalização para 100 pontos",
+        "body": "A média ponderada está na escala de atributos de 1–20 do FM. É normalizada para que uma média ponderada de <sb>13</sb> (considerada um profissional sólido) corresponda exatamente a <sb>100</sb>. Pontuações acima de 100 indicam jogadores acima da média para o seu perfil de pesos; abaixo de 100, abaixo da média."
+      },
+      "categories": {
+        "title": "Categorias de atributos",
+        "body": "Os atributos estão agrupados em quatro categorias (Técnicos, Mentais, Físicos e Guarda-Redes), como no próprio FM26. Pode dar peso a atributos de qualquer categoria no mesmo perfil, por isso um conjunto de pesos para guarda-redes pode incluir atributos físicos e mentais ao lado dos específicos de GR."
+      },
+      "detail": {
+        "title": "Detalhe e comparação de jogadores",
+        "body": "Clicar num jogador abre a ficha completa de atributos, com valores coloridos (excelente / bom / médio / baixo) segundo as definições do tema. A vista de comparação põe dois ou mais jogadores lado a lado com as diferenças em destaque, para ver facilmente onde um jogador supera outro nas necessidades específicas do seu papel."
+      }
+    }
+  },
+  "wonderkids": {
+    "use": {
+      "title": "Como encontrar prodígios",
+      "export": {
+        "title": "1. Exportar com a vista Hidden Attributes",
+        "body": "Importe a vista Hidden Attributes no FM e exporte como de costume. Acrescenta o <b>Profissionalismo</b>, o <b>CA</b> e o <b>PA</b> ocultos. Exportações da vista Standard, ou jogadores sem CA/PA, continuam a ser pontuados pelos atributos atuais."
+      },
+      "import": {
+        "title": "2. Importar e ordenar",
+        "body": "Importe-a em <link>Jogadores</link> e ordene por <b>Potencial</b> (a pontuação no potencial máximo com o perfil de pesos escolhido) ou por <b>vs Idade</b> (quanto estão adiantados para a idade agora)."
+      },
+      "inspect": {
+        "title": "3. Analisar uma promessa",
+        "body": "Clique num jogador e mude para <b>Potencial máximo</b> para ver os atributos estimados no PA, com o ganho por atributo. O <b>Plano de desenvolvimento</b> abaixo sugere o foco individual, o papel de treino, as sessões de desenvolvimento e os preparadores que mais tiram dele."
+      }
+    },
+    "math": {
+      "title": "Como funciona a estimativa do potencial máximo",
+      "ca": {
+        "title": "O CA é uma soma de atributos ponderada pelo custo",
+        "body": "Cada ponto de atributo custa uma quantidade de CA específica da posição (tabela de custos de CA do FM27 do fm-scoring, por exemplo Decisões 10 e Agilidade 8 num guarda-redes). Numa exportação Hidden Attributes de 109 guarda-redes, o CA bate quase exatamente com a soma ponderada pelo custo (r = 0,99, erro ≈ 2,5 de CA). O ajuste é recalibrado em cada importação que tenha CA."
+      },
+      "growth": {
+        "title": "Distribuir a evolução",
+        "body": "Os pontos extra são distribuídos pelos atributos que ainda podem crescer, cada um em proporção à margem que tem abaixo de 20 e à rapidez com que cresceu no teste de treino do FM27 do harvestgreen22 (um jogador de 18 anos a treinar durante uma época, reunido no fm-scoring). Defesas, alas e médios defensivos crescem como nos planos de trabalho defensivo com bola, os médios centro como uma mistura, e os jogadores de lado, médios ofensivos e pontas-de-lança como nos planos de trabalho ofensivo com bola. Os guarda-redes não foram testados: os seus atributos treinados pelo treinador de guarda-redes crescem ao ritmo dos de campo treinados. Os físicos abrandam depois dos 21 (ritmo de ¾ até aos 24, depois 0,4), três anos mais tarde nos guarda-redes. Determinação, Agressividade, Bravura e as tendências de guarda-redes não mudam, e os jogadores de campo nunca desenvolvem atributos de guarda-redes. Jogadores com várias posições usam a média do custo e da evolução das suas posições."
+      },
+      "reading": {
+        "title": "Ler os números",
+        "body": "<b>Agora</b> e <b>Potencial</b> são a melhor pontuação de papel de referência do FM27 (1–20). <b>vs Auge</b> compara a pontuação de potencial com 13,8, a referência de um jogador totalmente desenvolvido. É uma estimativa do teto: o profissionalismo, os minutos e o treino decidem quanto do PA um jogador atinge."
+      }
+    }
+  }
+}

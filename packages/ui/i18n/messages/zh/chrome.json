@@ -1,0 +1,27 @@
+{
+  "homeLabel": "Scout Reporter 首页",
+  "mainNav": "主导航",
+  "nav": {
+    "players": "球员",
+    "squad": "阵容",
+    "staff": "职员",
+    "howToUse": "使用指南",
+    "desktopApp": "桌面版",
+    "scans": "扫描",
+    "growth": "成长"
+  },
+  "playerCount": {
+    "title": "已导入的球员，两种模式共用",
+    "imported": "已导入 {hasTotal, select, yes {{shown}/{total}} other {{shown}}} 名{count, plural, one {球员} other {球员}}",
+    "scanned": "已扫描 {hasTotal, select, yes {{shown}/{total}} other {{shown}}} 名{count, plural, one {球员} other {球员}}"
+  },
+  "language": {
+    "title": "语言",
+    "label": "语言：{language}"
+  },
+  "footer": {
+    "setupGuide": "设置指南",
+    "faq": "常见问题",
+    "compare": "工具对比"
+  }
+}

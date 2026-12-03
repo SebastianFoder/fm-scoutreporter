@@ -46,37 +46,37 @@ export function Fm27RolePanel({ player }: { player: PlayerWithGroups }) {
               <span className={best ? "font-bold" : "text-muted"}>{r.role}</span>
               <span className="relative h-3.5">
                 {/* track */}
-                <span className="absolute inset-y-[5px] left-0 right-0 rounded-full bg-line/70" />
+                <span className="absolute inset-x-0 inset-y-[5px] rounded-full bg-line/70" />
                 {/* potential (outline) */}
                 {hasPotential && pot !== null && pot > r.current && (
                   <span
-                    className="absolute inset-y-0 left-0 rounded-r-[4px] border-[1.5px] border-series-1 bg-surface"
+                    className="absolute inset-y-0 start-0 rounded-e-[4px] border-[1.5px] border-series-1 bg-surface"
                     style={{ width: pctOf(pot) }}
                   />
                 )}
                 {/* now (solid) */}
                 <span
-                  className="absolute inset-y-0 left-0 rounded-r-[4px] bg-series-1"
+                  className="absolute inset-y-0 start-0 rounded-e-[4px] bg-series-1"
                   style={{ width: pctOf(r.current) }}
                 />
                 {/* benchmarks */}
                 <span
-                  className="absolute -inset-y-1 w-0 border-l border-dashed border-ink/70"
-                  style={{ left: pctOf(bench) }}
+                  className="absolute -inset-y-1 w-0 border-s border-dashed border-ink/70"
+                  style={{ insetInlineStart: pctOf(bench) }}
                 />
                 <span
-                  className="absolute -inset-y-1 w-0 border-l-2 border-ink"
-                  style={{ left: pctOf(PRIME_BENCHMARK) }}
+                  className="absolute -inset-y-1 w-0 border-s-2 border-ink"
+                  style={{ insetInlineStart: pctOf(PRIME_BENCHMARK) }}
                 />
               </span>
-              <span className="w-[4.75rem] text-right text-[13px]">
+              <span className="w-[4.75rem] text-end text-[13px]">
                 <span className={best ? "font-bold" : ""}>{one(r.current)}</span>
                 {hasPotential && pot !== null && (
                   <span
                     className={pot >= PRIME_BENCHMARK ? "font-semibold text-positive" : "text-muted"}
                   >
                     {" "}
-                    → {one(pot)}
+                    <span className="inline-block rtl:-scale-x-100">→</span> {one(pot)}
                   </span>
                 )}
               </span>
@@ -87,18 +87,18 @@ export function Fm27RolePanel({ player }: { player: PlayerWithGroups }) {
 
       <ul className="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-[12px] text-muted" aria-label={t("legend")}>
         <li className="inline-flex items-center gap-1.5">
-          <span className="h-2.5 w-3.5 rounded-r-[3px] bg-series-1" aria-hidden /> {t("now")}
+          <span className="h-2.5 w-3.5 rounded-e-[3px] bg-series-1" aria-hidden /> {t("now")}
         </li>
         {hasPotential && (
           <li className="inline-flex items-center gap-1.5">
-            <span className="h-2.5 w-3.5 rounded-r-[3px] border-[1.5px] border-series-1" aria-hidden /> {tFm("potential")}
+            <span className="h-2.5 w-3.5 rounded-e-[3px] border-[1.5px] border-series-1" aria-hidden /> {tFm("potential")}
           </li>
         )}
         <li className="inline-flex items-center gap-1.5">
-          <span className="h-3 w-0 border-l border-dashed border-ink/70" aria-hidden /> {t("ageBenchmark", { age: player.raw.age, value: one(bench) })}
+          <span className="h-3 w-0 border-s border-dashed border-ink/70" aria-hidden /> {t("ageBenchmark", { age: player.raw.age, value: one(bench) })}
         </li>
         <li className="inline-flex items-center gap-1.5">
-          <span className="h-3 w-0 border-l-2 border-ink" aria-hidden /> {t("prime", { value: one(PRIME_BENCHMARK) })}
+          <span className="h-3 w-0 border-s-2 border-ink" aria-hidden /> {t("prime", { value: one(PRIME_BENCHMARK) })}
         </li>
       </ul>
 

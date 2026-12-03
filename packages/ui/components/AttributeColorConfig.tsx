@@ -243,7 +243,7 @@ export function AttributeColourSettings() {
             <label className="flex flex-col gap-1 text-[13px] text-muted">
               {t("profiles.profile")}
               <select
-                className="field h-9 w-full pl-2.5 text-sm font-semibold text-ink"
+                className="field h-9 w-full ps-2.5 text-sm font-semibold text-ink"
                 value={active.id}
                 onChange={(e) =>
                   setState((prev) => ({ ...prev, activeId: e.target.value }))
@@ -287,8 +287,8 @@ export function AttributeColourSettings() {
           <table className="data-table">
             <thead>
               <tr>
-                <th className="px-3 py-2 text-left">{t("colours.band")}</th>
-                <th className="px-3 py-2 text-left">{t("colours.minValue")}</th>
+                <th className="px-3 py-2 text-start">{t("colours.band")}</th>
+                <th className="px-3 py-2 text-start">{t("colours.minValue")}</th>
               </tr>
             </thead>
             <tbody>
@@ -374,7 +374,7 @@ function ThresholdRow(props: {
             min={0}
             max={20}
             aria-label={t("minValueLabel", { band: pretty })}
-            className="field h-8 w-16 px-2 text-right text-sm"
+            className="field h-8 w-16 px-2 text-end text-sm"
             value={threshold}
             onChange={(e) => onThresholdChange?.(Number(e.target.value) || 0)}
           />

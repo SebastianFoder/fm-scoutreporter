@@ -15,6 +15,7 @@ import { useTranslations } from "next-intl";
 import { useFormatNumber, useProfileName } from "@scoutreporter/ui/i18n/hooks";
 import { useActiveWeightProfile } from "@scoutreporter/ui/components/WeightConfig";
 import { computeWeightedAverage, computeWeightedAverageOf, scaleScore } from "@scoutreporter/core/scoring";
+import { ltr } from "@scoutreporter/ui/components/Ltr";
 
 /**
  * What the grades at the top follow. "fm27": the player's best FM27 role. "profile": the active weight
@@ -95,7 +96,7 @@ export function PlayerProfile({
             {raw.player}
           </Heading>
           <p className="mt-0.5 text-[15px] text-muted">
-            {t("subtitle", { position: raw.position, age: raw.age, eu: raw.euNational ? "yes" : "no" })}
+            {t("subtitle", { position: ltr(raw.position), age: raw.age, eu: raw.euNational ? "yes" : "no" })}
           </p>
 
           {grades && (
@@ -118,8 +119,8 @@ export function PlayerProfile({
               {raw.professionalism !== null && (
                 <Fact label={tFm("attributes.professionalism")} value={String(raw.professionalism)} />
               )}
-              <Fact label={tFm("terms.value")} value={raw.transferValueRange ?? t("noValuation")} />
-              <Fact label={tFm("terms.wage")} value={raw.wage ?? t("noWage")} />
+              <Fact label={tFm("terms.value")} value={raw.transferValueRange ? <bdi>{raw.transferValueRange}</bdi> : t("noValuation")} />
+              <Fact label={tFm("terms.wage")} value={raw.wage ? <bdi>{raw.wage}</bdi> : t("noWage")} />
               <Fact label={t("contractExpires")} value={raw.expires} />
               <Fact label={tFm("terms.rightFoot")} value={raw.rightFoot} />
               <Fact label={tFm("terms.leftFoot")} value={raw.leftFoot} />
@@ -190,7 +191,7 @@ function GradeLine({ label, grade, mark }: { label: string; grade: Grade; mark?:
   );
 }
 
-function Fact({ label, value, strong, muted }: { label: string; value: string; strong?: boolean; muted?: boolean }) {
+function Fact({ label, value, strong, muted }: { label: string; value: ReactNode; strong?: boolean; muted?: boolean }) {
   return (
     <div className="min-w-0">
       <dt className="text-[12px] text-muted">{label}</dt>

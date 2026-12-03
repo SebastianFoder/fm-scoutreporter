@@ -23,5 +23,10 @@ export function FeeText({ fee, text }: { fee: FeeStatus; text: string | null }) 
       </span>
     );
   }
-  return <span className="text-muted">{text}</span>;
+  // FM writes ranges ("€1.2M - €2M"): isolated, so right-to-left pages keep their ends in order.
+  return (
+    <span className="text-muted">
+      <bdi>{text}</bdi>
+    </span>
+  );
 }

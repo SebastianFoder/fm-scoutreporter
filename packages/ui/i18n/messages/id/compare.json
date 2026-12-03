@@ -1,0 +1,165 @@
+{
+  "nav": {
+    "hub": "Semua alat",
+    "genie": "vs Genie Scout",
+    "fmrte": "vs FMRTE"
+  },
+  "checked": "Terakhir diperiksa {date}. Harga dan versi yang didukung bisa berubah, jadi periksa situs masing-masing alat sebelum membayar apa pun.",
+  "disclosure": "Halaman ini ditulis oleh pembuat Scout Reporter. Fakta tentang alat lain diambil dari situs web mereka sendiri, yang ditautkan di bawah.",
+  "inShort": "Singkatnya",
+  "tableTitle": "Berdampingan",
+  "faqTitle": "Pertanyaan",
+  "sources": "Sumber",
+  "fields": {
+    "tool": "Alat",
+    "platform": "Berjalan di",
+    "price": "Harga",
+    "data": "Asal data",
+    "edits": "Mengubah game atau save-mu",
+    "versions": "FM27 dan FM26",
+    "bestFor": "Paling cocok untuk"
+  },
+  "tools": {
+    "srWeb": {
+      "name": "Scout Reporter (situs web)",
+      "platform": "Peramban modern apa pun, termasuk di macOS dan Linux, dengan CSV yang sudah ada",
+      "price": "Gratis, tanpa akun",
+      "data": "CSV yang kamu ekspor dari FM dengan tampilan Scout Reporter; tidak pernah keluar dari peramban",
+      "edits": "Tidak",
+      "versions": "FM27 memakai FM View Exporter (Steam di Windows 10 atau 11). FM26 memakai BepInEx dan plugin ekspor CSV.",
+      "bestFor": "Mengurutkan daftar pantauan yang diimpor berdasarkan bobot peran FM27, memproyeksikan potensi wonderkid, memilih XI Terbaik sesuai anggaran, serta menganalisis skuad dan staf"
+    },
+    "srDesktop": {
+      "name": "Scout Reporter (aplikasi Windows)",
+      "platform": "Windows 10 atau 11, 64-bit",
+      "price": "Gratis, kode terbuka di GitHub",
+      "data": "Membaca game yang sedang berjalan: Pencarian Pemain FM-mu, atau seluruh save",
+      "edits": "Tidak, hanya membaca",
+      "versions": "FM27 (27.0) dan FM26 (26.3), Steam, Epic atau Game Pass",
+      "bestFor": "Layar yang sama dengan situs web, dengan CA, PA dan atribut tersembunyi yang asli, tanpa ekspor"
+    },
+    "genie": {
+      "name": "FM Genie Scout",
+      "platform": "Hanya Windows",
+      "price": "Edisi publik FM26 gratis, dan 26g menjadi gratis pada 16 Oktober 2026. Untuk FM27, 27g butuh aktivasi berbayar agar data save bisa dipakai. Edisi FM27 gratis sedang direncanakan.",
+      "data": "Mencari di database pemain dalam save FM-mu",
+      "edits": "Tidak (mengedit butuh editor terpisah)",
+      "versions": "FM26 26.0.0 sampai 26.3.2. Genie Scout 27g masih beta untuk FM27.",
+      "bestFor": "Mencari di seluruh database game secara langsung, dengan rekam jejak panjang sejak 2009"
+    },
+    "fmrte": {
+      "name": "FMRTE",
+      "platform": "Windows, macOS dan Linux",
+      "price": "Pemanduan bakat gratis; menyimpan hasil edit butuh lisensi (FMRTE 27: €7,99 sekali bayar, atau langganan)",
+      "data": "Membaca game yang sedang berjalan",
+      "edits": "Ya, itu fungsi utamanya",
+      "versions": "Edisi terpisah: FMRTE 27 untuk FM27, FMRTE 26 untuk FM26",
+      "bestFor": "Mengedit pemain, klub dan kompetisi sambil bermain, plus mencari di save"
+    },
+    "inGame": {
+      "name": "Pemanduan bakat bawaan FM",
+      "platform": "Di dalam Football Manager",
+      "price": "Termasuk dalam game",
+      "data": "Laporan pemandu bakatmu dan atribut yang diketahui klubmu",
+      "edits": "Tidak",
+      "versions": "Keduanya",
+      "bestFor": "Memainkan game sebagaimana mestinya, dengan atribut tersembunyi sampai pemandu bakatmu menemukannya"
+    },
+    "databases": {
+      "name": "Database pemain online",
+      "platform": "Situs web",
+      "price": "Biasanya gratis",
+      "data": "Database awal game, bukan save-mu",
+      "edits": "Tidak",
+      "versions": "Tergantung situsnya",
+      "bestFor": "Mencari info pemain sebelum memulai save"
+    }
+  },
+  "hub": {
+    "title": "Perbandingan alat pemanduan bakat FM27 dan FM26",
+    "intro": "Cara-cara utama memandu bakat pemain di Football Manager 27 dan 26, apa yang dibutuhkan masing-masing dan apa keunggulannya.",
+    "answer": "Untuk FM27 dan FM26, Scout Reporter mengurutkan pemain, memproyeksikan potensi wonderkid dan menyusun XI Terbaik sesuai anggaran secara gratis. Genie Scout mencari di save-mu di Windows. Genie Scout 26g menjadi gratis pada 16 Oktober 2026. Genie Scout 27g butuh aktivasi berbayar agar data save bisa dipakai, dan edisi FM27 gratis sedang direncanakan. FMRTE juga bisa memandu bakat secara gratis, dengan lisensi untuk menyimpan hasil edit. Pemanduan bakat bawaan FM memakai laporan klubmu.",
+    "chooseTitle": "Mana yang dipakai",
+    "choose": {
+      "noInstall": "Sudah punya CSV? Buka di <link>situs web Scout Reporter</link> di peramban modern pada Mac, Linux atau Windows. Ekspor FM27 yang dijelaskan di panduan memakai Steam di Windows 10 atau 11.",
+      "live": "Untuk pindaian langsung, pakai <link>Scout Reporter untuk Windows</link>. Genie Scout juga mencari di save FM-mu di Windows.",
+      "edit": "Kamu ingin mengubah game (atribut, keuangan, kontrak): FMRTE. Scout Reporter dan Genie Scout hanya membaca.",
+      "mac": "Di Mac, untuk membaca game: FMRTE punya versi macOS. Scout Reporter untuk Mac sedang direncanakan.",
+      "pure": "Tanpa bantuan luar sama sekali: pemanduan bakat bawaan FM."
+    },
+    "moreTitle": "Perbandingan lengkap",
+    "more": {
+      "genie": "Scout Reporter vs Genie Scout",
+      "fmrte": "Scout Reporter vs FMRTE"
+    }
+  },
+  "genie": {
+    "title": "Scout Reporter vs Genie Scout",
+    "intro": "Bandingkan harga edisi, kebutuhan platform dan fitur pemanduan bakat untuk Football Manager 26 dan 27.",
+    "answer": "Scout Reporter gratis untuk FM26 dan FM27. FM Scout menjadikan Genie Scout 26g gratis pada 16 Oktober 2026. Genie Scout 27g butuh aktivasi berbayar agar data save bisa dipakai, dan FM Scout merencanakan edisi FM27 gratis. Genie Scout mencari di database pemain dalam save-mu. Scout Reporter mengurutkan pemain menurut peran, memproyeksikan potensi wonderkid dan membantu menyusun XI sesuai anggaran.",
+    "strongerTitle": "Keunggulan Genie Scout",
+    "stronger": {
+      "history": "Rekam jejak panjang: dibuat untuk setiap FM sejak 2009 dan punya banyak pengguna.",
+      "search": "Dibuat untuk mencari di seluruh database game, dengan banyak filter pencarian dalam satu jendela.",
+      "extras": "Edisi g menambahkan pencarian rating peran, Find Similar Players dan peluang perkembangan.",
+      "shortlist": "Mengekspor daftar pantauan sebagai file yang bisa diimpor kembali ke FM."
+    },
+    "differentTitle": "Yang ditambahkan Scout Reporter",
+    "different": {
+      "browser": "Aplikasi peramban membuka CSV yang sudah ada di macOS, Linux atau Windows. Ekspor FM27 yang dijelaskan di panduan memakai FM View Exporter dengan Steam di Windows 10 atau 11. Aplikasi desktop dengan pindaian langsung hanya berjalan di Windows.",
+      "weights": "Memberi skor setiap pemain berdasarkan bobot peran tolok ukur FM27 yang diukur dari 50.000 pertandingan FM27, atau bobotmu sendiri, dengan nilai S++ sampai F dan vs Usia untuk pemain muda.",
+      "potential": "Memproyeksikan setiap atribut pada potensi penuh dari CA dan PA, bukan hanya satu angka potensi.",
+      "team": "XI Terbaik sesuai anggaran transfer, analisis skuad timmu sendiri, dan Staf pendukung terbaik untuk staf.",
+      "open": "Gratis tanpa iklan dan tanpa edisi berbayar, kodenya terbuka di GitHub, dan tersedia dalam 20 bahasa."
+    },
+    "both": "Keduanya cocok dipakai bersama: temukan pemain di Genie Scout atau Pencarian Pemain FM, lalu urutkan daftar pantauannya di Scout Reporter.",
+    "faq": {
+      "free": {
+        "q": "Apakah Scout Reporter alternatif gratis untuk Genie Scout?",
+        "a": "Ya. Aplikasi peramban dan Windows gratis, tanpa iklan atau akun. Aplikasi peramban membuka CSV yang sudah ada. Aplikasi Windows bisa memindai game FM26 atau FM27 yang sedang berjalan."
+      },
+      "fm27": {
+        "q": "Apakah Scout Reporter bisa dipakai dengan FM27?",
+        "a": "Ya. Situs web membaca ekspor CSV FM27 dan FM26, dan aplikasi Windows membaca FM27 27.0 dan FM26 26.3 secara langsung. Skor dan perkiraan perkembangannya dikalibrasi pada FM27."
+      },
+      "mac": {
+        "q": "Apakah ada Genie Scout untuk Mac?",
+        "a": "Genie Scout untuk Windows. Di Mac atau Linux, Scout Reporter membuka CSV yang sudah ada di peramban. Aplikasi desktop dengan pindaian langsungnya hanya untuk Windows."
+      }
+    }
+  },
+  "fmrte": {
+    "title": "Scout Reporter vs FMRTE",
+    "intro": "Alat pemanduan bakat dan penyusunan tim dibandingkan dengan editor real-time yang juga bisa memandu bakat.",
+    "answer": "FMRTE adalah editor: alat ini mengubah pemain, klub dan kompetisi sambil kamu bermain, pemanduan bakatnya gratis, sedangkan menyimpan hasil edit butuh lisensi. Scout Reporter tidak pernah mengubah game-mu. Ini alat analisis gratis: skor berdasarkan bobot peran FM27, nilai S++ sampai F, atribut yang diproyeksikan pada potensi penuh, XI Terbaik sesuai anggaran, analisis skuad dan staf, di peramban dari ekspor CSV atau di Windows dengan membaca game.",
+    "strongerTitle": "Keunggulan FMRTE",
+    "stronger": {
+      "edit": "Mengedit hampir apa saja di save: atribut, kontrak, keuangan, fasilitas, kompetisi.",
+      "platforms": "Membaca game di Windows, macOS dan Linux (dan Steam Deck dalam mode desktop).",
+      "stats": "FMRTE 27 menambahkan statistik pertandingan dengan radar persentil dan nilai musim, serta pencarian cepat yang mengubah kalimat menjadi filter."
+    },
+    "differentTitle": "Yang ditambahkan Scout Reporter",
+    "different": {
+      "readOnly": "Sengaja hanya membaca: tidak bisa mengubah save-mu, jadi cocok untuk save yang ingin kamu mainkan dengan jujur.",
+      "free": "Semuanya gratis, tanpa lisensi atau langganan.",
+      "weights": "Skor berdasarkan bobot peran tolok ukur FM27 yang diukur dari 50.000 pertandingan FM27, dengan nilai dan vs Usia.",
+      "potential": "Memproyeksikan setiap atribut pada potensi penuh dari CA dan PA, dan memberikan rencana pengembangan.",
+      "team": "XI Terbaik sesuai anggaran, analisis skuad timmu sendiri dan Staf pendukung terbaik untuk staf."
+    },
+    "both": "Jika kamu tidak pernah mengedit, Scout Reporter mencakup pemanduan bakat dan penyusunan tim secara gratis. Jika kamu mengedit, FMRTE melakukannya dan Scout Reporter tetap bisa mengurutkan pemain yang kamu temukan.",
+    "faq": {
+      "cheat": {
+        "q": "Apakah Scout Reporter mengedit save-ku seperti FMRTE?",
+        "a": "Tidak. Situs web hanya membaca CSV yang kamu ekspor, dan aplikasi Windows hanya membaca memori game. Keduanya tidak mengubah game atau save-mu."
+      },
+      "price": {
+        "q": "Apakah aku harus membayar FMRTE untuk memandu bakat?",
+        "a": "Menurut situs FMRTE, pemanduan bakat gratis tanpa pendaftaran dan lisensi hanya dibutuhkan untuk menyimpan hasil edit. Scout Reporter gratis untuk semuanya."
+      },
+      "mac": {
+        "q": "Mana yang bisa dipakai di Mac?",
+        "a": "FMRTE punya versi macOS yang membaca game. Scout Reporter membuka CSV yang sudah ada di peramban Mac. Aplikasi desktop dengan pindaian langsungnya hanya untuk Windows."
+      }
+    }
+  }
+}

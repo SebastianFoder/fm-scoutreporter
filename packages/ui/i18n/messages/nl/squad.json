@@ -1,0 +1,236 @@
+{
+  "title": "Selectieanalyse",
+  "intro": "Importeer je selectie, kies de formatie die je speelt en zie je eerste en tweede elftal, waar de selectie dun of zwak is, wie over zijn hoogtepunt heen raakt en welke talenten klaar zijn voor de volgende stap.",
+  "import": {
+    "title": "Je selectie importeren",
+    "titleCount": "{count, plural, one {# speler in je selectie} other {# spelers in je selectie}}",
+    "description": "Exporteer je selectiescherm met de <squad>Squad</squad>- of <hidden>Squad Hidden Attributes</hidden>-weergave (voegt potentieel toe). Los van je scoutingimport bewaard.",
+    "noColumns": "Deze import heeft geen selectiekolommen, dus verhuurde spelers, blessures, elftalstatus en opstelling worden niet gecontroleerd."
+  },
+  "noImport": {
+    "desktop": "Nog geen selectie. Elke scan leest ook de spelers van je eigen club.",
+    "web": "Nog geen selectie geïmporteerd. Kies hierboven je selectie-CSV of laad de testgegevens om rond te kijken.",
+    "usePlayerImportPrompt": "Heb je je selectie al als spelersimport geëxporteerd?",
+    "usePlayerImport": "Gebruik de spelersimport ({count, plural, one {# speler} other {# spelers}}) als je selectie"
+  },
+  "setup": {
+    "title": "Instellingen",
+    "reset": "Herstellen",
+    "availability": "Beschikbaarheid",
+    "includeLoans": "Verhuurde spelers meetellen",
+    "loanHint": "{count} verhuurd aan andere clubs.",
+    "excludeInjured": "Geblesseerde spelers weglaten",
+    "injuredHint": "{count} nu geblesseerd. Aan: de elftallen die je vandaag kunt opstellen."
+  },
+  "cannotFill": {
+    "title": "Je selectie kan deze formatie niet vullen.",
+    "body": "Niemand speelt {positions} als natuurlijke positie, dus het elftal is niet compleet. Alleen natuurlijke posities uit de export tellen."
+  },
+  "footnote": "Elke positie wordt beoordeeld op haar rol (1–20, met het cijfer S++ tot F) en telt alleen spelers die haar als natuurlijke positie hebben. Het eerste elftal heeft de hoogste totaalscore; het tweede elftal is het beste elftal uit alle overige spelers, zodat elke speler één positie dekt.",
+  "unknownPlayer": "Onbekend",
+  "ageShort": "{age} jr",
+  "nobody": "Niemand",
+  "injured": "Geblesseerd",
+  "ability": "Niveau",
+  "stars": {
+    "label": "{hasLabel, select, yes {{label}: {value} van 5 sterren} other {{value} van 5 sterren}}",
+    "title": "{hasLabel, select, yes {{label}: {value} sterren} other {{value} sterren}}"
+  },
+  "days": {
+    "weeks": "{count} wk",
+    "days": "{count} d"
+  },
+  "overview": {
+    "title": "Selectieoverzicht",
+    "firstXi": "Eerste elftal",
+    "firstXiAtPotential": "Eerste elftal bij potentieel",
+    "firstXiAverage": "Gemiddelde eerste elftal",
+    "secondXi": "Tweede elftal",
+    "secondXiAverage": "Gemiddelde tweede elftal",
+    "averageAge": "leeftijd {age}",
+    "unfilled": "{count} niet gevuld",
+    "squadSize": "<num>{count}</num><text>{count, plural, one {speler} other {spelers}}, leeftijd {age}{unavailable, plural, =0 {} other {, # niet kiesbaar}}</text>",
+    "teamSheet": "Opstelling in FM",
+    "teamSheetMatch": "<num>{matching}</num><text>van {count} komen overeen met dit elftal</text>",
+    "pitchChoice": "Elftal op het veld",
+    "legend": {
+      "high": "Moet opgelost",
+      "medium": "In de gaten houden",
+      "click": "Klik op een positie voor de opmerkingen."
+    },
+    "notesAtPosition": "{count, plural, =0 {Niets op te merken op deze positie.} one {# opmerking op deze positie} other {# opmerkingen op deze positie}}",
+    "showAll": "Alles tonen",
+    "nothingToFix": "Niets op te lossen: elke basisspeler zit dicht bij het gemiddelde van het elftal en heeft een vervanger die minder dan 1,5 lager scoort.",
+    "groups": {
+      "fix": {
+        "title": "Oplossen",
+        "blurb": "Posities die je nu punten kosten: gaten, zwakke schakels en dunne bezetting."
+      },
+      "manage": {
+        "title": "Beheren",
+        "blurb": "Elftalstatus die niet bij het elftal past. Regel het bij het volgende contractgesprek."
+      },
+      "develop": {
+        "title": "Ontwikkelen",
+        "blurb": "Jonge spelers die een basisspeler voorbij zullen streven, en opvolgers die klaarstaan."
+      }
+    },
+    "pitchEntry": "{spot}: {hasPlayer, select, yes {{name}, {score}} other {niemand}}{replacing, select, none {} other { in plaats van {replacing}}}{issue, select, high {, moet opgelost} medium {, in de gaten houden} other {}}",
+    "stampLabel": "{name} op {spot}",
+    "injuredBadge": "BLE",
+    "inBadge": "IN"
+  },
+  "findings": {
+    "headline": {
+      "empty": "Niemand speelt hier",
+      "weak": "Zwakke schakel",
+      "no-cover": "Geen vervanger",
+      "drop-off": "Dunne bezetting",
+      "ageing": "Ouder wordende basisspeler",
+      "successor": "Opvolger klaar",
+      "prospect": "Talent",
+      "status-benched": "Basisplaats beloofd",
+      "status-starting": "Basisspeler met lage status"
+    },
+    "severity": {
+      "high": "Hoog",
+      "medium": "Middel"
+    },
+    "empty": {
+      "evidence": "Geen natuurlijke {position} in de selectie{count, plural, one {} other {, # plekken te vullen}}.",
+      "advice": "Haal er een, of school een speler om voor de positie."
+    },
+    "weak": {
+      "evidence": "<delta></delta> ten opzichte van het gemiddelde van het elftal",
+      "advice": "De eerste plek om te versterken."
+    },
+    "noCover": {
+      "evidence": "geen natuurlijke vervanger",
+      "advice": "Bij een blessure of schorsing moet iemand buiten zijn positie spelen."
+    },
+    "dropOff": {
+      "advice": "De vervanger is een niveau lager. Een versterking voor de breedte waard."
+    },
+    "ageing": {
+      "atPotential": "{score} bij potentieel",
+      "adviceSuccessor": "{name} is {age}; de opvolger zit er al dicht bij.",
+      "adviceNone": "{name} is {age} en niemand van 23 of jonger komt in de buurt. Plan een opvolger."
+    },
+    "prospect": {
+      "vs": "t.o.v.",
+      "starsAdvice": "De trainer schat zijn potentieel hoger in dan het niveau ({ability}★) en potentieel ({potential}★) van {starter}. Geef hem speelminuten.",
+      "projectedLabel": "Verwacht bij volledig potentieel",
+      "atPotentialVs": "bij potentieel, t.o.v.",
+      "starterAtPotential": "Basisspeler bij zijn potentieel",
+      "starterToday": "Basisspeler vandaag",
+      "projectedAdvice": "Verwacht {gap} boven {starter}{own, select, yes { bij diens eigen potentieel} other {}}. Geef hem speelminuten."
+    },
+    "statusBenched": {
+      "secondOnly": "alleen tweede elftal",
+      "neither": "in geen van beide elftallen",
+      "advice": "Zijn elftalstatus, {status}, belooft een basisplaats. Laat hem meer spelen of verlaag zijn status."
+    },
+    "statusStarting": {
+      "advice": "Start hier met een lage status. Verhoog die bij het volgende contractgesprek."
+    }
+  },
+  "teamSheet": {
+    "title": "Wijzigingen in je opstelling in FM",
+    "summary": "{matching} van je basisspelers in FM houden hun plek{moves, plural, =0 {} other {, # op een andere positie}}.",
+    "columns": {
+      "out": "Eruit: start nu in FM",
+      "in": "Erin: dit elftal",
+      "gain": "Winst op deze positie"
+    },
+    "out": "Eruit",
+    "in": "Erin",
+    "outDetail": "{picked, select, yes {{pickedAt} in FM} other {Start in FM}}{natural, select, no {, geen natuurlijke {position}} other {}}",
+    "extraStarter": "Niemand: een extra basisspeler",
+    "replacedBy": "vervangen door",
+    "nobodyPlaysThere": "Niemand in dit elftal speelt daar",
+    "newPosition": "nieuwe positie",
+    "alsoMoves": "Verschuift ook:",
+    "to": "naar"
+  },
+  "depth": {
+    "title": "Diepteoverzicht",
+    "intro": "Basisspeler en vervanger op elke positie{potential, select, yes {, bij volledig potentieel} other {}}. Vervangers komen uit het tweede elftal, dus niemand dekt twee plekken.",
+    "columns": {
+      "pos": "Pos",
+      "starter": "Basisspeler",
+      "cover": "Vervanger",
+      "drop": "Verschil",
+      "dropTitle": "Score van de vervanger min die van de basisspeler",
+      "alsoPlays": "Speelt hier ook",
+      "alsoPlaysTitle": "Andere natuurlijke spelers, beste eerst. XI: start elders. 2e: vervangt elders."
+    },
+    "starterAt": "Basisspeler op {spot}",
+    "coverAt": "Vervanger op {spot}",
+    "otherTitle": "{name}, {score}{xi, select, first {, start elders} second {, vervangt elders} other {}}",
+    "firstBadge": "XI",
+    "secondBadge": "2e",
+    "more": "+{count}"
+  },
+  "rest": {
+    "title": "Rest van de selectie",
+    "intro": "{count, plural, one {# speler} other {# spelers}} in geen van beide elftallen, op de positie waar ze het dichtst bij de basisspeler komen.",
+    "columns": {
+      "bestFit": "Beste plek",
+      "score": "Score",
+      "vsStarter": "t.o.v. basis",
+      "vsStarterTitle": "Score min die van de basisspeler op die positie",
+      "potentialTitle": "Score op die positie bij volledig potentieel",
+      "coachRating": "Trainersoordeel",
+      "coachRatingTitle": "Trainersverslag: niveau nu en potentieel, ten opzichte van je selectie",
+      "happiness": "Tevredenheid",
+      "missed": "Gemist",
+      "missedTitle": "Tijd gemist door blessure"
+    },
+    "groups": {
+      "prospect": {
+        "title": "Talenten",
+        "blurb": "Streven een basisspeler voorbij. Geef ze speelminuten."
+      },
+      "young": {
+        "title": "In ontwikkeling",
+        "blurb": "21 of jonger. Verhuren of houden voor training."
+      },
+      "surplus": {
+        "title": "Overbodig",
+        "blurb": "Voorbij de ontwikkelingsleeftijd en in geen van beide elftallen. Verkopen of houden voor de breedte."
+      },
+      "no-fit": {
+        "title": "Geen positie hier",
+        "blurb": "Geen natuurlijke positie in deze formatie."
+      },
+      "away": {
+        "title": "Niet kiesbaar",
+        "blurb": "Geblesseerd of verhuurd."
+      }
+    },
+    "showAll": "Alle {count} tonen",
+    "showFewer": "Minder tonen",
+    "onLoan": "Verhuurd",
+    "scoreAt": "Score op {spot}",
+    "score": "Score",
+    "atFullPotential": "Bij volledig potentieel"
+  },
+  "upgrades": {
+    "title": "Versterkingen uit je scoutingimport",
+    "intro": "Gescoute spelers die op elke positie minstens 0,5 beter zijn dan je zwakste basisspeler, voor dezelfde rol.",
+    "allInSquad": "Iedereen in je spelersimport zit al in de selectie.",
+    "teaser": "Wie uit je scoutinglijst het elftal beter zou maken.",
+    "importHint": "Importeer een scoutingexport (een spelerszoekopdracht) in <link>Spelers</link> om te zien wie elke positie zou versterken.",
+    "columns": {
+      "pos": "Pos",
+      "starter": "Je basisspeler",
+      "best": "Beste gescoute versterkingen"
+    },
+    "times": "×{count}",
+    "none": "Geen versterking in je import voor {positions}."
+  },
+  "trialMissing": {
+    "title": "Die speler zit niet in je scoutingimport.",
+    "body": "Probeer in selectie werkt met spelers uit de spelersimport die nog niet in je selectie zitten. Laad de gegevens waar ze vandaan komen en probeer het opnieuw."
+  }
+}
