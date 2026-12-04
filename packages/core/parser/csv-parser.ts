@@ -126,6 +126,22 @@ function optionalNumeric(v: string | undefined): number | null {
   return Number.isFinite(n) && n > 0 ? n : null;
 }
 
+/** Fields every row sets before the numeric columns (see the row below). */
+const ROW_FIELDS = [
+  "player",
+  "expires",
+  "wage",
+  "rightFoot",
+  "leftFoot",
+  "euNational",
+  "position",
+  "uniqueId",
+  "transferValueRange",
+  "professionalism",
+  "currentAbility",
+  "potentialAbility",
+];
+
 export function parsePlayersCsv(csv: string): PlayerAttributes[] {
   // An export from FM in another language reads as the English one.
   const lines = csvLines(englishExport(csv));
@@ -143,6 +159,23 @@ export function parsePlayersCsv(csv: string): PlayerAttributes[] {
   // Fall back to the Standard view fixed order for anything the header didn't name.
   V1_ORDER.forEach((h, i) => {
     if (!index.has(h) && headers.length === V1_ORDER.length) index.set(h, i);
+  });
+
+  // Which column fills each numeric field is the same for every row, so it is worked out once.
+  // Two headers can alias one field (e.g. "Rushing Out" / "Rushing Out (Tendency)"): the first present wins.
+  const filled = new Set<string>(ROW_FIELDS);
+  const numericColumns: [NumKey, number][] = [];
+  for (const [header, field] of Object.entries(NUMERIC_COLUMNS)) {
+    const i = index.get(header);
+    if (filled.has(field) || i === undefined) continue;
+    filled.add(field);
+    numericColumns.push([field, i]);
+  }
+  // Columns the view doesn't have at all stay 0 and are not flagged: that is the file, not the player.
+  const zeroFields = [...new Set(Object.values(NUMERIC_COLUMNS))].filter((f) => !filled.has(f));
+  const optionalColumns = Object.entries(OPTIONAL_NUMERIC_COLUMNS).flatMap(([header, field]) => {
+    const i = index.get(header);
+    return i === undefined ? [] : [[field, i] as const];
   });
 
   return lines.slice(1).map((line) => {
@@ -172,22 +205,17 @@ export function parsePlayersCsv(csv: string): PlayerAttributes[] {
       potentialAbility: null,
     } as unknown as PlayerAttributes;
 
-    // Two headers can alias one field (e.g. "Rushing Out" / "Rushing Out (Tendency)"): the first present wins.
     const estimated: AttributeKey[] = [];
-    for (const [header, field] of Object.entries(NUMERIC_COLUMNS)) {
-      if (row[field] !== undefined || !index.has(header)) continue;
-      const cell = attributeCell(get(header));
+    for (const [field, i] of numericColumns) {
+      const cell = attributeCell((cols[i] ?? "").trim());
       row[field] = cell.value;
       if (cell.estimated && field !== "age") estimated.push(field);
     }
     if (estimated.length > 0) row.estimatedAttributes = estimated;
-    // Columns the view doesn't have at all stay 0 and are not flagged: that is the file, not the player.
-    for (const field of Object.values(NUMERIC_COLUMNS)) {
-      if (row[field] === undefined) row[field] = 0;
-    }
-    for (const [header, field] of Object.entries(OPTIONAL_NUMERIC_COLUMNS)) {
-      if (!index.has(header) || row[field] !== null) continue;
-      row[field] = optionalNumeric(cols[index.get(header)!]);
+    for (const field of zeroFields) row[field] = 0;
+    for (const [field, i] of optionalColumns) {
+      if (row[field] !== null) continue;
+      row[field] = optionalNumeric(cols[i]);
     }
 
     return row;

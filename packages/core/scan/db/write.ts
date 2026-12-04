@@ -162,8 +162,13 @@ export class ScanDbWriter {
   }
 }
 
-/** Settings for a fast one-off bulk load into a new file (it is thrown away if the import fails). */
-export const BULK_LOAD_PRAGMAS = "PRAGMA journal_mode = OFF; PRAGMA synchronous = OFF; PRAGMA temp_store = MEMORY;";
+/**
+ * Settings for a fast one-off bulk load into a new file (it is thrown away if the import fails). The
+ * person tables are keyed by uid, which arrives in no order, so a page cache big enough for the
+ * tables (256 MB) saves re-reading pages: about 1 s of a 400,000-player import.
+ */
+export const BULK_LOAD_PRAGMAS =
+  "PRAGMA journal_mode = OFF; PRAGMA synchronous = OFF; PRAGMA temp_store = MEMORY; PRAGMA cache_size = -262144;";
 
 /** Write an in-memory scan (the sample scan, tests) into an empty database. */
 export function writeScanFile(db: SqlDatabase, scan: ScanFile): ScanDbCounts {
