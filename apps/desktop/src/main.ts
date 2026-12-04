@@ -39,6 +39,7 @@ import { runReader } from "./reader";
 import { SnapshotStore } from "./snapshots";
 import { startWebServer, type WebServer } from "./server";
 import { APP_ORIGIN, registerAppScheme, serveAppScheme } from "./app-origin";
+import { readBuiltPages } from "./built-pages";
 import { downloadInstaller, findLatestRelease, startInstaller } from "./update";
 
 const isDev = !app.isPackaged;
@@ -50,6 +51,10 @@ const resources = isDev ? null : process.resourcesPath;
 
 const paths = {
   web: resources ? join(resources, "web") : join(repoRoot, "apps", "web", ".next-desktop", "standalone"),
+  /** The build's .next folder inside the standalone server: the prerendered pages and static files. */
+  get next() {
+    return join(this.web, "apps", "web", ".next-desktop");
+  },
   reader: resources
     ? join(resources, "reader", "ScoutReporter.Reader.exe")
     : join(repoRoot, "reader", "dist", "ScoutReporter.Reader.exe"),
@@ -71,6 +76,7 @@ const settingsFile = () => join(userData(), "settings.json");
 
 let settings: DesktopSettings = normaliseSettings({});
 let server: WebServer | null = null;
+let serverStarting: Promise<WebServer> | null = null;
 /**
  * Where the window shows the pages: scoutreporter://app (app-origin.ts), the same on every start so
  * what the pages store survives restarts and updates. In development, next dev's own fixed address.
@@ -436,7 +442,9 @@ async function main() {
   app.on("window-all-closed", () => app.quit());
   app.on("will-quit", () => {
     globalShortcut.unregisterAll();
-    server?.stop();
+    // A server still starting is stopped once it has.
+    if (server) server.stop();
+    else void serverStarting?.then((s) => s.stop(), () => {});
     db.stop();
   });
 
@@ -447,24 +455,34 @@ async function main() {
   if (!isDev) Menu.setApplicationMenu(null);
   await loadSettings();
   registerIpc();
-  try {
-    server = await startWebServer(paths.web);
-  } catch (e) {
+  const starting = startWebServer(paths.web);
+  serverStarting = starting;
+  const failed = async (e: unknown) => {
     const { dialog } = await import("electron");
     dialog.showErrorBox("Scout Reporter", (e as Error).message);
     app.quit();
-    return;
-  }
+  };
   if (process.env.SR_DEV_URL) {
+    try {
+      server = await starting;
+    } catch (e) {
+      await failed(e);
+      return;
+    }
     // next dev runs on a fixed port, and its hot reload needs a websocket to it: load it directly.
     pageOrigin = server.origin;
     applyCsp(server.origin);
   } else {
+    // The window does not wait for the server: the pages' HTML and scripts come from the build on
+    // disk (app-origin.ts), and only what needs the server waits for it.
+    starting.then((s) => (server = s), failed);
     pageOrigin = APP_ORIGIN;
-    serveAppScheme(server.origin, contentSecurityPolicy(), {
-      language: () => settings.language,
-      systemLanguages: () => app.getPreferredSystemLanguages(),
-    });
+    serveAppScheme(
+      starting.then((s) => s.origin),
+      contentSecurityPolicy(),
+      { language: () => settings.language, systemLanguages: () => app.getPreferredSystemLanguages() },
+      readBuiltPages(paths.next),
+    );
   }
   applyHotkey();
   // An installer left from the last update has done its work.

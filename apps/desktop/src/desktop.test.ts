@@ -8,6 +8,7 @@ import { DEFAULT_LOAD_SCOPE, SNAPSHOT_NAME_MAX, cleanSnapshotName, normaliseSett
 import { scanToLines } from "@scoutreporter/core/scan/db/write";
 import type { ScanFile } from "@scoutreporter/core/scan/schema";
 import { compareScanFiles, importJsonFile, importLinesFile, loadScanFile, scanMeta } from "./db-ops";
+import { builtFile } from "./built-pages";
 import { ReaderOutput } from "./reader";
 import { downloadInstaller, findLatestRelease, startInstaller } from "./update";
 import { SCAN_FILE, SnapshotStore, snapshotId } from "./snapshots";
@@ -341,4 +342,26 @@ test("starts the installer as an update, so it keeps the shortcuts and taskbar p
   assert.deepEqual(calls[0].args, ["/S", "--updated", "--force-run"]);
   assert.deepEqual(calls[0].opts, { detached: true, stdio: "ignore" });
   assert.ok(unrefed);
+});
+
+test("pages and static files the build has on disk are served from it, in the server's language", () => {
+  const built = { nextDir: "C:/build/.next", routes: new Set(["/en/desktop", "/fr/desktop", "/en", "/de/faq"]) };
+  const lang = (language: string | null, system: string[] = []) => ({ language: () => language, systemLanguages: () => system });
+  const none = new Headers();
+  const page = (p: string, l = lang(null), h = none) => builtFile(built, p, h, l)?.file.replaceAll("\\", "/");
+
+  assert.equal(page("/desktop"), "C:/build/.next/server/app/en/desktop.html");
+  assert.equal(page("/desktop/"), "C:/build/.next/server/app/en/desktop.html");
+  assert.equal(page("/desktop", lang("fr")), "C:/build/.next/server/app/fr/desktop.html");
+  assert.equal(page("/faq", lang(null, ["de-DE", "en-US"])), "C:/build/.next/server/app/de/faq.html");
+  assert.equal(page("/"), "C:/build/.next/server/app/en.html");
+  assert.equal(page("/fr/desktop"), "C:/build/.next/server/app/fr/desktop.html");
+  // Not prerendered, or a request for page data rather than HTML: the server answers.
+  assert.equal(page("/players/123"), undefined);
+  assert.equal(page("/desktop", lang(null), new Headers({ rsc: "1" })), undefined);
+
+  const asset = builtFile(built, "/_next/static/chunks/a%20b.js", none, lang(null));
+  assert.equal(asset?.file.replaceAll("\\", "/"), "C:/build/.next/static/chunks/a b.js");
+  assert.match(asset?.cacheControl ?? "", /immutable/);
+  assert.equal(builtFile(built, "/_next/static/..%2F..%2Fsecret.txt", none, lang(null)), null);
 });

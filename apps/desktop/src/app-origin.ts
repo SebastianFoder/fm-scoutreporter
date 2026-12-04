@@ -6,8 +6,15 @@
  * port, weights, highlights, formations and the theme would start empty on every launch (and after
  * every update). The window loads scoutreporter://app instead, and every request to it is passed
  * on to the local server: the origin, and with it everything the pages store, stays put.
+ *
+ * Except what is on disk already: the pages are built ahead of time (apps/web/app/[locale]), so a
+ * page's HTML and Next's static files are read straight from the build. That is what lets the
+ * window show the app before the local server has started (a third of a second warm, seconds on
+ * a cold start), and it saves a hop for every script.
  */
+import { pathToFileURL } from "node:url";
 import { net, protocol } from "electron";
+import { builtFile, type BuiltPages, type LanguageHeaders } from "./built-pages";
 
 export const APP_SCHEME = "scoutreporter";
 export const APP_ORIGIN = `${APP_SCHEME}://app`;
@@ -25,26 +32,32 @@ export function registerAppScheme() {
 /** Statuses whose response must not have a body. */
 const NO_BODY = new Set([101, 204, 205, 304]);
 
-/**
- * The headers that pick the pages' language. Chromium sends neither cookies nor Accept-Language on a
- * custom scheme, so the app adds them: the language chosen in the header (kept in the app's
- * settings) as next-intl's NEXT_LOCALE cookie, and Windows' preferred languages.
- */
-export interface LanguageHeaders {
-  /** The chosen language code, or null to follow Windows. */
-  language: () => string | null;
-  /** Windows' preferred languages, most preferred first ("fr-FR", "en-US"). */
-  systemLanguages: () => string[];
-}
 
 /**
- * Pass every scoutreporter://app request to the local server at `backend` (http://127.0.0.1:port),
- * adding the pages' Content Security Policy to each response.
+ * Serve every scoutreporter://app request: from disk when the build has the answer (`built`),
+ * otherwise from the local server at `backend` (http://127.0.0.1:port), once it is up. Every
+ * response gets the pages' Content Security Policy.
  */
-export function serveAppScheme(backend: string, csp: string, lang: LanguageHeaders) {
+export function serveAppScheme(backend: Promise<string>, csp: string, lang: LanguageHeaders, built: BuiltPages | null) {
   protocol.handle(APP_SCHEME, async (request) => {
     const url = new URL(request.url);
     if (url.host !== "app") return new Response("Not found", { status: 404 });
+    if (built && (request.method === "GET" || request.method === "HEAD")) {
+      const local = builtFile(built, url.pathname, request.headers, lang);
+      if (local) {
+        try {
+          const res = await net.fetch(pathToFileURL(local.file).href);
+          if (res.ok) {
+            const answer = new Headers({ "Content-Security-Policy": csp });
+            answer.set("Content-Type", local.contentType ?? res.headers.get("content-type") ?? "application/octet-stream");
+            if (local.cacheControl) answer.set("Cache-Control", local.cacheControl);
+            return new Response(request.method === "HEAD" ? null : res.body, { status: 200, headers: answer });
+          }
+        } catch {
+          // not on disk after all: the server answers
+        }
+      }
+    }
     const hasBody = request.method !== "GET" && request.method !== "HEAD";
     // Fonts (and anything else fetched in CORS mode) come with Origin: scoutreporter://app. Passed
     // on, it makes net.fetch treat the request to the local server as cross-origin, and without
@@ -57,8 +70,10 @@ export function serveAppScheme(backend: string, csp: string, lang: LanguageHeade
     const system = lang.systemLanguages();
     if (system.length > 0) headers.set("accept-language", system.join(","));
     let res: Response;
+    let origin: string;
     try {
-      res = await net.fetch(`${backend}${url.pathname}${url.search}`, {
+      origin = await backend;
+      res = await net.fetch(`${origin}${url.pathname}${url.search}`, {
         method: request.method,
         headers,
         body: hasBody ? request.body : undefined,
@@ -71,7 +86,7 @@ export function serveAppScheme(backend: string, csp: string, lang: LanguageHeade
     }
     const answer = new Headers(res.headers);
     const location = answer.get("location");
-    if (location?.startsWith(backend)) answer.set("location", APP_ORIGIN + location.slice(backend.length));
+    if (location?.startsWith(origin)) answer.set("location", APP_ORIGIN + location.slice(origin.length));
     answer.set("Content-Security-Policy", csp);
     return new Response(NO_BODY.has(res.status) ? null : res.body, { status: res.status, statusText: res.statusText, headers: answer });
   });
