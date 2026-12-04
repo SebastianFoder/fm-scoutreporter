@@ -323,9 +323,10 @@ test("usage stats are on unless turned off", () => {
   assert.equal(normaliseSettings({ usageStats: "no" }).usageStats, true);
 });
 
-test("the language setting is a short language code or null (follow Windows)", () => {
+test("the language setting is a language code or null (follow Windows)", () => {
   assert.equal(normaliseSettings({}).language, null);
   assert.equal(normaliseSettings({ language: "fr" }).language, "fr");
+  assert.equal(normaliseSettings({ language: "es-419" }).language, "es-419");
   assert.equal(normaliseSettings({ language: "fr; path=/" }).language, null);
   assert.equal(normaliseSettings({ language: 5 }).language, null);
 });

@@ -292,7 +292,7 @@ export function normaliseSettings(value: unknown): DesktopSettings {
     hideHidden: v.hideHidden === true,
     checkUpdates: v.checkUpdates !== false,
     usageStats: v.usageStats !== false,
-    // A short language code; the page server ignores one it doesn't have.
-    language: typeof v.language === "string" && /^[a-z]{2,3}$/.test(v.language) ? v.language : null,
+    // A language code ("fr", "es-419"); the page server ignores one it does not have.
+    language: typeof v.language === "string" && /^[a-z]{2,3}(-[0-9a-z]{2,4})?$/i.test(v.language) ? v.language : null,
   };
 }
