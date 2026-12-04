@@ -37,20 +37,27 @@ export class ReaderOutput {
   private buffer = "";
   readonly run: ReaderRun = { done: null, error: null, log: [], exitCode: null };
 
-  constructor(private readonly onProgress: (p: ScanProgress) => void = () => {}) {}
+  constructor(
+    private readonly onProgress: (p: ScanProgress) => void = () => {},
+    private readonly onDone: () => void = () => {},
+  ) {}
 
   push(chunk: string) {
     this.buffer += chunk;
     let nl: number;
     while ((nl = this.buffer.indexOf("\n")) >= 0) {
-      this.line(this.buffer.slice(0, nl).trim());
+      // Off the buffer before it is handled: handling "done" settles the run (finish), which must
+      // not see the line again.
+      const text = this.buffer.slice(0, nl).trim();
       this.buffer = this.buffer.slice(nl + 1);
+      this.line(text);
     }
   }
 
   finish(exitCode: number | null): ReaderRun {
-    if (this.buffer.trim()) this.line(this.buffer.trim());
+    const rest = this.buffer.trim();
     this.buffer = "";
+    if (rest) this.line(rest);
     this.run.exitCode = exitCode;
     if (!this.run.done && !this.run.error) {
       this.run.error = { type: "error", code: "failed", message: `The reader stopped without a result (exit code ${exitCode ?? "none"}).` };
@@ -74,9 +81,12 @@ export class ReaderOutput {
       case "log":
         this.run.log.push(String(msg.message ?? ""));
         break;
-      case "done":
+      case "done": {
+        const first = !this.run.done;
         this.run.done = msg as unknown as ReaderDone;
+        if (first) this.onDone();
         break;
+      }
       case "error":
         this.run.error = { type: "error", code: String(msg.code ?? "failed"), message: String(msg.message ?? "The scan failed.") };
         break;
@@ -84,7 +94,11 @@ export class ReaderOutput {
   }
 }
 
-/** Run `<exe> scan --out <outDir> --db <db> [extraArgs]`. Kills it after `timeoutMs`. */
+/**
+ * Run `<exe> scan --out <outDir> --db <db> [extraArgs]`. Kills it after `timeoutMs`. Settles as
+ * soon as the reader reports `done` (its files are closed by then): a reader that has held a whole
+ * save takes a quarter of a second more to exit.
+ */
 export function runReader(
   exe: string,
   outDir: string,
@@ -94,7 +108,11 @@ export function runReader(
   timeoutMs = 5 * 60_000,
 ): Promise<ReaderRun> {
   return new Promise((resolve) => {
-    const output = new ReaderOutput(onProgress);
+    // Settled by "done" (the timer below exists by then: lines only arrive after the spawn).
+    const output = new ReaderOutput(onProgress, () => {
+      clearTimeout(timer);
+      resolve(output.finish(null));
+    });
     let child;
     try {
       child = spawn(exe, ["scan", "--out", outDir, "--db", db, ...extraArgs], { windowsHide: true, stdio: ["ignore", "pipe", "pipe"] });

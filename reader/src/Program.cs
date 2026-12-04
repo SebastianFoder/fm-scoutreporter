@@ -109,6 +109,7 @@ internal static class Program
         try { owned = gate.WaitOne(0); }
         catch (AbandonedMutexException) { owned = true; }   // the previous holder crashed: take over
         if (!owned) throw new ScanException(ScanError.Busy, "A scan is already running.");
+        bool released = false;
         try
         {
             using var fm = FindFm(out bool denied);
@@ -166,6 +167,11 @@ internal static class Program
             steps.Lap("write");
             Log("Steps: " + StepTimer.Format(result.Timings));
             if (!result.VersionOk) Log(RepinHint(result));
+            // The app goes on as soon as it reads "done" (a whole save takes the process a quarter of
+            // a second to exit): by then the database is closed and the next scan may start.
+            streamed?.Dispose();
+            gate.ReleaseMutex();
+            released = true;
             Emit(w =>
             {
                 w.Prop("type", "done");
@@ -183,7 +189,7 @@ internal static class Program
             });
             return 0;
         }
-        finally { gate.ReleaseMutex(); }
+        finally { if (!released) gate.ReleaseMutex(); }
     }
 
     /// <summary>

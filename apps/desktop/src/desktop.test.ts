@@ -244,6 +244,21 @@ test("reports the reader's error, or a missing result", () => {
   assert.equal(new ReaderOutput().finish(1).error?.code, "failed");
 });
 
+test("settles once when the reader reports done, before it exits", () => {
+  // The app settles the run from the done callback (runReader): that must not see the line again.
+  const settled: (string | undefined)[] = [];
+  const out: ReaderOutput = new ReaderOutput(undefined, () => settled.push(out.finish(null).done?.file));
+  out.push('{"type":"log","message":"Steps: ..."}\n{"type":"done","file":"C:/scan.sqlite","players":1,"staff":0}\n');
+  assert.deepEqual(settled, ["C:/scan.sqlite"]);
+  // The process exiting afterwards changes nothing.
+  assert.equal(out.finish(0).done?.file, "C:/scan.sqlite");
+  assert.deepEqual(settled, ["C:/scan.sqlite"]);
+  // A done line without its newline, seen only at the end, settles too.
+  const late: ReaderOutput = new ReaderOutput(undefined, () => late.finish(null));
+  late.push('{"type":"done","file":"x"}');
+  assert.equal(late.finish(0).done?.file, "x");
+});
+
 // ---------- updates ----------
 
 const releaseFor = (body: Uint8Array, sums: string) => {

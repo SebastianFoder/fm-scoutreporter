@@ -356,8 +356,12 @@ internal sealed unsafe class SqliteWriter : IPersonSink, IDisposable
 
     private static byte[] Utf8(string s) => Encoding.UTF8.GetBytes(s + "\0");
 
+    private bool _disposed;
+
     public void Dispose()
     {
+        if (_disposed) return;
+        _disposed = true;
         // Not committed (the scan failed, or was refused): stop the writing thread and keep nothing.
         if (_queue != null && !_committed)
         {
