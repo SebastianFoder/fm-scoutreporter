@@ -104,6 +104,10 @@
       "title": "F9 aramanı her yerden tarar",
       "body": "Uygulama çalışırken F9, FM içindeyken de Aramayı tara işlevini görür. Bu sırada diğer uygulamalar F9'u almaz."
     },
+    "keepRunning": {
+      "title": "Pencere kapatılınca çalışmaya devam et",
+      "body": "Pencereyi kapatmak onu gizler ve uygulama sistem tepsisinde kalır; böylece anında yeniden açılır ve F9 taramaya devam eder. Tepsi simgesinden çıkabilirsiniz."
+    },
     "database": "Veritabanı",
     "databases": {
       "men": "Erkekler",

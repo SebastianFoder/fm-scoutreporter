@@ -104,6 +104,10 @@
       "title": "F9 scanne votre recherche depuis n’importe où",
       "body": "Tant que l’appli tourne, F9 lance Scanner la recherche, y compris dans FM. Les autres applis ne reçoivent plus F9 pendant ce temps."
     },
+    "keepRunning": {
+      "title": "Continuer en arrière-plan quand la fenêtre est fermée",
+      "body": "Fermer la fenêtre la masque et l'application reste dans la zone de notification : elle se rouvre instantanément et F9 continue de scanner. Quittez-la depuis l'icône."
+    },
     "database": "Base de données",
     "databases": {
       "men": "Hommes",

@@ -104,6 +104,10 @@
       "title": "F9 skannar din sökning var du än är",
       "body": "Medan appen körs gör F9 Skanna sökning, även inne i FM. Andra appar får inte F9 under tiden."
     },
+    "keepRunning": {
+      "title": "Fortsätt köra när fönstret stängs",
+      "body": "När du stänger fönstret döljs det och appen ligger kvar i meddelandefältet, så den öppnas direkt igen och F9 fortsätter att skanna. Avsluta via ikonen."
+    },
     "database": "Databas",
     "databases": {
       "men": "Herrar",

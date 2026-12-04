@@ -104,6 +104,10 @@
       "title": "F9 scant je zoekopdracht vanuit elk venster",
       "body": "Zolang de app draait, doet F9 Zoekopdracht scannen, ook in FM. Andere apps krijgen F9 in die tijd niet."
     },
+    "keepRunning": {
+      "title": "Blijven draaien als het venster sluit",
+      "body": "Het venster sluiten verbergt het en de app blijft in het systeemvak, zodat hij meteen weer opent en F9 blijft scannen. Afsluiten doe je via het pictogram in het systeemvak."
+    },
     "database": "Database",
     "databases": {
       "men": "Mannen",

@@ -104,6 +104,10 @@
       "title": "F9 scannt Ihre Suche von überall",
       "body": "Solange die App läuft, löst F9 „Suche scannen“ aus, auch in FM. Andere Apps erhalten F9 in dieser Zeit nicht."
     },
+    "keepRunning": {
+      "title": "Weiterlaufen, wenn das Fenster geschlossen wird",
+      "body": "Beim Schließen wird das Fenster nur ausgeblendet und die App bleibt im Infobereich. So öffnet sie sich sofort wieder und F9 scannt weiter. Beenden über das Symbol im Infobereich."
+    },
     "database": "Datenbank",
     "databases": {
       "men": "Männer",

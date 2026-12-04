@@ -25,6 +25,9 @@ extraResources:
     to: LICENSE
   - from: ../../THIRD_PARTY_NOTICES.md
     to: THIRD_PARTY_NOTICES.md
+  # The tray icon of the app kept running in the background (tray.ts).
+  - from: build/icon.ico
+    to: icon.ico
   # "Load sample scan".
   - from: ../../packages/core/fixtures/scan-sample.json
     to: sample/scan-sample.json

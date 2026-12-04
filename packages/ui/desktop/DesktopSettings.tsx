@@ -106,6 +106,9 @@ export function DesktopSettingsPanel() {
         <Toggle title={t("hotkey.title")} checked={settings.hotkey} onChange={(hotkey) => void updateSettings({ hotkey })}>
           {t("hotkey.body")}
         </Toggle>
+        <Toggle title={t("keepRunning.title")} checked={settings.keepRunning} onChange={(keepRunning) => void updateSettings({ keepRunning })}>
+          {t("keepRunning.body")}
+        </Toggle>
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
           <label className="flex items-center gap-2">
             <span className="font-semibold">{t("database")}</span>

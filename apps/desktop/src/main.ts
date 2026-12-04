@@ -40,6 +40,7 @@ import { SnapshotStore } from "./snapshots";
 import { startWebServer, type WebServer } from "./server";
 import { APP_ORIGIN, registerAppScheme, serveAppScheme } from "./app-origin";
 import { readBuiltPages } from "./built-pages";
+import { createTray } from "./tray";
 import { downloadInstaller, findLatestRelease, startInstaller } from "./update";
 
 const isDev = !app.isPackaged;
@@ -63,6 +64,7 @@ const paths = {
     : join(repoRoot, "packages", "core", "fixtures", "scan-sample.json"),
   preload: join(appRoot, "dist", "preload.js"),
   dbProcess: join(appRoot, "dist", "db-process.js"),
+  trayIcon: resources ? join(resources, "icon.ico") : join(appRoot, "build", "icon.ico"),
 };
 
 // `--user-data-dir=<folder>` keeps settings, scans and the browser profile there instead of
@@ -83,6 +85,31 @@ let serverStarting: Promise<WebServer> | null = null;
  */
 let pageOrigin = "";
 let win: BrowserWindow | null = null;
+let tray: ReturnType<typeof createTray> | null = null;
+/** Set once the app is really quitting (tray Quit, an update): the window may close then. */
+let quitting = false;
+
+/** Show the window (kept hidden in the background, or minimized), or open it again. */
+function showWindow() {
+  if (!win) {
+    void createWindow();
+    return;
+  }
+  if (win.isMinimized()) win.restore();
+  win.show();
+  win.focus();
+}
+
+/** The tray icon while the app keeps running in the background (the keepRunning setting). */
+function applyTray() {
+  if (settings.keepRunning && !tray) {
+    tray = createTray(paths.trayIcon, { show: showWindow, quit: () => app.quit() });
+  } else if (!settings.keepRunning && tray) {
+    tray.destroy();
+    tray = null;
+  }
+  tray?.setLanguage(settings.language, app.getPreferredSystemLanguages());
+}
 
 // Has to happen before the app is ready.
 registerAppScheme();
@@ -107,6 +134,7 @@ async function saveSettings(patch: unknown) {
   await writeFile(settingsFile(), JSON.stringify(settings, null, 2));
   applyHotkey();
   applyUpdateChecks();
+  applyTray();
   return settings;
 }
 
@@ -422,6 +450,13 @@ async function createWindow() {
       if (/^https?:\/\//.test(url)) void shell.openExternal(url);
     }
   });
+  // Kept running in the background: closing only hides the window, so the next open is instant.
+  win.on("close", (event) => {
+    if (settings.keepRunning && !quitting) {
+      event.preventDefault();
+      win?.hide();
+    }
+  });
   win.on("closed", () => {
     win = null;
   });
@@ -433,13 +468,14 @@ async function main() {
     app.quit();
     return;
   }
-  app.on("second-instance", () => {
-    if (win) {
-      if (win.isMinimized()) win.restore();
-      win.focus();
-    }
+  // Opening the app again (shortcut, Start menu) while it runs shows the running one.
+  app.on("second-instance", () => showWindow());
+  app.on("window-all-closed", () => {
+    if (!settings.keepRunning || quitting) app.quit();
   });
-  app.on("window-all-closed", () => app.quit());
+  app.on("before-quit", () => {
+    quitting = true;
+  });
   app.on("will-quit", () => {
     globalShortcut.unregisterAll();
     // A server still starting is stopped once it has.
@@ -485,6 +521,7 @@ async function main() {
     );
   }
   applyHotkey();
+  applyTray();
   // An installer left from the last update has done its work.
   void rm(updateDir(), { recursive: true, force: true }).catch(() => {});
   await createWindow();

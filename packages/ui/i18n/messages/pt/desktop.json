@@ -104,6 +104,10 @@
       "title": "F9 lê a sua pesquisa em qualquer lado",
       "body": "Enquanto a app estiver aberta, F9 faz Ler pesquisa, também dentro do FM. Entretanto, as outras apps não recebem o F9."
     },
+    "keepRunning": {
+      "title": "Continuar a correr quando a janela é fechada",
+      "body": "Fechar a janela apenas a esconde e a aplicação fica na área de notificação, por isso abre de novo instantaneamente e o F9 continua a fazer scans. Sai a partir do ícone."
+    },
     "database": "Base de dados",
     "databases": {
       "men": "Masculina",
