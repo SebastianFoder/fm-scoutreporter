@@ -25,3 +25,10 @@ export function createScanDb(file: string): ScanDb {
   db.exec(BULK_LOAD_PRAGMAS);
   return db;
 }
+
+/** Open a scan database the reader has just filled, to finish it (indexes, statistics) in bulk. */
+export function openScanDbForFinishing(file: string): ScanDb {
+  const db = new DatabaseSync(file);
+  db.exec(BULK_LOAD_PRAGMAS);
+  return db;
+}

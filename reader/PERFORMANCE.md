@@ -20,7 +20,7 @@ diagnostics.txt, and in the `timings` object of the `done` line.
 | pick | Search scans only: picks the people to read (the search result and your club) |
 | read people | Reads the picked people's fields: name, attributes, contract, club, personality |
 | diagnostics | diagnostics.txt, and keeping only the search (`--only-search`) |
-| write | Writes scan.ndjson |
+| write | Writes the scan database (`--sqlite`; a whole save is written while it is read, so this is the rest) or scan.ndjson |
 
 The app adds its own part to the scan log and diagnostics.txt: `App: reader ... (start to finish),
 import ...`. `node apps/desktop/scripts/time-scan.mjs` (or `bun run desktop:time-scan`) times
@@ -55,6 +55,40 @@ after, full:    open 291 ms, version 69 ms, find 977 ms, merge 126 ms, contracts
 Reading people in a full scan varies with how busy the PC is (4 to 8 s in the same session). The
 first scan after a new reader was installed took 12 s once, while Windows checked the new exe; it
 did not happen again.
+
+## A whole save, 2026-12-04
+
+The same scan, 395k players and 171k staff (FM27 27.1.1, FM running, not paused), in the app from
+Scan save to stored, three runs each:
+
+| | Before | After |
+|---|---|---|
+| Reader | 9.4 to 14 s | 4.7 s |
+| App: importing the lines file / finishing the database | 6.2 to 7.3 s | 0.7 s |
+| Total | 15.7 to 22 s | 5.4 s |
+
+- The reader writes the scan database itself (`--sqlite`, `SqliteWriter.cs`), with Windows' own
+  SQLite, instead of 780 MB of JSON lines that the app then parsed and imported. The database holds
+  the same rows, ids included: checked by filling one from `--sqlite` and importing the same run's
+  lines file (`--also-lines`) into another, table by table.
+- A whole save is written while it is read: people are read in batches of 8,192, each finished
+  batch goes to the writing thread, and the reading threads also work out each row's values, so the
+  one writing thread only binds them. Binds skip the GC transition, and the connection has no mutex.
+- Server GC: with workstation GC, collections for the writing thread stopped the 8 reading threads
+  (reading people went from 3.5 s to 5 s). About 0.4 GB more at the peak (3.6 GB).
+- Nations and teams are read once per scan, not once per person (a team's club name, reputation and
+  competition are several pages): reading people without writing went from 3.5 s to 1.8 s, with
+  the same values (checked for every person of a whole save against reading them directly).
+- The app's part is now the indexes and statistics (0.7 s).
+
+```
+after, full:  open 137 ms, version 69 ms, find 817 ms, merge 137 ms, contracts 163 ms, squads 184 ms,
+              date 35 ms, search 1 ms, read people 2,198 ms, diagnostics 20 ms, write 338 ms
+              App: reader 4.75 s (start to finish), indexes 680 ms, total 5.43 s
+```
+
+Reading people is now held back by the one writing thread (SQLite inserts into the uid-keyed tables
+take about 1.3 s of it): without writing it takes 1.8 s.
 
 ## The retry
 

@@ -104,6 +104,10 @@
       "title": "F9 scans your search from anywhere",
       "body": "While the app runs, F9 does Scan search, also inside FM. Other apps do not get F9 meanwhile."
     },
+    "keepRunning": {
+      "title": "Keep running when the window is closed",
+      "body": "Closing the window hides it and the app stays in the tray, so it opens again instantly and F9 keeps scanning. Quit from the tray icon."
+    },
     "database": "Database",
     "databases": {
       "men": "Men",

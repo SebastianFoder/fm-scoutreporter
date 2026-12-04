@@ -8,8 +8,8 @@
  *   sample/     scan-sample.json (the "Load sample scan" button)
  * User data (%APPDATA%/Scout Reporter): settings.json, scans/<id>/scan.sqlite, scans/latest (work dir).
  *
- * A scan: the reader writes scans/latest/scan.ndjson (one JSON object per line), the database process
- * (db-process.ts) imports it into a new scan.sqlite, and the store keeps it. Scan search (and F9)
+ * A scan: the database process (db-process.ts) makes an empty scan database, the reader fills it
+ * while it reads FM (--sqlite), the database process adds the indexes, and the store keeps it. Scan search (and F9)
  * keeps FM's search result and your club. Scan club keeps your club and its loans. Scan save keeps
  * the whole save. Growth compares two scans in SQL.
  */
@@ -35,10 +35,12 @@ import { compareVersions } from "@scoutreporter/core/desktop/releases";
 import type { GrowthSort } from "@scoutreporter/core/scan/growth";
 import { DbClient } from "./db-client";
 import type { ImportResult } from "./db-ops";
-import { runReader } from "./reader";
+import { runReader, type ReaderRun } from "./reader";
 import { SnapshotStore } from "./snapshots";
 import { startWebServer, type WebServer } from "./server";
 import { APP_ORIGIN, registerAppScheme, serveAppScheme } from "./app-origin";
+import { readBuiltPages } from "./built-pages";
+import { createTray } from "./tray";
 import { downloadInstaller, findLatestRelease, startInstaller } from "./update";
 
 const isDev = !app.isPackaged;
@@ -50,6 +52,10 @@ const resources = isDev ? null : process.resourcesPath;
 
 const paths = {
   web: resources ? join(resources, "web") : join(repoRoot, "apps", "web", ".next-desktop", "standalone"),
+  /** The build's .next folder inside the standalone server: the prerendered pages and static files. */
+  get next() {
+    return join(this.web, "apps", "web", ".next-desktop");
+  },
   reader: resources
     ? join(resources, "reader", "ScoutReporter.Reader.exe")
     : join(repoRoot, "reader", "dist", "ScoutReporter.Reader.exe"),
@@ -58,6 +64,7 @@ const paths = {
     : join(repoRoot, "packages", "core", "fixtures", "scan-sample.json"),
   preload: join(appRoot, "dist", "preload.js"),
   dbProcess: join(appRoot, "dist", "db-process.js"),
+  trayIcon: resources ? join(resources, "icon.ico") : join(appRoot, "build", "icon.ico"),
 };
 
 // `--user-data-dir=<folder>` keeps settings, scans and the browser profile there instead of
@@ -71,20 +78,46 @@ const settingsFile = () => join(userData(), "settings.json");
 
 let settings: DesktopSettings = normaliseSettings({});
 let server: WebServer | null = null;
+let serverStarting: Promise<WebServer> | null = null;
 /**
  * Where the window shows the pages: scoutreporter://app (app-origin.ts), the same on every start so
  * what the pages store survives restarts and updates. In development, next dev's own fixed address.
  */
 let pageOrigin = "";
 let win: BrowserWindow | null = null;
+let tray: ReturnType<typeof createTray> | null = null;
+/** Set once the app is really quitting (tray Quit, an update): the window may close then. */
+let quitting = false;
+
+/** Show the window (kept hidden in the background, or minimized), or open it again. */
+function showWindow() {
+  if (!win) {
+    void createWindow();
+    return;
+  }
+  if (win.isMinimized()) win.restore();
+  win.show();
+  win.focus();
+}
+
+/** The tray icon while the app keeps running in the background (the keepRunning setting). */
+function applyTray() {
+  if (settings.keepRunning && !tray) {
+    tray = createTray(paths.trayIcon, { show: showWindow, quit: () => app.quit() });
+  } else if (!settings.keepRunning && tray) {
+    tray.destroy();
+    tray = null;
+  }
+  tray?.setLanguage(settings.language, app.getPreferredSystemLanguages());
+}
 
 // Has to happen before the app is ready.
 registerAppScheme();
 let scanning: Promise<ScanOutcome> | null = null;
 const db = new DbClient(paths.dbProcess);
 
-/** Share of the progress bar for reading FM; importing into the database takes the rest. */
-const READ_SHARE = 0.7;
+/** Share of the progress bar for reading FM (and writing the database); finishing it takes the rest. */
+const READ_SHARE = 0.95;
 
 async function loadSettings() {
   try {
@@ -101,6 +134,7 @@ async function saveSettings(patch: unknown) {
   await writeFile(settingsFile(), JSON.stringify(settings, null, 2));
   applyHotkey();
   applyUpdateChecks();
+  applyTray();
   return settings;
 }
 
@@ -227,31 +261,37 @@ async function doScan(scope: ScanScope): Promise<ScanOutcome> {
     const previousExists = (await store().list()).some((s) => !s.sample);
     const started = performance.now();
     const scopeArgs = scope === "club" ? ["--only-club"] : scope === "search" ? ["--only-search"] : [];
-    const run = await runReader(
-      paths.reader,
-      workDir,
-      settings.database,
-      (p: ScanProgress) => send(IPC.scanProgress, { phase: p.phase, progress: p.progress * READ_SHARE }),
-      [...scopeArgs, ...(previousExists ? ["--previous-exists"] : [])],
-    );
+    // The reader writes the scan database itself, while it reads (a whole save as JSON took longer
+    // to write, read back and import than reading FM): the app makes it empty, with the tables.
+    const target = join(workDir, "scan.sqlite");
+    const filling = `${target}.filling`;
+    let run: ReaderRun;
+    try {
+      await db.request({ op: "create-reader-db", file: filling });
+      run = await runReader(
+        paths.reader,
+        workDir,
+        settings.database,
+        (p: ScanProgress) => send(IPC.scanProgress, { phase: p.phase, progress: p.progress * READ_SHARE }),
+        [...scopeArgs, ...(previousExists ? ["--previous-exists"] : []), "--sqlite", filling],
+      );
+    } catch (e) {
+      run = { done: null, error: { type: "error", code: "failed", message: (e as Error).message }, log: [], exitCode: null };
+    }
     const readerMs = performance.now() - started;
+    if (!run.done) await rm(filling, { force: true }).catch(() => {});
     if (run.done) {
-      const target = join(workDir, "scan.sqlite");
       try {
         send(IPC.scanProgress, { phase: "importing", progress: READ_SHARE });
-        const importStarted = performance.now();
-        const imported = await db.request<ImportResult>({ op: "import-lines", source: run.done.file, target }, (share) =>
-          send(IPC.scanProgress, { phase: "importing", progress: READ_SHARE + share * (1 - READ_SHARE) }),
-        );
+        const finishStarted = performance.now();
+        const imported = await db.request<ImportResult>({ op: "finish-reader-db", source: run.done.file, target });
         // How long the app's part took, next to the reader's own steps in diagnostics.txt.
-        const timing = `App: reader ${ms(readerMs)} (start to finish), import ${ms(performance.now() - importStarted)}`;
+        const timing = `App: reader ${ms(readerMs)} (start to finish), indexes ${ms(performance.now() - finishStarted)}`;
         const diagnostics = join(workDir, "diagnostics.txt");
         await appendFile(diagnostics, `
 ${timing}
 `).catch(() => {});
         const { snapshot } = await store().add(target, imported, settings.retention, { diagnostics });
-        // The lines file is several times bigger than the database: drop it once imported.
-        await rm(run.done.file, { force: true });
         outcome = { ok: true, snapshot, log: [...run.log, `${timing}, total ${ms(performance.now() - started)}`] };
       } catch (e) {
         outcome = { ok: false, code: "failed", message: `The scan could not be stored: ${(e as Error).message}`, log: run.log };
@@ -416,6 +456,13 @@ async function createWindow() {
       if (/^https?:\/\//.test(url)) void shell.openExternal(url);
     }
   });
+  // Kept running in the background: closing only hides the window, so the next open is instant.
+  win.on("close", (event) => {
+    if (settings.keepRunning && !quitting) {
+      event.preventDefault();
+      win?.hide();
+    }
+  });
   win.on("closed", () => {
     win = null;
   });
@@ -427,16 +474,19 @@ async function main() {
     app.quit();
     return;
   }
-  app.on("second-instance", () => {
-    if (win) {
-      if (win.isMinimized()) win.restore();
-      win.focus();
-    }
+  // Opening the app again (shortcut, Start menu) while it runs shows the running one.
+  app.on("second-instance", () => showWindow());
+  app.on("window-all-closed", () => {
+    if (!settings.keepRunning || quitting) app.quit();
   });
-  app.on("window-all-closed", () => app.quit());
+  app.on("before-quit", () => {
+    quitting = true;
+  });
   app.on("will-quit", () => {
     globalShortcut.unregisterAll();
-    server?.stop();
+    // A server still starting is stopped once it has.
+    if (server) server.stop();
+    else void serverStarting?.then((s) => s.stop(), () => {});
     db.stop();
   });
 
@@ -447,26 +497,37 @@ async function main() {
   if (!isDev) Menu.setApplicationMenu(null);
   await loadSettings();
   registerIpc();
-  try {
-    server = await startWebServer(paths.web);
-  } catch (e) {
+  const starting = startWebServer(paths.web);
+  serverStarting = starting;
+  const failed = async (e: unknown) => {
     const { dialog } = await import("electron");
     dialog.showErrorBox("Scout Reporter", (e as Error).message);
     app.quit();
-    return;
-  }
+  };
   if (process.env.SR_DEV_URL) {
+    try {
+      server = await starting;
+    } catch (e) {
+      await failed(e);
+      return;
+    }
     // next dev runs on a fixed port, and its hot reload needs a websocket to it: load it directly.
     pageOrigin = server.origin;
     applyCsp(server.origin);
   } else {
+    // The window does not wait for the server: the pages' HTML and scripts come from the build on
+    // disk (app-origin.ts), and only what needs the server waits for it.
+    starting.then((s) => (server = s), failed);
     pageOrigin = APP_ORIGIN;
-    serveAppScheme(server.origin, contentSecurityPolicy(), {
-      language: () => settings.language,
-      systemLanguages: () => app.getPreferredSystemLanguages(),
-    });
+    serveAppScheme(
+      starting.then((s) => s.origin),
+      contentSecurityPolicy(),
+      { language: () => settings.language, systemLanguages: () => app.getPreferredSystemLanguages() },
+      readBuiltPages(paths.next),
+    );
   }
   applyHotkey();
+  applyTray();
   // An installer left from the last update has done its work.
   void rm(updateDir(), { recursive: true, force: true }).catch(() => {});
   await createWindow();

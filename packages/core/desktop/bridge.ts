@@ -148,6 +148,11 @@ export interface DesktopSettings {
   retention: number;
   /** F9 starts a search scan from anywhere (also inside FM) while the app runs. */
   hotkey: boolean;
+  /**
+   * Closing the window hides it and the app stays in the tray, so opening it again is instant (and
+   * F9 keeps working). Quit from the tray icon.
+   */
+  keepRunning: boolean;
   /** Which half of FM's database to scan. */
   database: "men" | "women" | "both";
   /** Hide CA, PA and hidden attributes (for players who consider them cheating). */
@@ -167,6 +172,7 @@ export interface DesktopSettings {
 export const DEFAULT_DESKTOP_SETTINGS: DesktopSettings = {
   retention: 10,
   hotkey: true,
+  keepRunning: true,
   database: "men",
   hideHidden: false,
   checkUpdates: true,
@@ -281,11 +287,12 @@ export function normaliseSettings(value: unknown): DesktopSettings {
   return {
     retention: clampInt(v.retention, 1, 500, DEFAULT_DESKTOP_SETTINGS.retention),
     hotkey: typeof v.hotkey === "boolean" ? v.hotkey : DEFAULT_DESKTOP_SETTINGS.hotkey,
+    keepRunning: typeof v.keepRunning === "boolean" ? v.keepRunning : DEFAULT_DESKTOP_SETTINGS.keepRunning,
     database: v.database === "women" || v.database === "both" ? v.database : "men",
     hideHidden: v.hideHidden === true,
     checkUpdates: v.checkUpdates !== false,
     usageStats: v.usageStats !== false,
-    // A short language code; the page server ignores one it doesn't have.
-    language: typeof v.language === "string" && /^[a-z]{2,3}$/.test(v.language) ? v.language : null,
+    // A language code ("fr", "es-419"); the page server ignores one it does not have.
+    language: typeof v.language === "string" && /^[a-z]{2,3}(-[0-9a-z]{2,4})?$/i.test(v.language) ? v.language : null,
   };
 }

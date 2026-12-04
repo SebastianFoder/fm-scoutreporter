@@ -104,6 +104,10 @@
       "title": "F9 memindai pencarianmu dari mana saja",
       "body": "Selama aplikasi berjalan, F9 menjalankan Pindai pencarian, juga di dalam FM. Aplikasi lain tidak menerima F9 selama itu."
     },
+    "keepRunning": {
+      "title": "Tetap berjalan saat jendela ditutup",
+      "body": "Menutup jendela hanya menyembunyikannya dan aplikasi tetap di baki sistem, jadi terbuka lagi seketika dan F9 tetap bisa memindai. Keluar lewat ikon di baki."
+    },
     "database": "Database",
     "databases": {
       "men": "Pria",

@@ -59,7 +59,31 @@ internal static class DumpWriter
         j.BeginObj();
         j.Prop("schema", Schema);
         j.Prop("schemaVersion", SchemaVersion);
-        j.Key("meta"); j.BeginObj();
+        j.Key("meta");
+        WriteMeta(j, r, readerVersion, db, scannedAt);
+        j.EndObj();
+        j.NewLine();
+
+        // Then one person per line.
+        foreach (var p in r.Players) { WritePlayer(j, p); j.NewLine(); }
+        foreach (var s in r.Staff) { WriteStaff(j, s); j.NewLine(); }
+    }
+
+    /// <summary>The meta object alone, as JSON (the scan database keeps it in its meta table).</summary>
+    public static string MetaJson(ScanResult r, string readerVersion, DatabaseChoice db, DateTime scannedAt)
+    {
+        var sw = new StringWriter();
+        using (var j = new JsonWriter(sw))
+        {
+            WriteMeta(j, r, readerVersion, db, scannedAt);
+            j.Close();
+        }
+        return sw.ToString();
+    }
+
+    private static void WriteMeta(JsonWriter j, ScanResult r, string readerVersion, DatabaseChoice db, DateTime scannedAt)
+    {
+        j.BeginObj();
         j.Prop("scannedAt", scannedAt.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ", System.Globalization.CultureInfo.InvariantCulture));
         j.Prop("readerVersion", readerVersion);
         j.Prop("game", r.Game);
@@ -79,12 +103,6 @@ internal static class DumpWriter
         j.Prop("searchStaff", r.SearchStaff);
         j.Prop("scope", r.Scope.ToString().ToLowerInvariant());
         j.EndObj();
-        j.EndObj();
-        j.NewLine();
-
-        // Then one person per line.
-        foreach (var p in r.Players) { WritePlayer(j, p); j.NewLine(); }
-        foreach (var s in r.Staff) { WriteStaff(j, s); j.NewLine(); }
     }
 
     private static void WriteCommon(JsonWriter j, Person p)

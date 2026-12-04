@@ -31,32 +31,38 @@ export function detectDelimiter(headerLine: string): CsvDelimiter {
 export function splitCsvLine(line: string, delimiter: CsvDelimiter): string[] {
   if (!line.includes('"')) return line.split(delimiter).map((x) => x.trim());
 
+  // Plain text between quotes and delimiters is copied in slices rather than a character at a time:
+  // a full-database import splits millions of cells.
+  const QUOTE = 34;
+  const delim = delimiter.charCodeAt(0);
   const out: string[] = [];
   let cur = "";
+  let from = 0;
   let inQuotes = false;
   for (let i = 0; i < line.length; i += 1) {
-    const ch = line[i];
+    const ch = line.charCodeAt(i);
     if (inQuotes) {
-      if (ch === '"') {
-        if (line[i + 1] === '"') {
+      if (ch === QUOTE) {
+        cur += line.slice(from, i);
+        if (line.charCodeAt(i + 1) === QUOTE) {
           cur += '"';
           i += 1;
         } else {
           inQuotes = false;
         }
-      } else {
-        cur += ch;
+        from = i + 1;
       }
-    } else if (ch === '"') {
+    } else if (ch === QUOTE) {
+      cur += line.slice(from, i);
       inQuotes = true;
-    } else if (ch === delimiter) {
-      out.push(cur.trim());
+      from = i + 1;
+    } else if (ch === delim) {
+      out.push((cur + line.slice(from, i)).trim());
       cur = "";
-    } else {
-      cur += ch;
+      from = i + 1;
     }
   }
-  out.push(cur.trim());
+  out.push((cur + line.slice(from)).trim());
   return out;
 }
 

@@ -104,6 +104,10 @@
       "title": "F9 scanner din søgning hvor som helst fra",
       "body": "Mens appen kører, udfører F9 Scan søgning, også inde i FM. Andre apps får ikke F9 imens."
     },
+    "keepRunning": {
+      "title": "Bliv kørende, når vinduet lukkes",
+      "body": "Når du lukker vinduet, skjules det, og appen bliver i proceslinjens ikonområde, så den åbner igen med det samme, og F9 bliver ved med at scanne. Afslut fra ikonet."
+    },
     "database": "Database",
     "databases": {
       "men": "Herrer",

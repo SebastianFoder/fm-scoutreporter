@@ -9,10 +9,16 @@ import { readFile, rename } from "node:fs/promises";
 import { createInterface } from "node:readline";
 import type { GrowthPage, GrowthQuery, LoadScope, LoadedScan } from "@scoutreporter/core/desktop/bridge";
 import { prepareGrowth, queryGrowth, type PreparedGrowth } from "@scoutreporter/core/scan/db/growth";
-import { createScanDb, openScanDb, openScratchDb, type ScanDb } from "@scoutreporter/core/scan/db/open";
+import { createScanDb, openScanDb, openScanDbForFinishing, openScratchDb, type ScanDb } from "@scoutreporter/core/scan/db/open";
 import { assertScanDb, loadScan, readScanMeta } from "@scoutreporter/core/scan/db/read";
-import { importScanLines, writeScanFile, type ScanDbCounts } from "@scoutreporter/core/scan/db/write";
-import { assertScanFile, type ScanMeta } from "@scoutreporter/core/scan/schema";
+import {
+  createScanTables,
+  finishScanDb,
+  importScanLines,
+  writeScanFile,
+  type ScanDbCounts,
+} from "@scoutreporter/core/scan/db/write";
+import { SCAN_SCHEMA_VERSION, assertScanFile, type ScanMeta } from "@scoutreporter/core/scan/schema";
 
 export interface ImportResult {
   meta: ScanMeta;
@@ -108,8 +114,49 @@ export function compareScanFiles(file: string, otherFile: string, query: GrowthQ
   return queryGrowth(growthCache.db, growthCache.prepared, query);
 }
 
+/**
+ * The empty database the reader fills itself (`--sqlite`): only the tables, defined here once. A
+ * file left from an earlier scan is replaced.
+ */
+export function createReaderDb(file: string): void {
+  rmSync(file, { force: true });
+  const db = createScanDb(file);
+  try {
+    createScanTables(db);
+  } finally {
+    db.close();
+  }
+}
+
+/**
+ * Turn the database the reader filled (`source`, see createReaderDb) into `target`: check it is a
+ * scan of this format, add the indexes and statistics, and move it into place.
+ */
+export async function finishReaderDb(source: string, target: string): Promise<ImportResult> {
+  const db = openScanDbForFinishing(source);
+  let result: { meta: ScanMeta; counts: ScanDbCounts };
+  try {
+    assertScanDb(db);
+    const version = Number((db.prepare("SELECT value FROM meta WHERE key = 'schemaVersion'").get() as { value: string } | undefined)?.value);
+    if (version !== SCAN_SCHEMA_VERSION) {
+      throw new Error(`Scan format version ${String(version)} is not supported (expected ${SCAN_SCHEMA_VERSION}).`);
+    }
+    const meta = readScanMeta(db);
+    result = { meta, counts: finishScanDb(db) };
+    db.close();
+  } catch (e) {
+    db.close();
+    rmSync(source, { force: true });
+    throw e;
+  }
+  await rename(source, target);
+  return { ...result, bytes: statSync(target).size };
+}
+
 /** The requests db-process.ts answers. */
 export type DbRequest =
+  | { op: "create-reader-db"; file: string }
+  | { op: "finish-reader-db"; source: string; target: string }
   | { op: "import-lines"; source: string; target: string }
   | { op: "import-json"; source: string; target: string }
   | { op: "load"; file: string; scope: LoadScope }
@@ -117,6 +164,10 @@ export type DbRequest =
 
 export async function handleDbRequest(req: DbRequest, onProgress: (share: number) => void): Promise<unknown> {
   switch (req.op) {
+    case "create-reader-db":
+      return createReaderDb(req.file);
+    case "finish-reader-db":
+      return finishReaderDb(req.source, req.target);
     case "import-lines":
       return importLinesFile(req.source, req.target, onProgress);
     case "import-json":

@@ -104,6 +104,10 @@
       "title": "F9 skanuje wyszukiwanie z dowolnego miejsca",
       "body": "Gdy aplikacja działa, F9 uruchamia Skanuj wyszukiwanie, także w FM. Inne aplikacje w tym czasie nie otrzymują F9."
     },
+    "keepRunning": {
+      "title": "Działaj dalej po zamknięciu okna",
+      "body": "Zamknięcie okna tylko je ukrywa, a aplikacja zostaje w zasobniku systemowym, więc otwiera się od razu, a F9 dalej skanuje. Zamkniesz ją z ikony w zasobniku."
+    },
     "database": "Baza danych",
     "databases": {
       "men": "Mężczyźni",

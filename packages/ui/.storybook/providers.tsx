@@ -94,7 +94,7 @@ function AppProviders({
   );
 }
 
-/** Wraps stories in the same provider stack as `app/layout.tsx`. Configure via `parameters.appProviders`. */
+/** Wraps stories in the same provider stack as `app/[locale]/layout.tsx`. Configure via `parameters.appProviders`. */
 export const withAppProviders: Decorator = (Story, context) => {
   const config: AppProvidersParameters = context.parameters.appProviders ?? {};
   if (config.disable) return <Story />;

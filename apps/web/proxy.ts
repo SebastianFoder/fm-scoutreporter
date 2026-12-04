@@ -1,7 +1,13 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { DEFAULT_LOCALE, LOCALE_COOKIE, isLocale, negotiateLocale } from "@scoutreporter/ui/i18n/locales";
+import {
+  DEFAULT_LOCALE,
+  LOCALE_COOKIE,
+  isLocale,
+  negotiateLocale,
+  resolveLocale,
+  type Locale,
+} from "@scoutreporter/ui/i18n/locales";
 import { localizePath, splitLocale } from "@scoutreporter/ui/i18n/paths";
-import { LOCALE_HEADER } from "@/i18n/header";
 
 /** A year, like the language picker's cookie. */
 const COOKIE_MAX_AGE = 60 * 60 * 24 * 365;
@@ -9,10 +15,16 @@ const COOKIE_MAX_AGE = 60 * 60 * 24 * 365;
 /** The desktop app's pages never carry the language in the URL: the app sends the cookie. */
 const DESKTOP = process.env.SCOUTREPORTER_TARGET === "desktop";
 
+/** Serve `pathname` from the pages built for `locale` (app/[locale]): "/players" -> "/da/players". */
+function rewriteTo(url: URL, locale: Locale, pathname: string) {
+  url.pathname = `/${locale}${pathname === "/" ? "" : pathname}`;
+  return NextResponse.rewrite(url);
+}
+
 /**
  * The language in the website's URL (packages/ui/i18n/paths.ts): English has no prefix, the others
- * do (/da/players). Every page exists once, unprefixed; a prefixed URL is rewritten to it with the
- * language in a request header that i18n/request.ts reads.
+ * do (/da/players). The pages are built once per language under app/[locale]: a prefixed URL is
+ * served as it is, an unprefixed one is rewritten to /en/... (the visitor still sees /players).
  *
  * - /da/players: served in Danish, and Danish is remembered (the cookie) for unprefixed links.
  * - /en/players: redirected to /players, English's only URL.
@@ -21,11 +33,16 @@ const DESKTOP = process.env.SCOUTREPORTER_TARGET === "desktop";
  *   redirected to that language's URL. Crawlers send neither, so they always get English here.
  */
 export function proxy(request: NextRequest) {
-  if (DESKTOP) return NextResponse.next();
   // NextURL normalizes 127.0.0.1 to localhost, which makes the rewrite a second HTTP request.
   const url = new URL(request.url);
   const { pathname } = url;
   const { locale, path } = splitLocale(pathname);
+
+  if (DESKTOP) {
+    if (locale) return NextResponse.next();
+    const chosen = resolveLocale(request.cookies.get(LOCALE_COOKIE)?.value, request.headers.get("accept-language"));
+    return rewriteTo(url, chosen, pathname);
+  }
 
   if (locale === DEFAULT_LOCALE) {
     url.pathname = path;
@@ -35,10 +52,7 @@ export function proxy(request: NextRequest) {
   }
 
   if (locale) {
-    const headers = new Headers(request.headers);
-    headers.set(LOCALE_HEADER, locale);
-    url.pathname = path;
-    const res = NextResponse.rewrite(url, { request: { headers } });
+    const res = NextResponse.next();
     if (request.cookies.get(LOCALE_COOKIE)?.value !== locale) {
       res.cookies.set(LOCALE_COOKIE, locale, { path: "/", maxAge: COOKIE_MAX_AGE, sameSite: "lax" });
     }
@@ -55,9 +69,7 @@ export function proxy(request: NextRequest) {
     res.headers.set("Vary", "Cookie, Accept-Language");
     return res;
   }
-  const headers = new Headers(request.headers);
-  headers.set(LOCALE_HEADER, DEFAULT_LOCALE);
-  return NextResponse.next({ request: { headers } });
+  return rewriteTo(url, DEFAULT_LOCALE, pathname);
 }
 
 export const config = {

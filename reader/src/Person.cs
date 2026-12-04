@@ -46,6 +46,9 @@ internal sealed class Person
     /// <summary>In the result of FM's player or staff search at scan time (see Fields.SEARCH_*).</summary>
     public bool InSearch;
 
+    /// <summary>The row the scan database gets, worked out on the reading thread (SqliteWriter.Prepare).</summary>
+    public object Encoded;
+
     /// <summary>Memory address of the person part (used to walk contracts and squads).</summary>
     public ulong PersonAddr;
 }

@@ -82,20 +82,51 @@ export interface PotentialProjection {
 
 type CostTable = Partial<Record<AttributeKey, number>>;
 
+/** Blended cost tables by position groups: a big import has only a few hundred distinct position lists. */
+const blendedCache = new Map<string, CostTable>();
+
 function blendedCosts(groups: PositionGroup[]): CostTable {
+  const key = groups.join(",");
+  const cached = blendedCache.get(key);
+  if (cached) return cached;
   const out: CostTable = {};
   for (const g of groups) {
     for (const [k, c] of Object.entries(CA_COSTS[g]) as [AttributeKey, number][]) {
       out[k] = (out[k] ?? 0) + c / groups.length;
     }
   }
+  blendedCache.set(key, out);
   return out;
+}
+
+const costEntries = new WeakMap<CostTable, [AttributeKey, number][]>();
+
+/** Object.entries of a shared cost table, kept so a big import does not rebuild it per player. */
+function entriesOf(costs: CostTable): [AttributeKey, number][] {
+  let e = costEntries.get(costs);
+  if (!e) {
+    e = Object.entries(costs) as [AttributeKey, number][];
+    costEntries.set(costs, e);
+  }
+  return e;
+}
+
+/** Position groups by position text ("D (C), DM"): imports repeat a few hundred of them. */
+const groupsCache = new Map<string, PositionGroup[]>();
+
+function positionGroups(position: string): PositionGroup[] {
+  let g = groupsCache.get(position);
+  if (!g) {
+    g = parsePositionGroups(position);
+    groupsCache.set(position, g);
+  }
+  return g;
 }
 
 function costAverage(get: (k: AttributeKey) => number, costs: CostTable): number {
   let s = 0;
   let total = 0;
-  for (const [k, c] of Object.entries(costs) as [AttributeKey, number][]) {
+  for (const [k, c] of entriesOf(costs)) {
     s += c * get(k);
     total += c;
   }
@@ -149,7 +180,7 @@ export function calibrateCaModel(players: PlayerAttributes[]): CaModelSet {
 
   for (const p of players) {
     if (!hasAbility(p)) continue;
-    const groups = parsePositionGroups(p.position);
+    const groups = positionGroups(p.position);
     if (groups.length === 0) continue;
     const x = costAverage(attrGetter(p), blendedCosts(groups));
     const pt = { x, y: p.currentAbility };
@@ -195,9 +226,13 @@ const TEST_HEADROOM = 12;
 export function growthRates(
   groups: PositionGroup[],
   age: number,
-): Map<AttributeKey, number> {
+): ReadonlyMap<AttributeKey, number> {
   const isGoalkeeper = groups.includes("GK");
   const physRate = physicalRate(age, isGoalkeeper);
+  // The rates depend only on the groups and the age band, so players share them.
+  const key = `${groups.join(",")}|${physRate}`;
+  const cached = ratesCache.get(key);
+  if (cached) return cached;
   const tested = TRAINING_TEST.noTraining.growth as Partial<Record<AttributeKey, number>>;
   const rates = new Map<AttributeKey, number>();
 
@@ -227,7 +262,22 @@ export function growthRates(
     if (PHYSICAL.has(k)) rate *= physRate;
     rates.set(k, rate);
   }
+  ratesCache.set(key, rates);
   return rates;
+}
+
+const ratesCache = new Map<string, ReadonlyMap<AttributeKey, number>>();
+
+const minRateCache = new WeakMap<ReadonlyMap<AttributeKey, number>, number>();
+
+/** The slowest growth rate above 0 (Infinity when nothing grows), kept per shared rates map. */
+function minPositiveRate(rates: ReadonlyMap<AttributeKey, number>): number {
+  let m = minRateCache.get(rates);
+  if (m === undefined) {
+    m = Math.min(...[...rates.values()].filter((r) => r > 0));
+    minRateCache.set(rates, m);
+  }
+  return m;
 }
 
 export function projectPotential(
@@ -235,7 +285,7 @@ export function projectPotential(
   models: CaModelSet,
 ): PotentialProjection | null {
   if (!hasAbility(player)) return null;
-  const groups = parsePositionGroups(player.position);
+  const groups = positionGroups(player.position);
   if (groups.length === 0) return null;
 
   const model = models.byGroup[groups[0]] ?? models.global;
@@ -253,14 +303,39 @@ export function projectPotential(
     return Math.min(20, v + t * (rates.get(k) ?? 0) * Math.max(0, 20 - v));
   };
 
+  // The bisection evaluates A(t) about 50 times per player, so it runs on flat arrays in the cost
+  // table's order. The arithmetic is the same as costAverage(grown(t), costs), term for term.
+  const entries = entriesOf(costs);
+  const n = entries.length;
+  const cost = new Float64Array(n);
+  const value = new Float64Array(n);
+  const rate = new Float64Array(n);
+  const room = new Float64Array(n);
+  let costTotal = 0;
+  for (let i = 0; i < n; i += 1) {
+    const [k, c] = entries[i];
+    const v = get(k);
+    cost[i] = c;
+    value[i] = v;
+    rate[i] = rates.get(k) ?? 0;
+    room[i] = Math.max(0, 20 - v);
+    costTotal += cost[i];
+  }
+  const grownAverage = (t: number) => {
+    if (costTotal === 0) return 0;
+    let s = 0;
+    for (let i = 0; i < n; i += 1) s += cost[i] * Math.min(20, value[i] + t * rate[i] * room[i]);
+    return s / costTotal;
+  };
+
   // Solve A(t) = targetA by bisection. A(t) is non-decreasing in t (t is roughly "seasons of the test's
   // development"), and tMax is where every attribute that can grow reaches 20.
-  const minRate = Math.min(...[...rates.values()].filter((r) => r > 0));
+  const minRate = minPositiveRate(rates);
   const tMax = Number.isFinite(minRate) ? 1 / minRate : 0;
   let t = 0;
   let capped = false;
   if (pa > ca) {
-    if (costAverage(grown(tMax), costs) <= targetA) {
+    if (grownAverage(tMax) <= targetA) {
       t = tMax;
       capped = true;
     } else {
@@ -268,7 +343,7 @@ export function projectPotential(
       let hi = tMax;
       for (let i = 0; i < 50; i += 1) {
         const mid = (lo + hi) / 2;
-        if (costAverage(grown(mid), costs) < targetA) lo = mid;
+        if (grownAverage(mid) < targetA) lo = mid;
         else hi = mid;
       }
       t = (lo + hi) / 2;
@@ -276,9 +351,8 @@ export function projectPotential(
   }
 
   const g = grown(t);
-  const attributes = Object.fromEntries(
-    ALL_ATTRIBUTE_KEYS.map((k) => [k, Math.max(get(k), Math.round(g(k)))]),
-  ) as Record<AttributeKey, number>;
+  const attributes = {} as Record<AttributeKey, number>;
+  for (const k of ALL_ATTRIBUTE_KEYS) attributes[k] = Math.max(get(k), Math.round(g(k)));
 
   return {
     ca,

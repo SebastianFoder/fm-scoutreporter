@@ -1,8 +1,10 @@
 # Scan format (`scoutreporter-scan`, version 2)
 
-How a scan travels: the reader (`reader/`, `ScoutReporter.Reader.exe scan`) writes a **lines file**
-(`scan.ndjson`), the desktop app imports it into a **scan database** (`scan.sqlite`, see
-[Scan database](#scan-database)) and keeps that. By default a scan holds only the people in FM's
+How a scan travels: the desktop app makes an empty **scan database** (`scan.sqlite`, see
+[Scan database](#scan-database)), the reader (`reader/`, `ScoutReporter.Reader.exe scan --sqlite`)
+fills it while it reads FM, and the app adds the indexes and keeps it. Without `--sqlite` the reader
+writes the same scan as a **lines file** (`scan.ndjson`, the format below), which the app can import
+into the same database (tests, `reader:check`). By default a scan holds only the people in FM's
 search result plus your own club (`meta.scope` "search", a few MB). A whole-save scan (`meta.scope`
 "full") is about 400,000 players and 135,000 staff in FM27: over 700 MB as JSON, more than one
 JavaScript string can hold, and far too much for the window. So the file is read line by line, and
@@ -132,8 +134,11 @@ smaller than the JSON: a full FM27 database is about 140 MB.
 `PRAGMA user_version` holds `SCAN_DB_VERSION` (`db/schema.ts`); a database of another version is
 rejected (scan again). Reading rows back (`db/read.ts`) gives exactly the records of the lines file.
 
-- `db/write.ts`: `importScanLines` (streams the lines file, a transaction per 5,000 rows),
-  `writeScanFile` (an in-memory scan), `scanToLines`.
+- `db/write.ts`: `createScanTables` (the empty database the reader fills, finding the columns by
+  name: `reader/src/SqliteWriter.cs`), `finishScanDb` (indexes, statistics), `importScanLines`
+  (streams the lines file, a transaction per 5,000 rows), `writeScanFile` (an in-memory scan),
+  `scanToLines`. A database the reader filled and one imported from the same scan's lines file
+  hold the same rows, ids included.
 - `db/read.ts`: `loadScan(db, scope)` returns what the screens load: your club plus a pool, which
   is the whole scan or, with `scope.onlySearch` on a whole-save scan, FM's search result (a scan
   that kept only the search is its own pool). A pool that fits under the

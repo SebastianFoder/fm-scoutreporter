@@ -9,6 +9,7 @@
   "main": "dist/main.js",
   "devDependencies": {
     "@scoutreporter/core": "workspace:*",
+    "@scoutreporter/ui": "workspace:*",
     "electron": "45.3.1",
     "electron-builder": "^26.18.0"
   },

@@ -104,6 +104,10 @@
       "title": "F9 escanea tu búsqueda desde cualquier lugar",
       "body": "Mientras la app está abierta, F9 hace Escanear búsqueda, también dentro de FM. Mientras tanto, las otras apps no reciben F9."
     },
+    "keepRunning": {
+      "title": "Seguir ejecutándose al cerrar la ventana",
+      "body": "Al cerrar la ventana, esta se oculta y la app sigue en la bandeja del sistema, así que se vuelve a abrir al instante y F9 sigue escaneando. Ciérrala por completo desde el ícono de la bandeja."
+    },
     "database": "Base de datos",
     "databases": {
       "men": "Masculina",

@@ -104,6 +104,10 @@
       "title": "F9 skanner søket ditt fra hvor som helst",
       "body": "Mens appen kjører, gjør F9 Skann søk, også inne i FM. Andre apper får ikke F9 så lenge."
     },
+    "keepRunning": {
+      "title": "Fortsett å kjøre når vinduet lukkes",
+      "body": "Når du lukker vinduet, skjules det og appen blir værende i systemstatusfeltet, så den åpnes igjen med en gang og F9 fortsetter å skanne. Avslutt fra ikonet."
+    },
     "database": "Database",
     "databases": {
       "men": "Menn",
