@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getLocale, getTranslations } from "next-intl/server";
+import { getLocale, getTranslations, setRequestLocale } from "next-intl/server";
 import { DEFAULT_LOCALE, LOCALES, LOCALE_INFO, isLocale, type Locale } from "@scoutreporter/ui/i18n/locales";
 import { localizePath } from "@scoutreporter/ui/i18n/paths";
 import enMeta from "@scoutreporter/ui/i18n/messages/en/meta.json";
@@ -58,7 +58,8 @@ export function absoluteUrl(path = "/"): string {
 export const SHARE_IMAGE_ALT =
   "Scout Reporter: score, grade and compare Football Manager 27 and 26 players";
 
-const SHARE_IMAGE = { url: "/opengraph-image", width: 1200, height: 630, alt: SHARE_IMAGE_ALT };
+/** The share card in metadata. Listed explicitly: app/opengraph-image.tsx sits above app/[locale], whose layout is the root one. */
+export const SHARE_IMAGE = { url: "/opengraph-image", width: 1200, height: 630, alt: SHARE_IMAGE_ALT };
 
 /** Open Graph locale for a language: "da" -> "da_DK". */
 export function ogLocale(locale: string): string {
@@ -82,6 +83,21 @@ export async function currentLocale(): Promise<Locale> {
   const l = await getLocale();
   return isLocale(l) ? l : DEFAULT_LOCALE;
 }
+
+/**
+ * The language of a page under app/[locale], from its params, and set as the request's language
+ * for next-intl. Every page and layout that uses next-intl on the server calls this (or
+ * setRequestLocale): it is what lets the pages render ahead of time instead of per request.
+ */
+export async function paramsLocale(params: Promise<{ locale: string }>): Promise<Locale> {
+  const { locale } = await params;
+  const l = isLocale(locale) ? locale : DEFAULT_LOCALE;
+  setRequestLocale(l);
+  return l;
+}
+
+/** Props of a page or layout under app/[locale]. */
+export type LocaleParams = { params: Promise<{ locale: string }> };
 
 /** A page's key in the meta messages (meta.pages.<key>.title / .description). */
 export type MetaPage =
@@ -125,9 +141,9 @@ export function pageMetadata({
   page: MetaPage;
   path: string;
   noindex?: boolean;
-}): () => Promise<Metadata> {
-  return async () => {
-    const locale = await currentLocale();
+}): (props: LocaleParams) => Promise<Metadata> {
+  return async ({ params }) => {
+    const locale = await paramsLocale(params);
     const { title, description } = await pageText(page, locale);
     const fullTitle = `${title} | ${SITE_NAME}`;
     const url = localizePath(path, locale);

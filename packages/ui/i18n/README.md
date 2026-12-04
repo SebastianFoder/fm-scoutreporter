@@ -6,15 +6,19 @@ Norwegian (Bokmål), Polish, Turkish, Greek, Russian, Arabic, Indonesian, Japane
 Simplified Chinese, with [next-intl](https://next-intl.dev).
 
 On the website the language is in the URL: English has no prefix (`/players`), every other language
-does (`/da/players`, `/ko/faq`). `apps/web/proxy.ts` rewrites a prefixed URL to the one page that
-exists and passes the language to `apps/web/i18n/request.ts`; `/en/...` redirects to the unprefixed
-URL. On an unprefixed URL, a visitor who chose another language (the `NEXT_LOCALE` cookie) or whose
+does (`/da/players`, `/ko/faq`). The pages live under `apps/web/app/[locale]` and are built ahead
+of time in every language, so the CDN serves them without rendering per request. `apps/web/proxy.ts`
+serves a prefixed URL as it is and rewrites an unprefixed one to `/en/...` (the visitor still sees
+`/players`); `/en/...` itself redirects to the unprefixed URL. Every page and layout that uses
+next-intl on the server takes the language from its params (`paramsLocale` in `apps/web/lib/site.ts`):
+reading headers or cookies there would make every page render per request again. On an unprefixed URL, a visitor who chose another language (the `NEXT_LOCALE` cookie) or whose
 browser asks for one (`Accept-Language`, when there is no cookie) is redirected to that language's
 URL; crawlers send neither, so they get English. Every page lists its other languages as hreflang
 alternates, and the sitemap lists every language.
 
-The desktop app's URLs carry no language: there it is the `NEXT_LOCALE` cookie the app sends (the
-language picker's choice), else Windows' languages, else English.
+The desktop app's URLs carry no language: `proxy.ts` rewrites them to the language of the
+`NEXT_LOCALE` cookie the app sends (the language picker's choice), else Windows' languages, else
+English.
 
 - Links between pages: `Link`, `usePathname` and `useRouter` from `i18n/navigation.tsx`, not from
   `next/link` / `next/navigation`. Write hrefs without the language (`/players`); the current one
