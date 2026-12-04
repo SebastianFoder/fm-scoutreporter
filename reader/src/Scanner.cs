@@ -72,6 +72,12 @@ internal sealed class Scanner
     private readonly ScanScope _scope;
     /// <summary>Developer option (--force-retry): retry from a snapshot even when memory read fine.</summary>
     public bool ForceRetry { get; init; }
+    /// <summary>
+    /// Takes the people while they are read, in order, a batch at a time (whole-save scans written
+    /// straight into the scan database: writing then overlaps reading). Only the run whose result
+    /// is kept feeds it, never a first try that is retried from a snapshot.
+    /// </summary>
+    public IPersonSink Sink { get; init; }
     private Fields F = Fields.All[0];
     /// <summary>Vtable of FM's person search session (0 = not found), see Fields.SEARCH_*.</summary>
     private ulong _searchVt;
@@ -109,6 +115,8 @@ internal sealed class Scanner
     private ScanResult RunOnce(bool useSnapshot, out bool retryWithSnapshot)
     {
         retryWithSnapshot = false;
+        _nationOf.Clear();
+        _teamClub.Clear();
         var sw = Stopwatch.StartNew();
         var result = new ScanResult();
         var steps = new StepTimer(result.Timings);
@@ -149,7 +157,7 @@ internal sealed class Scanner
             if (searchVts.Count != 1) Log($"FM's search class was found {searchVts.Count} times (expected once): {(searchVts.Count == 0 ? "search results are not read" : "using the first")}.");
             steps.Lap("version");
 
-            Scan(mem, maxDop, result, sw, steps, out double unread);
+            Scan(mem, maxDop, result, sw, steps, useSnapshot, out double unread);
             result.UnreadFraction = unread;
             if (!useSnapshot && (unread > 0.10 || ForceRetry))
             {
@@ -223,7 +231,7 @@ internal sealed class Scanner
     /// extra reads. Reading each person's fields comes after, in <see cref="ReadPeople"/>, and only
     /// for the people the scan keeps.
     /// </summary>
-    private void Scan(MemScan mem, int maxDop, ScanResult result, Stopwatch sw, StepTimer steps, out double unreadFraction)
+    private void Scan(MemScan mem, int maxDop, ScanResult result, Stopwatch sw, StepTimer steps, bool useSnapshot, out double unreadFraction)
     {
         ulong totalBytes = 0;
         foreach (var r in mem.ScanRegions) totalBytes += r.size;
@@ -447,18 +455,28 @@ internal sealed class Scanner
             steps.Lap("pick");
         }
 
-        var players = ReadPeople(readPlayers, maxDop, 0.45, 0.80, result,
-            f => ReadPlayer(mem, f.Obj, f.Block, f.Uid, f.Ca, f.Pa, f.Female));
-        var staff = ReadPeople(readStaff, maxDop, 0.80, 0.85, result,
-            f => ReadStaff(mem, f.Obj, f.Block, f.Uid, f.Ca, f.Pa));
-        foreach (var p in players.Values)
+        // What the squad walk, the search and the date add to each person, applied as soon as they are read.
+        void PostPlayer(Person p)
         {
             if (squadClub.TryGetValue(p.Uid, out var sc))
             { p.Club = sc.club; if (sc.rep > 0) p.ClubRep = sc.rep; if (sc.div != null) p.Division = sc.div; p.TeamType = sc.tt; }
             p.InSearch = searchPlayers.Contains(p.Uid);
+            p.Age = Decode.AgeAt(p.BirthYear, p.BirthDoy, today);
         }
-        foreach (var s in staff.Values) s.InSearch = searchStaff.Contains(s.Uid);
-        foreach (var p in players.Values.Concat(staff.Values)) p.Age = Decode.AgeAt(p.BirthYear, p.BirthDoy, today);
+        void PostStaff(Person s)
+        {
+            s.InSearch = searchStaff.Contains(s.Uid);
+            s.Age = Decode.AgeAt(s.BirthYear, s.BirthDoy, today);
+        }
+        // A first try that will be retried from a snapshot is thrown away: it feeds no sink.
+        bool retried = !useSnapshot && (unreadFraction > 0.10 || ForceRetry);
+        var sink = retried ? null : Sink;
+        var players = ReadPeople(readPlayers, maxDop, 0.45, 0.80, result,
+            f => ReadPlayer(mem, f.Obj, f.Block, f.Uid, f.Ca, f.Pa, f.Female),
+            p => { PostPlayer(p); sink?.Prepare(p); }, sink == null ? null : sink.Players);
+        var staff = ReadPeople(readStaff, maxDop, 0.80, 0.85, result,
+            f => ReadStaff(mem, f.Obj, f.Block, f.Uid, f.Ca, f.Pa),
+            s => { PostStaff(s); sink?.Prepare(s); }, sink == null ? null : sink.Staff);
         result.SearchPlayers = searchPlayers.Count;
         result.SearchStaff = searchStaff.Count;
 
@@ -503,35 +521,52 @@ internal sealed class Scanner
     /// most of a full scan's time goes). The result keeps the order of `found`. A person whose read
     /// throws is left out and counted, so one odd object never sinks the scan.
     /// </summary>
-    private Dictionary<uint, Person> ReadPeople(List<Found> found, int maxDop, double from, double to, ScanResult result, Func<Found, Person> read)
+    private Dictionary<uint, Person> ReadPeople(List<Found> found, int maxDop, double from, double to, ScanResult result,
+        Func<Found, Person> read, Action<Person> post, Action<IReadOnlyList<Person>> emit)
     {
         var people = new Person[found.Count];
         long done = 0, errors = 0, lastProgressMs = 0;
         string firstError = null;
         var clock = Stopwatch.StartNew();
         object progressLock = new();
-        Parallel.For(0, found.Count, new ParallelOptions { MaxDegreeOfParallelism = maxDop }, i =>
-        {
-            try { people[i] = read(found[i]); }
-            catch (Exception ex)
-            {
-                Interlocked.Increment(ref errors);
-                Interlocked.CompareExchange(ref firstError, ex.Message, null);
-            }
-            long n = Interlocked.Increment(ref done);
-            long now = clock.ElapsedMilliseconds;
-            if (now - Interlocked.Read(ref lastProgressMs) >= 500 && Monitor.TryEnter(progressLock))
-            {
-                try { lastProgressMs = now; _progress("people", from + (to - from) * n / found.Count); }
-                finally { Monitor.Exit(progressLock); }
-            }
-        });
-        if (errors > 0) result.Log.Add($"{errors:N0} people skipped after an internal error (first: {firstError}).");
         var byUid = new Dictionary<uint, Person>(found.Count);
-        foreach (var p in people)
-            if (p != null) byUid.TryAdd(p.Uid, p);
+        // In batches, so each finished batch can go to the sink (emit) while the next one is read.
+        for (int start = 0; start < found.Count; start += EmitBatch)
+        {
+            int end = Math.Min(found.Count, start + EmitBatch);
+            Parallel.For(start, end, new ParallelOptions { MaxDegreeOfParallelism = maxDop }, i =>
+            {
+                try
+                {
+                    var p = read(found[i]);
+                    if (p != null) post(p);
+                    people[i] = p;
+                }
+                catch (Exception ex)
+                {
+                    Interlocked.Increment(ref errors);
+                    Interlocked.CompareExchange(ref firstError, ex.Message, null);
+                }
+                long n = Interlocked.Increment(ref done);
+                long now = clock.ElapsedMilliseconds;
+                if (now - Interlocked.Read(ref lastProgressMs) >= 500 && Monitor.TryEnter(progressLock))
+                {
+                    try { lastProgressMs = now; _progress("people", from + (to - from) * n / found.Count); }
+                    finally { Monitor.Exit(progressLock); }
+                }
+            });
+            // A UID read twice is kept once, the first time, in the order found.
+            var batch = new List<Person>(end - start);
+            for (int i = start; i < end; i++)
+                if (people[i] != null && byUid.TryAdd(people[i].Uid, people[i])) batch.Add(people[i]);
+            emit?.Invoke(batch);
+        }
+        if (errors > 0) result.Log.Add($"{errors:N0} people skipped after an internal error (first: {firstError}).");
         return byUid;
     }
+
+    /// <summary>People per batch handed to the sink while the next batch is read.</summary>
+    private const int EmitBatch = 8192;
 
     // Values the scan pass reads from the copied block when they lie inside it (`at` is the index in
     // `buf`, `addr` the same place in FM's memory), and from FM's memory otherwise.
@@ -727,12 +762,7 @@ internal sealed class Scanner
         e.Name = ReadName(m, person);
         (e.BirthYear, e.BirthDoy) = Decode.FmDate(m.U32(person + F.PERO_DOB));
         ulong nat = m.Ptr(person + F.PERO_NATION);
-        if (nat != 0)
-        {
-            e.Nationality = m.IndirectString(nat + F.NATION_SHORT_NAME) ?? m.IndirectString(nat + F.NATION_NAME);
-            uint id = m.U32(nat + F.OBJ_DUNI);
-            e.NationId = id == 0xFFFFFFFF ? 0 : id;
-        }
+        if (nat != 0) (e.Nationality, e.NationId) = _nationOf.GetOrAdd(nat, static (a, s) => s.self.ReadNation(s.m, a), (self: this, m));
         ulong con = m.Ptr(person + F.PERO_FULL_CONTRACT);
         if (con != 0)
         {
@@ -750,6 +780,19 @@ internal sealed class Scanner
         e.Temperament = Decode.Raw20(m.U8(person + F.PERO_TEMPERAMENT));
         e.Controversy = Decode.Raw20(m.U8(person + F.PERO_CONTROVERSY));
     }
+
+    private (string name, uint id) ReadNation(MemScan m, ulong nat)
+    {
+        string name = m.IndirectString(nat + F.NATION_SHORT_NAME) ?? m.IndirectString(nat + F.NATION_NAME);
+        uint id = m.U32(nat + F.OBJ_DUNI);
+        return (name, id == 0xFFFFFFFF ? 0 : id);
+    }
+
+    // Hundreds of thousands of people share a few hundred nations and a few tens of thousands of
+    // teams: each one's name, reputation and competition is read once per scan, not once per person
+    // (a few memory pages each, which made up about half of reading a person).
+    private readonly System.Collections.Concurrent.ConcurrentDictionary<ulong, (string name, uint id)> _nationOf = new();
+    private readonly System.Collections.Concurrent.ConcurrentDictionary<ulong, (string name, int rep, string div)> _teamClub = new();
 
     private string ReadName(MemScan m, ulong person)
     {
@@ -770,6 +813,12 @@ internal sealed class Scanner
         if (con == 0) return (null, 0, null);
         ulong team = m.Ptr(con + F.CON_TEAM);
         if (team == 0) return (null, 0, null);
+        return _teamClub.GetOrAdd(team, static (t, s) => s.self.TeamClub(s.m, t), (self: this, m));
+    }
+
+    /// <summary>A team's club name, reputation and competition.</summary>
+    private (string name, int rep, string div) TeamClub(MemScan m, ulong team)
+    {
         int rep = m.U16(team + F.TEAM_REP);
         if (rep is < 0 or > 12000) rep = 0;
         ulong club = m.Ptr(team + F.TEAM_CLUB);

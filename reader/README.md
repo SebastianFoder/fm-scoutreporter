@@ -11,14 +11,16 @@ and never writes to the game.
 ## Use
 
 ```bash
-ScoutReporter.Reader.exe scan --out <dir> [--db men|women|both] [--only-search|--only-club] [--previous-exists]
+ScoutReporter.Reader.exe scan --out <dir> [--db men|women|both] [--only-search|--only-club] [--previous-exists] [--sqlite <file>]
 ScoutReporter.Reader.exe version
 ```
 
 `scan` writes `<dir>/scan.ndjson`, a lines file with one JSON object per line (format:
-`packages/core/scan/README.md`; a full database is over 700 MB, which the desktop app imports into
-SQLite line by line), and `<dir>/diagnostics.txt`,
-and reports on stdout as JSON lines (`progress`, `log`, `done`, `error`). Exit codes: 0 done, 2 FM
+`packages/core/scan/README.md`), and `<dir>/diagnostics.txt`. With `--sqlite <file>` (what the
+desktop app uses) it writes the scan into that scan database instead, which the app has created
+empty: a whole save is over 700 MB as JSON, and writing, reading back and importing it took longer
+than reading FM. A whole-save scan is written while it is read. SQLite is Windows' own
+(`winsqlite3.dll`). It reports on stdout as JSON lines (`progress`, `log`, `done`, `error`). Exit codes: 0 done, 2 FM
 not running, 3 a scan is already running, 4 FM runs as administrator, 5 save not loaded, 6 nothing
 found, 7 too much memory unreadable, 8 no search result, 9 no managed club records, 64 usage.
 

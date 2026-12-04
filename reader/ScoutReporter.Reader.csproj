@@ -2,7 +2,7 @@
 
   <!--
     Scout Reporter reader: reads a running fm.exe from outside (ReadProcessMemory, read-only) and
-    writes the database as JSON for the desktop app. Adapted from FMSuperScout's scanner (MIT).
+    writes the database for the desktop app (a scan database, or JSON lines). Adapted from FMSuperScout's scanner (MIT).
 
     Release build (self-contained, no .NET install needed on the user's PC):
       dotnet publish reader -c Release   (or: bun run reader:build)
@@ -22,8 +22,11 @@
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <DebugType>none</DebugType>
     <InvariantGlobalization>true</InvariantGlobalization>
-    <!-- Big scans: no concurrent GC, workstation GC; the scan is already parallel. -->
+    <!-- Big scans: no concurrent GC. Server GC: with workstation GC, collections for the thread
+         writing the scan database stopped the 8 reading threads (reading people took 5 s instead
+         of 3.5 s), for about 0.4 GB more memory at the peak. -->
     <ConcurrentGarbageCollection>false</ConcurrentGarbageCollection>
+    <ServerGarbageCollection>true</ServerGarbageCollection>
     <TieredPGO>true</TieredPGO>
   </PropertyGroup>
 

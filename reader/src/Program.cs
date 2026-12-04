@@ -7,13 +7,16 @@ namespace ScoutReporter.Reader;
 /// memory, read-only, and writes it as a lines file (scan.ndjson, one JSON object per line) for the
 /// Scout Reporter desktop app.
 ///
-///   ScoutReporter.Reader.exe scan --out &lt;dir&gt; [--db men|women|both] [--only-search|--only-club] [--previous-exists]
+///   ScoutReporter.Reader.exe scan --out &lt;dir&gt; [--db men|women|both] [--only-search|--only-club] [--previous-exists] [--sqlite &lt;file&gt;]
 ///
 /// --only-search: keep only the people in FM's Player Search or Staff Search result, plus your own
 /// club, instead of the whole database. Fails (no-search) when FM has no search result.
 /// --only-club: keep only the managed club, including players loaned in and out.
 /// --previous-exists: the app already has a scan to fall back on, so a thinned-out scan (too much
 /// memory unreadable) is refused rather than stored.
+/// --sqlite &lt;file&gt;: write the scan into this scan database (the app creates it empty, with its
+/// tables) instead of scan.ndjson; `done` then names the database. With --also-lines (developer)
+/// scan.ndjson is written too, to compare the two.
 /// --force-retry (developer): do the snapshot retry even when memory read fine, to test it
 /// (reader/PERFORMANCE.md).
 ///
@@ -68,7 +71,7 @@ internal static class Program
 
     private static int Usage()
     {
-        Console.Error.WriteLine("Usage: ScoutReporter.Reader scan --out <dir> [--db men|women|both] [--only-search|--only-club] [--previous-exists] | version");
+        Console.Error.WriteLine("Usage: ScoutReporter.Reader scan --out <dir> [--db men|women|both] [--only-search|--only-club] [--previous-exists] [--sqlite <file>] | version");
         return 64;
     }
 
@@ -124,7 +127,11 @@ internal static class Program
             using var _ = game;
             Log($"Scout Reporter reader {ReaderVersion}: fm.exe pid {fm.Id}");
 
-            var result = new Scanner(game, db, Progress, scope) { ForceRetry = args.Contains("--force-retry") }.Run();
+            // A whole-save scan into the scan database is written while the people are read.
+            string sqlite = Arg(args, "--sqlite");
+            using var streamed = sqlite != null && scope == ScanScope.Full ? new SqliteWriter(sqlite) : null;
+            streamed?.Begin();
+            var result = new Scanner(game, db, Progress, scope) { ForceRetry = args.Contains("--force-retry"), Sink = streamed }.Run();
             var steps = new StepTimer(result.Timings);
             foreach (var line in result.Log) Log(line);
             try { WriteDiagnostics(Path.Combine(outDir, "diagnostics.txt"), result, ReaderVersion); }
@@ -145,7 +152,17 @@ internal static class Program
             steps.Lap("diagnostics");
 
             Progress("writing", 0.95);
-            DumpWriter.WriteFile(target, result, ReaderVersion, db, DateTime.UtcNow);
+            var scannedAt = DateTime.UtcNow;
+            if (streamed != null) streamed.Finish(result, ReaderVersion, db, scannedAt);
+            else if (sqlite != null)
+                using (var w = new SqliteWriter(sqlite)) w.Write(result, ReaderVersion, db, scannedAt);
+            if (sqlite != null)
+            {
+                // The lines file as well, to compare the two (reader:check).
+                if (args.Contains("--also-lines")) DumpWriter.WriteFile(target, result, ReaderVersion, db, scannedAt);
+                target = sqlite;
+            }
+            else DumpWriter.WriteFile(target, result, ReaderVersion, db, scannedAt);
             steps.Lap("write");
             Log("Steps: " + StepTimer.Format(result.Timings));
             if (!result.VersionOk) Log(RepinHint(result));

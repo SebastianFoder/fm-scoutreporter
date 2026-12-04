@@ -8,8 +8,8 @@
  *   sample/     scan-sample.json (the "Load sample scan" button)
  * User data (%APPDATA%/Scout Reporter): settings.json, scans/<id>/scan.sqlite, scans/latest (work dir).
  *
- * A scan: the reader writes scans/latest/scan.ndjson (one JSON object per line), the database process
- * (db-process.ts) imports it into a new scan.sqlite, and the store keeps it. Scan search (and F9)
+ * A scan: the database process (db-process.ts) makes an empty scan database, the reader fills it
+ * while it reads FM (--sqlite), the database process adds the indexes, and the store keeps it. Scan search (and F9)
  * keeps FM's search result and your club. Scan club keeps your club and its loans. Scan save keeps
  * the whole save. Growth compares two scans in SQL.
  */
@@ -35,7 +35,7 @@ import { compareVersions } from "@scoutreporter/core/desktop/releases";
 import type { GrowthSort } from "@scoutreporter/core/scan/growth";
 import { DbClient } from "./db-client";
 import type { ImportResult } from "./db-ops";
-import { runReader } from "./reader";
+import { runReader, type ReaderRun } from "./reader";
 import { SnapshotStore } from "./snapshots";
 import { startWebServer, type WebServer } from "./server";
 import { APP_ORIGIN, registerAppScheme, serveAppScheme } from "./app-origin";
@@ -116,8 +116,8 @@ registerAppScheme();
 let scanning: Promise<ScanOutcome> | null = null;
 const db = new DbClient(paths.dbProcess);
 
-/** Share of the progress bar for reading FM; importing into the database takes the rest. */
-const READ_SHARE = 0.7;
+/** Share of the progress bar for reading FM (and writing the database); finishing it takes the rest. */
+const READ_SHARE = 0.95;
 
 async function loadSettings() {
   try {
@@ -261,31 +261,37 @@ async function doScan(scope: ScanScope): Promise<ScanOutcome> {
     const previousExists = (await store().list()).some((s) => !s.sample);
     const started = performance.now();
     const scopeArgs = scope === "club" ? ["--only-club"] : scope === "search" ? ["--only-search"] : [];
-    const run = await runReader(
-      paths.reader,
-      workDir,
-      settings.database,
-      (p: ScanProgress) => send(IPC.scanProgress, { phase: p.phase, progress: p.progress * READ_SHARE }),
-      [...scopeArgs, ...(previousExists ? ["--previous-exists"] : [])],
-    );
+    // The reader writes the scan database itself, while it reads (a whole save as JSON took longer
+    // to write, read back and import than reading FM): the app makes it empty, with the tables.
+    const target = join(workDir, "scan.sqlite");
+    const filling = `${target}.filling`;
+    let run: ReaderRun;
+    try {
+      await db.request({ op: "create-reader-db", file: filling });
+      run = await runReader(
+        paths.reader,
+        workDir,
+        settings.database,
+        (p: ScanProgress) => send(IPC.scanProgress, { phase: p.phase, progress: p.progress * READ_SHARE }),
+        [...scopeArgs, ...(previousExists ? ["--previous-exists"] : []), "--sqlite", filling],
+      );
+    } catch (e) {
+      run = { done: null, error: { type: "error", code: "failed", message: (e as Error).message }, log: [], exitCode: null };
+    }
     const readerMs = performance.now() - started;
+    if (!run.done) await rm(filling, { force: true }).catch(() => {});
     if (run.done) {
-      const target = join(workDir, "scan.sqlite");
       try {
         send(IPC.scanProgress, { phase: "importing", progress: READ_SHARE });
-        const importStarted = performance.now();
-        const imported = await db.request<ImportResult>({ op: "import-lines", source: run.done.file, target }, (share) =>
-          send(IPC.scanProgress, { phase: "importing", progress: READ_SHARE + share * (1 - READ_SHARE) }),
-        );
+        const finishStarted = performance.now();
+        const imported = await db.request<ImportResult>({ op: "finish-reader-db", source: run.done.file, target });
         // How long the app's part took, next to the reader's own steps in diagnostics.txt.
-        const timing = `App: reader ${ms(readerMs)} (start to finish), import ${ms(performance.now() - importStarted)}`;
+        const timing = `App: reader ${ms(readerMs)} (start to finish), indexes ${ms(performance.now() - finishStarted)}`;
         const diagnostics = join(workDir, "diagnostics.txt");
         await appendFile(diagnostics, `
 ${timing}
 `).catch(() => {});
         const { snapshot } = await store().add(target, imported, settings.retention, { diagnostics });
-        // The lines file is several times bigger than the database: drop it once imported.
-        await rm(run.done.file, { force: true });
         outcome = { ok: true, snapshot, log: [...run.log, `${timing}, total ${ms(performance.now() - started)}`] };
       } catch (e) {
         outcome = { ok: false, code: "failed", message: `The scan could not be stored: ${(e as Error).message}`, log: run.log };

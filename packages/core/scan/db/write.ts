@@ -57,8 +57,7 @@ export class ScanDbWriter {
   private readonly insertStaff: SqlStatement;
 
   constructor(private readonly db: SqlDatabase) {
-    db.exec(`PRAGMA user_version = ${SCAN_DB_VERSION};`);
-    db.exec(CREATE_TABLES);
+    createScanTables(db);
     this.insertClub = db.prepare("INSERT INTO club (id, name, division, reputation) VALUES (?, ?, ?, ?)");
     this.setClubReputation = db.prepare("UPDATE club SET reputation = ? WHERE id = ?");
     this.insertNation = db.prepare("INSERT INTO nation (id, name) VALUES (?, ?)");
@@ -154,12 +153,26 @@ export class ScanDbWriter {
 
   /** Add the indexes and refresh SQLite's statistics. */
   finish(): ScanDbCounts {
-    this.db.exec(INDEXES);
-    this.db.exec("ANALYZE;");
-    // Counted from the tables: a uid seen twice is stored once.
-    const count = (table: string) => Number((this.db.prepare(`SELECT count(*) AS n FROM ${table}`).get() as { n: number }).n);
-    return { players: count("player"), staff: count("staff") };
+    return finishScanDb(this.db);
   }
+}
+
+/**
+ * The empty tables of a scan database. The reader fills a database made like this itself
+ * (`--sqlite`, reader/src/SqliteWriter.cs), finding the columns by name.
+ */
+export function createScanTables(db: SqlDatabase) {
+  db.exec(`PRAGMA user_version = ${SCAN_DB_VERSION};`);
+  db.exec(CREATE_TABLES);
+}
+
+/** After the rows are in: add the indexes, refresh SQLite's statistics, and count the people. */
+export function finishScanDb(db: SqlDatabase): ScanDbCounts {
+  db.exec(INDEXES);
+  db.exec("ANALYZE;");
+  // Counted from the tables: a uid seen twice is stored once.
+  const count = (table: string) => Number((db.prepare(`SELECT count(*) AS n FROM ${table}`).get() as { n: number }).n);
+  return { players: count("player"), staff: count("staff") };
 }
 
 /**
