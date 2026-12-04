@@ -1,3 +1,10 @@
+## [1.31.1](https://github.com/SebastianFoder/fm-scoutreporter/compare/v1.31.0...v1.31.1) (2026-12-04)
+
+
+### Performance Improvements
+
+* faster full scans, instant desktop reopen, prerendered website ([#28](https://github.com/SebastianFoder/fm-scoutreporter/issues/28)) ([35dc293](https://github.com/SebastianFoder/fm-scoutreporter/commit/35dc293f865ab4091db6a754102e42e0303e5409))
+
 # [1.31.0](https://github.com/SebastianFoder/fm-scoutreporter/compare/v1.30.1...v1.31.0) (2026-12-03)
 
 
