@@ -129,13 +129,15 @@ export const THEMES: Record<ThemeKey, ThemeConfig> = {
 
 export const DEFAULT_THEME_KEY: ThemeKey = "light";
 
-export function applyTheme(key: ThemeKey) {
-  if (typeof document === "undefined") return;
-  const theme = THEMES[key];
-  const root = document.documentElement;
-  const set = (name: string, value: string) => root.style.setProperty(name, value);
+/** localStorage: the theme picked in Settings ("light" or "dark"); unset follows the system. */
+export const THEME_STORAGE_KEY = "theme";
+export const DARK_THEME_QUERY = "(prefers-color-scheme: dark)";
 
-  root.setAttribute("data-theme", key);
+/** The CSS custom properties a theme sets on <html>, as [name, value] pairs. */
+export function themeVariables(key: ThemeKey): [string, string][] {
+  const theme = THEMES[key];
+  const vars: [string, string][] = [];
+  const set = (name: string, value: string) => vars.push([name, value]);
 
   set("--primary", theme.primary);
   set("--on-primary", theme.onPrimary);
@@ -170,4 +172,23 @@ export function applyTheme(key: ThemeKey) {
     set(`--grade-${tier}-shift`, band.shift);
     set(`--grade-${tier}-gloss`, String(band.gloss));
   }
+  return vars;
+}
+
+export function applyTheme(key: ThemeKey) {
+  if (typeof document === "undefined") return;
+  const root = document.documentElement;
+  root.setAttribute("data-theme", key);
+  for (const [name, value] of themeVariables(key)) root.style.setProperty(name, value);
+}
+
+/**
+ * A script for the top of <head> that applies the chosen theme before the page is first painted.
+ * The pages are built ahead of time without knowing the visitor's theme, so without it a dark page
+ * shows light until the app has started (ThemeSync), a bright flash on every page load. Same choice
+ * as ThemeSync: the stored one (`storageKey`: "light" or "dark"), else the system's.
+ */
+export function themeBootScript(storageKey = THEME_STORAGE_KEY, darkQuery = DARK_THEME_QUERY): string {
+  const vars = { light: themeVariables("light"), dark: themeVariables("dark") };
+  return `(function(){try{var c=localStorage.getItem(${JSON.stringify(storageKey)});var k=c==="light"||c==="dark"?c:(matchMedia(${JSON.stringify(darkQuery)}).matches?"dark":"light");var v=${JSON.stringify(vars)}[k];var r=document.documentElement;r.setAttribute("data-theme",k);for(var i=0;i<v.length;i++)r.style.setProperty(v[i][0],v[i][1]);}catch(e){}})();`;
 }

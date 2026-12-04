@@ -2,11 +2,10 @@
 
 import { useEffect, useSyncExternalStore } from "react";
 import { useTranslations } from "next-intl";
-import { applyTheme, type ThemeKey } from "@scoutreporter/core/themes";
+import { DARK_THEME_QUERY, THEME_STORAGE_KEY, applyTheme, type ThemeKey } from "@scoutreporter/core/themes";
 import { SegmentedControl } from "./SegmentedControl";
 
-export const THEME_STORAGE_KEY = "theme";
-export const DARK_THEME_QUERY = "(prefers-color-scheme: dark)";
+export { DARK_THEME_QUERY, THEME_STORAGE_KEY };
 const listeners = new Set<() => void>();
 
 /** The theme choice: light, dark, or "system" (follow the OS, which is what an unset choice does). */

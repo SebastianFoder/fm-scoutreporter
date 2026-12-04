@@ -24,6 +24,7 @@ import { UMAMI_BEFORE_SEND, UMAMI_SRC, UMAMI_WEBSITE_ID, umamiBeforeSendScript }
 import { DEFAULT_LOCALE, LOCALES, isLocale, localeDir } from "@scoutreporter/ui/i18n/locales";
 import { localizePath } from "@scoutreporter/ui/i18n/paths";
 import { LocaleAnalytics } from "@scoutreporter/ui/components/LocaleAnalytics";
+import { themeBootScript } from "@scoutreporter/core/themes";
 import {
   AUTHOR,
   SITE_DESCRIPTION,
@@ -109,6 +110,9 @@ export async function generateMetadata({ params }: LocaleProps): Promise<Metadat
   };
 }
 
+/** Applies the visitor's theme before the first paint (no light flash on a dark page). */
+const THEME_BOOT_SCRIPT = themeBootScript();
+
 /** Languages whose URLs have a prefix (/da/...): Umami counts /da/players as /players. */
 const UMAMI_SCRIPT = umamiBeforeSendScript(LOCALES.filter((l) => l !== DEFAULT_LOCALE));
 
@@ -151,7 +155,11 @@ export default async function RootLayout({
   const messages = await getMessages();
   const t = await getTranslations("chrome.footer");
   return (
-    <html lang={locale === "en" ? "en-GB" : locale === "zh" ? "zh-CN" : locale} dir={localeDir(locale)}>
+    // The theme script sets data-theme and the theme's colours on <html> before React hydrates.
+    <html lang={locale === "en" ? "en-GB" : locale === "zh" ? "zh-CN" : locale} dir={localeDir(locale)} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_BOOT_SCRIPT }} />
+      </head>
       <body className={`${ui.variable} ${uiCondensed.variable} antialiased`}>
         {/* Only the client namespaces go to the browser; page copy is rendered on the server. */}
         <NextIntlClientProvider locale={locale} messages={clientMessages(messages)}>
