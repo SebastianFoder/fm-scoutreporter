@@ -1,0 +1,59 @@
+[package]
+name = "scoutreporter-desktop"
+description = "Scout Reporter for Windows: a native iced app that scans Football Manager's database in-process with the reader and shows the scouting screens."
+# The desktop app has its own version (releases are tagged desktop-vX.Y.Z); release CI stamps it.
+version = "0.12.0"
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+default-run = "scout-reporter"
+
+# Installed as "Scout Reporter.exe", as the Electron app's (pins and shortcuts point at it); Cargo
+# does not allow spaces in binary names, so the installer (Phase 4) names it.
+[[bin]]
+name = "scout-reporter"
+path = "src/main.rs"
+test = false
+
+[lib]
+name = "scoutreporter_desktop"
+path = "src/lib.rs"
+
+[dependencies]
+scoutreporter-core.workspace = true
+scoutreporter-scan-db.workspace = true
+scoutreporter-reader.workspace = true
+scoutreporter-i18n.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+# Pinned: iced is pre-1.0 and changes its API between releases. wgpu first, tiny-skia as fallback.
+iced = { version = "=0.14.0", default-features = false, features = ["wgpu", "tiny-skia", "tokio", "canvas", "svg", "advanced", "crisp", "web-colors"] }
+tray-icon = "0.28"
+global-hotkey = "0.11"
+sys-locale = "0.3"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+png = "0.17"
+# Windows' own TLS and certificate store (no bundled crypto library).
+ureq = { version = "3", default-features = false, features = ["native-tls-no-default", "gzip"] }
+sha2 = "0.10"
+
+[features]
+# Test automation through a command file (SR_AUTOMATION); never in user builds.
+automation = []
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = [
+  "Win32_Foundation",
+  "Win32_Security",
+  "Win32_System_SystemInformation",
+  "Win32_System_Threading",
+  "Win32_UI_Shell",
+  "Win32_UI_WindowsAndMessaging",
+] }
+
+[target.'cfg(windows)'.build-dependencies]
+winresource = "0.1"
+
+[dev-dependencies]
+tempfile = "3"
+rusqlite = { version = "0.43", features = ["bundled"] }

@@ -1,0 +1,100 @@
+//! Shared widgets in the website's style. Every screen builds from these (see ARCHITECTURE.md).
+//!
+//! - [`button`]: the website's Button (primary, outline, solid alt, ghost, red, link, icon).
+//! - [`segmented`]: a row of two to four mutually exclusive options.
+//! - [`notice`]: warning notice, error box, success box.
+//! - [`overlay`]: modal and side panel over the screen.
+//! - [`grade`]: the letter grade stamp (S++ to F).
+//! - [`attribute`]: an attribute value cell with its colour band.
+//! - [`position_map`], [`pitch`]: drawn on a canvas, always left to right.
+//! - [`table`]: the virtualised table (40,000 rows; sticky header; sorting; keyboard).
+//! - [`rich`]: messages with `<b>` and `<link>` tags as text spans.
+//!
+//! The text helpers below set the website's sizes and fonts.
+
+pub mod attribute;
+pub mod button;
+pub mod grade;
+pub mod notice;
+pub mod overlay;
+pub mod pitch;
+pub mod position_map;
+pub mod rich;
+pub mod segmented;
+pub mod table;
+
+use iced::widget::{Container, Text, container, text};
+use iced::{Element, Length};
+
+use crate::fonts;
+use crate::rtl::Dir;
+use crate::theme;
+
+/// Body text (15px).
+pub fn body<'a>(s: impl text::IntoFragment<'a>) -> Text<'a> {
+    text(s).size(theme::TEXT).font(fonts::REGULAR)
+}
+
+/// `text-sm` (14px).
+pub fn sm<'a>(s: impl text::IntoFragment<'a>) -> Text<'a> {
+    text(s).size(theme::SM).font(fonts::REGULAR)
+}
+
+/// Secondary text (13px, muted).
+pub fn small<'a>(s: impl text::IntoFragment<'a>) -> Text<'a> {
+    text(s).size(theme::SMALL).font(fonts::REGULAR).style(theme::muted)
+}
+
+/// Semibold `text-sm`.
+pub fn strong<'a>(s: impl text::IntoFragment<'a>) -> Text<'a> {
+    text(s).size(theme::SM).font(fonts::SEMIBOLD)
+}
+
+/// A page title (`text-[1.6rem] font-bold`).
+pub fn title<'a>(s: impl text::IntoFragment<'a>) -> Text<'a> {
+    text(s).size(theme::TITLE).font(fonts::BOLD)
+}
+
+/// `.section-title`: condensed semibold.
+pub fn section_title<'a>(s: impl text::IntoFragment<'a>) -> Text<'a> {
+    text(s).size(theme::SECTION).font(fonts::SECTION)
+}
+
+/// Text that fills the width and starts at the reading start (wrapped paragraphs).
+pub fn para<'a>(s: impl text::IntoFragment<'a>, dir: Dir) -> Text<'a> {
+    sm(s).width(Length::Fill).align_x(dir.text_start())
+}
+
+/// A muted paragraph.
+pub fn para_muted<'a>(s: impl text::IntoFragment<'a>, dir: Dir) -> Text<'a> {
+    small(s).width(Length::Fill).align_x(dir.text_start())
+}
+
+/// `.panel`.
+pub fn panel<'a, M: 'a>(content: impl Into<Element<'a, M>>) -> Container<'a, M> {
+    container(content).style(theme::panel).width(Length::Fill)
+}
+
+/// A 1px rule in the border colour.
+pub fn hr<'a, M: 'a>() -> Container<'a, M> {
+    container(iced::widget::space()).height(1).width(Length::Fill).style(theme::divider)
+}
+
+/// The page header: title, description, and an optional action at the end (PageHeader.tsx).
+pub fn page_header<'a, M: 'a>(title_text: String, intro: Option<Element<'a, M>>, aside: Option<Element<'a, M>>, dir: Dir) -> Element<'a, M> {
+    let mut col = iced::widget::column![title(title_text).width(Length::Fill).align_x(dir.text_start())].spacing(4).align_x(dir.start());
+    if let Some(intro) = intro {
+        col = col.push(container(intro).max_width(760));
+    }
+    let col = container(col).width(Length::Fill).align_x(dir.start());
+    match aside {
+        Some(a) => dir.row([col.into(), a]).spacing(12).align_y(iced::alignment::Vertical::Bottom).into(),
+        None => col.into(),
+    }
+}
+
+/// A screen's content: centred, at most `max` wide, with the website's page padding, scrolling.
+pub fn page<'a, M: 'a>(content: impl Into<Element<'a, M>>, max: f32) -> Element<'a, M> {
+    let inner = container(container(content).max_width(max).width(Length::Fill)).padding([24, 20]).center_x(Length::Fill);
+    iced::widget::scrollable(inner).style(theme::scrollbars).height(Length::Fill).width(Length::Fill).into()
+}
