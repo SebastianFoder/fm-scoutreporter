@@ -10,7 +10,7 @@
  * A change to scoring or parsing goes into both cores in the same pull request.
  */
 import { mkdirSync } from "node:fs";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 import { compare, formatDifferences } from "./compare";
 
 const ROOT = join(import.meta.dir, "..", "..");
@@ -18,7 +18,9 @@ const OUT = join(ROOT, "target", "parity");
 const args = process.argv.slice(2);
 const limitAt = args.indexOf("--limit");
 const limit = limitAt >= 0 ? Number(args[limitAt + 1]) : 50;
-const exe = join(ROOT, "target", "release", "examples", process.platform === "win32" ? "parity.exe" : "parity");
+/** Cargo puts the build in CARGO_TARGET_DIR when set (relative to the repo root), else target/. */
+const targetDir = process.env.CARGO_TARGET_DIR ? resolve(ROOT, process.env.CARGO_TARGET_DIR) : join(ROOT, "target");
+const exe = join(targetDir, "release", "examples", process.platform === "win32" ? "parity.exe" : "parity");
 
 function run(cmd: string[]) {
   const r = Bun.spawnSync(cmd, { cwd: ROOT, stdout: "inherit", stderr: "inherit" });
