@@ -1,0 +1,39 @@
+[package]
+name = "scoutreporter-reader"
+description = "Scout Reporter's reader: reads a running Football Manager's database from fm.exe's memory (read-only) into a scan file or scan database. Adapted from FMSuperScout (MIT, see LICENSE-FMSuperScout)."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+name = "scoutreporter_reader"
+path = "src/lib.rs"
+
+[[bin]]
+name = "scoutreporter-reader"
+path = "src/main.rs"
+
+[dependencies]
+scoutreporter-core = { path = "../core" }
+rusqlite = { version = "0.43", features = ["bundled"] }
+rayon = "1.10"
+rustc-hash = "2"
+itoa = "1"
+memchr = "2"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = [
+    "Win32_Foundation",
+    "Win32_Security",
+    "Win32_Storage_FileSystem",
+    "Win32_System_Diagnostics_Debug",
+    "Win32_System_Diagnostics_ProcessSnapshotting",
+    "Win32_System_Diagnostics_ToolHelp",
+    "Win32_System_Memory",
+    "Win32_System_ProcessStatus",
+    "Win32_System_SystemInformation",
+    "Win32_System_Threading",
+] }
+
+[dev-dependencies]
+serde_json.workspace = true

@@ -1,0 +1,14 @@
+[package]
+name = "scoutreporter-core"
+description = "Scout Reporter's pure logic: CSV parsing, scoring, FM27 roles and potential, Best XI, squad and staff. Builds for wasm32 and native."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+indexmap = { version = "2", features = ["serde"] }
+unicode-normalization = "0.1"
+unicode-general-category = "1"
+web-time = "1"

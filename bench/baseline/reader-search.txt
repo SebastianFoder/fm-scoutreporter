@@ -1,0 +1,27 @@
+
+=== Run 1 of 3 ===
+Reader: C:\Users\sebas\fm26-scoutreporter\reader\dist\ScoutReporter.Reader.exe
+Wall time: 1913 ms (reader's own count: 1475 ms scanning)
+Found: 6528 players, 104 staff  ->  C:\Users\sebas\fm26-scoutreporter\bench\baseline\search\scan.ndjson
+Steps: open 144 ms, version 88 ms, find 608 ms, merge 136 ms, contracts 159 ms, squads 172 ms, date 30 ms, search 12 ms, pick 81 ms, read people 44 ms, diagnostics 23 ms, write 113 ms
+  Opening: snapshot 0 ms, then side by side: regions 103 ms (2,240); modules 15 ms, images 82 ms (448 MB)
+  FM search result: 6,439 players, 0 staff.
+  Kept FM's search result and your club: 6,528 of 402,282 players, 104 of 163,331 staff.
+
+=== Run 2 of 3 ===
+Reader: C:\Users\sebas\fm26-scoutreporter\reader\dist\ScoutReporter.Reader.exe
+Wall time: 1847 ms (reader's own count: 1468 ms scanning)
+Found: 6528 players, 104 staff  ->  C:\Users\sebas\fm26-scoutreporter\bench\baseline\search\scan.ndjson
+Steps: open 120 ms, version 85 ms, find 600 ms, merge 138 ms, contracts 159 ms, squads 195 ms, date 30 ms, search 11 ms, pick 84 ms, read people 46 ms, diagnostics 22 ms, write 124 ms
+  Opening: snapshot 0 ms, then side by side: regions 94 ms (2,240); modules 14 ms, images 77 ms (448 MB)
+  FM search result: 6,439 players, 0 staff.
+  Kept FM's search result and your club: 6,528 of 402,282 players, 104 of 163,331 staff.
+
+=== Run 3 of 3 ===
+Reader: C:\Users\sebas\fm26-scoutreporter\reader\dist\ScoutReporter.Reader.exe
+Wall time: 1874 ms (reader's own count: 1520 ms scanning)
+Found: 6528 players, 104 staff  ->  C:\Users\sebas\fm26-scoutreporter\bench\baseline\search\scan.ndjson
+Steps: open 133 ms, version 83 ms, find 608 ms, merge 140 ms, contracts 167 ms, squads 207 ms, date 30 ms, search 12 ms, pick 94 ms, read people 46 ms, diagnostics 23 ms, write 116 ms
+  Opening: snapshot 0 ms, then side by side: regions 94 ms (2,240); modules 13 ms, images 76 ms (448 MB)
+  FM search result: 6,439 players, 0 staff.
+  Kept FM's search result and your club: 6,528 of 402,282 players, 104 of 163,331 staff.

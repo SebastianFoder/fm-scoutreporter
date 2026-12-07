@@ -1,0 +1,27 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+version = "1.31.1"
+edition = "2024"
+license = "MIT"
+repository = "https://github.com/SebastianFoder/fm-scoutreporter"
+
+[workspace.dependencies]
+scoutreporter-core = { path = "crates/core" }
+scoutreporter-scan-db = { path = "crates/scan-db" }
+scoutreporter-reader = { path = "crates/reader" }
+scoutreporter-i18n = { path = "crates/i18n" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+
+# Tests run optimised: the large-dataset and solver tests are slow in debug builds.
+[profile.test]
+opt-level = 2

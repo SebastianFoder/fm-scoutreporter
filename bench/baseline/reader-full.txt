@@ -1,0 +1,25 @@
+
+=== Run 1 of 3 ===
+Reader: C:\Users\sebas\fm26-scoutreporter\reader\dist\ScoutReporter.Reader.exe
+Wall time: 5681 ms (reader's own count: 3601 ms scanning)
+Found: 402282 players, 163331 staff  ->  C:\Users\sebas\fm26-scoutreporter\bench\baseline\full\scan.ndjson
+Steps: open 139 ms, version 104 ms, find 757 ms, merge 140 ms, contracts 172 ms, squads 185 ms, date 29 ms, search 13 ms, read people 2062 ms, diagnostics 20 ms, write 1700 ms
+  Opening: snapshot 0 ms, then side by side: regions 104 ms (2,242); modules 14 ms, images 81 ms (448 MB)
+  FM search result: 6,439 players, 0 staff.
+
+=== Run 2 of 3 ===
+Reader: C:\Users\sebas\fm26-scoutreporter\reader\dist\ScoutReporter.Reader.exe
+Wall time: 5401 ms (reader's own count: 3309 ms scanning)
+Found: 402282 players, 163331 staff  ->  C:\Users\sebas\fm26-scoutreporter\bench\baseline\full\scan.ndjson
+Steps: open 131 ms, version 85 ms, find 815 ms, merge 139 ms, contracts 164 ms, squads 172 ms, date 30 ms, search 13 ms, read people 1760 ms, diagnostics 20 ms, write 1726 ms
+  Opening: snapshot 0 ms, then side by side: regions 94 ms (2,240); modules 14 ms, images 78 ms (448 MB)
+  Unreadable during the scan: 0.0 % of 4,756 MB.
+  FM search result: 6,439 players, 0 staff.
+
+=== Run 3 of 3 ===
+Reader: C:\Users\sebas\fm26-scoutreporter\reader\dist\ScoutReporter.Reader.exe
+Wall time: 7135 ms (reader's own count: 3132 ms scanning)
+Found: 402282 players, 163331 staff  ->  C:\Users\sebas\fm26-scoutreporter\bench\baseline\full\scan.ndjson
+Steps: open 124 ms, version 77 ms, find 637 ms, merge 125 ms, contracts 159 ms, squads 192 ms, date 30 ms, search 12 ms, read people 1775 ms, diagnostics 20 ms, write 3655 ms
+  Opening: snapshot 0 ms, then side by side: regions 96 ms (2,240); modules 15 ms, images 76 ms (448 MB)
+  FM search result: 6,439 players, 0 staff.
