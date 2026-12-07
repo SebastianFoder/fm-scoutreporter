@@ -178,11 +178,11 @@ fn columns<'a>(ctx: &'a Ctx, order: &'a [u32], players: &'a [Player]) -> Vec<Col
     let tr = &ctx.tr;
     let p = move |i: usize| &players[order[i] as usize];
     vec![
-        Column::new(tr.t("fm.terms.player"), Width::Fill(3)).sortable().ascending_first().cell(move |i| widgets::strong(p(i).raw.player.clone()).into()),
-        Column::new(tr.t("fm.terms.age"), Width::Px(64.0)).end().sortable().ascending_first().cell(move |i| widgets::sm(p(i).raw.age.to_string()).into()),
-        Column::new(tr.t("fm.terms.position"), Width::Fill(2)).sortable().ascending_first().cell(move |i| widgets::sm(p(i).raw.position.clone()).style(theme::muted).into()),
-        Column::new(tr.t("desktop.growth.columns.ca"), Width::Px(64.0)).end().sortable().cell(move |i| widgets::sm(p(i).raw.current_ability.map(|v| v.to_string()).unwrap_or_default()).into()),
-        Column::new("PA", Width::Px(64.0)).end().sortable().cell(move |i| widgets::sm(p(i).raw.potential_ability.map(|v| v.to_string()).unwrap_or_default()).into()),
+        Column::new(tr.t("fm.terms.player"), Width::Fill(3)).sortable().ascending_first().cell(move |i| table::cell_strong(p(i).raw.player.clone()).into()),
+        Column::new(tr.t("fm.terms.age"), Width::Px(64.0)).end().sortable().ascending_first().cell(move |i| table::cell_text(p(i).raw.age.to_string()).into()),
+        Column::new(tr.t("fm.terms.position"), Width::Fill(2)).sortable().ascending_first().cell(move |i| table::cell_text(p(i).raw.position.clone()).style(theme::muted).into()),
+        Column::new(tr.t("desktop.growth.columns.ca"), Width::Px(64.0)).end().sortable().cell(move |i| table::cell_text(p(i).raw.current_ability.map(|v| v.to_string()).unwrap_or_default()).into()),
+        Column::new("PA", Width::Px(64.0)).end().sortable().cell(move |i| table::cell_text(p(i).raw.potential_ability.map(|v| v.to_string()).unwrap_or_default()).into()),
         Column::new(tr.t("staff.bestRole"), Width::Px(96.0)).center().cell(move |i| grade::stamp(fm27_player_scores(p(i)).best.score, StampSize::Sm)),
     ]
 }

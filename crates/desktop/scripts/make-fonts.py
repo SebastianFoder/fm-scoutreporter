@@ -1,7 +1,12 @@
-"""Make the desktop app's fonts from the website's: crates/ui/assets/fonts has Sofia Sans and Sofia
-Sans Semi Condensed as variable WOFF2 files split by script (latin, latin-ext, cyrillic,
-cyrillic-ext, greek), which the native text stack cannot load. This writes one static TTF per
-family and weight, every script merged, to crates/desktop/assets/fonts. Ligatures and contextual
+"""Make the desktop app's fonts from the website's: the website's Sofia Sans and Sofia Sans Semi
+Condensed come as variable WOFF2 files split by script (latin, latin-ext, cyrillic, cyrillic-ext,
+greek), which the native text stack cannot load. The WOFF2 files are on the rust-rewrite branch:
+
+    git archive rust-rewrite crates/ui/assets/fonts | tar -x -C target/fontsrc
+
+This writes one static TTF per family and weight, every script merged, to
+crates/desktop/assets/fonts (the app bundles Regular, SemiBold and Bold, and Semi Condensed
+SemiBold and Bold). Ligatures and contextual
 alternates are dropped, as the website switches them off: FM's "AM (R)" must never become "AM ®".
 Tabular figures are made the default (the website sets font-variant-numeric: tabular-nums), so
 columns of numbers line up.
@@ -20,7 +25,7 @@ from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
-SRC = os.path.join(ROOT, "crates", "ui", "assets", "fonts")
+SRC = os.path.join(ROOT, "target", "fontsrc", "crates", "ui", "assets", "fonts")
 OUT = os.path.join(ROOT, "crates", "desktop", "assets", "fonts")
 SUBSETS = ["latin", "latin-ext", "cyrillic", "cyrillic-ext", "greek"]
 FAMILIES = {

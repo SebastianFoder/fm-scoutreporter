@@ -386,6 +386,21 @@ pub fn view<'a, M: Clone + 'a>(
     column![header, crate::widgets::hr(), body].width(Length::Fill).height(Length::Fill).into()
 }
 
+/// Text for a cell: one line, cut at the column's edge (`text-sm`).
+pub fn cell_text<'a>(s: impl text::IntoFragment<'a>) -> iced::widget::Text<'a> {
+    crate::widgets::sm(s).wrapping(text::Wrapping::None)
+}
+
+/// Semibold text for a cell (names).
+pub fn cell_strong<'a>(s: impl text::IntoFragment<'a>) -> iced::widget::Text<'a> {
+    crate::widgets::strong(s).wrapping(text::Wrapping::None)
+}
+
+/// Muted 13px text for a cell.
+pub fn cell_small<'a>(s: impl text::IntoFragment<'a>) -> iced::widget::Text<'a> {
+    crate::widgets::small(s).wrapping(text::Wrapping::None)
+}
+
 /// A row of cells for a short, non-virtualised list (settings tables, a few dozen rows), with the
 /// same look. Prefer [`view`] for anything long.
 pub fn simple_row<'a, M: 'a>(cells: Vec<Element<'a, M>>, dir: Dir) -> Element<'a, M> {

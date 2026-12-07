@@ -28,7 +28,7 @@ where
         .map(|(value, label)| {
             let active = *value == selected;
             let t = text(label.clone()).size(ts).font(if active { fonts::SEMIBOLD } else { fonts::REGULAR });
-            button(container(t).center(Length::Fill))
+            button(container(t).center_y(Length::Fill))
                 .height(h)
                 .padding([0, 12])
                 .style(theme::segment(active))

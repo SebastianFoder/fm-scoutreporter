@@ -102,8 +102,8 @@ impl LocalStore {
     pub fn prefill(&mut self, items: impl IntoIterator<Item = (String, String)>) -> usize {
         let mut added = 0;
         for (k, v) in items {
-            if !self.items.contains_key(&k) {
-                self.items.insert(k, v);
+            if let std::collections::btree_map::Entry::Vacant(e) = self.items.entry(k) {
+                e.insert(v);
                 added += 1;
             }
         }

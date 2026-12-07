@@ -78,19 +78,19 @@ fn window_icon() -> Option<window::Icon> {
 /// shows its window instead).
 pub fn run() -> Result<(), String> {
     app::timing("main");
+    // The software renderer by default: the window is up in under 100 ms instead of about 450 ms
+    // (GPU setup) and uses about half the memory; scrolling a full table costs about 13 ms of CPU
+    // per frame at 1440 x 900 (about 4 ms with the GPU). `ICED_BACKEND=wgpu` picks the GPU.
+    if std::env::var_os("ICED_BACKEND").is_none() {
+        // SAFETY: first thing in the process, before any other thread exists.
+        unsafe { std::env::set_var("ICED_BACKEND", "tiny-skia") };
+    }
     let paths = AppPaths::from_args(std::env::args());
     platform::set_app_user_model_id();
     platform::start_automation();
-    // An instance with its own data folder (`--user-data-dir`, tests) runs alongside, as Electron's
-    // lock was per data folder.
-    let _lock = if paths.custom {
-        None
-    } else {
-        match platform::single_instance() {
-            Some(lock) => Some(lock),
-            None => return Ok(()),
-        }
-    };
+    // One instance per data folder, as Electron's lock: an instance with its own folder
+    // (`--user-data-dir`, tests) runs alongside the installed app.
+    let Some(_lock) = platform::single_instance(&paths.user_data) else { return Ok(()) };
 
     let window = window::Settings {
         size: iced::Size::new(1440.0, 900.0),

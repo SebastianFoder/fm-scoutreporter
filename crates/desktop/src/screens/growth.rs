@@ -269,11 +269,6 @@ impl State {
         }
     }
 
-    pub fn key(&mut self, key: &iced::keyboard::Key) -> Option<Message> {
-        let _ = key;
-        None
-    }
-
     /// Arrow keys move the selection in the table.
     pub fn nav(&mut self, nav: table::Nav) -> Task<Message> {
         let len = self.report.as_ref().map_or(0, |r| r.rows.len());
@@ -405,28 +400,28 @@ impl State {
                     if loaded.contains(uid.as_str()) {
                         button::link(r.player.name.clone()).on_press(Message::OpenPlayer(uid)).into()
                     } else {
-                        widgets::strong(r.player.name.clone()).into()
+                        table::cell_strong(r.player.name.clone()).into()
                     }
                 })
                 }
-                "fm.terms.age" => Column::new(header, Width::Px(64.0)).end().ascending_first().cell(move |i| widgets::sm(rows[i].player.age.map(|a| a.to_string()).unwrap_or_default()).into()),
-                "fm.terms.club" => Column::new(header, Width::Fill(2)).cell(move |i| widgets::sm(rows[i].player.club.clone().unwrap_or_default()).style(theme::muted).into()),
-                "desktop.growth.columns.ca" => Column::new(header, Width::Px(64.0)).end().cell(move |i| widgets::sm(rows[i].player.ca.to_string()).into()),
+                "fm.terms.age" => Column::new(header, Width::Px(64.0)).end().ascending_first().cell(move |i| table::cell_text(rows[i].player.age.map(|a| a.to_string()).unwrap_or_default()).into()),
+                "fm.terms.club" => Column::new(header, Width::Fill(2)).cell(move |i| table::cell_text(rows[i].player.club.clone().unwrap_or_default()).style(theme::muted).into()),
+                "desktop.growth.columns.ca" => Column::new(header, Width::Px(64.0)).end().cell(move |i| table::cell_text(rows[i].player.ca.to_string()).into()),
                 "desktop.growth.columns.caChange" => Column::new(header, Width::Px(96.0)).end().cell(move |i| {
                     let n = rows[i].ca_change;
-                    widgets::strong(tr.signed(n as i64)).style(changed(n)).into()
+                    table::cell_strong(tr.signed(n as i64)).style(changed(n)).into()
                 }),
                 "desktop.growth.columns.paChange" => Column::new(header, Width::Px(96.0)).end().cell(move |i| {
                     let n = rows[i].pa_change;
-                    widgets::strong(tr.signed(n as i64)).style(changed(n)).into()
+                    table::cell_strong(tr.signed(n as i64)).style(changed(n)).into()
                 }),
                 "fm.terms.attributes" => Column::new(header, Width::Px(96.0)).end().cell(move |i| {
                     let n = rows[i].attribute_change;
-                    widgets::strong(tr.signed(n as i64)).style(changed(n)).into()
+                    table::cell_strong(tr.signed(n as i64)).style(changed(n)).into()
                 }),
                 _ => Column::new(header, Width::Fill(4)).cell(move |i| {
                     let text = rows[i].changes.iter().take(4).map(|ch| format!("{} {}", tr.attribute(ch.key), tr.signed(ch.delta() as i64))).collect::<Vec<_>>().join(", ");
-                    widgets::small(text).into()
+                    table::cell_small(text).into()
                 }),
             };
             cols.push(if sort.is_some() { col.sortable() } else { col });

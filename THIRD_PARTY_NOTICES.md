@@ -89,3 +89,14 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
+
+## Native desktop app (crates/desktop)
+
+The native desktop app bundles or adapts these; their licences are not MIT, or are MIT with their
+own notice. The installer (Phase 4) ships the full licence texts.
+
+| Project | Licence | What the app uses |
+| --- | --- | --- |
+| [Sofia Sans](https://fonts.google.com/specimen/Sofia+Sans) by Lettersoup | SIL Open Font License 1.1 | Static TTF instances in `crates/desktop/assets/fonts` (made by `crates/desktop/scripts/make-fonts.py`), the same faces as the website. |
+| [Lucide](https://lucide.dev) | ISC | Icon paths in `crates/desktop/src/icons.rs`, as on the website. |
+| [iced](https://github.com/iced-rs/iced) | MIT | `crates/desktop/vendor/iced_graphics` is iced_graphics 0.14.0 with a one-line fix. |

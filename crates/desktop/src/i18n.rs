@@ -176,4 +176,37 @@ mod tests {
         assert!(Tr::new(Locale::Ar).is_rtl());
         assert_ne!(Tr::new(Locale::Ja).t("desktop.home.title"), "Scan Football Manager");
     }
+
+    /// Every message key written out in the app's source exists in the English messages (keys
+    /// built at run time are checked below).
+    #[test]
+    fn every_key_in_the_source_exists() {
+        let en = Tr::new(Locale::En);
+        let prefixes = ["desktop.", "chrome.", "fm.", "settings.", "staff.", "players.", "squad.", "bestXi.", "common."];
+        let mut dirs = vec![std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("src")];
+        let mut missing = Vec::new();
+        while let Some(path) = dirs.pop() {
+            if path.is_dir() {
+                dirs.extend(std::fs::read_dir(&path).unwrap().map(|e| e.unwrap().path()));
+                continue;
+            }
+            let text = std::fs::read_to_string(&path).unwrap();
+            for literal in text.split('"').skip(1).step_by(2) {
+                let is_key = prefixes.iter().any(|p| literal.starts_with(p))
+                    && literal.chars().all(|c| c.is_ascii_alphanumeric() || c == '.')
+                    && !literal.ends_with('.')
+                    && !literal.ends_with(".json");
+                if is_key && !en.has(literal) {
+                    missing.push(format!("{}: {literal}", path.display()));
+                }
+            }
+        }
+        assert!(missing.is_empty(), "missing message keys: {missing:#?}");
+        for code in ["not-running", "no-access", "not-loaded", "nothing-found", "too-much-unread", "no-search", "no-club", "busy", "missing-reader", "x"] {
+            assert!(en.has(&format!("desktop.home.errors.{}", crate::screens::scans::error_key(code))));
+        }
+        for d in ["men", "women", "both"] {
+            assert!(en.has(&format!("desktop.settings.databases.{d}")));
+        }
+    }
 }

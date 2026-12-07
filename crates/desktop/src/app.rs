@@ -99,7 +99,7 @@ pub enum Message {
 #[derive(Clone, Debug)]
 pub enum ScanEvent {
     Progress(ScanProgress),
-    Done(ScanOutcome),
+    Done(Box<ScanOutcome>),
 }
 
 #[derive(Clone, Debug)]
@@ -361,7 +361,7 @@ impl App {
             Request::LoadSample => {
                 let paths = self.ctx.paths.clone();
                 let settings = self.ctx.settings.clone();
-                work::blocking(move || load_sample(&paths, &settings)).map(|o| Message::Scan(ScanEvent::Done(o)))
+                work::blocking(move || load_sample(&paths, &settings)).map(|o| Message::Scan(ScanEvent::Done(Box::new(o))))
             }
             Request::LoadSnapshot { id, mode } => self.load(id, mode),
             Request::ReloadActive => match self.ctx.active_id.clone() {
@@ -446,7 +446,7 @@ impl App {
                     send(ScanEvent::Progress(p));
                 }
             });
-            send(ScanEvent::Done(outcome));
+            send(ScanEvent::Done(Box::new(outcome)));
         })
         .map(Message::Scan)
     }
@@ -465,13 +465,13 @@ impl App {
                 if let Some((at, scope)) = self.scan_clicked {
                     eprintln!("[timing] {scope:?} scan stored: {:.0} ms after the click", at.elapsed().as_secs_f64() * 1000.0);
                 }
-                for line in match &outcome {
+                for line in match outcome.as_ref() {
                     ScanOutcome::Ok { log, .. } | ScanOutcome::Failed { log, .. } => log,
                 } {
                     eprintln!("[scan] {line}");
                 }
                 self.ctx.snapshots = SnapshotStore::new(self.ctx.paths.scans()).list();
-                let task = match &outcome {
+                let task = match outcome.as_ref() {
                     ScanOutcome::Ok { snapshot, .. } => self.load(snapshot.id.clone(), SnapshotLoadMode::Scouting),
                     // A failed scan is explained on the Scans page, so go there (F9 works anywhere).
                     ScanOutcome::Failed { .. } => {
@@ -479,7 +479,7 @@ impl App {
                         self.navigate(Route::Scans)
                     }
                 };
-                self.ctx.scan.last = Some(outcome);
+                self.ctx.scan.last = Some(*outcome);
                 task
             }
         }
@@ -526,7 +526,10 @@ impl App {
                 }
                 if self.startup_load_pending {
                     self.startup_load_pending = false;
-                    timing("interactive (scan in use loaded)");
+                    timing("scan in use loaded");
+                    if self.first_frame {
+                        timing("interactive");
+                    }
                 }
                 let c = &self.ctx;
                 Task::batch([
@@ -538,6 +541,9 @@ impl App {
                 ])
             }
             Err(e) => {
+                if self.startup_load_pending && self.first_frame {
+                    timing("interactive");
+                }
                 self.startup_load_pending = false;
                 self.scan_clicked = None;
                 self.ctx.load_error = Some(e);
@@ -768,10 +774,43 @@ impl App {
             "row" => arg.parse().map_or(Task::none(), |i| {
                 self.update(Message::Players(players::Message::List(players::list::Message::Table(crate::widgets::table::TableMsg::Click(i)))))
             }),
+            "focus" => {
+                self.route = Route::Players;
+                self.players.list.focus_search().map(|m| Message::Players(players::Message::List(m)))
+            }
             "search" => self.update(Message::Players(players::Message::List(players::list::Message::Search(arg.to_string())))),
             "key" => named(arg).map_or(Task::none(), |k| self.key(k, Modifiers::default())),
             "close" => self.window.map_or(Task::none(), |id| self.update(Message::CloseRequested(id))),
             "show" => self.show_window(),
+            // Change settings.json: `setting {"keepRunning":false}`.
+            "setting" => serde_json::from_str(arg).map_or(Task::none(), |v| self.request(Request::PatchSettings(v))),
+            // Pretend GitHub has a newer version (the banner; installing it fails at the download).
+            "fakeupdate" => {
+                let base = format!("https://github.com/SebastianFoder/fm-scoutreporter/releases/download/desktop-v{arg}");
+                self.ctx.update.latest = Some(DesktopRelease {
+                    version: arg.to_string(),
+                    page_url: format!("https://github.com/SebastianFoder/fm-scoutreporter/releases/tag/desktop-v{arg}"),
+                    download_url: format!("{base}/Scout-Reporter-Setup-{arg}.exe"),
+                    file_name: format!("Scout-Reporter-Setup-{arg}.exe"),
+                    bytes: 1.0,
+                    checksums_url: Some(format!("{base}/SHA256SUMS.txt")),
+                    published_at: now_iso(),
+                });
+                self.ctx.update.available = true;
+                Task::none()
+            }
+            "install" => self.request(Request::InstallUpdate),
+            "check" => self.request(Request::CheckForUpdate),
+            // Time building the screen's widgets (what every scroll step costs), n times.
+            "bench" => {
+                let n: u32 = arg.parse().unwrap_or(100);
+                let started = Instant::now();
+                for _ in 0..n {
+                    std::hint::black_box(self.view());
+                }
+                eprintln!("[bench] view of {:?}: {:.2} ms each over {n}", self.route, started.elapsed().as_secs_f64() * 1000.0 / n as f64);
+                Task::none()
+            }
             "quit" => self.quit(),
             _ => Task::none(),
         }

@@ -74,20 +74,29 @@ pub struct InstanceLock {
     _mutex: isize,
 }
 
-const MUTEX_NAME: &str = "Local\\ScoutReporterDesktop.Instance";
-const SHOW_EVENT_NAME: &str = "Local\\ScoutReporterDesktop.Show";
+/// The lock's names for a user data folder: one instance per folder, as Electron's lock was.
+fn lock_names(user_data: &Path) -> (String, String) {
+    // FNV-1a of the folder, case-insensitive (Windows paths).
+    let mut h: u64 = 0xcbf2_9ce4_8422_2325;
+    for b in user_data.to_string_lossy().to_lowercase().bytes() {
+        h ^= b as u64;
+        h = h.wrapping_mul(0x100_0000_01b3);
+    }
+    (format!("Local\\ScoutReporterDesktop.{h:016x}.Instance"), format!("Local\\ScoutReporterDesktop.{h:016x}.Show"))
+}
 
-/// Take the lock, or, when another instance holds it, ask that one to show its window and return
-/// None (this process should then exit). The running instance hears of it as
+/// Take the lock for `user_data`, or, when another instance holds it, ask that one to show its
+/// window and return None (this process should then exit). The running instance hears of it as
 /// [`External::SecondInstance`].
 #[cfg(windows)]
-pub fn single_instance() -> Option<InstanceLock> {
+pub fn single_instance(user_data: &Path) -> Option<InstanceLock> {
     use windows_sys::Win32::Foundation::{ERROR_ALREADY_EXISTS, GetLastError};
     use windows_sys::Win32::System::Threading::{CreateEventW, CreateMutexW, INFINITE, OpenEventW, SetEvent, WaitForSingleObject, EVENT_MODIFY_STATE};
     use windows_sys::Win32::UI::WindowsAndMessaging::AllowSetForegroundWindow;
 
-    let name = wide(MUTEX_NAME);
-    let event_name = wide(SHOW_EVENT_NAME);
+    let (mutex_name, show_name) = lock_names(user_data);
+    let name = wide(&mutex_name);
+    let event_name = wide(&show_name);
     // SAFETY: plain Win32 calls with valid NUL-terminated names; handles are kept for the process.
     unsafe {
         let mutex = CreateMutexW(std::ptr::null(), 0, name.as_ptr());
@@ -119,7 +128,7 @@ pub fn single_instance() -> Option<InstanceLock> {
 }
 
 #[cfg(not(windows))]
-pub fn single_instance() -> Option<InstanceLock> {
+pub fn single_instance(_user_data: &Path) -> Option<InstanceLock> {
     Some(InstanceLock {})
 }
 
@@ -216,3 +225,17 @@ pub fn start_automation() {
 
 #[cfg(not(feature = "automation"))]
 pub fn start_automation() {}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn one_lock_per_data_folder() {
+        let (a, show) = lock_names(Path::new("C:/Users/x/AppData/Roaming/Scout Reporter"));
+        assert!(a.starts_with(r"Local\ScoutReporterDesktop.") && a.ends_with(".Instance"));
+        assert!(show.ends_with(".Show"));
+        assert_eq!(lock_names(Path::new("c:/users/X/appdata/roaming/scout reporter")).0, a);
+        assert_ne!(lock_names(Path::new("C:/elsewhere")).0, a);
+    }
+}

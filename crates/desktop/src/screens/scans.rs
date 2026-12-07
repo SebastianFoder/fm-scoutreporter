@@ -431,6 +431,10 @@ fn about<'a>(ctx: &Ctx) -> Element<'a, Message> {
     .into()
 }
 
+type ButtonStyle = fn(&Theme, iced::widget::button::Status) -> iced::widget::button::Style;
+type SvgStyle = fn(&Theme, iced::widget::svg::Status) -> iced::widget::svg::Style;
+type ContainerStyle = fn(&Theme) -> container::Style;
+
 /// Where the scan button group sits.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Variant {
@@ -445,15 +449,13 @@ pub enum Variant {
 pub fn scan_button<'a, M: Clone + 'a>(ctx: &Ctx, variant: Variant, on_scan: impl Fn(ScanScope) -> M) -> Element<'a, M> {
     let tr = &ctx.tr;
     let dir = ctx.dir;
-    let (h, ts, style, icon_style, frame): (f32, f32, fn(&Theme, iced::widget::button::Status) -> iced::widget::button::Style, _, fn(&Theme) -> container::Style) =
-        match variant {
-            Variant::Bar => (32.0, theme::SMALL, theme::bar_button, icons::on_chrome as fn(&Theme, iced::widget::svg::Status) -> iced::widget::svg::Style, bar_group),
-            Variant::Page => (40.0, theme::SM, theme::page_scan_button, icons::accent, page_group),
-        };
-    let radar = container(icons::icon(Icon::Radar, 16.0).style(icon_style)).padding([0, if variant == Variant::Bar { 8 } else { 12 }]).center_y(Length::Fixed(h)).style(match variant {
-        Variant::Bar => bar_icon_cell,
-        Variant::Page => page_icon_cell,
-    });
+    let bar = variant == Variant::Bar;
+    let (h, ts) = if bar { (32.0, theme::SMALL) } else { (40.0, theme::SM) };
+    let style: ButtonStyle = if bar { theme::bar_button } else { theme::page_scan_button };
+    let icon_style: SvgStyle = if bar { icons::on_chrome } else { icons::accent };
+    let frame: ContainerStyle = if bar { bar_group } else { page_group };
+    let cell: ContainerStyle = if bar { bar_icon_cell } else { page_icon_cell };
+    let radar = container(icons::icon(Icon::Radar, 16.0).style(icon_style)).padding([0, if bar { 8 } else { 12 }]).center_y(Length::Fixed(h)).style(cell);
     let mut items: Vec<Element<'a, M>> = vec![radar.into()];
     if ctx.scan.running {
         let share = ctx.scan.progress.as_ref().map_or(0.0, |p| (p.progress * 100.0).round() / 100.0);
@@ -467,7 +469,7 @@ pub fn scan_button<'a, M: Clone + 'a>(ctx: &Ctx, variant: Variant, on_scan: impl
         ] {
             let b = iced::widget::button(container(text(tr.t(key)).size(ts).font(fonts::SEMIBOLD)).center_y(Length::Fill))
                 .height(h)
-                .padding([0, if variant == Variant::Bar { 10 } else { 16 }])
+                .padding([0, if bar { 10 } else { 16 }])
                 .style(style)
                 .on_press(on_scan(scope));
             let tip = container(widgets::small(tr.t(tip))).padding(6).max_width(280).style(theme::floating);
