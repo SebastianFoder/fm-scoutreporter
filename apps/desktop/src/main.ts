@@ -16,7 +16,7 @@
 import { app, BrowserWindow, globalShortcut, ipcMain, net, session, shell, Menu, type IpcMainInvokeEvent } from "electron";
 import { existsSync } from "node:fs";
 import { appendFile, mkdir, readFile, rm, writeFile } from "node:fs/promises";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 import {
   IPC,
   DEFAULT_LOAD_SCOPE,
@@ -68,9 +68,10 @@ const paths = {
 };
 
 // `--user-data-dir=<folder>` keeps settings, scans and the browser profile there instead of
-// %APPDATA%\Scout Reporter (the smoke test runs with a throwaway folder).
+// %APPDATA%\Scout Reporter (the smoke test runs with a throwaway folder). A relative folder is taken
+// from the current directory: app.setPath throws "Path must be absolute" otherwise.
 const customUserData = process.argv.find((a) => a.startsWith("--user-data-dir="))?.slice("--user-data-dir=".length);
-if (customUserData) app.setPath("userData", customUserData);
+if (customUserData) app.setPath("userData", resolve(customUserData));
 
 const userData = () => app.getPath("userData");
 const store = () => new SnapshotStore(join(userData(), "scans"));
