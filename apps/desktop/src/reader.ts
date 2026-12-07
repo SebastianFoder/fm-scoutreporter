@@ -1,5 +1,5 @@
 /**
- * Runs the reader (ScoutReporter.Reader.exe) and follows its JSON-lines output. No Electron imports,
+ * Runs the reader (scoutreporter-reader.exe, crates/reader) and follows its JSON-lines output. No Electron imports,
  * so the line handling is unit-tested.
  */
 import { spawn } from "node:child_process";

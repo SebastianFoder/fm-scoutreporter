@@ -5,13 +5,13 @@ which are also MIT licensed. Their licence texts follow.
 
 | Project | What Scout Reporter uses |
 | --- | --- |
-| [FMSuperScout](https://github.com/mavarobli/FMSuperScout) by mavarobli | The memory reader in `reader/` is adapted from it (see `reader/UPSTREAM.md`). |
+| [FMSuperScout](https://github.com/mavarobli/FMSuperScout) by mavarobli | The memory reader in `crates/reader/` (and the earlier C# one in `reader/`) is adapted from it (see `crates/reader/UPSTREAM.md`). |
 | [fm-scoring](https://github.com/jamiebolden/fm-scoring) by Jamie Bolden | Age benchmarks, CA costs, staff weights, training research and the role weights up to v1.23 (`packages/core/fm27/`, `packages/core/staff/`). |
 | [FM Match Lab](https://github.com/caiograco289/Fm-Match-Lab) by caiograco289 | The FM27 role weights are based on its studies (Study 13b, attribute value by position). |
 
 ## FMSuperScout
 
-Also in `reader/LICENSE-FMSuperScout`.
+Also in `crates/reader/LICENSE-FMSuperScout`, shipped next to the reader in the desktop app.
 
 ```text
 MIT License

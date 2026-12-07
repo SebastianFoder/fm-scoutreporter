@@ -1,11 +1,13 @@
 # Scout Reporter reader (`scoutreporter-reader`)
 
 Reads the database of a running Football Manager 27 (or 26) from `fm.exe`'s memory and writes it as
-a scan: a lines file (`scan.ndjson`) or a scan database. The desktop app calls it in-process (the
-library's `scan` function) when you press **Scan search** (or F9), **Scan club**, or **Scan save**;
-the `scoutreporter-reader` binary runs the same scan from the command line. Adapted from
+a scan: a lines file (`scan.ndjson`) or a scan database. The Electron desktop app (`apps/desktop`)
+ships the `scoutreporter-reader` binary in `resources/reader` and runs it when you press **Scan
+search** (or F9), **Scan club**, or **Scan save**; the native desktop app (`crates/desktop`) will call
+the library's `scan` function in-process. Adapted from
 [FMSuperScout](https://github.com/mavarobli/FMSuperScout) (MIT), see `UPSTREAM.md`. This crate is the
-Rust port of the C# reader (`reader/`), with the same command line, output and data.
+Rust port of the C# reader (`reader/`), with the same command line, output and data; the C# reader is
+no longer shipped and stays only as the reference for `scan-check` until the native app ships.
 
 It only asks Windows for read access to `fm.exe` (`PROCESS_VM_READ | PROCESS_QUERY_INFORMATION`)
 and never writes to the game.

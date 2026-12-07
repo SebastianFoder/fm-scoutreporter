@@ -1,10 +1,10 @@
 /**
  * Scout Reporter desktop: the website's screens in a window, plus scanning Football Manager's
- * database with the reader (reader/, ScoutReporter.Reader.exe). Windows only for now.
+ * database with the reader (crates/reader, scoutreporter-reader.exe). Windows only for now.
  *
  * Layout of the installed app's resources folder:
  *   web/        Next.js standalone server (apps/web built with SCOUTREPORTER_TARGET=desktop)
- *   reader/     ScoutReporter.Reader.exe
+ *   reader/     scoutreporter-reader.exe and its upstream licence
  *   sample/     scan-sample.json (the "Load sample scan" button)
  * User data (%APPDATA%/Scout Reporter): settings.json, scans/<id>/scan.sqlite, scans/latest (work dir).
  *
@@ -57,8 +57,8 @@ const paths = {
     return join(this.web, "apps", "web", ".next-desktop");
   },
   reader: resources
-    ? join(resources, "reader", "ScoutReporter.Reader.exe")
-    : join(repoRoot, "reader", "dist", "ScoutReporter.Reader.exe"),
+    ? join(resources, "reader", "scoutreporter-reader.exe")
+    : join(repoRoot, "target", "release", "scoutreporter-reader.exe"),
   sample: resources
     ? join(resources, "sample", "scan-sample.json")
     : join(repoRoot, "packages", "core", "fixtures", "scan-sample.json"),

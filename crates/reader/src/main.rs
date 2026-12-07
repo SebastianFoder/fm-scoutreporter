@@ -157,9 +157,39 @@ fn create_db(args: &[String]) -> Result<i32, ScanError> {
     Ok(0)
 }
 
+/// A scan that panics still ends with an `error` line ("failed"), as the C# reader reported any
+/// unexpected exception; the release build then aborts. Written without `OUT`'s lock: the panic may
+/// have happened while it was held.
+fn report_panics() {
+    let default = std::panic::take_hook();
+    std::panic::set_hook(Box::new(move |info| {
+        let what = info
+            .payload()
+            .downcast_ref::<&str>()
+            .map(|s| s.to_string())
+            .or_else(|| info.payload().downcast_ref::<String>().cloned())
+            .unwrap_or_else(|| "unexpected error".into());
+        let e = ScanError::failed(what);
+        let mut j = JsonWriter::new();
+        j.begin_obj();
+        j.prop_str("type", Some("error"));
+        j.prop_str("code", Some(e.code.as_str()));
+        j.prop_str("message", Some(&e.message));
+        j.end_obj();
+        let mut out = std::io::stdout().lock();
+        let _ = out.write_all(j.bytes());
+        let _ = out.write_all(if cfg!(windows) { b"\r\n" } else { b"\n" });
+        let _ = out.flush();
+        default(info);
+    }));
+}
+
 fn main() -> ExitCode {
     let args: Vec<String> = std::env::args().skip(1).collect();
     let mode = args.first().map(|a| a.to_lowercase()).unwrap_or_default();
+    if mode == "scan" {
+        report_panics();
+    }
     let outcome = match mode.as_str() {
         "scan" => scan(&args),
         "probe-lists" => probe::probe_lists(&args),
