@@ -220,7 +220,12 @@ fn compares_two_scans_per_player() {
     assert_eq!(sort_growth(&all, GrowthSort::CaChange, SortDir::Desc)[0].player.uid, first.uid);
     assert_eq!(sort_growth(&all, GrowthSort::CaChange, SortDir::Asc).last().unwrap().player.uid, first.uid);
     let by_name = sort_growth(&all, GrowthSort::Name, SortDir::Asc);
-    assert!(by_name.windows(2).all(|w| w[0].player.name.to_lowercase() <= w[1].player.name.to_lowercase()));
+    // `localeCompare` order, as on the website: accents do not count first ("André" before "Andreas").
+    assert!(by_name.windows(2).all(|w| crate::text::compare_names(&w[0].player.name, &w[1].player.name).is_le()));
+    let pos = |name: &str| by_name.iter().position(|r| r.player.name == name);
+    if let (Some(a), Some(b)) = (pos("André Lopes"), pos("Andreas Engmark")) {
+        assert!(a < b);
+    }
 }
 
 #[test]

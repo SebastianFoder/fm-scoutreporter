@@ -254,6 +254,7 @@ pub struct SquadMember {
 
 /// A player FM starts now, at the slot a change is about.
 #[derive(Clone, Debug, PartialEq, Serialize)]
+#[serde(rename_all = "camelCase")]
 pub struct TeamSheetPlayer {
     pub id: String,
     /// Where FM starts them.
@@ -266,6 +267,7 @@ pub struct TeamSheetPlayer {
 /// `same_position` is true when the player making way starts at this very position in FM; otherwise
 /// the pairing is the closest one left (FM plays a different shape, or a slot is empty).
 #[derive(Clone, Debug, PartialEq, Serialize)]
+#[serde(rename_all = "camelCase")]
 pub struct TeamSheetChange {
     pub index: Option<usize>,
     #[serde(rename = "in")]
@@ -284,6 +286,7 @@ pub struct TeamSheetMove {
 
 /// The first eleven next to the starting eleven on the FM team sheet.
 #[derive(Clone, Debug, PartialEq, Serialize)]
+#[serde(rename_all = "camelCase")]
 pub struct SelectionComparison {
     /// Players in both.
     pub matching: usize,
@@ -297,6 +300,7 @@ pub struct SelectionComparison {
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Serialize)]
+#[serde(rename_all = "camelCase")]
 pub struct XiSummary {
     pub average: Option<f64>,
     pub filled: usize,

@@ -1,0 +1,59 @@
+name: Rust
+
+# Checks the Rust workspace (crates/) on pull requests that touch it or the TypeScript core it must
+# match: clippy, the crates' tests, and the core parity test (packages/core and crates/core run on
+# every fixture and must give the same results; scripts/parity). Windows, as the reader reads FM's
+# memory through Win32.
+#
+# No `cargo fmt --check` yet: the crates came from the rust-rewrite branch without rustfmt, and
+# formatting them all would bury the history. Add it once they are formatted.
+
+on:
+  pull_request:
+    paths:
+      - "crates/**"
+      - "packages/core/**"
+      - "packages/ui/i18n/**"
+      - "Cargo.toml"
+      - "Cargo.lock"
+      - "scripts/parity/**"
+      - ".github/workflows/rust.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  rust:
+    name: Clippy, tests and core parity
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+
+      - name: Cache Rust builds
+        uses: Swatinem/rust-cache@v2
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: package.json
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Clippy
+        run: cargo clippy --workspace --all-targets -- -D warnings
+
+      - name: Tests
+        run: cargo test --workspace --release
+
+      # `cargo test --release` has built the parity example already.
+      - name: Core parity
+        run: bun run parity --no-build

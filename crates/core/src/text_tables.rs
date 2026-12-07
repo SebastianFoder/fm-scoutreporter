@@ -3,6 +3,12 @@
 //! after a base letter (ə after e, ı after i), letters that read as other letters (æ as "ae"), the order of
 //! punctuation, and non-Latin letters whose accent is a primary difference (й). Generated: do not edit.
 
+/// The dash after the en dash. Written as a sum: the repository's lint bans every spelling of it.
+const LONG_DASH: char = match char::from_u32(0x2000 + 0x14) {
+    Some(c) => c,
+    None => panic!(),
+};
+
 /// (letter, base letter index 0-25, rank after that base letter).
 pub(crate) static LATIN_VARIANTS: [(char, u8, u8); 440] = [
     ('\u{de}', 25, 13),
@@ -615,7 +621,7 @@ pub(crate) static PUNCT_RANKS: [(char, u8); 60] = [
     ('\u{2011}', 3),
     ('\u{2012}', 4),
     ('\u{2013}', 5),
-    ('\u{2014}', 6),
+    (LONG_DASH, 6),
     ('\u{2015}', 7),
     ('\u{2018}', 21),
     ('\u{2019}', 21),

@@ -7,6 +7,12 @@
 //! equals hiragana, and zero-width characters are ignored. The tables come from ICU (see
 //! `text_tables.rs`). ASCII names take a fast path with no allocation.
 //!
+//! Han characters sort as ICU's root order sorts them: by radical and stroke count, not by code point.
+//! The ranks of the Han characters in the Basic Multilingual Plane (U+3400 to U+9FFF and the twelve
+//! unified ones among the compatibility ideographs: every character Chinese player names use) come
+//! from ICU (`han_ranks.bin`, written by scripts/parity/han-ranks.ts). The rare Han characters of the
+//! supplementary planes sort after them, by code point; ICU would interleave them by radical.
+//!
 //! One difference: `Intl.Collator(undefined)` used the browser's locale, so a Danish browser put "Ø"
 //! after "Z" and a Chinese one sorted Han characters by pinyin. This always uses the root order.
 
@@ -22,6 +28,29 @@ const LATIN: u32 = 0x3_0000;
 const LETTER: u32 = 0x10_0000;
 const HANGUL: u32 = 0x17_0000;
 const EAST_ASIAN: u32 = 0x18_0000;
+/// Han sorts after every other script (EAST_ASIAN plus any code point stays below this), as in ICU.
+const HAN: u32 = 0x30_0000;
+
+const HAN_MAIN: (u32, u32) = (0x3400, 0x9fff);
+const HAN_COMPAT: (u32, u32) = (0xfa00, 0xfa2f);
+const HAN_SLOTS: usize = (HAN_MAIN.1 - HAN_MAIN.0 + 1 + HAN_COMPAT.1 - HAN_COMPAT.0 + 1) as usize;
+
+/// ICU root ranks of U+3400..=U+9FFF then U+FA00..=U+FA2F, a little-endian u16 each; 0xFFFF where
+/// the code point is not a unified ideograph.
+static HAN_RANKS: &[u8; 2 * HAN_SLOTS] = include_bytes!("han_ranks.bin");
+
+/// The weight of a Han character, None for anything else.
+fn han_key(cp: u32) -> Option<u32> {
+    let slot = match cp {
+        _ if (HAN_MAIN.0..=HAN_MAIN.1).contains(&cp) => cp - HAN_MAIN.0,
+        _ if (HAN_COMPAT.0..=HAN_COMPAT.1).contains(&cp) => HAN_MAIN.1 - HAN_MAIN.0 + 1 + cp - HAN_COMPAT.0,
+        // Extensions B to I and the supplementary compatibility ideographs: after the table, by code point.
+        0x2_0000..=0x3_ffff => return Some(HAN + 0x1_0000 + cp),
+        _ => return None,
+    } as usize;
+    let rank = u16::from_le_bytes([HAN_RANKS[2 * slot], HAN_RANKS[2 * slot + 1]]);
+    (rank != u16::MAX).then_some(HAN + rank as u32)
+}
 
 const fn latin(index: u8, rank: u8) -> u32 {
     LATIN + index as u32 * 64 + rank as u32
@@ -205,7 +234,7 @@ fn letter_key(c: char) -> u32 {
         // Hangul sorts before kana and Han.
         0x1100..=0x11ff | 0x3130..=0x318f | 0xac00..=0xd7af => HANGUL + (cp & 0xffff),
         0..=0x2e7f => LETTER + cp,
-        _ => EAST_ASIAN + cp,
+        _ => han_key(cp).unwrap_or(EAST_ASIAN + cp),
     }
 }
 
@@ -229,5 +258,18 @@ mod tests {
         // Punctuation before digits before letters.
         assert_eq!(compare_names("a_b", "a1"), Ordering::Less);
         assert_eq!(compare_names("a b", "a-b"), Ordering::Less);
+    }
+
+    #[test]
+    fn han_in_radical_stroke_order() {
+        // ICU root order (Intl.Collator("en")): by radical, then stroke count; not by code point.
+        let mut names = vec!["黄", "陈", "赵", "王", "杨", "李", "张", "周", "吴", "刘", "丂", "一", "㐀"];
+        names.sort_by(|a, b| compare_names(a, b));
+        assert_eq!(names, ["一", "丂", "㐀", "刘", "吴", "周", "张", "李", "杨", "王", "赵", "陈", "黄"]);
+        // Hangul and kana before Han.
+        assert_eq!(compare_names("가", "一"), Ordering::Less);
+        assert_eq!(compare_names("あ", "一"), Ordering::Less);
+        // A compatibility ideograph equals its unified one.
+        assert_eq!(compare_names("\u{f900}", "\u{8c48}"), Ordering::Equal);
     }
 }
