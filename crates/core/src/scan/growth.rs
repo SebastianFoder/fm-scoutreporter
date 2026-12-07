@@ -4,6 +4,7 @@
 
 use crate::attributes::AttributeKey;
 use crate::scan::schema::{ScanFile, ScanPlayer};
+use crate::text::compare_names;
 use serde::{Deserialize, Serialize};
 use std::cmp::Ordering;
 use std::collections::HashMap;
@@ -215,7 +216,9 @@ pub fn sort_growth<'a>(rows: &[&'a PlayerGrowth], sort: GrowthSort, dir: SortDir
             }
         };
         let c = if sort == GrowthSort::Name {
-            locale_cmp(&a.player.name.to_lowercase(), &b.player.name.to_lowercase())
+            // `localeCompare`: ICU order ("André" before "Andreas"), accents and case breaking ties.
+            let (an, bn) = (a.player.name.to_lowercase(), b.player.name.to_lowercase());
+            compare_names(&an, &bn).then_with(|| locale_cmp(&an, &bn))
         } else {
             num(a).cmp(&num(b))
         };

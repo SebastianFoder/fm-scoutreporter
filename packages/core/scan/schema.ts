@@ -1,5 +1,5 @@
 /**
- * A desktop scan: the records the reader (reader/, ScoutReporter.Reader.exe) writes, schema
+ * A desktop scan: the records the reader (crates/reader, scoutreporter-reader.exe) writes, schema
  * "scoutreporter-scan" version 2 (a lines file, one record per line; see ./README.md), which the
  * desktop app keeps as a scan database (./db). Money is in GBP (FM's internal currency), dates are
  * ISO yyyy-mm-dd, attributes are 1..20.

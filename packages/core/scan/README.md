@@ -1,7 +1,7 @@
 # Scan format (`scoutreporter-scan`, version 2)
 
 How a scan travels: the desktop app makes an empty **scan database** (`scan.sqlite`, see
-[Scan database](#scan-database)), the reader (`reader/`, `ScoutReporter.Reader.exe scan --sqlite`)
+[Scan database](#scan-database)), the reader (`crates/reader`, `scoutreporter-reader.exe scan --sqlite`)
 fills it while it reads FM, and the app adds the indexes and keeps it. Without `--sqlite` the reader
 writes the same scan as a **lines file** (`scan.ndjson`, the format below), which the app can import
 into the same database (tests, `reader:check`). By default a scan holds only the people in FM's

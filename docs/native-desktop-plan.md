@@ -1,6 +1,7 @@
 # Plan: a native Rust desktop app (the website stays on Next.js)
 
-Status: proposal, nothing started. Written 2026-12-07.
+Status: written 2026-12-07. Phase 0 done (crates, parity test, CI); Phase 1 built and checked on a
+live save (the Electron app ships the Rust reader), not yet released.
 
 ## Goal
 
@@ -107,6 +108,11 @@ Each phase ends with its exit criteria met and the measurements in "Measurements
 - Release as a normal Electron update.
 
 **Exit:** released; scans in the field work; no .NET needed any more.
+
+Done so far (2026-12-07): the app, its build and CI use `crates/reader`; the C# reader is no longer built.
+On a live FM27 save scan-check found no difference for full, search, club and `--sqlite` scans; the
+smoke test passed on the packaged app with real scans; a search scan in the app takes 0.75 to 0.9 s from
+click to players on screen (C# reader: 1.9 to 2.7 s). See `crates/reader/PERFORMANCE.md`. Left: release.
 
 ### Phase 2: native app shell and desktop-only screens (medium)
 
@@ -233,8 +239,12 @@ that updater first. Only needed if the matrix finds a problem.
 
 - **Core parity (CI):** run `packages/core` (TS) and `crates/core` (Rust) on every fixture and compare parsed
   rows, `englishExport` output, potential projections, role scores, weighted scores, development plans, staff
-  scores, backroom picks, squad analysis and money parsing. Any difference fails. Known exception to settle
-  first: Chinese name order (Rust sorts Han characters by code point).
+  scores, backroom picks, squad analysis and money parsing. Any difference fails. Done: `bun run parity`
+  (`scripts/parity/`, `crates/core/examples/parity.rs`; `.github/workflows/rust.yml`), numbers within 1e-9
+  relative, everything else exact. Chinese name order, the one difference left, was settled in Rust:
+  `text.rs` now sorts Han characters in ICU's root order (radical and stroke count) from a 55 KB rank
+  table of U+3400 to U+9FFF (`han_ranks.bin`, made by `scripts/parity/han-ranks.ts` from `Intl.Collator`),
+  so the website did not change. Supplementary-plane Han (never seen in FM names) sorts after the table.
 - **Rust unit tests:** the ported tests in each crate.
 - **Reader correctness:** `scan-check` against C# reference scans on a paused save until the C# reader is deleted.
 - **Screens:** a per-screen checklist against the Electron app on the same scan; iced's test helpers for the

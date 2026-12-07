@@ -90,6 +90,24 @@ and written while the people are read.
 With `--sqlite`, reading people is held back by the one writing thread (SQLite inserts into the
 uid-keyed tables): 1.7 to 1.8 s against 1.3 to 1.5 s without writing.
 
+## In the Electron app, 2026-12-07
+
+The same save (FM27 27.1.1, 402,282 players, 163,331 staff), a Player Search with 5,654 players
+(5,743 players and 104 staff kept with your club), a quiet PC. `scan-check.mjs` found both readers'
+scans identical: full (565,613 people), search (5,847), club (193), and the `--sqlite` databases
+(every table, and the meta apart from the scan time and reader version).
+
+`apps/desktop/scripts/time-scan.mjs --runs 5`, the packaged app, from clicking Scan search to the
+players on screen; the C# run is the same app with the C# reader in `resources/reader`:
+
+| | C# reader | Rust reader |
+|---|---|---|
+| Search scan, click to players on screen | 1.92 to 2.67 s | 0.75 to 0.90 s |
+| The reader in it (start to finish, as the app logs it) | 1.89 to 2.33 s | 0.73 to 0.87 s |
+
+The reader alone (`scan-check.mjs`): a full scan to scan.ndjson took 6.2 s (C#) against 1.7 s
+(Rust) wall time; a full `--sqlite` scan 4.2 s against 1.7 s scanning (`elapsedMs`).
+
 ## The retry
 
 When more than 10 % of FM's memory cannot be read live, the reader scans again from a frozen copy

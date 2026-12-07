@@ -2,6 +2,10 @@
 
 Adapted from FMSuperScout's `docs/repin-guide.md` (MIT).
 
+This is the C# reader's guide. The shipped reader is the Rust one: re-pin it with
+[crates/reader/REPIN.md](../crates/reader/REPIN.md). Re-pin this one as well only to keep a reference
+scan for `reader:check` on the new version.
+
 The reader reads FM's memory at fixed places (offsets in `src/Fields.cs`, one layout per FM
 version). A big patch (a new minor version such as 27.2) or a new edition (FM28) can move them, though
 many patches move nothing (27.1 did not). Signs: the scan has rubbish or (almost) nothing in it.
