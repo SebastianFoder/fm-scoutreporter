@@ -136,6 +136,7 @@ impl App {
         hotkey.set(settings.hotkey);
         let tray = settings.keep_running.then(|| tray::create(loc)).flatten();
 
+        let prefs = crate::prefs::Prefs::load(&store);
         let ctx = Ctx {
             dir: if tr.is_rtl() { Dir::RTL } else { Dir::LTR },
             tr,
@@ -154,6 +155,7 @@ impl App {
             paths,
             growth: Arc::new(Mutex::new(GrowthCache::new())),
             version,
+            prefs,
         };
         let mut app = App {
             ctx,
@@ -342,8 +344,9 @@ impl App {
         self.route = route;
         match route {
             Route::Growth => self.growth.refresh(&self.ctx).map(Message::Growth),
-            Route::Players if self.players.view != players::View::List => {
+            Route::Players => {
                 self.players.view = players::View::List;
+                self.players.shown(&self.ctx);
                 Task::none()
             }
             _ => Task::none(),
@@ -357,6 +360,20 @@ impl App {
                 self.route = Route::Players;
                 self.players.open(id).map(Message::Players)
             }
+            Request::PlayersSearch(q) => {
+                self.route = Route::Players;
+                self.players.search(&q, &self.ctx).map(Message::Players)
+            }
+            Request::ComparePlayers(q) => {
+                self.route = Route::Players;
+                self.players.compare_query(&q).map(Message::Players)
+            }
+            Request::OpenSettings(tab) => {
+                self.route = Route::Settings;
+                self.update(Message::Settings(settings::Message::Tab(tab)))
+            }
+            // The Squad screen (workstream 2) takes the trial from here.
+            Request::TryInSquad(_id) => self.navigate(Route::Squad),
             Request::StartScan(scope) => self.start_scan(scope),
             Request::LoadSample => {
                 let paths = self.ctx.paths.clone();
@@ -716,7 +733,7 @@ impl App {
                 Some(nav) => self.growth.nav(nav).map(Message::Growth),
                 None => Task::none(),
             },
-            Route::Players => self.players.key(&key).map(Message::Players),
+            Route::Players => self.players.key(&key, &self.ctx).map(Message::Players),
             _ if key == Key::Named(Named::Escape) => Task::none(),
             _ => Task::none(),
         }
@@ -780,6 +797,21 @@ impl App {
             }
             "search" => self.update(Message::Players(players::Message::List(players::list::Message::Search(arg.to_string())))),
             "key" => named(arg).map_or(Task::none(), |k| self.key(k, Modifiers::default())),
+            // Players: a list query, a compare query, a profile, the active weight profile.
+            "query" => self.request(Request::PlayersSearch(arg.to_string())),
+            "compare" => self.request(Request::ComparePlayers(arg.to_string())),
+            "open" => self.request(Request::OpenPlayer(arg.to_string())),
+            "weights" => {
+                let started = Instant::now();
+                let mut config = self.ctx.prefs.weights.clone();
+                config.active_id = arg.to_string();
+                self.ctx.set_weight_config(config);
+                if self.route == Route::Players {
+                    std::hint::black_box(self.players.list.derived(&self.ctx));
+                }
+                eprintln!("[timing] weight profile {arg}: {:.1} ms to rescore", started.elapsed().as_secs_f64() * 1000.0);
+                Task::none()
+            }
             "close" => self.window.map_or(Task::none(), |id| self.update(Message::CloseRequested(id))),
             "show" => self.show_window(),
             // Change settings.json: `setting {"keepRunning":false}`.

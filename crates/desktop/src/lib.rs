@@ -19,6 +19,7 @@ pub mod icons;
 pub mod locale;
 pub mod paths;
 pub mod platform;
+pub mod prefs;
 pub mod rtl;
 pub mod scan;
 pub mod screens;

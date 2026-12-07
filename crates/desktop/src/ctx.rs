@@ -13,8 +13,13 @@ use scoutreporter_scan_db::GrowthCache;
 use scoutreporter_core::desktop::bridge::{DesktopSettings, ScanOutcome, ScanProgress, SnapshotInfo, UpdateState};
 
 use crate::datasets::Datasets;
+use scoutreporter_core::fm27::profile_migration::StoredWeightConfig;
+use scoutreporter_core::settings::{ActiveWeights, ColourConfig, HighlightConfig, Thresholds, profile_name};
+use scoutreporter_core::{AttributeKey, WeightProfile};
+
 use crate::i18n::Tr;
 use crate::paths::AppPaths;
+use crate::prefs::Prefs;
 use crate::rtl::Dir;
 use crate::store::LocalStore;
 use crate::theme::{self, Colors, ThemeChoice};
@@ -54,9 +59,52 @@ pub struct Ctx {
     pub growth: Arc<Mutex<GrowthCache>>,
     /// The app's version ("0.12.0").
     pub version: &'static str,
+    /// Weight profiles, highlighted columns and attribute colours (prefs.rs).
+    pub prefs: Prefs,
 }
 
 impl Ctx {
+    /// Every weight profile (the FM27 built-ins included), in the user's order.
+    pub fn weight_profiles(&self) -> &[WeightProfile] {
+        &self.prefs.weights.profiles
+    }
+
+    /// The selected weight profile and its emphasis.
+    pub fn active_weights(&self) -> &ActiveWeights {
+        &self.prefs.active
+    }
+
+    /// A profile's name for display: the FM27 built-ins in the language, any other as typed.
+    pub fn profile_name(&self, p: &WeightProfile) -> String {
+        profile_name(p, |id| {
+            let key = format!("fm.fm27Roles.{id}");
+            self.tr.has(&key).then(|| self.tr.t(&key))
+        })
+    }
+
+    /// The attributes the player list and Compare show as columns.
+    pub fn highlighted(&self) -> &[AttributeKey] {
+        &self.prefs.highlighted
+    }
+
+    /// The active attribute colour bands.
+    pub fn thresholds(&self) -> Thresholds {
+        self.prefs.thresholds
+    }
+
+    /// Save new weight profiles (Settings > Weights).
+    pub fn set_weight_config(&mut self, config: StoredWeightConfig) {
+        self.prefs.set_weights(config, &mut self.store);
+    }
+
+    pub fn set_highlights(&mut self, config: HighlightConfig) {
+        self.prefs.set_highlights(config, &mut self.store);
+    }
+
+    pub fn set_colours(&mut self, config: ColourConfig) {
+        self.prefs.set_colours(config, &mut self.store);
+    }
+
     /// Every colour of the theme in use (for rich text spans and canvases).
     pub fn colors(&self) -> &'static Colors {
         if self.dark { &theme::DARK } else { &theme::LIGHT }

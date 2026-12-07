@@ -57,6 +57,14 @@ pub enum Request {
     Navigate(Route),
     /// Show a player (Players' profile, Phase 3) by Unique ID.
     OpenPlayer(String),
+    /// The player list with a web-app list query ("pos=DC&slot=DC&role=fm27-cb&ref=123").
+    PlayersSearch(String),
+    /// Compare players with a web-app compare query ("ids=1,2&slot=DC&role=fm27-cb&ref=1").
+    ComparePlayers(String),
+    /// Settings at a tab (Players' Weights and Columns buttons).
+    OpenSettings(settings::Tab),
+    /// Try a player in the squad (Squad's `?trial=<id>`).
+    TryInSquad(String),
     StartScan(ScanScope),
     LoadSample,
     LoadSnapshot { id: String, mode: SnapshotLoadMode },
