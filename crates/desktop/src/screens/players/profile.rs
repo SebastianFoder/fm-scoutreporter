@@ -11,13 +11,12 @@ use scoutreporter_core::scoring::scale_score;
 use scoutreporter_core::text::compare_names;
 use scoutreporter_core::{Player, settings::Thresholds};
 
-use super::glyphs::{Glyph, glyph};
 use super::model::estimated_counts;
 use super::{estimated_title, fm27, grade_title};
 use crate::ctx::Ctx;
 use crate::fonts;
 use crate::i18n::{num, s};
-use crate::icons;
+use crate::icons::{self, Icon};
 use crate::rtl::Dir;
 use crate::screens::Action;
 use crate::theme;
@@ -73,7 +72,7 @@ impl State {
         let dir = ctx.dir;
         let back_label = tr.t("fm.terms.players");
         let back = iced::widget::button(
-            dir.row([glyph(if dir.rtl { Glyph::ArrowRight } else { Glyph::ArrowLeft }, 16.0).style(icons::muted).into(), widgets::small(back_label).size(theme::SM).into()])
+            dir.row([icons::directed(Icon::ArrowLeft, 16.0, dir).style(icons::muted).into(), widgets::small(back_label).size(theme::SM).into()])
                 .spacing(4)
                 .align_y(Alignment::Center),
         )
@@ -322,7 +321,7 @@ pub fn panel_bar<'a, M: Clone + 'a>(ctx: &'a Ctx, full_page: M, close: M) -> Ele
     let tr = &ctx.tr;
     let dir = ctx.dir;
     let full = iced::widget::button(
-        dir.row([glyph(Glyph::Maximize, 14.0).style(icons::muted).into(), widgets::small(tr.t("players.panel.fullPage")).into()]).spacing(6).align_y(Alignment::Center),
+        dir.row([icons::icon(Icon::Maximize, 14.0).style(icons::muted).into(), widgets::small(tr.t("players.panel.fullPage")).into()]).spacing(6).align_y(Alignment::Center),
     )
     .padding([6, 10])
     .style(theme::button_ghost)

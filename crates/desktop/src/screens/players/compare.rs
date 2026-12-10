@@ -16,7 +16,6 @@ use scoutreporter_core::scouting::fee::{FeeStatus, fee_amount, fee_status, weekl
 use scoutreporter_core::url_params::UrlParams;
 use scoutreporter_core::{AttributeKey, Player};
 
-use super::glyphs::{Glyph, glyph};
 use super::list::search_scoring;
 use super::model::CONTEXT_PARAMS;
 use super::panel::{self as side, Scoring};
@@ -242,7 +241,7 @@ impl State {
         let pool = Pool::new(ctx, &self.context);
         let filtered = self.filtered(ctx, &pool);
 
-        let back_icon: Element<'a, Message> = glyph(if dir.rtl { Glyph::ArrowRight } else { Glyph::ArrowLeft }, 16.0).style(icons::muted).into();
+        let back_icon: Element<'a, Message> = icons::directed(Icon::ArrowLeft, 16.0, dir).style(icons::muted).into();
         let back = button(dir.row([back_icon, widgets::small(tr.t("fm.terms.players")).size(theme::SM).into()]).spacing(4).align_y(Alignment::Center))
             .padding(0)
             .style(theme::button_link)
@@ -314,7 +313,7 @@ impl State {
                 widgets::small(tr.f("players.selectedCount", &[("count", num(self.selected.len() as f64))])).into(),
             ])
             .align_y(Alignment::Center);
-        let search_icon: Element<'a, Message> = glyph(Glyph::Search, 16.0).style(icons::muted).into();
+        let search_icon: Element<'a, Message> = icons::icon(Icon::Search, 16.0).style(icons::muted).into();
         let input = text_input(&tr.t("players.compare.searchPlaceholder"), &self.query).on_input(Message::Query).size(theme::SM).padding([7, 8]).style(theme::field);
         let search = dir.row([search_icon, input.into()]).spacing(6).align_y(Alignment::Center);
         let rows: Vec<Element<'a, Message>> = filtered

@@ -1,6 +1,7 @@
 //! Growth between two stored scans (port of packages/ui/desktop/GrowthClient.tsx): CA, PA and
 //! attribute change per player, for every player in both scans. The comparison, filters, sorting
-//! and paging run in the scan databases on a worker thread; typing is debounced (250 ms).
+//! and paging run in the scan databases on a worker thread; typing is debounced (250 ms). As on
+//! the website, the rows lie in the scrolling page, 100 more at a time ("Show more") up to 1000.
 
 use std::collections::HashSet;
 use std::fmt;
@@ -20,7 +21,7 @@ use crate::screens::{Action, Request, Route};
 use crate::theme;
 use crate::widgets::button::{self, Size};
 use crate::widgets::table::{self, Column, TableEvent, TableMsg, TableState, Width};
-use crate::widgets::{self, notice, page_header, panel, rich};
+use crate::widgets::{self, notice, page, page_header, panel, rich};
 use crate::work;
 
 const PAGE: u32 = 100;
@@ -80,7 +81,7 @@ impl Default for State {
             asked: None,
             typing: 0,
             request: 0,
-            table: TableState::new(32.0),
+            table: TableState::new(32.0).in_page(),
             hovered: None,
         }
     }
@@ -277,6 +278,16 @@ impl State {
         }
     }
 
+    /// A test command (feature `automation`): `more` (the "Show more" button), `query <text>`.
+    pub fn automation(&self, cmd: &str) -> Option<Message> {
+        let (verb, arg) = cmd.split_once(' ').unwrap_or((cmd, ""));
+        Some(match verb {
+            "more" => Message::More,
+            "query" => Message::Query(arg.to_string()),
+            _ => return None,
+        })
+    }
+
     /// Arrow keys move the selection in the table.
     pub fn nav(&mut self, nav: table::Nav) -> Task<Message> {
         let len = self.report.as_ref().map_or(0, |r| r.rows.len());
@@ -291,8 +302,7 @@ impl State {
         let hide = Self::hide(ctx);
         let mut col = column![page_header(tr.t("desktop.growth.title"), Some(widgets::para_muted(tr.t("desktop.growth.intro"), dir).size(theme::TEXT).into()), None, dir)]
             .spacing(16)
-            .width(Length::Fill)
-            .height(Length::Fill);
+            .width(Length::Fill);
 
         if ctx.snapshots.len() < 2 {
             let body = column![
@@ -301,7 +311,7 @@ impl State {
             ]
             .spacing(2);
             col = col.push(notice::notice_with(body.into(), dir));
-            return frame(col);
+            return page(col, 1280.0);
         }
 
         let choices: Vec<ScanChoice> = ctx
@@ -368,8 +378,8 @@ impl State {
                 summary.push(' ');
                 summary.push_str(&tr.t("desktop.growth.updating"));
             }
-            let mut section = column![container(widgets::para_muted(summary, dir)).padding([10, 16]), widgets::hr()].height(Length::Fill);
-            section = section.push(container(self.table(ctx, report)).height(Length::Fill));
+            let mut section = column![container(widgets::para_muted(summary, dir)).padding([10, 16]), widgets::hr()];
+            section = section.push(self.table(ctx, report));
             if report.total > report.rows.len() as u64 {
                 let label = if self.limit >= MAX_ROWS {
                     tr.f("desktop.growth.firstOnly", &[("max", num(MAX_ROWS))])
@@ -379,9 +389,9 @@ impl State {
                 let more = button::outline(label, Size::Md).on_press_maybe((!self.loading && self.limit < MAX_ROWS).then_some(Message::More));
                 section = section.push(widgets::hr()).push(container(more).padding([10, 16]).width(Length::Fill).align_x(dir.start()));
             }
-            col = col.push(panel(section).height(Length::Fill));
+            col = col.push(panel(section));
         }
-        frame(col)
+        page(col, 1280.0)
     }
 
     fn table<'a>(&'a self, ctx: &'a Ctx, report: &'a GrowthPage) -> Element<'a, Message> {
@@ -439,11 +449,6 @@ impl State {
         }
         table::view(&self.table, rows.len(), cols, Message::Table, ctx.dir)
     }
-}
-
-/// The screen: centred, at most 1280 wide, filling the height (the table scrolls).
-fn frame<'a>(col: impl Into<Element<'a, Message>>) -> Element<'a, Message> {
-    container(container(col).max_width(1280).height(Length::Fill)).padding([24, 20]).center_x(Length::Fill).height(Length::Fill).into()
 }
 
 #[cfg(test)]

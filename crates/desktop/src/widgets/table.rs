@@ -34,7 +34,8 @@
 //!
 //! Two layouts:
 //! - virtualised (default): the table fills its box and scrolls inside it, building only the rows
-//!   in view. For long lists ("All" of 40,000 players).
+//!   in view. For long lists ("All" of 40,000 players). A table that scrolls sideways leaves
+//!   [`SCROLLBAR_ROOM`] under its last row, so the horizontal scrollbar does not cover it.
 //! - in the page ([`TableState::in_page`]): every row of the current page is laid out in the
 //!   screen's own scrolling page, as on the website; no scrollbar of its own (a wide table still
 //!   scrolls sideways, header and rows together). For paged lists of up to a few hundred rows.
@@ -240,6 +241,9 @@ impl Nav {
 
 /// Rows built beyond the visible ones, above and below.
 const OVERSCAN: usize = 4;
+/// Room for a scrolling table's scrollbars (8 px and a gap): under the last row, so the
+/// horizontal scrollbar does not cover it, and the column screens keep free at the vertical one.
+pub const SCROLLBAR_ROOM: f32 = 10.0;
 /// Assumed viewport height until the table has been laid out once.
 const FIRST_VIEWPORT: f32 = 1200.0;
 
@@ -252,6 +256,8 @@ pub struct TableState {
     offset_y: f32,
     offset_x: f32,
     viewport_h: f32,
+    /// The rows scroll sideways too: the horizontal scrollbar is over the bottom of the view.
+    scrolls_x: bool,
     /// Laid out in the page instead of scrolling in its own box.
     in_page: bool,
     body: Id,
@@ -267,6 +273,7 @@ impl TableState {
             offset_y: 0.0,
             offset_x: 0.0,
             viewport_h: FIRST_VIEWPORT,
+            scrolls_x: false,
             in_page: false,
             body: Id::unique(),
             header: Id::unique(),
@@ -318,6 +325,7 @@ impl TableState {
             TableMsg::Scrolled(v) => {
                 let o = v.absolute_offset();
                 self.viewport_h = v.bounds().height;
+                self.scrolls_x = v.content_bounds().width > v.bounds().width + 0.5;
                 self.offset_y = o.y;
                 let task = if (o.x - self.offset_x).abs() > 0.5 {
                     self.offset_x = o.x;
@@ -365,7 +373,9 @@ impl TableState {
 
     fn scroll_into_view(&mut self, i: usize) -> Task<TableMsg> {
         let top = i as f32 * self.row_height;
-        let bottom = top + self.row_height;
+        // A row is in view above the horizontal scrollbar (the last one with the room under it).
+        let room = if self.scrolls_x { SCROLLBAR_ROOM } else { 0.0 };
+        let bottom = top + self.row_height + room;
         let y = if top < self.offset_y {
             top
         } else if bottom > self.offset_y + self.viewport_h {
@@ -488,6 +498,10 @@ pub fn view<'a, M: Clone + 'a>(
         body = body.push(row(state, &columns, i, &on_msg, dir, table_width));
     }
     body = body.push(space().height(len.saturating_sub(range.end) as f32 * h));
+    // Room under the last row for the horizontal scrollbar, which lies over the rows.
+    if fixed {
+        body = body.push(space().height(SCROLLBAR_ROOM));
+    }
 
     let on_scroll = on_msg.clone();
     let direction = if fixed {
@@ -620,6 +634,20 @@ mod tests {
         t.offset_y = 1e9;
         assert_eq!(t.visible(10), 0..10);
         assert_eq!(t.visible(40_000).end, 40_000);
+    }
+
+    #[test]
+    fn the_last_row_stays_above_a_horizontal_scrollbar() {
+        let mut t = TableState::new(30.0);
+        t.viewport_h = 300.0;
+        t.scrolls_x = true;
+        let _ = t.key(Nav::End, 100);
+        // As far as the room under the last row lets the rows scroll.
+        assert_eq!(t.offset_y, 100.0 * 30.0 + SCROLLBAR_ROOM - 300.0);
+        t.scrolls_x = false;
+        let _ = t.key(Nav::Home, 100);
+        let _ = t.key(Nav::End, 100);
+        assert_eq!(t.offset_y, 100.0 * 30.0 - 300.0);
     }
 
     #[test]

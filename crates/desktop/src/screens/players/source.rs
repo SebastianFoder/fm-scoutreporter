@@ -7,7 +7,6 @@ use iced::{Alignment, Element, Length};
 use scoutreporter_core::scouting::dataset::{DatasetInfo, DatasetKind};
 
 use super::fm27::wrap_row;
-use super::glyphs::{Glyph, glyph};
 use crate::ctx::Ctx;
 use crate::fonts;
 use crate::i18n::{num, s};
@@ -44,9 +43,9 @@ pub fn view<'a, M: Clone + 'static>(ctx: &'a Ctx, d: &DatasetInfo, change_scan: 
     let dir = ctx.dir;
     let t = |k: &str| tr.t(&format!("scouting.source.{k}"));
     let kind_icon: Element<'a, M> = match d.kind {
-        DatasetKind::Sample | DatasetKind::ScanSample => glyph(Glyph::Flask, 16.0).style(icons::muted).into(),
+        DatasetKind::Sample | DatasetKind::ScanSample => icons::icon(Icon::Flask, 16.0).style(icons::muted).into(),
         k if is_scan(k) => icons::icon(Icon::Radar, 16.0).style(icons::muted).into(),
-        _ => glyph(Glyph::Spreadsheet, 16.0).style(icons::muted).into(),
+        _ => icons::icon(Icon::Spreadsheet, 16.0).style(icons::muted).into(),
     };
     let n = |v: u64| s(tr.int(v as f64));
     let coverage = match (d.kind, d.total) {
@@ -65,7 +64,7 @@ pub fn view<'a, M: Clone + 'static>(ctx: &'a Ctx, d: &DatasetInfo, change_scan: 
         items.push(widgets::small(label).size(theme::SM).into());
     }
     items.push(
-        dir.row([glyph(Glyph::Database, 14.0).style(icons::muted).into(), widgets::small(coverage).size(theme::SM).into()])
+        dir.row([icons::icon(Icon::Database, 14.0).style(icons::muted).into(), widgets::small(coverage).size(theme::SM).into()])
             .spacing(4)
             .align_y(Alignment::Center)
             .into(),
