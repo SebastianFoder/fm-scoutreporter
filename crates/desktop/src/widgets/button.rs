@@ -125,6 +125,20 @@ pub fn with_icon<'a, M: Clone + 'a>(icon: Icon, label: impl Into<String>, kind: 
     iced_button(container(content).center_y(Length::Fill)).height(size.height()).padding([0.0, size.pad_x()]).style(style(kind))
 }
 
+/// Label, then an icon at the reading end. Arrows and chevrons point the reading way.
+pub fn with_end_icon<'a, M: Clone + 'a>(label: impl Into<String>, icon: Icon, kind: Kind, size: Size, dir: Dir) -> Button<'a, M> {
+    let i: Element<'a, M> = icons::directed(icon, size.icon(), dir).style(icon_style(kind)).into();
+    let t: Element<'a, M> = text(label.into()).size(size.text()).font(fonts::SEMIBOLD).into();
+    let content = dir.row([t, i]).spacing(6).align_y(Alignment::Center);
+    iced_button(container(content).center_y(Length::Fill)).height(size.height()).padding([0.0, size.pad_x()]).style(style(kind))
+}
+
+/// A button that goes on to another screen ("Best XI" and an arrow), as the website's
+/// `{label} <ArrowRight>`; the arrow points left for right to left.
+pub fn onward<'a, M: Clone + 'a>(label: impl Into<String>, kind: Kind, size: Size, dir: Dir) -> Button<'a, M> {
+    with_end_icon(label, Icon::ArrowRight, kind, size, dir)
+}
+
 /// A square icon-only button. `label` is not shown (iced has no accessible names yet); keep it for
 /// the tooltip the caller may add.
 pub fn icon<'a, M: Clone + 'a>(icon: Icon, kind: Kind, size: Size) -> Button<'a, M> {

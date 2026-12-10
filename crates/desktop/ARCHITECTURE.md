@@ -19,7 +19,8 @@ binary names): `bun run desktop:native:dist`, see `installer/README.md`.
 | Path | What |
 |---|---|
 | `src/lib.rs` | `run()`: renderer choice, single instance, AppUserModelID, window and iced settings |
-| `src/app.rs` | `App`: app-wide state, messages, header, update banner, scans, loads, settings, tray, F9, updates, keyboard routing, test automation |
+| `src/app.rs` | `App`: app-wide state, messages, scans, loads, settings, tray, F9, updates, keyboard routing, test automation |
+| `src/app/header.rs` | the header (fits any width: see its module comment) and the update banner |
 | `src/ctx.rs` | `Ctx`: what every screen reads (language, theme, direction, settings, store, datasets, stored scans, scan and update status) |
 | `src/datasets.rs` | players, squad and staff from a stored scan (`Datasets`, `PlayersData`, `StaffData`) |
 | `src/screens/` | one module per screen (below) |
@@ -30,7 +31,8 @@ binary names): `bun run desktop:native:dist`, see `installer/README.md`.
 | `src/electron_import/` | the Electron app's Local Storage copied into the store on the first start (`mod.rs`), with a read-only LevelDB reader (`leveldb.rs`) |
 | `src/work.rs` | running work on a thread and getting the result back as a message |
 | `src/scan.rs`, `update.rs`, `paths.rs`, `locale.rs`, `tray.rs`, `platform.rs` | scans, updates, data folder, language, tray and F9, Win32 |
-| `vendor/iced_graphics` | iced_graphics 0.14.0 with a one-line fix for one-line right-to-left text (see the comment in `src/text.rs`; drop it when iced releases a fix) |
+| `vendor/iced_graphics` | iced_graphics 0.14.0 with fixes for one-line right-to-left text (see the comments in `src/text.rs`; drop it when iced releases a fix) |
+| `vendor/iced_tiny_skia` | iced_tiny_skia 0.14.1 with shadows clipped to the redrawn area and damage that covers shadows and glyph edges (comments marked "Scout Reporter patch" in `src/engine.rs`, `src/layer.rs`); without it the side panel darkened with every arrow key in the software renderer |
 | `installer/` | the NSIS installer, its build script and its tests (`installer/README.md`) |
 | `scripts/` | test tools: `run.sh`, `drive.sh`, `startup.sh`, `shot.ps1`, `mem.ps1`, `wheel.ps1`, `window.ps1`, `tray.ps1`, `type.ps1`; `make-fonts.py` |
 
@@ -56,7 +58,16 @@ touches another screen's state; to show a player from Growth it requests `OpenPl
 
 Keyboard: `App::key` gets every key press no widget captured (a focused text field keeps its
 arrows) and passes it to the screen on show (`Route`). Arrow keys, Page Up/Down, Home, End and
-Enter drive the table (`table::Nav::from_key`). Ctrl+F focuses the player search.
+Enter drive the table (`table::Nav::from_key`). Escape reaches the screen even when a text field
+took it (the field lets go of the focus first), so it can cancel what the field was for. App-wide:
+
+- Tab and Shift+Tab move the focus (`operation::focus_next` / `focus_previous`). iced can focus
+  only text fields; wrap any other control in `widgets::focusable(control, Message::Act)` to put
+  it in the Tab order: it draws a focus ring and sends the message on Enter or Space. The header,
+  the language menu and sortable table headers do. Limits: a focused control below the fold is not
+  scrolled into view; pick lists and checkboxes cannot be focused.
+- Ctrl+F focuses the screen's search field (`focus_search()`; routed in `App::key` for Players
+  and Staff; a screen that gets a search adds a line there).
 
 The app wires each screen once (`App::update`, `App::view`, `App::key`, `App::loaded`). Phase 3
 work stays inside the screen's own files; a new `Request` or key route is a small change to
@@ -142,17 +153,21 @@ scans, update downloads; in Phase 3 the Best XI solver and the backroom pick.
 
 | Widget | Use |
 |---|---|
-| `table` | `table::view(&state, len, columns, Message::Table, dir)`. Virtualised: fixed row height, only rows in view (plus 4 above and below) are built, so 40,000 rows scroll as fast as 40. Header stays put; sortable columns (`Column::sortable()`, `ascending_first()`); widths `Width::Px` or `Width::Fill(portion)`; all-fixed tables scroll sideways with the header following (from the right end for right to left); `Column::group(label)` adds a group row over runs of columns, `tip(text)` a header tooltip, `strong(true)` a bold header; click on a row and keyboard selection (`TableState::key`). The screen owns the order (`Vec<u32>`) and sorts on `TableEvent::Sort`. `cell_text`, `cell_strong`, `cell_small`: one-line cell text. See `screens/players/list.rs`. |
-| `button` | `primary`, `outline`, `ghost`, `link`, `with_icon`, `icon`, `group`; `Kind` and `Size` as Button.tsx |
+| `table` | `table::view(&state, len, columns, Message::Table, dir)`. Virtualised: fixed row height, only rows in view (plus 4 above and below) are built, so 40,000 rows scroll as fast as 40. Header stays put; sortable columns (`Column::sortable()`, `ascending_first()`), the sorted one in ink with the website's underline; widths `Width::Px` or `Width::Fill(portion)`; all-fixed tables scroll sideways with the header following (from the right end for right to left); `Column::group(label)` adds a group row over runs of columns, `tip(text)` a header tooltip (at once), `title(text)` a hover title (after a moment; default: the label), `strong(true)` a bold header; header labels stay on one line, cut with "…". Click on a row and keyboard selection (`TableState::key`). In the page: `TableState::new(h).in_page()` (or `set_in_page(bool)`, e.g. off for "All") lays every row of the current page out in the screen's scrolling page, with no scrollbar of its own (wide tables scroll sideways as a whole); use it for paged lists inside `widgets::page`. The screen owns the order (`Vec<u32>`) and sorts on `TableEvent::Sort`. `cell_text`, `cell_strong`, `cell_small`: one-line cell text. See `screens/players/list.rs`. |
+| `button` | `primary`, `outline`, `ghost`, `link`, `with_icon`, `with_end_icon`, `onward` (label and an arrow that points the reading way: "Best XI ->"), `icon`, `group`; `Kind` and `Size` as Button.tsx |
 | `segmented` | `segmented::view(&[(value, label)], current, Message::Pick, Size::Md, dir)` |
 | `notice` | `notice` (gold warning), `alert` (red error), `success` (green check), `text_body` |
 | `overlay` | `modal(screen, dialog, Message::Close, max_width)`, `side_panel(screen, panel, Message::Close, width, dir)` |
+| `dropdown` | `drop_down(button, panel, open, Message::Close).at_end(true).rtl(dir.rtl)`: a panel under a button, over the screen (the header's menus; the same as the Players filters' one) |
+| `focus` | `focusable(control, Message::Act)`: in the Tab order, focus ring, Enter/Space send the message |
+| `ellipsis` | `ellipsis(text).size(..).font(..).style(theme::muted)`: one line cut with "…" to the width it gets |
+| `flag` | `flag(locale.info().flag)`: the language picker's 20 x 14 flags |
 | `grade` | `stamp(score, StampSize::Sm)`, `badge(grade, tier, size)` |
 | `attribute` | `cell(value, &thresholds, estimated, w, h)`: value on its band's colour (`ColourConfig::thresholds()`) |
 | `position_map` | `view(position, width)`: the slots a position string covers, on a small pitch |
 | `pitch` | `Pitch::new(markers).on_marker(..).on_empty(..).view(w, h)`: a canvas pitch in 68 x 100 units (`PositionSlot::xy`), clickable markers |
 | `rich` | `rich::view(tr.parts(key, args), vec![("link", Message::Go(..))], ctx.colors(), size, dir)`: `<b>` and link tags |
-| `mod.rs` | text helpers (`body`, `sm`, `small`, `strong`, `title`, `section_title`, `para`, `para_muted`), `panel`, `hr`, `page_header`, `page` (centred, scrolling page) |
+| `mod.rs` | text helpers (`body`, `sm`, `small`, `strong`, `title`, `section_title`, `para`, `para_muted`: paragraphs at the website's line spacing), `panel`, `hr`, `page_header`, `page` (centred, scrolling page), `tip` (tooltip at once), `title_tip` (hover title after a moment), `text_width` (measure one line) |
 
 ## Theming
 
@@ -163,8 +178,11 @@ scans, update downloads; in Phase 3 the Best XI solver and the backroom pick.
 Inside a style closure, `theme::colors(theme)` gives every colour (`paper`, `surface`, `line`,
 `ink`, `muted`, `accent`, `positive`, `red`, `gold`, attribute bands, grades, ...). Outside one
 (rich text spans, canvases), use `ctx.colors()`. Never hard-code a colour: both themes must work.
-Sizes: `theme::TEXT` 15, `SM` 14, `SMALL` 13, `TINY` 12, `TITLE`, `SECTION`, `RADIUS` 6.
-Fonts: `fonts::REGULAR`, `SEMIBOLD`, `BOLD`, `SECTION` (condensed), `CONDENSED_HEAVY`.
+Sizes: `theme::TEXT` 15, `SM` 14, `SMALL` 13, `TINY` 12, `TITLE`, `SECTION`, `RADIUS` 6;
+`theme::LEADING` 1.5, the website's line spacing, for any text that wraps (`para` has it).
+Fonts: `fonts::REGULAR`, `MEDIUM` (`font-medium`), `SEMIBOLD`, `BOLD`, `SECTION` (condensed),
+`CONDENSED_HEAVY`. Icons: `icons::icon(Icon::.., px)` (Lucide; every icon the screens use is
+there), `icons::directed` / `forward` (mirrored for right to left), `icons::brand_mark`.
 
 The theme follows Windows unless the user picks one (`Request::SetTheme`, stored under "theme").
 
