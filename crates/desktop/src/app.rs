@@ -717,6 +717,8 @@ impl App {
                 None => Task::none(),
             },
             Route::Players => self.players.key(&key).map(Message::Players),
+            Route::Staff => self.staff.key(&key).map(Message::Staff),
+            Route::Backroom => self.backroom.key(&key).map(Message::Backroom),
             _ if key == Key::Named(Named::Escape) => Task::none(),
             _ => Task::none(),
         }
@@ -780,6 +782,9 @@ impl App {
             }
             "search" => self.update(Message::Players(players::Message::List(players::list::Message::Search(arg.to_string())))),
             "key" => named(arg).map_or(Task::none(), |k| self.key(k, Modifiers::default())),
+            // The staff screens' own commands (see their `automation`).
+            "staff" => self.staff.automation(arg).map_or(Task::none(), |m| self.update(Message::Staff(m))),
+            "backroom" => self.backroom.automation(arg, &self.ctx).map_or(Task::none(), |m| self.update(Message::Backroom(m))),
             "close" => self.window.map_or(Task::none(), |id| self.update(Message::CloseRequested(id))),
             "show" => self.show_window(),
             // Change settings.json: `setting {"keepRunning":false}`.
