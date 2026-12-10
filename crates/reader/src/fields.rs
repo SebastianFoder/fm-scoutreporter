@@ -1,8 +1,8 @@
 //! FM's memory layout per game version. Adapted from FMSuperScout (MIT, see LICENSE-FMSuperScout):
 //! FM26 comes from decompiled Cheat Engine tables (tdg6661, pinned on FM 26.3.x, game_plugin.dll
 //! 26.3.0/26.3.2); FM27 is derived from it and was re-verified field by field upstream against a
-//! running FM 27.0. The FM27 offsets were pinned on 27.0.1 and confirmed working on 27.1 by a user
-//! scan on 17-11-2026. All offsets are relative to an object base; see the comment on each group.
+//! running FM 27.0. The FM27 offsets were pinned on 27.0.1, confirmed working on 27.1 by a user
+//! scan on 17-11-2026 and on 27.2 against the C# reader on 10-12-2026. All offsets are relative to an object base; see the comment on each group.
 //!
 //! A new FM version or a big patch is a new layout with only the fields that moved
 //! (`Fields { ..FM26_LAYOUT }`) plus a line in [`Fields::for_version`]. A patch that moves nothing
@@ -190,10 +190,13 @@ pub static FM26: Fields = FM26_LAYOUT;
 /// FM27 (Unity 6000.3, game_plugin.dll 27.x). The database layout is almost unchanged from FM26;
 /// verified upstream on 02-11-2026 against a running FM 27.0 save. Pinned on 27.0.1; 27.1 (Update
 /// 27.1.0) moved nothing: confirmed working, SEARCH_LIST included, by a user scan on 17-11-2026.
+/// 27.2 moved nothing in the database: full, club and `--sqlite` scans identical to the C# reader's
+/// and consistent with a 27.1.1 scan of the same save (10-12-2026). Its search result is not
+/// checked yet (no Player Search was on screen): see crates/reader/REPIN.md.
 pub static FM27: Fields = Fields {
     game: "FM27",
     supported_major: 27,
-    verified_minors: &[0, 1],
+    verified_minors: &[0, 1, 2],
     human_manager_offset: 0x440, // FM26: 0x450 (peak pair 0x440/0x468 in the histogram)
     ..FM26_LAYOUT
 };
@@ -202,7 +205,7 @@ pub static FM27: Fields = Fields {
 pub static ALL: [&Fields; 2] = [&FM27, &FM26];
 
 impl Fields {
-    /// The verified versions, oldest first: "26.3", or "27.0, 27.1".
+    /// The verified versions, oldest first: "26.3", or "27.0, 27.1, 27.2".
     pub fn supported_version(&self) -> String {
         self.verified_minors.iter().map(|m| format!("{}.{}", self.supported_major, m)).collect::<Vec<_>>().join(", ")
     }
@@ -221,7 +224,7 @@ impl Fields {
     }
 
     /// Pick the layout for a game version and say whether its offsets are verified on that version.
-    /// A minor outside the layout's set (27.2) still uses the layout, flagged as not ok. Unknown
+    /// A minor outside the layout's set (27.3) still uses the layout, flagged as not ok. Unknown
     /// major (FM28...): the newest layout as a best guess, flagged as not ok.
     pub fn resolve(major: i32, minor: i32) -> (&'static Fields, bool) {
         match Self::for_version(major) {

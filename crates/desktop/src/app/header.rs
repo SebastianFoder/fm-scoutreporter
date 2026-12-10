@@ -367,7 +367,7 @@ impl App {
     /// The gear, with "Settings" next to it when there is room (SettingsButton).
     fn settings_button(&self, label: bool) -> Element<'_, Message> {
         let ctx = &self.ctx;
-        let active = self.route == Route::Settings;
+        let active = self.settings.open;
         let mut parts: Vec<Element<'_, Message>> = vec![icons::icon(Icon::Settings, GEAR).style(if active { icons::on_chrome } else { icons::on_chrome_soft }).into()];
         if label {
             parts.push(text(ctx.tr.t("settings.title")).size(theme::SMALL).font(fonts::MEDIUM).wrapping(text::Wrapping::None).into());

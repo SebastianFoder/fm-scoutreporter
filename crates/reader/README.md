@@ -125,7 +125,7 @@ Speed: every scan logs how long each step took (`Steps:` in the log and in diagn
 
 | Game | Verified on | Notes |
 |---|---|---|
-| FM27 | game_plugin 27.0.x and 27.1.x | Pinned on 27.0.1, verified upstream against FM 27.0 (02-11-2026); 27.1 confirmed by a user scan (17-11-2026) |
+| FM27 | game_plugin 27.0.x, 27.1.x and 27.2 | Pinned on 27.0.1, verified upstream against FM 27.0 (02-11-2026); 27.1 confirmed by a user scan (17-11-2026); 27.2 confirmed against the C# reader on full, club and `--sqlite` scans (10-12-2026), its search result not yet checked |
 | FM26 | game_plugin 26.3.x | From tdg6661's Cheat Engine tables |
 
 After an FM patch, see `REPIN.md`.

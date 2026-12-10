@@ -364,8 +364,13 @@ impl App {
     }
 
     fn navigate(&mut self, route: Route) -> Task<Message> {
-        self.route = route;
         self.menu = None;
+        // Settings is a drawer over the screen, not a screen.
+        if route == Route::Settings {
+            self.settings.show(None);
+            return Task::none();
+        }
+        self.route = route;
         match route {
             Route::Growth => self.growth.refresh(&self.ctx).map(Message::Growth),
             Route::Players => {
@@ -395,8 +400,8 @@ impl App {
                 self.players.compare_query(&q).map(Message::Players)
             }
             Request::OpenSettings(tab) => {
-                self.route = Route::Settings;
-                self.update(Message::Settings(settings::Message::Tab(tab)))
+                self.settings.show(Some(tab));
+                Task::none()
             }
             Request::TryInSquad(id) => {
                 self.route = Route::Squad;
@@ -791,6 +796,10 @@ impl App {
             self.menu = None;
             return Task::none();
         }
+        // The Settings drawer takes every key while open (Escape closes it).
+        if self.settings.key(&key) {
+            return Task::none();
+        }
         // Ctrl+F: the screen's search field.
         if mods.command() && key.as_ref() == Key::Character("f") {
             return match self.route {
@@ -866,8 +875,7 @@ impl App {
                     "look" => Tab::Look,
                     _ => Tab::App,
                 };
-                self.route = Route::Settings;
-                self.update(Message::Settings(settings::Message::Tab(tab)))
+                self.request(Request::OpenSettings(tab))
             }
             "row" => arg.parse().map_or(Task::none(), |i| {
                 self.update(Message::Players(players::Message::List(players::list::Message::Table(crate::widgets::table::TableMsg::Click(i)))))
@@ -906,6 +914,7 @@ impl App {
             // The staff screens' own commands (see their `automation`).
             "staff" => self.staff.automation(arg).map_or(Task::none(), |m| self.update(Message::Staff(m))),
             "backroom" => self.backroom.automation(arg, &self.ctx).map_or(Task::none(), |m| self.update(Message::Backroom(m))),
+            "players" => self.players.automation(arg, &self.ctx).map_or(Task::none(), |m| self.update(Message::Players(m))),
             // Players: a list query, a compare query, a profile, the active weight profile.
             "query" => self.request(Request::PlayersSearch(arg.to_string())),
             "compare" => self.request(Request::ComparePlayers(arg.to_string())),
@@ -1013,7 +1022,8 @@ impl App {
         if let Some(b) = self.update_banner() {
             col = col.push(b);
         }
-        container(col.push(container(body).height(Length::Fill).width(Length::Fill))).style(theme::page).width(Length::Fill).height(Length::Fill).into()
+        let window = container(col.push(container(body).height(Length::Fill).width(Length::Fill))).style(theme::page).width(Length::Fill).height(Length::Fill).into();
+        self.settings.drawer(&self.ctx, window, Message::Settings)
     }
 }
 

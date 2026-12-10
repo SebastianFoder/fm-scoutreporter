@@ -412,7 +412,18 @@ fn about<'a>(ctx: &Ctx) -> Element<'a, Message> {
     panel(
         column![
             widgets::section_title(tr.t("desktop.home.about.title")).width(Length::Fill).align_x(dir.text_start()),
-            widgets::para_muted(tr.f("desktop.home.about.version", &[("version", s(ctx.version))]), dir),
+            widgets::para_muted(
+                tr.f(
+                    "desktop.home.about.version",
+                    &[
+                        ("version", s(ctx.version)),
+                        // The game versions the reader's offsets are verified on ("27.0, 27.1, 27.2").
+                        ("fm27", s(scoutreporter_reader::fields::FM27.supported_version())),
+                        ("fm26", s(scoutreporter_reader::fields::FM26.supported_version())),
+                    ],
+                ),
+                dir,
+            ),
             rich::muted(tr.parts("desktop.home.about.reader", &[]), vec![("link", Message::OpenUrl("https://github.com/mavarobli/FMSuperScout"))], c, theme::SMALL, dir),
             rich::muted(
                 tr.parts("desktop.home.about.credits", &[]),

@@ -153,11 +153,11 @@ pub fn download_installer(
     Ok(file)
 }
 
-/// The installer's arguments for an update. `/S`: no wizard. `/UPDATE`: this is an update, not a
-/// fresh install (the old version's uninstaller keeps the shortcuts and the taskbar pin). `/R`:
-/// start the app again when it is done. The native installer (Phase 4) also accepts the Electron
-/// app's `--updated --force-run`, so an Electron install updates to this one.
-pub const INSTALLER_UPDATE_ARGS: [&str; 3] = ["/S", "/UPDATE", "/R"];
+/// The installer's arguments for an update, the same as the Electron app's (update.ts), so both
+/// apps update the same way (crates/desktop/installer). `/S`: no wizard. `--updated`: an update,
+/// not a fresh install, so the shortcuts are kept as they are. `--force-run`: start the app again
+/// when it is done.
+pub const INSTALLER_UPDATE_ARGS: [&str; 3] = ["/S", "--updated", "--force-run"];
 
 /// Start the installer silently, detached, so it can replace the app once the app has closed.
 pub fn start_installer(file: &Path) -> std::io::Result<()> {
@@ -263,7 +263,7 @@ mod tests {
 
     #[test]
     fn the_installer_runs_silently_as_an_update_and_restarts_the_app() {
-        assert_eq!(INSTALLER_UPDATE_ARGS, ["/S", "/UPDATE", "/R"]);
+        assert_eq!(INSTALLER_UPDATE_ARGS, ["/S", "--updated", "--force-run"]);
         assert!(is_installer_name("Scout-Reporter-Setup-0.3.0.exe"));
         assert!(!is_installer_name("../evil.exe"));
         assert!(!is_installer_name("setup.msi"));

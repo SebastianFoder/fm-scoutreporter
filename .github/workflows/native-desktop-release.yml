@@ -1,0 +1,152 @@
+name: Native desktop release
+
+# Publishes the native Windows app (crates/desktop) as the GitHub Release "desktop-vX.Y.Z" with its
+# NSIS installer and SHA256SUMS.txt. Start it from the Actions tab (Native desktop release > Run
+# workflow, on the branch to release) or with:
+#
+#   gh workflow run native-desktop-release.yml --ref <branch>
+#
+# Publishing it moves every Electron user to the native app: the Electron app's Update button (and
+# the native app's) takes the newest desktop-v* release that is not a pre-release, checks its only
+# .exe against SHA256SUMS.txt and runs it with `/S --updated --force-run` (Electron v0.3.0 to
+# v0.7.5: `/S --force-run`). See crates/desktop/installer/README.md.
+#
+# The version is crates/desktop/Cargo.toml's (the one source of truth): bump it there, with
+# Cargo.lock, before releasing. A version that already has a release, or that is not newer than
+# the newest desktop-v* tag, is refused. The release is made from the head of the branch it runs on
+# (GitHub creates the tag there).
+#
+# "prerelease" marks the release as a pre-release: neither the Electron updaters nor the native one
+# see it, so only people who download it by hand get it.
+#
+# No tag trigger: desktop-release.yml (the Electron app) runs on pushed desktop-v* tags. The tag made
+# here by `gh release create` starts no workflow (GitHub starts none for GITHUB_TOKEN's events).
+
+on:
+  workflow_dispatch:
+    inputs:
+      prerelease:
+        description: "Pre-release (the Electron and native updaters skip it)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: native-desktop-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Build, test and publish the native installer
+    runs-on: windows-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Work out the version and tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PRERELEASE_INPUT: ${{ inputs.prerelease }}
+        run: |
+          VERSION=$(sed -n 's/^version = "\(.*\)"$/\1/p' crates/desktop/Cargo.toml | head -n 1)
+          if [[ ! "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
+            echo "::error::crates/desktop/Cargo.toml has no usable version ('$VERSION')."
+            exit 1
+          fi
+          TAG="desktop-v$VERSION"
+          if gh release view "$TAG" > /dev/null 2>&1 || git rev-parse -q --verify "refs/tags/$TAG" > /dev/null; then
+            echo "::error::$TAG exists already. Bump the version in crates/desktop/Cargo.toml."
+            exit 1
+          fi
+          NEWEST=$(git tag --list 'desktop-v*' --sort=-v:refname | head -n 1)
+          if [ -n "$NEWEST" ] && [ "$(printf '%s\n%s\n' "${NEWEST#desktop-v}" "$VERSION" | sort -V | tail -n 1)" != "$VERSION" ]; then
+            echo "::error::$VERSION is not newer than $NEWEST: the updaters would not offer it."
+            exit 1
+          fi
+          PRERELEASE="$PRERELEASE_INPUT"
+          if [[ "$VERSION" == *-* ]]; then PRERELEASE=true; fi
+          {
+            echo "VERSION=$VERSION"
+            echo "TAG=$TAG"
+            echo "COMMIT=$(git rev-parse HEAD)"
+            echo "PRERELEASE=$PRERELEASE"
+          } >> "$GITHUB_ENV"
+          echo "Releasing $TAG (pre-release: $PRERELEASE) from $(git log --oneline -1)"
+
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+
+      - name: Cache Rust builds
+        uses: Swatinem/rust-cache@v2
+
+      - name: Clippy
+        run: cargo clippy --workspace --all-targets --release -- -D warnings
+
+      - name: Tests
+        run: cargo test --workspace --release
+
+      # NSIS is on some Windows images and not on others.
+      - name: Setup NSIS
+        run: |
+          if [ ! -f "/c/Program Files (x86)/NSIS/makensis.exe" ]; then
+            choco install nsis -y --no-progress
+          fi
+          "/c/Program Files (x86)/NSIS/makensis.exe" -VERSION
+
+      - name: Build the installer
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File crates/desktop/installer/build.ps1
+
+      # The release gate: the test build of the installer against a fake Electron install (both
+      # updater command lines, default and custom folder, fresh install, native over native,
+      # uninstall, going back to Electron).
+      - name: Installer tests
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File crates/desktop/installer/test-install.ps1 -NoCargo
+
+      - name: Check the release files
+        working-directory: target/installer
+        run: |
+          INSTALLER="Scout-Reporter-Setup-$VERSION.exe"
+          # The Electron updater takes the release's first .exe: there must be only this one.
+          ls *.exe
+          test "$(ls *.exe | wc -l)" = 1 && test -f "$INSTALLER"
+          sha256sum -c SHA256SUMS.txt
+
+      - name: Release notes
+        run: |
+          {
+            echo "Scout Reporter for Windows, now a native app: it starts faster, uses a fraction of the memory and scans Football Manager in-process. Every screen and setting is as before; your scans, settings, weights, formations and shortlists carry over."
+            echo
+            echo "## Install"
+            echo
+            echo "- **Already using Scout Reporter?** Press **Update** in the app. It installs this version in the same place, keeps your shortcuts and taskbar pin and starts it."
+            echo "- **New?** Download **Scout-Reporter-Setup-$VERSION.exe** below and run it. The installer is not code-signed, so Windows SmartScreen warns about an unknown publisher: click **More info**, then **Run anyway**."
+            echo
+            echo "Supports FM27 (27.0) and FM26 (26.3) on Windows 10 and 11, 64-bit, from Steam, Epic or Game Pass. To check the download: \`certutil -hashfile Scout-Reporter-Setup-$VERSION.exe SHA256\` should match SHA256SUMS.txt."
+          } > release-notes.md
+          cat release-notes.md
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          EXTRA=()
+          if [ "$PRERELEASE" = true ]; then EXTRA+=(--prerelease); fi
+          # The title is what the website's release search looks for (DESKTOP_RELEASES_URL).
+          gh release create "$TAG" \
+            "target/installer/Scout-Reporter-Setup-$VERSION.exe" \
+            "target/installer/SHA256SUMS.txt" \
+            --title "Scout Reporter desktop $VERSION" \
+            --notes-file release-notes.md \
+            --target "$COMMIT" \
+            --latest=false \
+            "${EXTRA[@]}"

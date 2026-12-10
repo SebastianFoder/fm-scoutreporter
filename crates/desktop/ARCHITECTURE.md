@@ -11,8 +11,8 @@ cargo run -p scoutreporter-desktop -- --user-data-dir=target/ud-dev    # a throw
 cargo build --release -p scoutreporter-desktop         # target/release/scout-reporter.exe
 ```
 
-The installer (Phase 4) installs `scout-reporter.exe` as `Scout Reporter.exe` (Cargo allows no
-spaces in binary names).
+The installer installs `scout-reporter.exe` as `Scout Reporter.exe` (Cargo allows no spaces in
+binary names): `bun run desktop:native:dist`, see `installer/README.md`.
 
 ## Files
 
@@ -33,6 +33,7 @@ spaces in binary names).
 | `src/scan.rs`, `update.rs`, `paths.rs`, `locale.rs`, `tray.rs`, `platform.rs` | scans, updates, data folder, language, tray and F9, Win32 |
 | `vendor/iced_graphics` | iced_graphics 0.14.0 with fixes for one-line right-to-left text (see the comments in `src/text.rs`; drop it when iced releases a fix) |
 | `vendor/iced_tiny_skia` | iced_tiny_skia 0.14.1 with shadows clipped to the redrawn area and damage that covers shadows and glyph edges (comments marked "Scout Reporter patch" in `src/engine.rs`, `src/layer.rs`); without it the side panel darkened with every arrow key in the software renderer |
+| `installer/` | the NSIS installer, its build script and its tests (`installer/README.md`) |
 | `scripts/` | test tools: `run.sh`, `drive.sh`, `startup.sh`, `shot.ps1`, `mem.ps1`, `wheel.ps1`, `window.ps1`, `tray.ps1`, `type.ps1`; `make-fonts.py` |
 
 ## State and messages
@@ -71,6 +72,31 @@ took it (the field lets go of the focus first), so it can cancel what the field 
 The app wires each screen once (`App::update`, `App::view`, `App::key`, `App::loaded`). Phase 3
 work stays inside the screen's own files; a new `Request` or key route is a small change to
 app.rs.
+
+Settings is not a screen but a drawer over the whole window (Settings.tsx): `settings::State::drawer`
+wraps the window in `App::view`, `Request::OpenSettings(tab)` and the gear (`Route::Settings`, which
+`App::navigate` turns into opening the drawer) show it, and `settings::State::key` takes every key
+while it is open (Escape closes it), so the screen behind stays visible but does not move.
+
+## Player side panel
+
+A click on a player shows them in a side panel over the screen (PlayerPanel.tsx), not the full
+profile. `screens::players::panel::Panel` is that panel for any screen to show over itself; it is
+not modal (rows behind stay clickable), Escape and its close button close it, "Full page" sends
+`Request::OpenPlayer(id)` (the Players profile):
+
+```rust
+use crate::screens::players::panel::{self, Panel, Scoring};
+// State: panel: Panel                         Message: Panel(panel::Message)
+// a click on a player (Scoring::Profile where the screen scores with the weight profile):
+Message::OpenPlayer(id) => Action::task(self.panel.open(id, Scoring::Fm27)),
+Message::Panel(m) => self.panel.update(m).map(Message::Panel),
+// view, last:      self.panel.view(ctx, screen, Message::Panel)
+// key, first:      if self.panel.key(&key) { return Task::none(); }
+// datasets_changed: self.panel.datasets_changed(ctx);
+```
+
+`is_open()`, `id()` and `close()` are there too. The player list and Compare use it.
 
 ## Datasets
 
@@ -209,6 +235,7 @@ The Phase 3 screens exist already as placeholders with that wiring done:
   mouse wheel and reports the CPU per step; `window.ps1 -Close` sends the close button's message;
   `tray.ps1 -Click` clicks the tray icon; `type.ps1` types Unicode text (CJK) into the focused field.
   Other commands: `focus` (player search), `setting <json>`, `fakeupdate <version>`, `install`,
-  `check`.
+  `check`; `players bookmark <row>|deletelist|pagesize <n|all>|name <n>` (Players' own, see
+  `players::State::automation`).
 - Renderer: the software renderer (tiny-skia) is the default (fast start, half the memory);
   `ICED_BACKEND=wgpu` uses the GPU (smoother scrolling on big screens, slower start).

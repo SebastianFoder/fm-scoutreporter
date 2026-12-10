@@ -263,7 +263,7 @@ pub fn toggle<'a, M: Clone + 'a>(ctx: &Ctx, name: &str, on: bool, list_name: Opt
     };
     let icon = if on { glyph(Glyph::BookmarkCheck, 16.0).style(|t: &Theme, _| iced::widget::svg::Style { color: Some(theme::colors(t).series1) }) } else { glyph(Glyph::Bookmark, 16.0).style(icons::faint) };
     let b = button(icon).padding(4).style(theme::button_icon).on_press(msg);
-    iced::widget::tooltip(b, container(widgets::small(label)).padding([4, 8]).style(theme::floating), iced::widget::tooltip::Position::Left).into()
+    widgets::tip(b, label, iced::widget::tooltip::Position::Left)
 }
 
 fn header_cell<'a>(label: String, width: Length, end: bool, dir: Dir) -> Element<'a, Message> {

@@ -375,12 +375,20 @@ fn h_align(a: Align, dir: Dir) -> iced::alignment::Horizontal {
     }
 }
 
-/// Horizontal padding inside each cell.
-const CELL_PAD: f32 = 10.0;
+/// Horizontal padding inside each cell (each side).
+pub const CELL_PAD: f32 = 10.0;
 /// Header height, its 2px underline included.
-const HEADER_H: f32 = 32.0;
-/// Header text: `.data-table thead th` (0.8rem, condensed).
-const HEADER_TEXT: f32 = 12.8;
+pub const HEADER_H: f32 = 32.0;
+/// Header text: `.data-table thead th` (0.8rem, condensed semibold).
+pub const HEADER_TEXT: f32 = 12.8;
+/// The sort arrow and its gap, after a sorted column's label.
+pub const SORT_ARROW_W: f32 = 3.0 + 13.0;
+
+/// The width a header label needs on one line (without padding or arrow), for screens that size
+/// columns from their content.
+pub fn header_label_width(label: &str) -> f32 {
+    crate::widgets::text_width(label, HEADER_TEXT, fonts::SECTION)
+}
 
 /// The table: header, then the rows of a list of `len`.
 pub fn view<'a, M: Clone + 'a>(

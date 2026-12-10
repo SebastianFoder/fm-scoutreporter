@@ -32,6 +32,15 @@ pub enum Layout {
     Panel,
 }
 
+/// How the grades at the top score (PlayerProfile's `scoring`): with the active weight profile
+/// (where the screen scores with it: the list, compare, the full page), or the best FM27 role.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum Scoring {
+    #[default]
+    Fm27,
+    Profile,
+}
+
 #[derive(Debug, Default)]
 pub struct State {
     /// The attributes at full potential instead of now.
@@ -77,7 +86,7 @@ impl State {
             let body = widgets::rich::muted(tr.parts("players.notFound.body", &[]), vec![("link", Message::Back)], ctx.colors(), theme::SM, dir);
             return widgets::page(column![back, title, body].spacing(8), 768.0);
         };
-        let content = view_player(ctx, p, Layout::Page, self.potential, Message::Potential, Message::OpenUrl);
+        let content = view_player(ctx, p, Layout::Page, Scoring::Profile, self.potential, Message::Potential, Message::OpenUrl);
         widgets::page(column![back, content].spacing(16), 1280.0)
     }
 }
@@ -90,12 +99,8 @@ fn grade_line<'a, M: 'a>(ctx: &'a Ctx, label: String, name: String, value: Strin
     }
     v.push_str(&value);
     let line = dir.row([text(name).size(theme::SM).font(fonts::SEMIBOLD).into(), text(v).size(theme::SM).style(theme::muted).into()]).spacing(4);
-    let stamp = iced::widget::tooltip(
-        grade::stamp(score, StampSize::Lg),
-        container(widgets::small(grade_title(ctx, &label, score))).padding([4, 8]).style(theme::floating),
-        iced::widget::tooltip::Position::Bottom,
-    );
-    dir.row([stamp.into(), column![text(label).size(theme::TINY).style(theme::muted), line].spacing(1).align_x(dir.start()).into()])
+    let stamp = widgets::tip(grade::stamp(score, StampSize::Lg), grade_title(ctx, &label, score), iced::widget::tooltip::Position::Bottom);
+    dir.row([stamp, column![text(label).size(theme::TINY).style(theme::muted), line].spacing(1).align_x(dir.start()).into()])
         .spacing(10)
         .align_y(Alignment::Center)
         .into()
@@ -127,6 +132,7 @@ pub fn view_player<'a, M: Clone + 'static>(
     ctx: &'a Ctx,
     p: &'a Player,
     layout: Layout,
+    scoring: Scoring,
     show_potential: bool,
     on_potential: impl Fn(bool) -> M + 'a,
     on_link: impl Fn(String) -> M + Clone + 'a,
@@ -138,8 +144,9 @@ pub fn view_player<'a, M: Clone + 'static>(
     let scores = fm27_player_scores(p);
     let active = ctx.active_weights();
 
-    // Grades: the active weight profile (as the table scores), or the best FM27 role when it has no weights.
-    let (now, potential) = if active.has_weights() {
+    // Grades: the active weight profile (as the table scores), or the best FM27 role (also when the
+    // profile has no weights).
+    let (now, potential) = if scoring == Scoring::Profile && active.has_weights() {
         let name = ctx.profile_name(&active.profile);
         let compiled = active.compiled();
         let now = compiled.average(&raw.attrs);
@@ -251,10 +258,7 @@ fn attr_row<'a, M: 'a>(ctx: &'a Ctx, label: String, value: u8, base: Option<u8>,
     if let Some(b) = base.filter(|&b| value > b) {
         let d = value - b;
         let delta = text(format!("+{d}")).size(theme::TINY).font(fonts::SEMIBOLD).style(theme::positive_text);
-        end.push(
-            iced::widget::tooltip(delta, container(widgets::small(ctx.tr.f("players.attributes.deltaTitle", &[("delta", num(d))]))).padding([4, 8]).style(theme::floating), iced::widget::tooltip::Position::Top)
-                .into(),
-        );
+        end.push(widgets::tip(delta, ctx.tr.f("players.attributes.deltaTitle", &[("delta", num(d))]), iced::widget::tooltip::Position::Top));
     }
     end.push(attribute::cell(value, t, false, 28.0, 22.0));
     let label = text(label).size(if small { theme::SMALL } else { theme::SM }).wrapping(text::Wrapping::None).width(Length::Fill).align_x(dir.text_start());
@@ -323,15 +327,11 @@ pub fn panel_bar<'a, M: Clone + 'a>(ctx: &'a Ctx, full_page: M, close: M) -> Ele
     .padding([6, 10])
     .style(theme::button_ghost)
     .on_press(full_page);
-    let x = iced::widget::tooltip(
-        button::icon(crate::icons::Icon::X, Kind::Icon, Size::Sm).on_press(close),
-        container(widgets::small(tr.t("players.panel.closeTitle"))).padding([4, 8]).style(theme::floating),
-        iced::widget::tooltip::Position::Bottom,
-    );
+    let x = widgets::tip(button::icon(crate::icons::Icon::X, Kind::Icon, Size::Sm).on_press(close), tr.t("players.panel.closeTitle"), iced::widget::tooltip::Position::Bottom);
     let r = dir.row([
         text(tr.t("fm.terms.player")).size(theme::SMALL).font(fonts::SEMIBOLD).style(theme::muted).width(Length::Fill).align_x(dir.text_start()).into(),
         full.into(),
-        x.into(),
+        x,
     ])
     .spacing(4)
     .align_y(Alignment::Center);
