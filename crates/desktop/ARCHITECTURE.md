@@ -11,8 +11,8 @@ cargo run -p scoutreporter-desktop -- --user-data-dir=target/ud-dev    # a throw
 cargo build --release -p scoutreporter-desktop         # target/release/scout-reporter.exe
 ```
 
-The installer (Phase 4) installs `scout-reporter.exe` as `Scout Reporter.exe` (Cargo allows no
-spaces in binary names).
+The installer installs `scout-reporter.exe` as `Scout Reporter.exe` (Cargo allows no spaces in
+binary names): `bun run desktop:native:dist`, see `installer/README.md`.
 
 ## Files
 
@@ -31,6 +31,7 @@ spaces in binary names).
 | `src/work.rs` | running work on a thread and getting the result back as a message |
 | `src/scan.rs`, `update.rs`, `paths.rs`, `locale.rs`, `tray.rs`, `platform.rs` | scans, updates, data folder, language, tray and F9, Win32 |
 | `vendor/iced_graphics` | iced_graphics 0.14.0 with a one-line fix for one-line right-to-left text (see the comment in `src/text.rs`; drop it when iced releases a fix) |
+| `installer/` | the NSIS installer, its build script and its tests (`installer/README.md`) |
 | `scripts/` | test tools: `run.sh`, `drive.sh`, `startup.sh`, `shot.ps1`, `mem.ps1`, `wheel.ps1`, `window.ps1`, `tray.ps1`, `type.ps1`; `make-fonts.py` |
 
 ## State and messages
