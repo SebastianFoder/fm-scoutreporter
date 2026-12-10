@@ -91,7 +91,7 @@ pub fn format_medium_date_time(locale: Locale, year: i32, month: u32, day: u32, 
         Locale::Ko => format!("{year}. {m}. {day}."),
         _ => format_short_date(locale, year, month, day),
     };
-    let h12 = if hour % 12 == 0 { 12 } else { hour % 12 };
+    let h12 = if hour.is_multiple_of(12) { 12 } else { hour % 12 };
     let pm = hour >= 12;
     let time = match locale {
         Locale::Es => format!("{hour}:{minute:02}"),

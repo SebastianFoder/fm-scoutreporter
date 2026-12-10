@@ -41,7 +41,7 @@ pub fn view_colored<'a, M: Clone + 'static>(parts: Vec<Part>, links: Vec<(&'stat
     for p in &parts {
         push(&mut spans, p, fonts::REGULAR, None, &links, c, base);
     }
-    rich_text(spans).on_link_click(|m: M| m).size(size).width(Length::Fill).align_x(dir.text_start()).into()
+    rich_text(spans).on_link_click(|m: M| m).size(size).line_height(crate::theme::LEADING).width(Length::Fill).align_x(dir.text_start()).into()
 }
 
 /// In the text colour.

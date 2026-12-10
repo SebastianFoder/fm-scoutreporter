@@ -7,7 +7,8 @@ use std::fmt;
 use iced::widget::{column, container, pick_list, rich_text, span, text_input};
 use iced::{Alignment, Element, Length};
 
-use super::cells::{self, StaffIcon};
+use super::cells;
+use crate::icons::Icon;
 use crate::fonts;
 use crate::i18n::{Tr, num};
 use crate::rtl::Dir;
@@ -139,8 +140,8 @@ pub fn view<'a>(p: &Pager, total: usize, tr: &Tr, c: &crate::theme::Colors, dir:
     let left = dir.row([container(shown).width(Length::Shrink).into(), rows.into(), go.into()]).spacing(16).align_y(Alignment::Center);
 
     let first = button::ghost(tr.t("common.pagination.first"), Size::Sm).on_press_maybe((page > 1).then_some(Msg::Page(1)));
-    let prev = cells::icon_button(StaffIcon::ChevronLeft, tr.t("common.pagination.prev"), theme::button_outline, true, false, dir).on_press_maybe((page > 1).then(|| Msg::Page(page - 1)));
-    let next = cells::icon_button(StaffIcon::ChevronRight, tr.t("common.pagination.next"), theme::button_outline, true, true, dir).on_press_maybe((page < count).then(|| Msg::Page(page + 1)));
+    let prev = cells::icon_button(Icon::ChevronLeft, tr.t("common.pagination.prev"), theme::button_outline, true, false, dir).on_press_maybe((page > 1).then(|| Msg::Page(page - 1)));
+    let next = cells::icon_button(Icon::ChevronRight, tr.t("common.pagination.next"), theme::button_outline, true, true, dir).on_press_maybe((page < count).then(|| Msg::Page(page + 1)));
     let last = button::ghost(tr.t("common.pagination.last"), Size::Sm).on_press_maybe((page < count).then_some(Msg::Page(count)));
     // "1 / 2,939" as one line; right to left inside a right-to-left isolate, so it reads from the
     // right as the website's ("2,939 / 1" on screen), not in a mixed order.

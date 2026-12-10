@@ -251,6 +251,9 @@ pub const SM: f32 = 14.0;
 pub const TITLE: f32 = 25.6;
 /// `.section-title` (0.95rem).
 pub const SECTION: f32 = 15.2;
+/// Line spacing of paragraphs (the website's `line-height: 1.5`; iced's default is 1.3). Use it
+/// for any text that can wrap: `text(..).line_height(theme::LEADING)`.
+pub const LEADING: f32 = 1.5;
 /// Corner radius of panels and buttons (6px).
 pub const RADIUS: f32 = 6.0;
 

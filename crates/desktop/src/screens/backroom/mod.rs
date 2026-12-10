@@ -23,7 +23,7 @@ use crate::datasets::StaffData;
 use crate::fonts;
 use crate::i18n::{num, s};
 use crate::icons::{self, Icon};
-use crate::screens::staff::cells::{self, StaffIcon, tip};
+use crate::screens::staff::cells::{self, tip};
 use crate::screens::staff::detail::{self, RankBy};
 use crate::screens::staff::text::{self as copy, ValueMode};
 use crate::screens::{Action, Request, Route};
@@ -338,7 +338,7 @@ impl State {
         let tr = &ctx.tr;
         let dir = ctx.dir;
         let data = &ctx.data.staff;
-        let back = cells::icon_button(StaffIcon::ArrowLeft, tr.t("staff.backroom.staffList"), theme::button_outline, false, false, dir).on_press(Message::Go(Route::Staff));
+        let back = cells::icon_button(Icon::ArrowLeft, tr.t("staff.backroom.staffList"), theme::button_outline, false, false, dir).on_press(Message::Go(Route::Staff));
         let intro = widgets::para_muted(tr.t("staff.backroom.intro"), dir).size(theme::TEXT).into();
         let mut col = column![page_header(tr.t("staff.backroom.title"), Some(intro), Some(back.into()), dir)].spacing(20).width(Length::Fill);
         if data.is_empty() {
@@ -380,7 +380,7 @@ impl State {
     fn setup<'a>(&'a self, ctx: &'a Ctx) -> Element<'a, Message> {
         let tr = &ctx.tr;
         let dir = ctx.dir;
-        let reset = cells::icon_button(StaffIcon::RotateCcw, tr.t("staff.backroom.reset"), theme::button_ghost, true, false, dir).on_press(Message::Reset);
+        let reset = cells::icon_button(Icon::RotateCcw, tr.t("staff.backroom.reset"), theme::button_ghost, true, false, dir).on_press(Message::Reset);
         let head = dir.row([widgets::section_title(tr.t("fm.terms.roles")).width(Length::Fill).align_x(dir.text_start()).into(), reset.into()]).align_y(Alignment::Center);
 
         let label = |key: &str| -> String {
@@ -409,13 +409,13 @@ impl State {
                 let name = if n > 0 { name } else { name.style(theme::muted) };
                 let name = container(tip(name, copy::role_summary(tr, r))).width(Length::Fill).align_x(dir.start()).clip(true);
                 // `disabled:opacity-40` at 0 and at the most per role.
-                let step = |icon: StaffIcon, msg: Option<Message>| -> Element<'a, Message> {
+                let step = |icon: Icon, msg: Option<Message>| -> Element<'a, Message> {
                     let svg = if msg.is_some() { icons::muted } else { faint_icon };
                     cells::icon_only(icon, 28.0, 14.0, svg, stepper, dir).on_press_maybe(msg).into()
                 };
                 let count = text(tr.int(n)).size(theme::SM).font(if n > 0 { fonts::SEMIBOLD } else { fonts::REGULAR }).width(20).align_x(iced::alignment::Horizontal::Center);
                 let count = if n > 0 { count } else { count.style(theme::muted) };
-                let stepper_row = dir.row([step(StaffIcon::Minus, (n > 0).then(|| Message::Count(i, n - 1))), count.into(), step(StaffIcon::Plus, (n < MAX_PER_ROLE).then(|| Message::Count(i, n + 1)))]).spacing(4).align_y(Alignment::Center);
+                let stepper_row = dir.row([step(Icon::Minus, (n > 0).then(|| Message::Count(i, n - 1))), count.into(), step(Icon::Plus, (n < MAX_PER_ROLE).then(|| Message::Count(i, n + 1)))]).spacing(4).align_y(Alignment::Center);
                 list = list.push(container(dir.row([name.into(), stepper_row.into()]).spacing(8).align_y(Alignment::Center)).padding([4, 0]));
                 if k + 1 < roles.len() {
                     list = list.push(hr());
@@ -512,7 +512,7 @@ impl State {
                 let score = StaffRoleScore { role: p.role, score: p.score, coverage: p.coverage };
                 let lock_tip = tr.t(if p.locked { "staff.backroom.result.lockedTitle" } else { "staff.backroom.result.lockTitle" });
                 let lock = cells::icon_only(
-                    if p.locked { StaffIcon::Lock } else { StaffIcon::LockOpen },
+                    if p.locked { Icon::Lock } else { Icon::LockOpen },
                     32.0,
                     16.0,
                     if p.locked { icons::accent } else { icons::muted },

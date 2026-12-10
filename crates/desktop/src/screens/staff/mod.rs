@@ -26,7 +26,6 @@ use scoutreporter_core::util::js_cmp;
 use unicode_normalization::char::decompose_canonical;
 use scoutreporter_i18n::Part;
 
-use self::cells::StaffIcon;
 use self::detail::RankBy;
 use self::pager::Pager;
 use self::text::{self as copy, ValueMode};
@@ -53,15 +52,10 @@ macro_rules! timing {
 pub(crate) use timing;
 
 const ROW_HEIGHT: f32 = 44.0;
-/// Room for the table's vertical scrollbar at the right edge, so it does not cover the last
-/// column (the first one right to left).
-// MERGE: drop with the inner scroll once the table lays its rows out in the page.
+/// Room for the scrolling table's vertical scrollbar at the right edge ("All" rows), so it does not
+/// cover the last column (the first one right to left).
 const SCROLLBAR_ROOM: f32 = 10.0;
-/// The table lays all rows of the page out in the page, which scrolls (the website's layout), with
-/// "How staff are scored" under it as a section; until the table can, it scrolls inside a page that
-/// fills the window and the method opens in a dialog.
-// MERGE: set to true and switch `table::view` to its page layout.
-const TABLE_IN_PAGE: bool = false;
+
 const FM_SCORING: &str = "https://github.com/jamiebolden/fm-scoring/blob/main/weights/fm27_staff.md";
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -112,7 +106,7 @@ impl Default for State {
             sort: SortKey::Score,
             asc: false,
             pager: Pager::default(),
-            table: TableState::new(ROW_HEIGHT),
+            table: TableState::new(ROW_HEIGHT).in_page(),
             sorted: Vec::new(),
             filtered: Vec::new(),
             jobs: Vec::new(),
@@ -180,6 +174,13 @@ fn accent_case_keys(s: &str) -> (Vec<u8>, Vec<u8>) {
             continue;
         }
         let upper = c.is_uppercase() as u8;
+        // ß reads as "ss" with an accent of its own, after every combining mark ("Weiss" before
+        // "Weisś" before "Weiß").
+        if matches!(c, 'ß' | 'ẞ') {
+            accents.extend([0, 100, 0]);
+            cases.extend([upper, 0, upper]);
+            continue;
+        }
         decompose_canonical(c, |d| match mark_rank(d) {
             Some(r) => {
                 accents.push(2 * r);
@@ -515,6 +516,8 @@ impl State {
             }
             Message::Pager(m) => {
                 self.pager.update(m, self.filtered.len());
+                // Pages lie in the page (the website's layout); "All" scrolls inside the table.
+                self.table.set_in_page(self.pager.size != pager::PageSize::All);
                 self.table.reset().into()
             }
             Message::Close => {
@@ -589,14 +592,18 @@ impl State {
         let tr = &ctx.tr;
         let dir = ctx.dir;
         let data = &ctx.data.staff;
-        let back = cells::icon_button(StaffIcon::ArrowRight, tr.t("staff.list.bestBackroom"), theme::button_outline, false, true, dir).on_press(Message::Go(Route::Backroom));
+        let back = widgets::button::onward(tr.t("staff.list.bestBackroom"), widgets::button::Kind::Outline, widgets::button::Size::Md, dir).on_press(Message::Go(Route::Backroom));
         let intro = widgets::para_muted(tr.t("staff.list.intro"), dir).size(theme::TEXT).into();
-        let fill = if TABLE_IN_PAGE { Length::Shrink } else { Length::Fill };
+        // A page of rows lies in the scrolling page with "How staff are scored" under it, as on the
+        // website; "All" rows scroll inside the table, which fills the window, and the method opens
+        // in a dialog.
+        let in_page = self.table.is_in_page();
+        let fill = if in_page { Length::Shrink } else { Length::Fill };
         let mut col = column![page_header(tr.t("staff.list.title"), Some(intro), Some(back.into()), dir)].spacing(20).width(Length::Fill).height(fill);
 
         if data.is_empty() || self.generation != ctx.data.generation {
             col = col.push(crate::screens::placeholder::no_import(ctx, "staff.noImport.desktop"));
-            return if TABLE_IN_PAGE { page(col, 1280.0) } else { frame(col) };
+            return page(col, 1280.0);
         }
 
         let mut list = column![self.filters(ctx)].width(Length::Fill).height(fill);
@@ -611,8 +618,8 @@ impl State {
         list = list.push(widgets::hr()).push(container(self.table(ctx)).height(fill));
         list = list.push(widgets::hr()).push(container(pager::view(&self.pager, self.filtered.len(), tr, ctx.colors(), dir).map(Message::Pager)).padding([12, 16]));
         col = col.push(panel(list).height(fill));
-        let screen = if TABLE_IN_PAGE {
-            page(col.push(container(self.method_section(ctx)).max_width(768)), 1280.0)
+        let screen = if in_page {
+            page(col.push(container(container(self.method_section(ctx)).max_width(768)).width(Length::Fill).align_x(dir.start())), 1280.0)
         } else {
             let method = widgets::button::link(tr.t("staff.list.method.title")).on_press(Message::Method(true));
             frame(col.push(container(method).width(Length::Fill).align_x(dir.start())))
@@ -716,7 +723,8 @@ impl State {
 
     /// The table, its columns widened to fill the width when they leave room (`w-full`).
     fn table<'a>(&'a self, ctx: &'a Ctx) -> Element<'a, Message> {
-        iced::widget::responsive(move |size| self.table_in(ctx, size.width)).into()
+        let height = if self.table.is_in_page() { Length::Shrink } else { Length::Fill };
+        iced::widget::responsive(move |size| self.table_in(ctx, size.width)).height(height).into()
     }
 
     fn table_in<'a>(&'a self, ctx: &'a Ctx, room: f32) -> Element<'a, Message> {
@@ -742,30 +750,31 @@ impl State {
         };
         let member = move |i: usize| &data.staff[rows[i] as usize];
         // Right to left the first column is under the scrollbar: room at its start.
-        let room_rtl = if dir.rtl && !TABLE_IN_PAGE { SCROLLBAR_ROOM } else { 0.0 };
+        let in_page = self.table.is_in_page();
+        let room_rtl = if dir.rtl && !in_page { SCROLLBAR_ROOM } else { 0.0 };
         let free_agent = tr.t("staff.freeAgent");
         let sorted_col = self.table.sort.map(|(c, _)| c);
         // Text columns as wide as the page's widest text (the website's table sizes them so),
         // fixed widths for long pages.
         let fits = rows.len() <= FIT_ROWS;
-        let header = |label: &str, col: usize| cells::text_width(label, fonts::SEMIBOLD, theme::TINY) + 2.0 * HEADER_PAD + if sorted_col == Some(col) { 16.0 } else { 0.0 };
-        let widest = |f: &dyn Fn(&StaffMember) -> f32| rows.iter().map(|&i| f(&data.staff[i as usize])).fold(0.0, f32::max) + 2.0 * HEADER_PAD;
+        let header = |label: &str, col: usize| table::header_label_width(label) + 2.0 * table::CELL_PAD + if sorted_col == Some(col) { table::SORT_ARROW_W } else { 0.0 };
+        let widest = |f: &dyn Fn(&StaffMember) -> f32| rows.iter().map(|&i| f(&data.staff[i as usize])).fold(0.0, f32::max) + 2.0 * table::CELL_PAD;
         let sub_line = |m: &StaffMember| -> String {
             let sub = if m.club.is_empty() { free_agent.clone() } else { m.club.clone() };
             if m.personality.is_empty() { sub } else { format!("{sub} \u{b7} {}", m.personality) }
         };
         let (name_w, job_w, role_w) = if fits {
-            let name = widest(&|m| cells::text_width(&m.name, fonts::SEMIBOLD, theme::SM).max(cells::text_width(&sub_line(m), fonts::REGULAR, theme::TINY)));
-            let job = widest(&|m| cells::text_width(if m.preferred_job.is_empty() { "\u{2013}" } else { &m.preferred_job }, fonts::REGULAR, theme::SMALL));
+            let name = widest(&|m| widgets::text_width(&m.name, theme::SM, fonts::SEMIBOLD).max(widgets::text_width(&sub_line(m), theme::TINY, fonts::REGULAR)));
+            let job = widest(&|m| widgets::text_width(if m.preferred_job.is_empty() { "\u{2013}" } else { &m.preferred_job }, theme::SMALL, fonts::REGULAR));
             let role = rows
                 .iter()
                 .filter_map(|&i| data.best(i as usize))
                 .map(|b| {
-                    let name = cells::text_width(&copy::role_name(tr, b.role), fonts::REGULAR, theme::SMALL);
-                    if rank_by == RankBy::Best { name } else { name + 4.0 + cells::text_width(&copy::score(tr, b.score), fonts::REGULAR, theme::SMALL) }
+                    let name = widgets::text_width(&copy::role_name(tr, b.role), theme::SMALL, fonts::REGULAR);
+                    if rank_by == RankBy::Best { name } else { name + 4.0 + widgets::text_width(&copy::score(tr, b.score), theme::SMALL, fonts::REGULAR) }
                 })
                 .fold(0.0, f32::max)
-                + 2.0 * HEADER_PAD;
+                + 2.0 * table::CELL_PAD;
             (name, job, role)
         } else {
             (240.0, 160.0, 210.0)
@@ -830,7 +839,7 @@ impl State {
                     .cell(move |i| cells::rating_with_tip(tr, member(i).attributes[k].as_ref(), mode, &t)),
             );
         }
-        if !TABLE_IN_PAGE && !dir.rtl {
+        if !in_page && !dir.rtl {
             cols.push(Column::new("", Width::Px(SCROLLBAR_ROOM)).pad(0.0));
         }
         // Extra room goes to every column by its width, as an auto-sized table spreads it.
@@ -895,9 +904,6 @@ const SCORE_CELL: f32 = 100.0;
 /// Body cell padding of the attribute columns (`px-1`).
 const ATTR_PAD: f32 = 4.0;
 
-/// The table's padding in header cells.
-const HEADER_PAD: f32 = 10.0;
-
 /// An attribute column's header.
 struct AttrHead<'s> {
     abbr: &'s str,
@@ -911,8 +917,8 @@ struct AttrHead<'s> {
 /// (with the sort arrow when sorted) or the widest rating on the page (every word or range for
 /// long pages), plus the group line.
 fn attr_width(head: &AttrHead, k: StaffAttributeKey, rows: &[u32], data: &StaffData, mode: ValueMode) -> f32 {
-    let font = if head.strong { fonts::BOLD } else { fonts::SEMIBOLD };
-    let header = cells::text_width(head.abbr, font, theme::TINY) + 2.0 * HEADER_PAD + if head.sorted { 16.0 } else { 0.0 };
+    let label = if head.strong { widgets::text_width(head.abbr, table::HEADER_TEXT, fonts::CONDENSED_HEAVY) } else { table::header_label_width(head.abbr) };
+    let header = label + 2.0 * table::CELL_PAD + if head.sorted { table::SORT_ARROW_W } else { 0.0 };
     let widest = if rows.len() <= FIT_ROWS {
         rows.iter().filter_map(|&i| data.staff[i as usize].attributes[k].as_ref()).map(|r| cells::chip_width(&copy::rating_text(r, mode))).fold(0.0, f32::max)
     } else {
@@ -922,7 +928,7 @@ fn attr_width(head: &AttrHead, k: StaffAttributeKey, rows: &[u32], data: &StaffD
             .fold(0.0, f32::max)
     };
     // A dash for missing ratings.
-    let cell = widest.max(cells::text_width("\u{2013}", fonts::REGULAR, theme::SMALL)) + 2.0 * ATTR_PAD;
+    let cell = widest.max(widgets::text_width("\u{2013}", theme::SMALL, fonts::REGULAR)) + 2.0 * ATTR_PAD;
     header.max(cell).ceil() + if head.first { 1.0 } else { 0.0 }
 }
 
@@ -1012,6 +1018,36 @@ mod tests {
             "backroom": backroom,
         });
         std::fs::write(var("SR_SBS_OUT"), out.to_string()).unwrap();
+    }
+
+    #[test]
+    fn names_tie_as_locale_compare() {
+        // Orders from Node's `Array.sort` with `localeCompare`.
+        for want in [
+            &["Jose", "JOSE", "José", "Josè", "Josê", "Josë"][..],
+            &["Mueller", "muller", "Muller", "Müller", "MÜLLER"][..],
+            &["Oster", "Öster", "Ostergaard", "Østergaard"][..],
+            &["de Jong", "De jong", "De Jong", "De-Jong", "Dejong"][..],
+            &["weiss", "Weiss", "WEISS", "Weisś", "Weiß"][..],
+        ] {
+            let mut got = want.to_vec();
+            got.reverse();
+            got.sort_by(|a, b| locale_cmp(a, b));
+            assert_eq!(got, want);
+        }
+    }
+
+    /// Every staff name of a scan in the order Node's `localeCompare` puts them (`SR_NAMES=<file>`:
+    /// one name per line, sorted in Node). `cargo test --release -p scoutreporter-desktop
+    /// locale_order_of_a_real_scan -- --ignored`
+    #[test]
+    #[ignore]
+    fn locale_order_of_a_real_scan() {
+        let text = std::fs::read_to_string(std::env::var("SR_NAMES").unwrap()).unwrap();
+        let names: Vec<&str> = text.lines().collect();
+        let wrong: Vec<_> = names.windows(2).filter(|w| locale_cmp(w[0], w[1]).is_gt()).collect();
+        eprintln!("{} of {} pairs out of order: {:?}", wrong.len(), names.len(), &wrong[..wrong.len().min(20)]);
+        assert!(wrong.is_empty());
     }
 
     #[test]
