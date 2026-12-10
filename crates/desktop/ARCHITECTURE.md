@@ -27,6 +27,7 @@ spaces in binary names).
 | `src/theme.rs`, `fonts.rs`, `icons.rs` | colours and style functions, Sofia Sans, Lucide icons |
 | `src/i18n.rs`, `rtl.rs` | copy, numbers and dates in the language; right to left |
 | `src/store.rs` | the web app's localStorage keys in `local-storage.json` |
+| `src/electron_import/` | the Electron app's Local Storage copied into the store on the first start (`mod.rs`), with a read-only LevelDB reader (`leveldb.rs`) |
 | `src/work.rs` | running work on a thread and getting the result back as a message |
 | `src/scan.rs`, `update.rs`, `paths.rs`, `locale.rs`, `tray.rs`, `platform.rs` | scans, updates, data folder, language, tray and F9, Win32 |
 | `vendor/iced_graphics` | iced_graphics 0.14.0 with a one-line fix for one-line right-to-left text (see the comment in `src/text.rs`; drop it when iced releases a fix) |
@@ -95,7 +96,19 @@ scans, update downloads; in Phase 3 the Best XI solver and the backroom pick.
   `get_json::<T>(key)`, `set_json(key, &T)`, `remove(key)`. Every change is written at once
   (temporary file, then rename). Use core's loaders to read them (`settings::load_weight_config`,
   `ColourConfig::load`, `HighlightConfig::load`, ...), so values the web app wrote load the same.
-  `prefill` is for Phase 4's Electron import and never overwrites.
+  `prefill` is for the Electron import and never overwrites.
+- Electron import (`electron_import/`): in `App::boot`, before `Prefs::load`, unless
+  `desktopElectronImport` is set. Reads `<user data>/Local Storage/leveldb` (Chromium's
+  localStorage, LevelDB) read only and without its `LOCK`, so it works while Electron runs; takes the
+  items of `scoutreporter://app` (the origin since desktop 0.3.0; before that each launch had its
+  own `http://127.0.0.1:<port>`, and the most recently written of those is used when there is no
+  `scoutreporter://app`); skips `imported*` (CSV imports) and `umami.*`; fills only keys not set yet
+  and sets `desktopElectronImport` (the time) in the same write. A folder it cannot read is logged
+  and tried again on the next start; damaged records and blocks are skipped. Key format
+  `_<origin>\0<key>`, key and value each with a format byte (0 UTF-16LE, 1 Latin-1). Tests build
+  LevelDB folders in code and read one Electron 45 wrote (`tests/fixtures/electron-local-storage`,
+  made by `make-electron-local-storage.cjs`); `electron_local_storage_summary` (ignored, needs
+  `SR_ELECTRON_LS=<folder>`) prints the key names and sizes of a real copy.
 - `settings.json` (desktop settings) goes through `Request::PatchSettings(json!({ .. }))`.
 - Stored scans: `scans/<id>/scan.sqlite` and `scans/index.json` through `SnapshotStore` (scan-db).
 

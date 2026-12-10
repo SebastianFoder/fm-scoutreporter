@@ -3,8 +3,8 @@
 //!
 //! `%APPDATA%/Scout Reporter`: settings.json, local-storage.json (what the web app kept in
 //! localStorage, see store.rs), scans/<id>/scan.sqlite, scans/index.json and scans/latest (the work
-//! folder of a running scan). Electron's "Local Storage" folder there is left alone (Phase 4 reads
-//! it once to fill local-storage.json).
+//! folder of a running scan). Electron's "Local Storage" folder there is left alone (read once,
+//! read only, to fill local-storage.json: electron_import).
 //!
 //! `--user-data-dir=<folder>` keeps all of it there instead (the smoke test runs with a throwaway
 //! folder). Such an instance also skips the single-instance lock, as Electron's lock was per
