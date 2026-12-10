@@ -96,5 +96,8 @@ pub fn page_header<'a, M: 'a>(title_text: String, intro: Option<Element<'a, M>>,
 /// A screen's content: centred, at most `max` wide, with the website's page padding, scrolling.
 pub fn page<'a, M: 'a>(content: impl Into<Element<'a, M>>, max: f32) -> Element<'a, M> {
     let inner = container(container(content).max_width(max).width(Length::Fill)).padding([24, 20]).center_x(Length::Fill);
-    iced::widget::scrollable(inner).style(theme::scrollbars).height(Length::Fill).width(Length::Fill).into()
+    iced::widget::scrollable(inner).id(PAGE_ID).style(theme::scrollbars).height(Length::Fill).width(Length::Fill).into()
 }
+
+/// The id of [`page`]'s scrollable (test automation scrolls it).
+pub const PAGE_ID: &str = "page";

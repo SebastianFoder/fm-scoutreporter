@@ -346,6 +346,8 @@ impl App {
                 self.players.view = players::View::List;
                 Task::none()
             }
+            Route::BestXi => self.best_xi.shown(&self.ctx).map(Message::BestXi),
+            Route::Squad => self.squad.shown(&self.ctx).map(Message::Squad),
             _ => Task::none(),
         }
     }
@@ -356,6 +358,14 @@ impl App {
             Request::OpenPlayer(id) => {
                 self.route = Route::Players;
                 self.players.open(id).map(Message::Players)
+            }
+            // MERGE: the Players screen applies the position, role and reference filters.
+            Request::FindTargets { .. } => self.navigate(Route::Players),
+            // MERGE: the Players screen opens its compare view with these players.
+            Request::ComparePlayers { .. } => self.navigate(Route::Players),
+            Request::TryInSquad(id) => {
+                self.route = Route::Squad;
+                self.squad.try_player(id, &self.ctx).map(Message::Squad)
             }
             Request::StartScan(scope) => self.start_scan(scope),
             Request::LoadSample => {
@@ -717,6 +727,8 @@ impl App {
                 None => Task::none(),
             },
             Route::Players => self.players.key(&key).map(Message::Players),
+            Route::BestXi => self.best_xi.key(&key, &mut self.ctx).map(Message::BestXi),
+            Route::Squad => self.squad.key(&key, &mut self.ctx).map(Message::Squad),
             _ if key == Key::Named(Named::Escape) => Task::none(),
             _ => Task::none(),
         }
@@ -811,6 +823,24 @@ impl App {
                 eprintln!("[bench] view of {:?}: {:.2} ms each over {n}", self.route, started.elapsed().as_secs_f64() * 1000.0 / n as f64);
                 Task::none()
             }
+            // Print what Best XI or Squad analysis shows, to compare with the Electron app.
+            "dump" => {
+                match self.route {
+                    Route::BestXi => eprintln!("[dump] best xi
+{}", self.best_xi.describe(&self.ctx)),
+                    Route::Squad => eprintln!("[dump] squad
+{}", self.squad.describe()),
+                    _ => {}
+                }
+                Task::none()
+            }
+            // Try a scouted player in the squad by Unique ID.
+            "trial" => self.request(Request::TryInSquad(arg.to_string())),
+            // Scroll the screen's page to `y` px.
+            "scroll" => arg.parse::<f32>().map_or(Task::none(), |y| {
+                use iced::widget::operation;
+                operation::scroll_to(iced::widget::Id::new(crate::widgets::PAGE_ID), operation::AbsoluteOffset { x: None, y: Some(y) })
+            }),
             "quit" => self.quit(),
             _ => Task::none(),
         }
