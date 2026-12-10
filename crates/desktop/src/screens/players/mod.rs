@@ -233,6 +233,13 @@ pub fn link_muted(t: &iced::Theme, status: iced::widget::button::Status) -> iced
 /// Italic (Sofia Sans has no italic face here; the text engine slants it).
 pub const ITALIC: iced::Font = iced::Font { style: iced::font::Style::Italic, ..crate::fonts::REGULAR };
 
+/// [`ITALIC`] for text Sofia Sans covers (Latin, Greek, Cyrillic); the regular face otherwise. The
+/// italic is synthetic, and font fallback finds no italic Arabic or CJK face, so that text would
+/// draw as empty boxes.
+pub fn italic_for(s: &str) -> iced::Font {
+    if s.chars().all(|c| (c as u32) < 0x0530 || (0x1E00..=0x206F).contains(&(c as u32))) { ITALIC } else { crate::fonts::REGULAR }
+}
+
 /// A fee as the source gives it (FeeText.tsx): "Free agent", "Unknown" (never 0), or FM's range.
 pub fn fee_cell<'a, M: 'a>(ctx: &Ctx, fee: scoutreporter_core::scouting::fee::FeeStatus, range: Option<&str>) -> Element<'a, M> {
     use iced::widget::text;
@@ -241,7 +248,25 @@ pub fn fee_cell<'a, M: 'a>(ctx: &Ctx, fee: scoutreporter_core::scouting::fee::Fe
     let t = |s: String| text(s).size(crate::theme::SMALL).wrapping(text::Wrapping::None);
     match fee {
         FeeStatus::Free => t(tr.t("scouting.fee.free")).font(crate::fonts::SEMIBOLD).style(crate::theme::positive_text).into(),
-        FeeStatus::Unknown => t(tr.t("scouting.fee.unknown")).font(ITALIC).style(crate::theme::muted).into(),
+        FeeStatus::Unknown => {
+            let label = tr.t("scouting.fee.unknown");
+            let font = italic_for(&label);
+            t(label).font(font).style(crate::theme::muted).into()
+        }
         _ => t(range.unwrap_or_default().to_string()).style(crate::theme::muted).into(),
+    }
+}
+
+#[cfg(test)]
+mod italic_tests {
+    use super::*;
+
+    #[test]
+    fn italic_only_where_sofia_sans_has_the_letters() {
+        assert_eq!(italic_for("Unknown"), ITALIC);
+        assert_eq!(italic_for("Inconnu \u{2013} é"), ITALIC);
+        assert_eq!(italic_for("Неизвестно"), ITALIC);
+        assert_eq!(italic_for("غير معروف"), crate::fonts::REGULAR);
+        assert_eq!(italic_for("未知"), crate::fonts::REGULAR);
     }
 }

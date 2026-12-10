@@ -1132,7 +1132,11 @@ impl State {
             cols.push(Column::new(tr.t("fm.terms.wage"), width(w.wage)).tip(tr.t("scouting.list.wageTitle")).end().sortable().ascending_first().cell(move |i| {
                 let row = r(i);
                 match d.index.wage[row] {
-                    None => text(ctx.tr.t("scouting.list.unknown")).size(theme::SMALL).font(super::ITALIC).style(theme::muted).into(),
+                    None => {
+                        let label = ctx.tr.t("scouting.list.unknown");
+                        let font = super::italic_for(&label);
+                        text(label).size(theme::SMALL).font(font).style(theme::muted).into()
+                    }
                     Some(_) => table::cell_small(players[row].raw.wage.clone().unwrap_or_default()).into(),
                 }
             }));

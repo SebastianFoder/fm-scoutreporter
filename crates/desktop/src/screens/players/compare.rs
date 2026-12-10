@@ -394,7 +394,11 @@ impl State {
         let keys: Vec<AttributeKey> = role_keys.clone().unwrap_or_else(|| if ctx.highlighted().is_empty() { FALLBACK_KEYS.to_vec() } else { ctx.highlighted().to_vec() });
 
         type Cell<'a> = (Element<'a, Message>, String);
-        let unknown = || -> Element<'a, Message> { text(tr.t("scouting.compare.unknown")).size(theme::SMALL).font(super::ITALIC).style(theme::muted).into() };
+        let unknown = || -> Element<'a, Message> {
+            let label = tr.t("scouting.compare.unknown");
+            let font = super::italic_for(&label);
+            text(label).size(theme::SMALL).font(font).style(theme::muted).into()
+        };
         let mut info: Vec<(String, Vec<Cell<'a>>)> = Vec::new();
         if let Some(ra) = ref_avg {
             info.push((
