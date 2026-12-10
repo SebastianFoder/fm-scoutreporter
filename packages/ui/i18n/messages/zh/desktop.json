@@ -73,7 +73,7 @@
     },
     "about": {
       "title": "关于",
-      "version": "Scout Reporter 桌面版 {version}。支持 Windows 上的 Football Manager 27（27.0）和 26（26.3），适用于 Steam、Epic 或 Game Pass。",
+      "version": "Scout Reporter 桌面版 {version}。支持 Windows 上的 Football Manager 27（{fm27}）和 26（{fm26}），适用于 Steam、Epic 或 Game Pass。",
       "reader": "读取器只读取 Football Manager 的内存，绝不会更改你的游戏或存档。它改编自 mavarobli 的 <link>FMSuperScout</link>（MIT 许可证）。感谢！",
       "credits": "FM27 角色权重来自 <matchLab>FM Match Lab</matchLab>；年龄基准、CA 消耗和职员权重来自 <scoring>jamiebolden/fm-scoring</scoring>；训练研究由 harvestgreen22 提供。"
     }

@@ -4,7 +4,9 @@ Status: written 2026-12-07. Phase 0 done (crates, parity test, CI); Phase 1 buil
 live save (the Electron app ships the Rust reader), not yet released. Phase 2 (app shell) and
 Phase 3 (Players, Best XI, Squad, Staff, Best backroom, settings) done 2026-12-10: every screen
 matches the Electron app on a live full scan; 91 MB private with the full scan loaded and every
-screen visited. Next: Phase 4.
+screen visited. Phase 4 done 2026-12-10: settings import from Electron's Local Storage (checked
+on a copy of real 0.11.0 data), NSIS installer (`crates/desktop/installer`, scripted test: 149
+checks pass), release workflow `native-desktop-release.yml` (manual). Now: Phase 5 polish.
 
 ## Goal
 
@@ -116,6 +118,12 @@ Done so far (2026-12-07): the app, its build and CI use `crates/reader`; the C# 
 On a live FM27 save scan-check found no difference for full, search, club and `--sqlite` scans; the
 smoke test passed on the packaged app with real scans; a search scan in the app takes 0.75 to 0.9 s from
 click to players on screen (C# reader: 1.9 to 2.7 s). See `crates/reader/PERFORMANCE.md`.
+
+Re-checked on FM 27.2 (2026-12-10, 392,635 players and 167,339 staff): scan-check found no difference
+between the readers for full, club and `--sqlite` scans (no Player Search was on screen, so the search
+result is not checked on 27.2 yet). The reader alone, Rust against C#: full scan 1.7 s against 5.0 to
+6.0 s wall, full `--sqlite` 2.1 to 2.2 s against 4.9 to 5.5 s, club scan 0.71 to 0.76 s against 1.7
+to 1.9 s. 27.2 is now in the verified list.
 
 ### Phase 2: native app shell and desktop-only screens (medium)
 

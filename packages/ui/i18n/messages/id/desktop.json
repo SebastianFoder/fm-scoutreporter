@@ -73,7 +73,7 @@
     },
     "about": {
       "title": "Tentang",
-      "version": "Scout Reporter desktop {version}. Mendukung Football Manager 27 (27.0) dan 26 (26.3) di Windows, dari Steam, Epic atau Game Pass.",
+      "version": "Scout Reporter desktop {version}. Mendukung Football Manager 27 ({fm27}) dan 26 ({fm26}) di Windows, dari Steam, Epic atau Game Pass.",
       "reader": "Pembaca hanya membaca memori Football Manager; tidak pernah mengubah game atau save-mu. Diadaptasi dari <link>FMSuperScout</link> karya mavarobli (lisensi MIT). Terima kasih!",
       "credits": "Bobot peran FM27 dari <matchLab>FM Match Lab</matchLab>; tolok ukur usia, biaya CA dan bobot staf dari <scoring>jamiebolden/fm-scoring</scoring>; riset latihan oleh harvestgreen22."
     }
