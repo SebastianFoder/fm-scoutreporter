@@ -15,7 +15,7 @@ use crate::rtl::Dir;
 use crate::screens::{Action, Request};
 use crate::theme;
 use crate::widgets::button::{self, Kind, Size};
-use crate::widgets::{self, panel};
+use crate::widgets;
 
 #[derive(Debug, Default)]
 pub struct State {
@@ -124,7 +124,7 @@ impl State {
             toggle(t("hidden.title"), t("hidden.body"), !st.hide_hidden, (!ctx.loading).then_some(Message::Hidden as fn(bool) -> Message), dir),
             toggle(t("hotkey.title"), t("hotkey.body"), st.hotkey, Some(Message::Hotkey), dir),
             toggle(t("keepRunning.title"), t("keepRunning.body"), st.keep_running, Some(Message::KeepRunning), dir),
-            dir.row(retention_row).spacing(20).align_y(Alignment::Center),
+            dir.row(retention_row).spacing(20).align_y(Alignment::Center).wrap().vertical_spacing(8),
             widgets::para_muted(t("retentionNote"), dir),
         ]
         .spacing(12);
@@ -149,9 +149,7 @@ impl State {
         .align_x(dir.start());
         let path = widgets::para_muted(ctx.paths.user_data.display().to_string(), dir).size(theme::TINY);
 
-        panel(column![scanning, widgets::hr(), updates, widgets::hr(), privacy, widgets::hr(), column![folder, path].spacing(4)].spacing(16))
-            .padding([16, 20])
-            .into()
+        column![scanning, widgets::hr(), updates, widgets::hr(), privacy, widgets::hr(), column![folder, path].spacing(4)].spacing(16).into()
     }
 }
 

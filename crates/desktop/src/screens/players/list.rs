@@ -12,7 +12,8 @@ use std::collections::HashSet;
 use std::sync::Arc;
 use std::time::Instant;
 
-use iced::widget::{Id, button, checkbox, column, container, opaque, operation, pick_list, responsive, scrollable, space, stack, text, text_input};
+use iced::widget::tooltip::Position;
+use iced::widget::{Id, button, checkbox, column, container, operation, responsive, text, text_input};
 use iced::{Alignment, Element, Length, Size, Task, Theme};
 use scoutreporter_core::best_xi::formations::slot_label;
 use scoutreporter_core::best_xi::money::currency_prefix;
@@ -29,17 +30,18 @@ use scoutreporter_core::{AttributeWeights, Player, WeightEmphasis, WeightProfile
 use super::criteria::{self, Outcome as CritOutcome};
 use super::glyphs::{Glyph, glyph};
 use super::model::{
-    CONTEXT_PARAMS, DEFAULT_SORT, ListIndex, ListQuery, ListSort, PAGE_SIZES, PageSize, Scores, SortDir, SortKey, filter_rows, next_sort_from_click,
-    search_tokens, sort_rows,
+    CONTEXT_PARAMS, DEFAULT_SORT, ListIndex, ListQuery, ListSort, PageSize, Scores, SortDir, SortKey, filter_rows, next_sort_from_click, search_tokens,
+    sort_rows,
 };
-use super::profile::{self, Layout};
+use super::panel::{self as side, Scoring};
 use super::shortlists::{self, Outcome as ListOutcome};
-use super::{estimated_title, fee_cell, grade_title, pct, signed, source};
+use super::{estimated_title, fee_cell, grade_title, measure, pct, signed, source};
 use crate::ctx::Ctx;
 use crate::fonts;
 use crate::i18n::{num, s};
 use crate::icons::{self, Icon};
 use crate::screens::settings::Tab;
+use crate::screens::staff::pager::{self, Pager};
 use crate::screens::{Action, Request, Route};
 use crate::store::keys;
 use crate::theme::{self, alpha, colors};
@@ -50,8 +52,65 @@ use crate::widgets::{self, attribute, overlay, panel};
 
 /// Row height of the table.
 const ROW_H: f32 = 36.0;
-/// Width of the player side panel (`max-w-[40rem]`).
-const PANEL_W: f32 = 640.0;
+/// Horizontal padding of a table cell, both sides (`widgets::table`'s 10 px each).
+const CELL_PADS: f32 = 20.0;
+/// The grade stamp's width and its gap to the number.
+const STAMP_W: f32 = 34.0 + 8.0;
+/// The tick box column (`w-10`).
+const CHECK_W: f32 = 40.0;
+/// The bookmark column: a 24 px button and the cell padding.
+const BOOKMARK_W: f32 = 44.0;
+/// Rows measured for the column widths ("All" measures the first ones).
+const MEASURED_ROWS: usize = 200;
+
+/// The table's column widths from their content, for one page in one language.
+#[derive(Clone, Debug, PartialEq)]
+struct Widths {
+    /// The name column's least width (it takes what the others leave).
+    name: f32,
+    pos: f32,
+    age: f32,
+    score: f32,
+    vs_age: f32,
+    potential: f32,
+    delta: f32,
+    value: f32,
+    wage: f32,
+    attrs: Vec<f32>,
+}
+
+/// What [`Widths`] depend on: the rows (their list and page), the language, the sorted column, the
+/// attribute columns.
+#[derive(Clone)]
+struct WidthsKey {
+    /// Held, so a new list never takes its address.
+    rows: Arc<Vec<u32>>,
+    from: usize,
+    to: usize,
+    locale: scoutreporter_i18n::Locale,
+    sort: Option<usize>,
+    highlighted: Vec<scoutreporter_core::AttributeKey>,
+}
+
+impl PartialEq for WidthsKey {
+    fn eq(&self, o: &Self) -> bool {
+        Arc::ptr_eq(&self.rows, &o.rows) && (self.from, self.to, self.locale, self.sort) == (o.from, o.to, o.locale, o.sort) && self.highlighted == o.highlighted
+    }
+}
+
+fn to_pager(s: PageSize) -> pager::PageSize {
+    match s {
+        PageSize::Rows(n) => pager::PageSize::Rows(n),
+        PageSize::All => pager::PageSize::All,
+    }
+}
+
+fn from_pager(s: pager::PageSize) -> PageSize {
+    match s {
+        pager::PageSize::Rows(n) => PageSize::Rows(n),
+        pager::PageSize::All => PageSize::All,
+    }
+}
 
 /// The weights the list scores with: a squad slot's role, or the active profile (`useListScoring`).
 #[derive(Clone, Debug)]
@@ -115,76 +174,60 @@ struct RowsKey {
     version: u64,
     show_mine: bool,
     highlights_rev: u64,
+    /// The scoring's name is in the language.
+    locale: scoutreporter_i18n::Locale,
 }
 
 pub struct State {
     search: String,
     criteria: PlayerCriteria,
     sort: ListSort,
-    page: usize,
-    page_size: PageSize,
+    pager: Pager,
     /// slot, role, ref of a search from a squad slot.
     context: UrlParams,
     /// Ticked for Compare, in the order ticked.
     selected: Vec<String>,
     search_id: Id,
     table: TableState,
-    /// The player in the side panel.
-    panel: Option<String>,
-    panel_potential: bool,
-    panel_scroll: Id,
+    /// The player side panel.
+    pub panel: side::Panel,
     crit: criteria::Ui,
     lists: shortlists::Ui,
     scouting: ScoutingStore,
     scouting_loaded: bool,
     /// Changed by the last scan load and not saved yet.
     scouting_dirty: bool,
-    /// The "Go to" page typed.
-    jump: Option<String>,
     generation: u64,
     /// Bumped by every change to what rows show (search, criteria, sort, context).
     version: u64,
     cache: RefCell<Cache>,
+    widths: RefCell<Option<(WidthsKey, Widths)>>,
 }
 
 impl Default for State {
     fn default() -> Self {
+        let mut pager = Pager::default();
+        pager.size = to_pager(PageSize::Rows(10));
         State {
             search: String::new(),
             criteria: PlayerCriteria::default(),
             sort: DEFAULT_SORT,
-            page: 1,
-            page_size: PageSize::Rows(10),
+            pager,
             context: UrlParams::new(),
             selected: Vec::new(),
             search_id: Id::unique(),
             table: TableState::new(ROW_H),
-            panel: None,
-            panel_potential: false,
-            panel_scroll: Id::unique(),
+            panel: side::Panel::default(),
             crit: criteria::Ui::default(),
             lists: shortlists::Ui::default(),
             scouting: empty_store(),
             scouting_loaded: false,
             scouting_dirty: false,
-            jump: None,
             generation: u64::MAX,
             version: 0,
             cache: RefCell::new(Cache::default()),
+            widths: RefCell::new(None),
         }
-    }
-}
-
-/// A page size in the Rows select.
-#[derive(Clone, Debug, PartialEq)]
-pub struct SizeChoice {
-    size: PageSize,
-    label: String,
-}
-
-impl std::fmt::Display for SizeChoice {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        f.write_str(&self.label)
     }
 }
 
@@ -198,14 +241,8 @@ pub enum Message {
     Criteria(criteria::Message),
     Shortlist(shortlists::Message),
     Bookmark(u32),
-    Page(usize),
-    PageSize(SizeChoice),
-    Jump(String),
-    JumpGo,
-    ClosePanel,
-    PanelPotential(bool),
-    /// The side panel's "Full page" (handled by the Players screen).
-    Open(String),
+    Pager(pager::Msg),
+    Panel(side::Message),
     /// Compare with this query (handled by the Players screen).
     CompareIds(String),
     CompareSelected,
@@ -250,7 +287,7 @@ fn timing_log() -> bool {
 impl State {
     fn bump(&mut self) {
         self.version += 1;
-        self.page = 1;
+        self.pager.page = 1;
     }
 
     fn show_mine(ctx: &Ctx) -> bool {
@@ -319,7 +356,7 @@ impl State {
         let scores = cache.scores.as_ref().expect("set above").1.clone();
 
         let show_mine = Self::show_mine(ctx);
-        let rows_key = RowsKey { scores: score_key, version: self.version, show_mine, highlights_rev: ctx.prefs.highlights_rev };
+        let rows_key = RowsKey { scores: score_key, version: self.version, show_mine, highlights_rev: ctx.prefs.highlights_rev, locale: ctx.tr.locale() };
         if let Some((k, d)) = &cache.rows
             && *k == rows_key
         {
@@ -404,15 +441,8 @@ impl State {
 
     /// The page's rows: [from, to) in `sorted`.
     fn page_range(&self, total: usize) -> (usize, usize, usize) {
-        match self.page_size {
-            PageSize::All => (0, total, 1),
-            PageSize::Rows(size) => {
-                let count = total.div_ceil(size).max(1);
-                let page = self.page.clamp(1, count);
-                let from = ((page - 1) * size).min(total);
-                (from, (from + size).min(total), count)
-            }
-        }
+        let r = self.pager.range(total);
+        (r.start, r.end, self.pager.page_count(total))
     }
 
     /// The players in the page, in order.
@@ -423,8 +453,8 @@ impl State {
 
     pub fn datasets_changed(&mut self, ctx: &Ctx) -> Task<Message> {
         self.generation = ctx.data.generation;
-        self.panel = None;
-        self.page = 1;
+        self.panel.close();
+        self.pager.page = 1;
         self.ensure_scouting(ctx);
         // Keep shortlist entries of this career up to date with the scan (refreshSeen).
         let d = self.derived(ctx);
@@ -445,7 +475,7 @@ impl State {
         let q = ListQuery::parse(query, ctx.highlighted());
         self.criteria = q.criteria;
         self.search = q.q;
-        self.page_size = q.page_size;
+        self.pager.size = to_pager(q.page_size);
         self.sort = q.sort;
         self.context = q.context;
         self.crit = criteria::Ui::default();
@@ -455,7 +485,7 @@ impl State {
     }
 
     fn list_query(&self) -> ListQuery {
-        ListQuery { criteria: self.criteria.clone(), q: self.search.trim().to_string(), page_size: self.page_size, sort: self.sort, context: self.context.clone() }
+        ListQuery { criteria: self.criteria.clone(), q: self.search.trim().to_string(), page_size: from_pager(self.pager.size), sort: self.sort, context: self.context.clone() }
     }
 
     fn compare_query(&self, ids: &[String]) -> String {
@@ -496,8 +526,8 @@ impl State {
                     }
                     Some(TableEvent::Activate(i)) => {
                         if let Some(&r) = rows.get(i) {
-                            self.open_panel(ctx.data.players.players[r as usize].raw.unique_id.clone());
-                            out = Action::task(Task::batch([out.task, operation::scroll_to(self.panel_scroll.clone(), operation::AbsoluteOffset { x: None, y: Some(0.0) })]));
+                            let open = self.panel.open(ctx.data.players.players[r as usize].raw.unique_id.clone(), Scoring::Profile);
+                            out = Action::task(Task::batch([out.task, open]));
                         }
                     }
                     _ => {}
@@ -515,7 +545,7 @@ impl State {
             }
             Message::ShowMine(on) => {
                 ctx.store.set(keys::PLAYERS_SHOW_MY_CLUB, if on { "1" } else { "0" });
-                self.page = 1;
+                self.pager.page = 1;
                 Action::task(self.table.reset())
             }
             Message::Criteria(m) => {
@@ -580,10 +610,7 @@ impl State {
                         self.save_scouting(ctx);
                         Action::task(Task::done(Message::CompareIds(q)))
                     }
-                    ListOutcome::Open(id) => {
-                        self.open_panel(id);
-                        Action::none()
-                    }
+                    ListOutcome::Open(id) => Action::task(self.panel.open(id, Scoring::Profile)),
                     ListOutcome::TrySquad(id) => Action::request(Request::TryInSquad(id)),
                 }
             }
@@ -607,38 +634,14 @@ impl State {
                 self.save_scouting(ctx);
                 Action::none()
             }
-            Message::Page(p) => {
-                self.page = p.max(1);
-                self.jump = None;
-                Action::task(self.table.reset())
+            Message::Pager(m) => {
+                let typing = matches!(m, pager::Msg::Jump(_));
+                let total = self.derived(ctx).sorted.len();
+                self.pager.update(m, total);
+                if typing { Action::none() } else { Action::task(self.table.reset()) }
             }
-            Message::PageSize(c) => {
-                self.page_size = c.size;
-                self.page = 1;
-                self.jump = None;
-                Action::task(self.table.reset())
-            }
-            Message::Jump(v) => {
-                self.jump = Some(v);
-                Action::none()
-            }
-            Message::JumpGo => {
-                let d = self.derived(ctx);
-                let (_, _, count) = self.page_range(d.sorted.len());
-                if let Some(n) = self.jump.take().and_then(|v| v.trim().parse::<i64>().ok()) {
-                    self.page = n.clamp(1, count as i64) as usize;
-                }
-                Action::task(self.table.reset())
-            }
-            Message::ClosePanel => {
-                self.panel = None;
-                Action::none()
-            }
-            Message::PanelPotential(on) => {
-                self.panel_potential = on;
-                Action::none()
-            }
-            Message::Open(_) | Message::CompareIds(_) => Action::none(),
+            Message::Panel(m) => self.panel.update(m).map(Message::Panel),
+            Message::CompareIds(_) => Action::none(),
             Message::CompareSelected => {
                 let d = self.derived(ctx);
                 let ids = match &d.incumbent {
@@ -656,13 +659,6 @@ impl State {
         action
     }
 
-    fn open_panel(&mut self, id: String) {
-        if self.panel.as_deref() != Some(id.as_str()) {
-            self.panel_potential = false;
-        }
-        self.panel = Some(id);
-    }
-
     fn default_list_name(&self, ctx: &Ctx, d: &Derived) -> String {
         match d.slot {
             Some(slot) => ctx.tr.f("scouting.shortlist.slotTargets", &[("slot", s(slot_label(slot)))]),
@@ -672,12 +668,18 @@ impl State {
 
     pub fn key(&mut self, key: &iced::keyboard::Key, ctx: &Ctx) -> Task<Message> {
         use iced::keyboard::{Key, key::Named};
+        // Escape closes what is on top: the delete dialog, a criteria menu, then the side panel.
         if let Key::Named(Named::Escape) = key {
-            if self.crit.open.is_some() {
+            if self.lists.confirm_delete {
+                self.lists.confirm_delete = false;
+            } else if self.crit.open.is_some() {
                 self.crit.open = None;
             } else {
-                self.panel = None;
+                self.panel.close();
             }
+            return Task::none();
+        }
+        if self.lists.confirm_delete {
             return Task::none();
         }
         let d = self.derived(ctx);
@@ -697,20 +699,22 @@ impl State {
         let Some(nav) = Nav::from_key(key) else { return Task::none() };
         let (task, event) = self.table.key(nav, rows.len());
         let id_at = |i: usize| rows.get(i).map(|&r| ctx.data.players.players[r as usize].raw.unique_id.clone());
-        match event {
-            Some(TableEvent::Activate(i)) => {
-                if let Some(id) = id_at(i) {
-                    self.open_panel(id);
-                }
-            }
-            Some(TableEvent::Select(i)) if self.panel.is_some() => {
-                if let Some(id) = id_at(i) {
-                    self.open_panel(id);
-                }
-            }
-            _ => {}
+        let open = match event {
+            Some(TableEvent::Activate(i)) => id_at(i),
+            Some(TableEvent::Select(i)) if self.panel.is_open() => id_at(i),
+            _ => None,
+        };
+        match open {
+            Some(id) => Task::batch([task.map(Message::Table), self.panel.open(id, Scoring::Profile)]),
+            None => task.map(Message::Table),
         }
-        task.map(Message::Table)
+    }
+
+    /// The player at the page's row `i` (index into the scan's players).
+    pub fn row_index(&self, ctx: &Ctx, i: usize) -> Option<u32> {
+        let d = self.derived(ctx);
+        let (from, to, _) = self.page_range(d.sorted.len());
+        (from + i < to).then(|| d.sorted[from + i])
     }
 
     /// Focus the search field (Ctrl+F).
@@ -732,19 +736,7 @@ impl State {
         }
 
         let screen: Element<'a, Message> = responsive(move |size| self.content(ctx, size)).into();
-        let screen = match self.panel.as_deref().and_then(|id| super::find_player(ctx, id)) {
-            Some(p) => {
-                let body = profile::view_player(ctx, p, Layout::Panel, self.panel_potential, Message::PanelPotential, |u| Message::Request(Request::OpenUrl(u)));
-                let side = column![
-                    profile::panel_bar(ctx, Message::Open(p.raw.unique_id.clone()), Message::ClosePanel),
-                    scrollable(container(body).padding(16)).id(self.panel_scroll.clone()).style(theme::scrollbars).height(Length::Fill),
-                ];
-                let side = container(side).width(PANEL_W).height(Length::Fill).style(theme::side_panel);
-                // Not modal: the table behind stays clickable.
-                stack![screen, dir.row([space().width(Length::Fill).into(), opaque(side)]).height(Length::Fill)].into()
-            }
-            None => screen,
-        };
+        let screen = self.panel.view(ctx, screen, Message::Panel);
         if self.lists.confirm_delete {
             let d = self.derived(ctx);
             let list = self.scouting.active_shortlist(&d.dataset.scope);
@@ -879,7 +871,7 @@ impl State {
             let cb = checkbox(Self::show_mine(ctx)).size(16).style(theme::check).on_toggle(Message::ShowMine);
             let label = text(tr.f("players.home.showMyPlayers", &[("count", num(d.mine as f64))])).size(theme::SM).wrapping(text::Wrapping::None);
             let item = dir.row([cb.into(), label.into()]).spacing(8).align_y(Alignment::Center);
-            top.push(iced::widget::tooltip(item, container(widgets::small(tr.t("players.home.myPlayersTitle"))).padding([4, 8]).style(theme::floating), iced::widget::tooltip::Position::Bottom).into());
+            top.push(widgets::tip(item, tr.t("players.home.myPlayersTitle"), Position::Bottom));
         }
         let icon_button = |g: Glyph, label: String, primary: bool, msg: Option<Message>| -> Element<'a, Message> {
             let i: Element<'a, Message> = glyph(g, 16.0).style(if primary { icons::on_accent } else { icons::ink }).into();
@@ -947,10 +939,85 @@ impl State {
         col.push(widgets::hr().into());
         col.push(self.table_view(ctx, d, inner_w, view_h));
         col.push(widgets::hr().into());
-        if let Some(p) = self.pagination(ctx, d.sorted.len()) {
-            col.push(container(p).padding([12, 16]).into());
+        if !d.sorted.is_empty() {
+            col.push(container(pager::view(&self.pager, d.sorted.len(), tr, ctx.colors(), dir).map(Message::Pager)).padding([12, 16]).into());
         }
         panel(column(col)).into()
+    }
+
+    /// Each column as wide as its header and the page's cells (cached per page and language).
+    fn widths(&self, ctx: &Ctx, d: &Derived, from: usize, to: usize) -> Widths {
+        let key = WidthsKey {
+            rows: d.sorted.clone(),
+            from,
+            to,
+            locale: ctx.tr.locale(),
+            sort: self.table.sort.map(|(c, _)| c),
+            highlighted: ctx.highlighted().to_vec(),
+        };
+        if let Some((k, w)) = self.widths.borrow().as_ref()
+            && *k == key
+        {
+            return w.clone();
+        }
+        let started = Instant::now();
+        let tr = &ctx.tr;
+        let players = &ctx.data.players.players;
+        let rows = &d.sorted[from..to.min(from + MEASURED_ROWS)];
+        let keys = self.column_keys(ctx, d);
+        let sorted_col = key.sort;
+        // A header: its label, the sort arrow when sorted (3 + 13 px), the cell padding.
+        let header = |sort: SortKey, label: &str| -> f32 {
+            let arrow = if keys.iter().position(|k| *k == Some(sort)) == sorted_col { 16.0 } else { 0.0 };
+            measure::width(label, theme::TINY, fonts::SEMIBOLD) + arrow + CELL_PADS
+        };
+        let cells = |w: f32| w + CELL_PADS;
+        let w = |s: &str, size: f32, font: iced::Font| measure::width(s, size, font);
+        let names = measure::widest(rows.iter().map(|&r| players[r as usize].raw.player.as_str()), theme::SM, fonts::SEMIBOLD);
+        let positions = measure::widest(rows.iter().map(|&r| players[r as usize].raw.position.as_str()), theme::SMALL, fonts::REGULAR);
+        let free = tr.t("scouting.fee.free");
+        let unknown_fee = tr.t("scouting.fee.unknown");
+        let unknown_wage = tr.t("scouting.list.unknown");
+        let fees = measure::widest(
+            rows.iter().map(|&r| match d.index.fee[r as usize] {
+                scoutreporter_core::scouting::fee::FeeStatus::Free => free.as_str(),
+                scoutreporter_core::scouting::fee::FeeStatus::Unknown => unknown_fee.as_str(),
+                _ => players[r as usize].raw.transfer_value_range.as_deref().unwrap_or_default(),
+            }),
+            theme::SMALL,
+            fonts::SEMIBOLD,
+        );
+        let wages = measure::widest(
+            rows.iter().map(|&r| match d.index.wage[r as usize] {
+                None => unknown_wage.as_str(),
+                Some(_) => players[r as usize].raw.wage.as_deref().unwrap_or_default(),
+            }),
+            theme::SMALL,
+            fonts::REGULAR,
+        );
+        let estimated = rows.iter().any(|&r| {
+            let (a, b) = d.index.estimated[r as usize];
+            a + b > 0
+        });
+        let score_number = w(&tr.fixed(188.88, 2), theme::SM, fonts::BOLD);
+        let tilde = if estimated { w("~", theme::SM, fonts::REGULAR) } else { 0.0 };
+        let widths = Widths {
+            name: (names + CELL_PADS).clamp(120.0, 280.0),
+            pos: cells(positions).clamp(56.0, 240.0).max(header(SortKey::Position, &tr.t("players.list.columns.position"))),
+            age: cells(w("88", theme::SM, fonts::REGULAR)).max(header(SortKey::Age, &tr.t("fm.terms.age"))),
+            score: cells(tilde + score_number + STAMP_W).max(header(SortKey::Score, &tr.t("players.list.columns.score"))),
+            vs_age: cells(w(&pct(tr, 1.88), theme::SM, fonts::SEMIBOLD)).max(header(SortKey::VsAge, &tr.t("players.list.columns.vsAge"))),
+            potential: cells(w(&tr.fixed(188.88, 2), theme::SM, fonts::SEMIBOLD) + STAMP_W).max(header(SortKey::Potential, &tr.t("fm.terms.potential"))),
+            delta: cells(w(&signed(tr, -18.8, 1), theme::SM, fonts::SEMIBOLD)).max(header(SortKey::Delta, &tr.t("scouting.list.delta"))),
+            value: cells(fees).clamp(56.0, 220.0).max(header(SortKey::Value, &tr.t("fm.terms.value"))),
+            wage: cells(wages).clamp(56.0, 220.0).max(header(SortKey::Wage, &tr.t("fm.terms.wage"))),
+            attrs: ctx.highlighted().iter().map(|&k| cells(28.0).max(header(SortKey::Attr(k), &tr.attribute(k)))).collect(),
+        };
+        if timing_log() {
+            eprintln!("[timing] players list: column widths {:.1} ms", started.elapsed().as_secs_f64() * 1000.0);
+        }
+        *self.widths.borrow_mut() = Some((key, widths.clone()));
+        widths
     }
 
     fn table_view<'a>(&'a self, ctx: &'a Ctx, d: &Arc<Derived>, inner_w: f32, view_h: f32) -> Element<'a, Message> {
@@ -963,16 +1030,19 @@ impl State {
         let has_potential = d.scores.has_potential;
         let t = ctx.thresholds();
 
-        // Attribute headers stay on one line (about 6.5 px a character at 12 px, plus padding).
-        let attr_w = |k: scoutreporter_core::AttributeKey| (tr.attribute(k).chars().count() as f32 * 6.5 + 36.0).max(56.0);
-        let mut fixed = 40.0 + 130.0 + 56.0 + 140.0 + 80.0 + 150.0 + 120.0 + 44.0 + highlighted.iter().map(|&k| attr_w(k)).sum::<f32>();
+        // Columns as wide as their content. When they fit, the room left is shared out in proportion
+        // to those widths (as a browser lays out the website's table); else the table scrolls sideways.
+        let w = self.widths(ctx, d, from, to);
+        let mut content = w.name + w.pos + w.age + w.score + w.vs_age + w.value + w.wage + w.attrs.iter().sum::<f32>();
         if has_potential {
-            fixed += 140.0;
+            content += w.potential;
         }
         if d.incumbent.is_some() {
-            fixed += 90.0;
+            content += w.delta;
         }
-        let name_w = if inner_w - fixed >= 200.0 { Width::Fill(1) } else { Width::Px(200.0) };
+        let fits = inner_w - CHECK_W - BOOKMARK_W >= content;
+        let width = |px: f32| if fits { Width::Fill(px.round().max(1.0) as u16) } else { Width::Px(px) };
+        let name_w = width(w.name);
 
         let row_of = {
             let d = d.clone();
@@ -982,7 +1052,7 @@ impl State {
         {
             let d = d.clone();
             let selected: HashSet<String> = self.selected.iter().cloned().collect();
-            cols.push(Column::new("", Width::Px(40.0)).cell(move |i| {
+            cols.push(Column::new("", Width::Px(CHECK_W)).cell(move |i| {
                 let id = players[d.sorted[from + i] as usize].raw.unique_id.clone();
                 let on = selected.contains(&id);
                 checkbox(on).size(16).style(theme::check).on_toggle(move |_| Message::Toggle(id.clone())).into()
@@ -994,44 +1064,33 @@ impl State {
         }
         {
             let r = row_of.clone();
-            cols.push(Column::new(tr.t("players.list.columns.position"), Width::Px(130.0)).sortable().ascending_first().cell(move |i| table::cell_small(players[r(i)].raw.position.clone()).into()));
+            cols.push(Column::new(tr.t("players.list.columns.position"), width(w.pos)).sortable().ascending_first().cell(move |i| table::cell_small(players[r(i)].raw.position.clone()).into()));
         }
         {
             let r = row_of.clone();
-            cols.push(Column::new(tr.t("fm.terms.age"), Width::Px(56.0)).end().sortable().ascending_first().cell(move |i| table::cell_text(players[r(i)].raw.age.to_string()).into()));
+            cols.push(Column::new(tr.t("fm.terms.age"), width(w.age)).end().sortable().ascending_first().cell(move |i| table::cell_text(players[r(i)].raw.age.to_string()).into()));
         }
         {
             let r = row_of.clone();
             let d = d.clone();
             let label = tr.t("players.list.columns.score");
-            cols.push(Column::new(label.clone(), Width::Px(140.0)).end().sortable().cell(move |i| {
+            cols.push(Column::new(label.clone(), width(w.score)).end().sortable().cell(move |i| {
                 let row = r(i);
                 let avg = d.scores.avg[row];
                 let (ranged, unknown) = d.index.estimated[row];
                 let mut value: Vec<Element<'a, Message>> = Vec::new();
                 if ranged + unknown > 0 {
-                    value.push(
-                        iced::widget::tooltip(
-                            text("~").size(theme::SM).style(theme::muted),
-                            container(widgets::small(estimated_title(ctx, ranged, unknown))).padding([4, 8]).style(theme::floating),
-                            iced::widget::tooltip::Position::Top,
-                        )
-                        .into(),
-                    );
+                    value.push(widgets::tip(text("~").size(theme::SM).style(theme::muted), estimated_title(ctx, ranged, unknown), Position::Top));
                 }
                 value.push(text(ctx.tr.fixed(scale_score(avg), 2)).size(theme::SM).font(fonts::BOLD).into());
-                let stamp = iced::widget::tooltip(
-                    grade::stamp(avg, StampSize::Sm),
-                    container(widgets::small(grade_title(ctx, &label, avg))).padding([4, 8]).style(theme::floating),
-                    iced::widget::tooltip::Position::Top,
-                );
-                dir.row([dir.row(value).into(), stamp.into()]).spacing(8).align_y(Alignment::Center).into()
+                let stamp = widgets::tip(grade::stamp(avg, StampSize::Sm), grade_title(ctx, &label, avg), Position::Top);
+                dir.row([dir.row(value).into(), stamp]).spacing(8).align_y(Alignment::Center).into()
             }));
         }
         {
             let r = row_of.clone();
             let d = d.clone();
-            cols.push(Column::new(tr.t("players.list.columns.vsAge"), Width::Px(80.0)).end().sortable().cell(move |i| {
+            cols.push(Column::new(tr.t("players.list.columns.vsAge"), width(w.vs_age)).tip(tr.t("players.list.columns.vsAgeTitle")).end().sortable().cell(move |i| {
                 let row = r(i);
                 let v = d.scores.avg[row] / d.index.age_bench[row];
                 let good = v >= 1.0;
@@ -1042,14 +1101,10 @@ impl State {
             let r = row_of.clone();
             let d = d.clone();
             let label = tr.t("fm.terms.potential");
-            cols.push(Column::new(label.clone(), Width::Px(140.0)).end().sortable().cell(move |i| match d.scores.potential_avg(r(i)) {
+            cols.push(Column::new(label.clone(), width(w.potential)).tip(tr.t("players.list.columns.potentialTitle")).end().sortable().cell(move |i| match d.scores.potential_avg(r(i)) {
                 Some(pa) => {
-                    let stamp = iced::widget::tooltip(
-                        grade::stamp(pa, StampSize::Sm),
-                        container(widgets::small(grade_title(ctx, &label, pa))).padding([4, 8]).style(theme::floating),
-                        iced::widget::tooltip::Position::Top,
-                    );
-                    dir.row([text(ctx.tr.fixed(scale_score(pa), 2)).size(theme::SM).font(fonts::SEMIBOLD).into(), stamp.into()]).spacing(8).align_y(Alignment::Center).into()
+                    let stamp = widgets::tip(grade::stamp(pa, StampSize::Sm), grade_title(ctx, &label, pa), Position::Top);
+                    dir.row([text(ctx.tr.fixed(scale_score(pa), 2)).size(theme::SM).font(fonts::SEMIBOLD).into(), stamp]).spacing(8).align_y(Alignment::Center).into()
                 }
                 None => text("\u{2013}").size(theme::SM).font(fonts::SEMIBOLD).into(),
             }));
@@ -1057,7 +1112,8 @@ impl State {
         if let Some(inc) = d.incumbent.clone() {
             let r = row_of.clone();
             let d = d.clone();
-            cols.push(Column::new(tr.t("scouting.list.delta"), Width::Px(90.0)).end().sortable().cell(move |i| {
+            let tip = tr.f("scouting.list.deltaTitle", &[("name", s(inc.name.clone()))]);
+            cols.push(Column::new(tr.t("scouting.list.delta"), width(w.delta)).tip(tip).end().sortable().cell(move |i| {
                 let delta = d.scores.avg[r(i)] - inc.avg;
                 let good = delta > 0.0;
                 text(signed(&ctx.tr, delta, 1)).size(theme::SM).font(if good { fonts::SEMIBOLD } else { fonts::REGULAR }).style(if good { theme::positive_text } else { theme::muted }).into()
@@ -1066,7 +1122,7 @@ impl State {
         {
             let r = row_of.clone();
             let d = d.clone();
-            cols.push(Column::new(tr.t("fm.terms.value"), Width::Px(150.0)).end().sortable().cell(move |i| {
+            cols.push(Column::new(tr.t("fm.terms.value"), width(w.value)).tip(tr.t("players.list.columns.valueTitle")).end().sortable().cell(move |i| {
                 let row = r(i);
                 fee_cell(ctx, d.index.fee[row], players[row].raw.transfer_value_range.as_deref())
             }));
@@ -1074,7 +1130,7 @@ impl State {
         {
             let r = row_of.clone();
             let d = d.clone();
-            cols.push(Column::new(tr.t("fm.terms.wage"), Width::Px(120.0)).end().sortable().ascending_first().cell(move |i| {
+            cols.push(Column::new(tr.t("fm.terms.wage"), width(w.wage)).tip(tr.t("scouting.list.wageTitle")).end().sortable().ascending_first().cell(move |i| {
                 let row = r(i);
                 match d.index.wage[row] {
                     None => text(ctx.tr.t("scouting.list.unknown")).size(theme::SMALL).font(super::ITALIC).style(theme::muted).into(),
@@ -1082,9 +1138,9 @@ impl State {
                 }
             }));
         }
-        for k in highlighted {
+        for (k, attr_w) in highlighted.into_iter().zip(w.attrs.iter().copied()) {
             let r = row_of.clone();
-            cols.push(Column::new(tr.attribute(k), Width::Px(attr_w(k))).end().sortable().cell(move |i| attribute::cell(players[r(i)].raw.attrs[k], &t, false, 28.0, 22.0)));
+            cols.push(Column::new(tr.attribute(k), width(attr_w)).end().sortable().cell(move |i| attribute::cell(players[r(i)].raw.attrs[k], &t, false, 28.0, 22.0)));
         }
         {
             let r = row_of.clone();
@@ -1092,7 +1148,7 @@ impl State {
             let active = self.scouting.active_shortlist(&scope);
             let list_name = active.map(|l| l.name.clone());
             let ids: HashSet<String> = active.map(|l| l.entries.iter().map(|e| e.id.clone()).collect()).unwrap_or_default();
-            cols.push(Column::new("", Width::Px(44.0)).center().cell(move |i| {
+            cols.push(Column::new("", Width::Px(BOOKMARK_W)).center().cell(move |i| {
                 let row = r(i);
                 let p = &players[row];
                 shortlists::toggle(ctx, &p.raw.player, ids.contains(&p.raw.unique_id), list_name.as_deref(), Message::Bookmark(row as u32))
@@ -1100,72 +1156,12 @@ impl State {
         }
 
         let all_fixed = matches!(name_w, Width::Px(_));
-        let table_h = match self.page_size {
+        let table_h = match self.pager.size {
             // The table fills most of the window and scrolls by itself.
-            PageSize::All => (view_h - 140.0).max(320.0),
-            PageSize::Rows(_) => len.max(1) as f32 * ROW_H + 34.0 + if all_fixed { 10.0 } else { 0.0 },
+            pager::PageSize::All => (view_h - 140.0).max(320.0),
+            pager::PageSize::Rows(_) => len.max(1) as f32 * ROW_H + 34.0 + if all_fixed { 10.0 } else { 0.0 },
         };
         container(table::view(&self.table, len, cols, Message::Table, dir)).height(table_h).width(Length::Fill).into()
-    }
-
-    fn pagination<'a>(&'a self, ctx: &'a Ctx, total: usize) -> Option<Element<'a, Message>> {
-        if total == 0 {
-            return None;
-        }
-        let tr = &ctx.tr;
-        let dir = ctx.dir;
-        let (from, to, count) = self.page_range(total);
-        let page = match self.page_size {
-            PageSize::All => 1,
-            PageSize::Rows(_) => self.page.clamp(1, count),
-        };
-        let t = |k: &str| tr.t(&format!("common.pagination.{k}"));
-        let range = widgets::rich::muted(
-            tr.parts("common.pagination.range", &[("from", num((from + 1) as f64)), ("to", num(to as f64)), ("total", num(total as f64))]),
-            vec![],
-            ctx.colors(),
-            theme::SMALL,
-            dir,
-        );
-        let choices: Vec<SizeChoice> = PAGE_SIZES
-            .iter()
-            .map(|&size| SizeChoice { size, label: match size { PageSize::All => t("all"), PageSize::Rows(n) => tr.int(n as f64) } })
-            .collect();
-        let current = choices.iter().find(|c| c.size == self.page_size).cloned();
-        let rows = dir.row([widgets::small(t("rows")).into(), pick_list(choices, current, Message::PageSize).text_size(theme::SMALL).padding([5, 8]).style(theme::select).menu_style(theme::menu).into()])
-            .spacing(6)
-            .align_y(Alignment::Center);
-        let jump = self.jump.clone().unwrap_or_else(|| page.to_string());
-        let go = dir
-            .row([
-                widgets::small(t("goTo")).into(),
-                text_input("", &jump).on_input(Message::Jump).on_submit(Message::JumpGo).size(theme::SMALL).padding([5, 8]).width(56).style(theme::field).into(),
-                btn::outline(t("go"), BSize::Sm).on_press(Message::JumpGo).into(),
-            ])
-            .spacing(6)
-            .align_y(Alignment::Center);
-        let left = dir.row([container(range).width(Length::Shrink).into(), rows.into(), go.into()]).spacing(16).align_y(Alignment::Center);
-        let at_start = page <= 1;
-        let at_end = page >= count;
-        let chev = |g: Glyph| -> Element<'a, Message> { glyph(g, 16.0).into() };
-        let (prev_g, next_g) = if dir.rtl { (Glyph::ChevronRight, Glyph::ChevronLeft) } else { (Glyph::ChevronLeft, Glyph::ChevronRight) };
-        let nav_button = |content: Element<'a, Message>, style: fn(&Theme, button::Status) -> button::Style, msg: Option<Message>| -> Element<'a, Message> {
-            button(container(content).center_y(Length::Fill)).height(32).padding([0, 10]).style(style).on_press_maybe(msg).into()
-        };
-        let label = |s: String| -> Element<'a, Message> { text(s).size(theme::SMALL).font(fonts::SEMIBOLD).into() };
-        let right = dir
-            .row([
-                nav_button(label(t("first")), theme::button_ghost, (!at_start).then_some(Message::Page(1))),
-                nav_button(dir.row([chev(prev_g), label(t("prev"))]).spacing(4).align_y(Alignment::Center).into(), theme::button_outline, (!at_start).then_some(Message::Page(page - 1))),
-                container(dir.row([text(tr.int(page as f64)).size(theme::SMALL).font(fonts::SEMIBOLD).into(), widgets::small(format!("/ {}", tr.int(count as f64))).into()]).spacing(4))
-                    .padding([0, 8])
-                    .into(),
-                nav_button(dir.row([label(t("next")), chev(next_g)]).spacing(4).align_y(Alignment::Center).into(), theme::button_outline, (!at_end).then_some(Message::Page(page + 1))),
-                nav_button(label(t("last")), theme::button_ghost, (!at_end).then_some(Message::Page(count))),
-            ])
-            .spacing(4)
-            .align_y(Alignment::Center);
-        Some(dir.row([container(left).width(Length::Fill).into(), right.into()]).spacing(12).align_y(Alignment::Center).into())
     }
 }
 
