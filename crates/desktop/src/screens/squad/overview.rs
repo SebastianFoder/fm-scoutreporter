@@ -20,7 +20,6 @@ use crate::ctx::Ctx;
 use crate::i18n::{num, s};
 use crate::screens::best_xi::pitch::{Health, HealthEntry, Issue};
 use crate::screens::best_xi::ui::{self, Ico, delta, fixed, last_name, ltr};
-use crate::widgets::grade::{StampSize, stamp};
 use crate::widgets::{button, hr, panel};
 use crate::{fonts, icons, theme};
 
@@ -97,7 +96,8 @@ pub fn visible(comp: &SquadComputed, focus: Option<usize>) -> Vec<&Finding> {
         .collect()
 }
 
-pub fn view<'a>(ctx: &'a Ctx, comp: &'a SquadComputed, shown: Shown, focus: Option<usize>) -> Element<'a, Message> {
+/// `wide`: the window is at least `ui::XL` wide, and the pitch stands beside the notes.
+pub fn view<'a>(ctx: &'a Ctx, comp: &'a SquadComputed, shown: Shown, focus: Option<usize>, wide: bool) -> Element<'a, Message> {
     let tr = &ctx.tr;
     let dir = ctx.dir;
     let a = &comp.analysis;
@@ -109,7 +109,7 @@ pub fn view<'a>(ctx: &'a Ctx, comp: &'a SquadComputed, shown: Shown, focus: Opti
 
     let mut first: Vec<Element<'a, Message>> = Vec::new();
     if let Some(avg) = a.first_xi.average {
-        first.push(stamp(avg, StampSize::Sm));
+        first.push(ui::stamp_tip(tr, avg, Some(&tr.t("squad.overview.firstXiAverage"))));
     }
     first.push(big(a.first_xi.average));
     if let Some(age) = a.first_xi.average_age {
@@ -117,7 +117,7 @@ pub fn view<'a>(ctx: &'a Ctx, comp: &'a SquadComputed, shown: Shown, focus: Opti
     }
     let mut second: Vec<Element<'a, Message>> = Vec::new();
     if let Some(avg) = a.second_xi.average {
-        second.push(stamp(avg, StampSize::Sm));
+        second.push(ui::stamp_tip(tr, avg, Some(&tr.t("squad.overview.secondXiAverage"))));
     }
     second.push(big(a.second_xi.average));
     if let (Some(f), Some(sv)) = (a.first_xi.average, a.second_xi.average) {
@@ -157,14 +157,21 @@ pub fn view<'a>(ctx: &'a Ctx, comp: &'a SquadComputed, shown: Shown, focus: Opti
         .enumerate()
         .map(|(i, r)| {
             let p = if shown == Shown::First { r.starter.as_ref() } else { r.backup.as_ref() };
-            HealthEntry {
-                spot: comp.slots[i].spot,
-                player: p.map(|p| (last_name(comp.name(&p.id).unwrap_or("")).to_string(), p.score)),
-                issue: issues.get(&i).map(|s| if *s == Severity::High { Issue::High } else { Issue::Medium }),
-                injured: false,
-                incoming: false,
-                focused: focus == Some(i),
-            }
+            let spot = comp.slots[i].spot;
+            let issue = issues.get(&i).map(|s| if *s == Severity::High { Issue::High } else { Issue::Medium });
+            let name = p.map(|p| comp.name(&p.id).map_or_else(|| tr.t("squad.unknownPlayer"), str::to_string)).unwrap_or_default();
+            let title = tr.f(
+                "squad.overview.pitchEntry",
+                &[
+                    ("spot", s(spot.as_str())),
+                    ("hasPlayer", s(if p.is_some() { "yes" } else { "no" })),
+                    ("name", s(name)),
+                    ("score", s(p.map(|p| fixed(tr, p.score, 1)).unwrap_or_default())),
+                    ("replacing", s("none")),
+                    ("issue", s(issue.map_or("none", |x| if x == Issue::High { "high" } else { "medium" }))),
+                ],
+            );
+            HealthEntry { spot, player: p.map(|p| (last_name(comp.name(&p.id).unwrap_or("")).to_string(), p.score)), issue, injured: false, incoming: false, focused: focus == Some(i), title }
         })
         .collect();
     let health = Health {
@@ -189,7 +196,7 @@ pub fn view<'a>(ctx: &'a Ctx, comp: &'a SquadComputed, shown: Shown, focus: Opti
         ])
         .spacing(12)
         .wrap();
-    let pitch_col = column![choice, container(health).center_x(Length::Fill), legend].spacing(10).padding(16).width(Length::Fixed(368.0));
+    let pitch_col = column![choice, container(health).center_x(Length::Fill), legend].spacing(10).padding(16).width(if wide { Length::Fixed(368.0) } else { Length::Fill });
 
     // The findings, grouped.
     let shown_findings = visible(comp, focus);
@@ -232,7 +239,12 @@ pub fn view<'a>(ctx: &'a Ctx, comp: &'a SquadComputed, shown: Shown, focus: Opti
     }
 
     let head = ui::panel_head(tr.t("squad.overview.title"), vec![container(stats).padding([6, 0]).into()], None, dir);
-    let body = dir.row([pitch_col.into(), container(iced::widget::space()).width(1).height(Length::Fill).style(theme::divider).into(), notes.into()]).align_y(Alignment::Start).height(Length::Shrink);
+    // From 1280 px wide the pitch stands beside the notes, else above them (xl:grid-cols).
+    let body: Element<'a, Message> = if wide {
+        dir.row([pitch_col.into(), container(iced::widget::space()).width(1).height(Length::Fill).style(theme::divider).into(), notes.into()]).align_y(Alignment::Start).height(Length::Shrink).into()
+    } else {
+        column![pitch_col, hr(), notes].into()
+    };
     panel(column![head, body]).into()
 }
 

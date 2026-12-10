@@ -14,7 +14,6 @@ use crate::i18n::num;
 use crate::screens::Route;
 use crate::screens::best_xi::ui::{self, Ico, delta, fixed, ltr};
 use crate::widgets::button::{Kind, Size};
-use crate::widgets::grade::{StampSize, stamp};
 use crate::widgets::{hr, panel, rich};
 use crate::{fonts, theme};
 
@@ -60,7 +59,7 @@ pub fn view<'a>(ctx: &'a Ctx, comp: &'a SquadComputed, trial_id: Option<&'a str>
             for c in &u.candidates {
                 let raw = comp.scout(&c.id).map(|p| &p.raw);
                 let mut items: Vec<Element<'a, Message>> = vec![
-                    stamp(c.score, StampSize::Sm),
+                    ui::stamp_tip(tr, c.score, raw.map(|r| r.player.as_str())),
                     ui::name_link(raw.map_or_else(String::new, |r| r.player.clone()), theme::SM, Message::OpenPlayer(c.id.clone())).into(),
                 ];
                 if let Some(r) = raw {

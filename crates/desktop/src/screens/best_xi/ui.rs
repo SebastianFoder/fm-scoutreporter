@@ -19,6 +19,13 @@ use crate::rtl::Dir;
 use crate::theme;
 use crate::widgets::button::{Kind, Size};
 
+/// Tailwind's `lg` and `xl` breakpoints, compared with the window's width as the website's media
+/// queries do: from `LG` the setup stands beside the results, from `XL` the pitch beside its table.
+pub const LG: f32 = 1024.0;
+pub const XL: f32 = 1280.0;
+/// The setup column from `LG` (20rem).
+pub const SETUP_W: f32 = 320.0;
+
 // MERGE: move these into icons.rs (Icon) once the parallel screens have landed theirs.
 /// Lucide icons these screens use that `crate::icons` does not have yet.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -187,9 +194,20 @@ pub fn segmented_fill<'a, T: Copy + PartialEq, M: Clone + 'a>(options: Vec<(T, S
         .into()
 }
 
-/// A tooltip in the app's style.
+/// A hover title under `content` (`widgets::tip`, the app's one tooltip).
 pub fn tip<'a, M: 'a>(content: impl Into<Element<'a, M>>, label: String) -> Element<'a, M> {
-    iced::widget::tooltip(content, container(text(label).size(theme::SMALL)).padding(6).style(theme::floating), iced::widget::tooltip::Position::Bottom).into()
+    crate::widgets::tip(content, label, iced::widget::tooltip::Position::Bottom)
+}
+
+/// A grade stamp with its title (GradeStamp.tsx): "Label: grade A (15.2 on the 1-20 scale)".
+pub fn stamp_tip<'a, M: 'a>(tr: &Tr, score: f64, label: Option<&str>) -> Element<'a, M> {
+    use crate::i18n::s;
+    let grade = scoutreporter_core::grades::grade_for(score).grade;
+    let title = match label {
+        Some(l) => tr.f("common.grade.titleWithLabel", &[("label", s(l)), ("grade", s(grade)), ("score", s(tr.fixed(score, 1)))]),
+        None => tr.f("common.grade.title", &[("grade", s(grade)), ("score", s(tr.fixed(score, 1)))]),
+    };
+    tip(crate::widgets::grade::stamp(score, crate::widgets::grade::StampSize::Sm), title)
 }
 
 /// `text` as an isolated left-to-right run inside right-to-left text (`ltr()` in Ltr.tsx): FM

@@ -17,7 +17,7 @@ use std::sync::{Arc, Mutex};
 use std::time::Instant;
 
 use iced::keyboard::Key;
-use iced::widget::{column, container};
+use iced::widget::{column, container, responsive};
 use iced::{Alignment, Element, Length, Task};
 use scoutreporter_core::best_xi::formations::slot_label;
 use scoutreporter_core::best_xi::roles::{Role, resolve_role};
@@ -175,6 +175,7 @@ impl State {
                     self.changed(ctx).into()
                 }
                 Change::GoPlayers => Action::request(Request::Navigate(Route::Players)),
+                Change::ScrollMenu(y) => Change::scroll_task(y).into(),
                 Change::None => Action::none(),
             },
             Message::Shown(s) => {
@@ -268,12 +269,13 @@ impl State {
     /// Keys no text field took: the formation editor's.
     pub fn key(&mut self, key: &Key, ctx: &mut Ctx) -> Task<Message> {
         self.ensure_loaded(ctx);
-        match self.editor.key(key, &self.settings.slots) {
+        match self.editor.key(key, &self.settings.slots, ctx) {
             Some(Change::Slots(slots)) => {
                 self.settings.slots = slots;
                 self.focus = None;
                 self.changed(ctx)
             }
+            Some(Change::ScrollMenu(y)) => Change::scroll_task(y),
             _ => Task::none(),
         }
     }
@@ -312,6 +314,15 @@ impl State {
     }
 
     pub fn view<'a>(&'a self, ctx: &'a Ctx) -> Element<'a, Message> {
+        if squad(ctx).is_none() {
+            return self.page(ctx, 0.0);
+        }
+        // The website's layout follows the window's width (Tailwind's lg and xl breakpoints).
+        responsive(move |size| self.page(ctx, size.width)).into()
+    }
+
+    /// The page for a window `width` px wide.
+    fn page<'a>(&'a self, ctx: &'a Ctx, width: f32) -> Element<'a, Message> {
         let tr = &ctx.tr;
         let dir = ctx.dir;
         let header = page_header(tr.t("squad.title"), Some(widgets::para_muted(tr.t("squad.intro"), dir).size(theme::TEXT).into()), None, dir);
@@ -321,8 +332,13 @@ impl State {
             col = col.push(panel(container(empty).center_x(Length::Fill)).padding([40, 24]));
             return page(col, 1280.0);
         };
-        let setup = container(self.setup(ctx, &sq)).width(Length::Fixed(320.0));
-        col = col.push(dir.row([setup.into(), container(self.main(ctx)).width(Length::Fill).into()]).spacing(20).align_y(Alignment::Start));
+        let main = container(self.main(ctx, width >= ui::XL)).width(Length::Fill);
+        col = if width >= ui::LG {
+            let setup = container(self.setup(ctx, &sq)).width(Length::Fixed(ui::SETUP_W));
+            col.push(dir.row([setup.into(), main.into()]).spacing(20).align_y(Alignment::Start))
+        } else {
+            col.push(column![self.setup(ctx, &sq), main].spacing(20))
+        };
         page(col, 1280.0)
     }
 
@@ -344,7 +360,7 @@ impl State {
         panel(column![ui::panel_head(tr.t("squad.setup.title"), vec![], Some(reset), dir), body, hr(), editor]).into()
     }
 
-    fn main<'a>(&'a self, ctx: &'a Ctx) -> Element<'a, Message> {
+    fn main<'a>(&'a self, ctx: &'a Ctx, wide: bool) -> Element<'a, Message> {
         let tr = &ctx.tr;
         let dir = ctx.dir;
         let mut col = column![].spacing(16).width(Length::Fill);
@@ -371,7 +387,7 @@ impl State {
             _ => {}
         }
         let focus = self.focus.filter(|f| *f < c.slots.len());
-        col = col.push(overview::view(ctx, c, self.shown, focus));
+        col = col.push(overview::view(ctx, c, self.shown, focus, wide));
         col = col.push(depth::view(ctx, c));
         let show_potential = Self::has_potential(ctx) && !c.potential_basis;
         if let Some(r) = rest::view(ctx, c, &self.open, show_potential) {
