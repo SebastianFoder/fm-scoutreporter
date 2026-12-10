@@ -4,7 +4,9 @@ Status: written 2026-12-07. Phase 0 done (crates, parity test, CI); Phase 1 buil
 live save (the Electron app ships the Rust reader), not yet released. Phase 2 (app shell) and
 Phase 3 (Players, Best XI, Squad, Staff, Best backroom, settings) done 2026-12-10: every screen
 matches the Electron app on a live full scan; 91 MB private with the full scan loaded and every
-screen visited. Next: Phase 4.
+screen visited. Phase 4 done 2026-12-10: settings import from Electron's Local Storage (checked
+on a copy of real 0.11.0 data), NSIS installer (`crates/desktop/installer`, scripted test: 149
+checks pass), release workflow `native-desktop-release.yml` (manual). Now: Phase 5 polish.
 
 ## Goal
 
