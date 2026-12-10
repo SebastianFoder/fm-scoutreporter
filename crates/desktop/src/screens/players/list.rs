@@ -963,8 +963,9 @@ impl State {
         let has_potential = d.scores.has_potential;
         let t = ctx.thresholds();
 
-        let attr_w = 60.0;
-        let mut fixed = 40.0 + 130.0 + 56.0 + 140.0 + 80.0 + 150.0 + 120.0 + 44.0 + attr_w * highlighted.len() as f32;
+        // Attribute headers stay on one line (about 6.5 px a character at 12 px, plus padding).
+        let attr_w = |k: scoutreporter_core::AttributeKey| (tr.attribute(k).chars().count() as f32 * 6.5 + 36.0).max(56.0);
+        let mut fixed = 40.0 + 130.0 + 56.0 + 140.0 + 80.0 + 150.0 + 120.0 + 44.0 + highlighted.iter().map(|&k| attr_w(k)).sum::<f32>();
         if has_potential {
             fixed += 140.0;
         }
@@ -1083,7 +1084,7 @@ impl State {
         }
         for k in highlighted {
             let r = row_of.clone();
-            cols.push(Column::new(tr.attribute(k), Width::Px(attr_w)).end().sortable().cell(move |i| attribute::cell(players[r(i)].raw.attrs[k], &t, false, 28.0, 22.0)));
+            cols.push(Column::new(tr.attribute(k), Width::Px(attr_w(k))).end().sortable().cell(move |i| attribute::cell(players[r(i)].raw.attrs[k], &t, false, 28.0, 22.0)));
         }
         {
             let r = row_of.clone();
@@ -1168,10 +1169,54 @@ impl State {
     }
 }
 
-/// For tests and automation: the list's sorted player names.
+/// For the side-by-side checks: the first `n` rows as the table shows them (tab separated).
 impl State {
-    pub fn sorted_ids(&self, ctx: &Ctx) -> Vec<String> {
+    /// Build the list's widgets for a window of `size` `n` times (what a scroll step costs); ms each.
+    pub fn bench(&self, ctx: &Ctx, size: Size, n: u32) -> f64 {
+        let started = Instant::now();
+        for _ in 0..n {
+            std::hint::black_box(self.content(ctx, size));
+        }
+        started.elapsed().as_secs_f64() * 1000.0 / n as f64
+    }
+
+    pub fn dump(&self, ctx: &Ctx, n: usize) -> Vec<String> {
+        use scoutreporter_core::grades::grade_for;
+        use scoutreporter_core::scouting::fee::FeeStatus;
         let d = self.derived(ctx);
-        d.sorted.iter().map(|&i| ctx.data.players.players[i as usize].raw.unique_id.clone()).collect()
+        let tr = &ctx.tr;
+        d.sorted
+            .iter()
+            .take(n)
+            .map(|&i| {
+                let i = i as usize;
+                let p = &ctx.data.players.players[i].raw;
+                let avg = d.scores.avg[i];
+                let mut cells = vec![
+                    p.player.clone(),
+                    p.position.clone(),
+                    p.age.to_string(),
+                    format!("{} {}", tr.fixed(scale_score(avg), 2), grade_for(avg).grade),
+                    pct(tr, avg / d.index.age_bench[i]),
+                ];
+                if d.scores.has_potential {
+                    cells.push(match d.scores.potential_avg(i) {
+                        Some(pa) => format!("{} {}", tr.fixed(scale_score(pa), 2), grade_for(pa).grade),
+                        None => "\u{2013}".into(),
+                    });
+                }
+                if let Some(inc) = &d.incumbent {
+                    cells.push(signed(tr, avg - inc.avg, 1));
+                }
+                cells.push(match d.index.fee[i] {
+                    FeeStatus::Free => tr.t("scouting.fee.free"),
+                    FeeStatus::Unknown => tr.t("scouting.fee.unknown"),
+                    _ => p.transfer_value_range.clone().unwrap_or_default(),
+                });
+                cells.push(if d.index.wage[i].is_none() { tr.t("scouting.list.unknown") } else { p.wage.clone().unwrap_or_default() });
+                cells.extend(ctx.highlighted().iter().map(|&k| p.attrs[k].to_string()));
+                cells.join("\t")
+            })
+            .collect()
     }
 }

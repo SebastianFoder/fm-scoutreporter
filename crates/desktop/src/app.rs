@@ -801,6 +801,29 @@ impl App {
             "query" => self.request(Request::PlayersSearch(arg.to_string())),
             "compare" => self.request(Request::ComparePlayers(arg.to_string())),
             "open" => self.request(Request::OpenPlayer(arg.to_string())),
+            // Set a web-app key (`store weightProfiles {...}`) and reload the shared settings.
+            "store" => {
+                let (key, value) = arg.split_once(' ').unwrap_or((arg, ""));
+                self.ctx.store.set(key, value);
+                let revs = (self.ctx.prefs.weights_rev, self.ctx.prefs.highlights_rev, self.ctx.prefs.colours_rev);
+                self.ctx.prefs = crate::prefs::Prefs::load(&self.ctx.store);
+                (self.ctx.prefs.weights_rev, self.ctx.prefs.highlights_rev, self.ctx.prefs.colours_rev) = (revs.0 + 1, revs.1 + 1, revs.2 + 1);
+                Task::none()
+            }
+            "benchlist" => {
+                let n: u32 = arg.parse().unwrap_or(50);
+                let ms = self.players.list.bench(&self.ctx, iced::Size::new(1440.0, 860.0), n);
+                eprintln!("[bench] player list widgets: {ms:.2} ms each over {n}");
+                Task::none()
+            }
+            // The first n rows of the player list, for the side-by-side checks.
+            "dump" => {
+                for line in self.players.list.dump(&self.ctx, arg.parse().unwrap_or(100)) {
+                    eprintln!("[dump] {line}");
+                }
+                eprintln!("[dump] end");
+                Task::none()
+            }
             "weights" => {
                 let started = Instant::now();
                 let mut config = self.ctx.prefs.weights.clone();
