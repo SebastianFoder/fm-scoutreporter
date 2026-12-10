@@ -32,7 +32,7 @@ binary names): `bun run desktop:native:dist`, see `installer/README.md`.
 | `src/work.rs` | running work on a thread and getting the result back as a message |
 | `src/scan.rs`, `update.rs`, `paths.rs`, `locale.rs`, `tray.rs`, `platform.rs` | scans, updates, data folder, language, tray and F9, Win32 |
 | `vendor/iced_graphics` | iced_graphics 0.14.0 with fixes for one-line right-to-left text (see the comments in `src/text.rs`; drop it when iced releases a fix) |
-| `vendor/iced_tiny_skia` | iced_tiny_skia 0.14.1 with shadows clipped to the redrawn area and damage that covers shadows and glyph edges (comments marked "Scout Reporter patch" in `src/engine.rs`, `src/layer.rs`); without it the side panel darkened with every arrow key in the software renderer |
+| `vendor/iced_tiny_skia` | iced_tiny_skia 0.14.1 with shadows clipped to the redrawn area, damage that covers shadows and glyph edges, and text clipped to its layer (a pick list's label in a scrolled page drew over the header) (comments marked "Scout Reporter patch" in `src/engine.rs`, `src/layer.rs`, `src/text.rs`; test `tests/software_text_clip.rs`); without it the side panel darkened with every arrow key in the software renderer |
 | `installer/` | the NSIS installer, its build script and its tests (`installer/README.md`) |
 | `scripts/` | test tools: `run.sh`, `drive.sh`, `startup.sh`, `shot.ps1`, `mem.ps1`, `wheel.ps1`, `window.ps1`, `tray.ps1`, `type.ps1`; `make-fonts.py` |
 

@@ -102,7 +102,8 @@ impl Pipeline {
         align_y: alignment::Vertical,
         shaping: Shaping,
         pixels: &mut tiny_skia::PixmapMut<'_>,
-        clip_mask: Option<&tiny_skia::Mask>,
+        clip_mask: &mut tiny_skia::Mask,
+        clip_bounds: Rectangle,
         transformation: Transformation,
     ) {
         let line_height = f32::from(line_height);
@@ -137,6 +138,26 @@ impl Pipeline {
             alignment::Vertical::Top => bounds.y,
             alignment::Vertical::Center => bounds.y - height / 2.0,
             alignment::Vertical::Bottom => bounds.y - height,
+        };
+
+        // Scout Reporter patch: mask the glyphs unless the text, with room for glyphs that reach
+        // past their line box (accents, a line height under the font's own), is inside
+        // `clip_bounds`. See `Engine::draw_text`.
+        let reach = f32::from(size) / 4.0;
+        let drawn = Rectangle::new(Point::new(x, y), entry.min_bounds)
+            .expand(reach)
+            * transformation;
+
+        if !clip_bounds.intersects(&drawn) {
+            return;
+        }
+
+        let clip_mask = match drawn.is_within(&clip_bounds) {
+            true => None,
+            false => {
+                crate::engine::adjust_clip_mask(clip_mask, clip_bounds);
+                Some(&*clip_mask)
+            }
         };
 
         draw(
