@@ -108,14 +108,14 @@ Each phase ends with its exit criteria met and the measurements in "Measurements
   `ScoutReporter.Reader.exe`. Same arguments, same JSON lines, same scan database.
 - Before release: `reader/tools/scan-check.mjs` against the C# reader on a paused save (full, search, club,
   `--sqlite`); no differences.
-- Release as a normal Electron update.
+- Not released on its own (decided 2026-12-10): it ships with the native app in one release.
 
-**Exit:** released; scans in the field work; no .NET needed any more.
+**Exit:** scans work with the Rust reader; no .NET needed any more.
 
 Done so far (2026-12-07): the app, its build and CI use `crates/reader`; the C# reader is no longer built.
 On a live FM27 save scan-check found no difference for full, search, club and `--sqlite` scans; the
 smoke test passed on the packaged app with real scans; a search scan in the app takes 0.75 to 0.9 s from
-click to players on screen (C# reader: 1.9 to 2.7 s). See `crates/reader/PERFORMANCE.md`. Left: release.
+click to players on screen (C# reader: 1.9 to 2.7 s). See `crates/reader/PERFORMANCE.md`.
 
 ### Phase 2: native app shell and desktop-only screens (medium)
 
@@ -161,9 +161,10 @@ choices (a checklist per screen); every screen usable with the keyboard.
   install), now in Rust.
 - **Release CI:** builds the native exe and installer, names it `Scout-Reporter-Setup-<version>.exe`, uploads it
   with `SHA256SUMS.txt` to a `desktop-v<version>` release.
-- **Update test matrix** (release blocker, see "Update path").
+- **Update test** (release blocker, see "Update path"): the scripted installer test on this PC, against a
+  fake Electron install under a test registry key.
 
-**Exit:** the matrix passes on a clean Windows VM.
+**Exit:** the installer test script passes every case.
 
 ### Phase 5: beta, switch, clean up (medium, mostly waiting and fixing)
 
@@ -212,7 +213,11 @@ taskbar pin groups with the running app.
 The version number of the first native release is higher than the last Electron release, so the updater
 offers it.
 
-### Test matrix (release blocker)
+### Test matrix (optional)
+
+Decided 2026-12-10: no VM run. The release gate is the scripted installer test (a fake Electron install
+under a test registry key, run the way each updater version runs it), then the beta. The full matrix below
+stays as a checklist if a problem shows up in the field.
 
 On a clean Windows VM, for each of: desktop-v0.3.0 (oldest with Update, old arguments), v0.7.5 (last with old
 arguments), v0.8.0 (first with `--updated`), and the last Electron release; and for each of: default install
@@ -252,7 +257,7 @@ that updater first. Only needed if the matrix finds a problem.
 - **Reader correctness:** `scan-check` against C# reference scans on a paused save until the C# reader is deleted.
 - **Screens:** a per-screen checklist against the Electron app on the same scan; iced's test helpers for the
   table, settings and the scan flow where practical.
-- **Update path:** the VM matrix above, before the beta and before the switch.
+- **Update path:** the scripted installer test, before the beta and before the switch.
 - **Smoke test on every release build:** start, load the sample scan, open every screen, search scan with FM
   running if available, quit.
 
@@ -286,7 +291,7 @@ full scan.
 | Right to left is manual in iced | The shared helper; an Arabic review pass per screen |
 | IME and text input for Japanese, Korean, Chinese | Tested in Phase 2 |
 | Screen reader support is weaker than the web's | Keyboard use everywhere; check iced's accessibility support at each upgrade |
-| The switch breaks someone's install or loses settings | Read-only settings import with fallback; VM matrix; beta via prerelease; old installer kept on the download page |
+| The switch breaks someone's install or loses settings | Read-only settings import with fallback; scripted installer test; beta via prerelease; old installer kept on the download page |
 | A FM update moves memory offsets | Unchanged from today: the reader's re-pin process (`crates/reader/REPIN.md`) |
 
 ## Rough effort
