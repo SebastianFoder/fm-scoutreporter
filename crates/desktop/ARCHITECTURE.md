@@ -70,7 +70,7 @@ thread with core's conversion:
   (label, snapshot id, my club, loaned out, totals, search sizes, ...).
 - `data.squad: Option<Arc<PlayersData>>`: your club's players, projected separately (as the web
   app's squad import); None without a managed club.
-- `data.staff: Arc<StaffData>`: `staff`, `scores` (`score_staff` of each, same order), `columns`.
+- `data.staff: Arc<StaffData>`: `staff`, `best` (each member's best and preferred-job role, two bytes; role scores are computed on demand with `role_score`, `best`, `preferred`, `scores`), `columns`.
 - `generation` (bumped per load), `snapshot_id`, `club_only`, `scope`, `load_ms`.
 
 A big scan loads by `DEFAULT_LOAD_SCOPE` (your club, CA 100+, young PA 130+, at most 40,000 players
@@ -103,7 +103,7 @@ scans, update downloads; in Phase 3 the Best XI solver and the backroom pick.
 
 | Widget | Use |
 |---|---|
-| `table` | `table::view(&state, len, columns, Message::Table, dir)`. Virtualised: fixed row height, only rows in view (plus 4 above and below) are built, so 40,000 rows scroll as fast as 40. Header stays put; sortable columns (`Column::sortable()`, `ascending_first()`); widths `Width::Px` or `Width::Fill(portion)`; all-fixed tables scroll sideways with the header following; click on a row and keyboard selection (`TableState::key`). The screen owns the order (`Vec<u32>`) and sorts on `TableEvent::Sort`. `cell_text`, `cell_strong`, `cell_small`: one-line cell text. See `screens/players/list.rs`. |
+| `table` | `table::view(&state, len, columns, Message::Table, dir)`. Virtualised: fixed row height, only rows in view (plus 4 above and below) are built, so 40,000 rows scroll as fast as 40. Header stays put; sortable columns (`Column::sortable()`, `ascending_first()`); widths `Width::Px` or `Width::Fill(portion)`; all-fixed tables scroll sideways with the header following (from the right end for right to left); `Column::group(label)` adds a group row over runs of columns, `tip(text)` a header tooltip, `strong(true)` a bold header; click on a row and keyboard selection (`TableState::key`). The screen owns the order (`Vec<u32>`) and sorts on `TableEvent::Sort`. `cell_text`, `cell_strong`, `cell_small`: one-line cell text. See `screens/players/list.rs`. |
 | `button` | `primary`, `outline`, `ghost`, `link`, `with_icon`, `icon`, `group`; `Kind` and `Size` as Button.tsx |
 | `segmented` | `segmented::view(&[(value, label)], current, Message::Pick, Size::Md, dir)` |
 | `notice` | `notice` (gold warning), `alert` (red error), `success` (green check), `text_body` |
@@ -164,7 +164,7 @@ follow: Yu Gothic for Japanese, Malgun Gothic for Korean, Microsoft YaHei for Ch
 
 The Phase 3 screens exist already as placeholders with that wiring done:
 `players/{mod,list,profile,compare}.rs` and `settings/{weights,columns,colours}.rs` (workstream 1),
-`best_xi.rs` and `squad.rs` (workstream 2), `staff.rs` and `backroom.rs` (workstream 3).
+`best_xi.rs` and `squad.rs` (workstream 2), `staff/` and `backroom/` (workstream 3, built).
 
 ## Testing
 

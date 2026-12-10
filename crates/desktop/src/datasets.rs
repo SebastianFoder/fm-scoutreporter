@@ -3,8 +3,8 @@
 //!
 //! A load reads the scan database ([`scoutreporter_scan_db::load_scan_file`], by
 //! [`DEFAULT_LOAD_SCOPE`] or club only), converts it with core's `scan::convert`, projects every
-//! player's potential once ([`build_players`]) and scores every staff member on every role once
-//! ([`score_staff`]). Screens only sort, filter and show. Runs on a background thread
+//! player's potential once ([`build_players`]) and finds every staff member's best roles once
+//! ([`best_roles`]). Screens only sort, filter and show. Runs on a background thread
 //! ([`load`] is blocking); the result is shared read-only through `Arc`s.
 //!
 //! Nothing here is stored: on the next start the app loads the same scan again (the
@@ -19,7 +19,9 @@ use scoutreporter_core::fm27::potential::{CaModelSet, build_players};
 use scoutreporter_core::scan::convert::{ScanFilter, scan_loaned_out, scan_players, scan_staff, scan_staff_columns};
 use scoutreporter_core::staff::staff_attributes::StaffAttributeKey;
 use scoutreporter_core::staff::staff_parser::StaffMember;
-use scoutreporter_core::staff::staff_roles::{StaffScores, score_staff};
+use scoutreporter_core::staff::staff_roles::{
+    MIN_COVERAGE, STAFF_ROLES, StaffRoleScore, StaffScores, roles_for_job, score_staff, score_staff_role, staff_role_index,
+};
 use scoutreporter_core::storage::{ImportSource, ImportSourceKind};
 use scoutreporter_core::{Player, PlayerAttributes};
 use scoutreporter_scan_db::{SnapshotStore, load_scan_file};
@@ -56,21 +58,53 @@ impl PlayersData {
     }
 }
 
-/// Staff with every role scored (the Staff and Best backroom screens' import).
+/// No role: none of its attributes known, or no role covers the preferred job.
+pub const NO_ROLE: u8 = u8::MAX;
+
+/// Staff with their best roles found (the Staff and Best backroom screens' import).
+///
+/// Role scores are not kept: one is a few multiplications ([`StaffData::role_score`]), while
+/// keeping all 17 for 40,000 staff (as a list and a lookup, as `StaffScores` does) cost about
+/// 70 MB. Only each member's best role and best preferred-job role are kept, two bytes.
 #[derive(Debug, Default)]
 pub struct StaffData {
     pub staff: Vec<StaffMember>,
-    /// `score_staff` of each member, same order as `staff`.
-    pub scores: Vec<StaffScores>,
+    /// Per member, same order as `staff`: indices into `STAFF_ROLES` of the best role and of the
+    /// best role covering the preferred job ([`NO_ROLE`] when none), as `score_staff` picks them.
+    pub best: Vec<[u8; 2]>,
     /// Attributes the scan has (all of them).
     pub columns: Vec<StaffAttributeKey>,
     pub source: ImportSource,
 }
 
+/// `score_staff`'s best and preferred roles without building its lists: the highest score among
+/// roles with enough of their weight known, else among all; ties go to the earlier role.
+pub fn best_roles(s: &StaffMember) -> [u8; 2] {
+    let job: Vec<usize> = roles_for_job(&s.preferred_job).iter().map(|r| staff_role_index(r)).collect();
+    // Per list (all roles, the job's roles): the best with enough coverage, and the best of any.
+    let mut picks = [[None::<(usize, f64)>; 2]; 2];
+    for (i, role) in STAFF_ROLES.iter().enumerate() {
+        let Some(r) = score_staff_role(s, role) else { continue };
+        for (k, wanted) in [true, job.contains(&i)].into_iter().enumerate() {
+            if !wanted {
+                continue;
+            }
+            let p = &mut picks[k];
+            if r.coverage >= MIN_COVERAGE && p[0].is_none_or(|(_, b)| r.score > b) {
+                p[0] = Some((i, r.score));
+            }
+            if p[1].is_none_or(|(_, b)| r.score > b) {
+                p[1] = Some((i, r.score));
+            }
+        }
+    }
+    picks.map(|p| p[0].or(p[1]).map_or(NO_ROLE, |(i, _)| i as u8))
+}
+
 impl StaffData {
     pub fn new(staff: Vec<StaffMember>, columns: Vec<StaffAttributeKey>, source: ImportSource) -> StaffData {
-        let scores = staff.iter().map(score_staff).collect();
-        StaffData { staff, scores, columns, source }
+        let best = staff.iter().map(best_roles).collect();
+        StaffData { staff, best, columns, source }
     }
 
     pub fn len(&self) -> usize {
@@ -79,6 +113,31 @@ impl StaffData {
 
     pub fn is_empty(&self) -> bool {
         self.staff.is_empty()
+    }
+
+    /// Member `i`'s score on `STAFF_ROLES[role]`.
+    pub fn role_score(&self, i: usize, role: usize) -> Option<StaffRoleScore> {
+        score_staff_role(&self.staff[i], STAFF_ROLES.get(role)?)
+    }
+
+    /// Member `i`'s best role (`StaffScores::best`).
+    pub fn best(&self, i: usize) -> Option<StaffRoleScore> {
+        self.role_score(i, self.best[i][0] as usize)
+    }
+
+    /// Member `i`'s best role covering their preferred job (`StaffScores::preferred`).
+    pub fn preferred(&self, i: usize) -> Option<StaffRoleScore> {
+        self.role_score(i, self.best[i][1] as usize)
+    }
+
+    /// Every score of member `i` (the detail panel).
+    pub fn scores(&self, i: usize) -> StaffScores {
+        score_staff(&self.staff[i])
+    }
+
+    /// The member with this Unique ID.
+    pub fn index_of(&self, id: &str) -> Option<usize> {
+        self.staff.iter().position(|s| s.unique_id == id)
     }
 }
 
@@ -265,7 +324,7 @@ mod tests {
         assert!(squad.source.loaned_out.is_none());
         assert!(data.players.source.loaned_out.is_some());
         assert!(!club.is_empty());
-        assert_eq!(data.staff.scores.len(), data.staff.len());
+        assert_eq!(data.staff.best.len(), data.staff.len());
         assert!(!data.staff.is_empty());
     }
 
@@ -280,6 +339,31 @@ mod tests {
         let squad = data.squad.as_ref().unwrap();
         assert_eq!(squad.len(), data.players.len());
         assert!(squad.source.loaned_out.is_some());
+    }
+
+    /// The kept best roles are the ones `score_staff` picks (sample scan and the staff CSV).
+    #[test]
+    fn best_roles_match_score_staff() {
+        let (_dir, paths, id) = sample();
+        let data = load(&paths.scans(), &LoadRequest { id, ..Default::default() }).unwrap();
+        let csv = include_str!(concat!(env!("CARGO_MANIFEST_DIR"), "/../../packages/core/fixtures/staff.csv"));
+        let parsed = scoutreporter_core::staff::staff_parser::parse_staff_csv(csv).staff;
+        let mut members: Vec<&StaffMember> = data.staff.staff.iter().collect();
+        members.extend(&parsed);
+        assert!(members.len() > 50);
+        let idx = |r: Option<StaffRoleScore>| r.map_or(NO_ROLE, |r| staff_role_index(r.role) as u8);
+        for s in members {
+            let full = score_staff(s);
+            assert_eq!(best_roles(s), [idx(full.best), idx(full.preferred)], "{}", s.name);
+        }
+        for i in 0..data.staff.len() {
+            let full = data.staff.scores(i);
+            assert_eq!(data.staff.best(i), full.best);
+            assert_eq!(data.staff.preferred(i), full.preferred);
+            for r in &full.all {
+                assert_eq!(data.staff.role_score(i, staff_role_index(r.role)), Some(*r));
+            }
+        }
     }
 
     #[test]

@@ -31,7 +31,7 @@
 
 use std::ops::Range;
 
-use iced::widget::scrollable::{Direction, Scrollbar, Viewport};
+use iced::widget::scrollable::{Anchor, Direction, Scrollbar, Viewport};
 use iced::widget::{Id, button, column, container, operation, scrollable, space, text};
 use iced::{Alignment, Element, Length, Padding, Task};
 
@@ -83,12 +83,43 @@ pub struct Column<'a, M> {
     pub sortable: bool,
     /// First sort direction when this column is picked (numbers: descending; names: ascending).
     pub first_dir: SortDir,
+    /// A label over this column and its neighbours with the same one (a second header row).
+    pub group: Option<String>,
+    /// Shown when the header is hovered (the full name of an abbreviated column).
+    pub tip: Option<String>,
+    /// Header in bold ink instead of muted (highlighted columns).
+    pub strong: bool,
     cell: Cell<'a, M>,
 }
 
 impl<'a, M: 'a> Column<'a, M> {
     pub fn new(header: impl Into<String>, width: Width) -> Self {
-        Column { header: header.into(), width, align: Align::Start, sortable: false, first_dir: SortDir::Desc, cell: Box::new(|_| space().into()) }
+        Column {
+            header: header.into(),
+            width,
+            align: Align::Start,
+            sortable: false,
+            first_dir: SortDir::Desc,
+            group: None,
+            tip: None,
+            strong: false,
+            cell: Box::new(|_| space().into()),
+        }
+    }
+
+    pub fn group(mut self, label: impl Into<String>) -> Self {
+        self.group = Some(label.into());
+        self
+    }
+
+    pub fn tip(mut self, tip: impl Into<String>) -> Self {
+        self.tip = Some(tip.into());
+        self
+    }
+
+    pub fn strong(mut self, strong: bool) -> Self {
+        self.strong = strong;
+        self
     }
 
     /// Cells at the reading end (numbers).
@@ -322,7 +353,8 @@ pub fn view<'a, M: Clone + 'a>(
         .iter()
         .enumerate()
         .map(|(i, c)| {
-            let label = text(c.header.clone()).size(theme::TINY).font(fonts::SEMIBOLD);
+            let label = text(c.header.clone()).size(theme::TINY).font(if c.strong { fonts::BOLD } else { fonts::SEMIBOLD });
+            let label = if c.strong { label.style(theme::ink) } else { label };
             let content: Element<'a, M> = match state.sort {
                 Some((col, d)) if col == i => {
                     let arrow = icons::icon(if d == SortDir::Asc { Icon::ArrowUp } else { Icon::ArrowDown }, 13.0).style(icons::muted);
@@ -337,14 +369,28 @@ pub fn view<'a, M: Clone + 'a>(
             } else {
                 container(cell).width(length(c.width)).height(32).center_y(Length::Fixed(32.0)).into()
             };
-            el
+            match &c.tip {
+                Some(tip) => {
+                    let tip = container(crate::widgets::small(tip.clone())).padding(6).style(theme::floating);
+                    iced::widget::tooltip(el, tip, iced::widget::tooltip::Position::Bottom).into()
+                }
+                None => el,
+            }
         })
         .collect();
-    let header_row = container(dir.row(headers).width(table_width)).style(theme::table_header);
+    let header_row: Element<'a, M> = if columns.iter().any(|c| c.group.is_some()) {
+        column![group_row(&columns, dir).width(table_width), dir.row(headers).width(table_width)].into()
+    } else {
+        dir.row(headers).width(table_width).into()
+    };
+    let header_row = container(header_row).style(theme::table_header);
+    // Right to left, a wide table starts scrolled to its right end (where the first column is).
+    let anchor_x = if dir.rtl { Anchor::End } else { Anchor::Start };
     let header: Element<'a, M> = if fixed {
         scrollable(header_row)
             .id(state.header.clone())
             .direction(Direction::Horizontal(Scrollbar::hidden()))
+            .anchor_x(anchor_x)
             .width(Length::Fill)
             .into()
     } else {
@@ -378,12 +424,35 @@ pub fn view<'a, M: Clone + 'a>(
     let body = scrollable(body)
         .id(state.body.clone())
         .direction(direction)
+        .anchor_x(anchor_x)
         .on_scroll(move |v| on_scroll(TableMsg::Scrolled(v)))
         .style(theme::scrollbars)
         .width(Length::Fill)
         .height(Length::Fill);
 
     column![header, crate::widgets::hr(), body].width(Length::Fill).height(Length::Fill).into()
+}
+
+/// The group labels over runs of columns with the same [`Column::group`], centred in bold ink.
+fn group_row<'a, M: 'a>(columns: &[Column<'a, M>], dir: Dir) -> iced::widget::Row<'a, M> {
+    let mut spans: Vec<(Option<&String>, Width)> = Vec::new();
+    for c in columns {
+        match spans.last_mut() {
+            Some((g, w)) if *g == c.group.as_ref() => {
+                *w = match (*w, c.width) {
+                    (Width::Px(a), Width::Px(b)) => Width::Px(a + b),
+                    (Width::Fill(a), Width::Fill(b)) => Width::Fill(a + b),
+                    (a, _) => a,
+                }
+            }
+            _ => spans.push((c.group.as_ref(), c.width)),
+        }
+    }
+    let cells = spans.into_iter().map(|(g, w)| {
+        let label = text(g.cloned().unwrap_or_default()).size(theme::TINY).font(fonts::BOLD).style(theme::ink).wrapping(text::Wrapping::None);
+        container(label).width(length(w)).height(24).center_x(length(w)).center_y(Length::Fixed(24.0)).clip(true).into()
+    });
+    dir.row(cells)
 }
 
 /// Text for a cell: one line, cut at the column's edge (`text-sm`).

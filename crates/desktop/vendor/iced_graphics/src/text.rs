@@ -92,11 +92,28 @@ impl Text {
             } => Rectangle::new(*position, editor.bounds)
                 .intersection(clip_bounds)
                 .map(|bounds| bounds * *transformation),
+            // Scout Reporter fix: `bounds` starts at the anchor point; centred or end-aligned
+            // text (a pick list's label) lies before it, so the damage missed half of it and a
+            // changed label was drawn over the old one.
             Text::Cached {
                 bounds,
                 clip_bounds,
+                align_x,
+                align_y,
                 ..
-            } => bounds.intersection(clip_bounds),
+            } => {
+                let x = match align_x {
+                    Alignment::Center => bounds.x - bounds.width / 2.0,
+                    Alignment::Right => bounds.x - bounds.width,
+                    _ => bounds.x,
+                };
+                let y = match align_y {
+                    alignment::Vertical::Center => bounds.y - bounds.height / 2.0,
+                    alignment::Vertical::Bottom => bounds.y - bounds.height,
+                    alignment::Vertical::Top => bounds.y,
+                };
+                Rectangle { x, y, ..*bounds }.intersection(clip_bounds)
+            }
             Text::Raw { raw, .. } => Some(raw.clip_bounds),
         }
     }
