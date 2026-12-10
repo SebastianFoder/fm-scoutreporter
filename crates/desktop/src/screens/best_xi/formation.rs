@@ -20,8 +20,9 @@ use serde::Serialize;
 use super::menu::{self, MenuEvent, Row};
 use super::pitch::{self, EditorEvent};
 use super::profiles::{profile_name, role_name};
-use super::ui::{self, Ico, ltr};
+use super::ui::{self, ltr};
 use crate::ctx::Ctx;
+use crate::icons::Icon;
 use crate::fonts;
 use crate::i18n::s;
 use crate::store::keys;
@@ -424,7 +425,7 @@ impl Editor {
         };
 
         let save_row: Element<'a, M> = match &saved_match {
-            Some(f) => container(ui::icon_button(Ico::Trash, tr.f("bestXi.formation.delete", &[("name", s(f.name.clone()))]), Kind::Red, Size::Sm, dir).on_press(wrap(Msg::Delete(f.id.clone()))))
+            Some(f) => container(ui::icon_button(Icon::Trash, tr.f("bestXi.formation.delete", &[("name", s(f.name.clone()))]), Kind::Red, Size::Sm, dir).on_press(wrap(Msg::Delete(f.id.clone()))))
                 .width(Length::Fill)
                 .align_x(dir.start())
                 .into(),
@@ -440,7 +441,7 @@ impl Editor {
                     .padding([6, 8])
                     .width(Length::Fill)
                     .style(theme::field);
-                let mut save = ui::icon_button(Ico::Save, tr.t("bestXi.formation.save"), Kind::Outline, Size::Sm, dir);
+                let mut save = ui::icon_button(Icon::Save, tr.t("bestXi.formation.save"), Kind::Outline, Size::Sm, dir);
                 if !self.name.trim().is_empty() {
                     save = save.on_press(wrap(Msg::Save));
                 }

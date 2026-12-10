@@ -13,7 +13,7 @@ use iced::widget::{Id, button, column, container, mouse_area, scrollable, text};
 use iced::{Border, Element, Event, Length, Point, Rectangle, Renderer, Size, Theme, Vector, mouse};
 
 use crate::rtl::Dir;
-use crate::{fonts, theme};
+use crate::{fonts, theme, widgets};
 
 /// The list's scrollable, to keep the highlighted row in view.
 pub const LIST_ID: &str = "grouped-select-list";
@@ -123,8 +123,11 @@ pub fn view<'a, T, M: Clone + 'a>(rows: &[Row<T>], current: String, open: Option
             };
             button::Style { background: Some(c.surface.into()), text_color: c.ink, border: Border { color: line, width: 1.0, radius: theme::RADIUS.into() }, ..Default::default() }
         });
+    // Tab reaches the field; Enter or Space opens the list, and picks the highlighted item while open.
+    let field = widgets::focusable(field, highlight.map_or_else(|| on(MenuEvent::Toggle), |i| on(MenuEvent::Pick(i))));
+    let dismiss = on(MenuEvent::Dismiss);
     if !open {
-        return field.into();
+        return Grouped { field: field.into(), menu: iced::widget::space().into(), open, dismiss }.into();
     }
     let mut list = column![].width(Length::Fill);
     let mut n = 0;
@@ -160,14 +163,16 @@ pub fn view<'a, T, M: Clone + 'a>(rows: &[Row<T>], current: String, open: Option
         // No shadow: the software renderer redraws only what changed, and a shadow drawn again
         // over itself darkens the list when the highlight moves.
         .style(|t: &Theme| container::Style { shadow: Default::default(), ..theme::floating(t) });
-    Grouped { field: field.into(), menu: menu.into(), dismiss: on(MenuEvent::Dismiss) }.into()
+    Grouped { field: field.into(), menu: menu.into(), open, dismiss }.into()
 }
 
-/// The open select: the field in the page, the list in an overlay under it (over it when there is
-/// more room above). A press outside the list closes it.
+/// The select: the field in the page and, while open, the list in an overlay under it (over it
+/// when there is more room above). A press outside the list closes it. One widget whether open or
+/// not, so the field keeps its keyboard focus.
 struct Grouped<'a, M> {
     field: Element<'a, M>,
     menu: Element<'a, M>,
+    open: bool,
     dismiss: M,
 }
 
@@ -191,7 +196,8 @@ impl<M: Clone> Widget<M, Theme, Renderer> for Grouped<'_, M> {
     fn update(&mut self, tree: &mut Tree, event: &Event, layout: Layout<'_>, cursor: mouse::Cursor, renderer: &Renderer, clipboard: &mut dyn Clipboard, shell: &mut Shell<'_, M>, viewport: &Rectangle) {
         self.field.as_widget_mut().update(&mut tree.children[0], event, layout, cursor, renderer, clipboard, shell, viewport);
         // The list takes presses on it; any other press but the field's own (which toggles) closes it.
-        if let Event::Mouse(mouse::Event::ButtonPressed(_)) = event
+        if self.open
+            && let Event::Mouse(mouse::Event::ButtonPressed(_)) = event
             && !cursor.is_over(layout.bounds())
         {
             shell.publish(self.dismiss.clone());
@@ -210,9 +216,13 @@ impl<M: Clone> Widget<M, Theme, Renderer> for Grouped<'_, M> {
         self.field.as_widget_mut().operate(&mut tree.children[0], layout, renderer, operation);
     }
 
-    fn overlay<'b>(&'b mut self, tree: &'b mut Tree, layout: Layout<'b>, _renderer: &Renderer, _viewport: &Rectangle, translation: Vector) -> Option<overlay::Element<'b, M, Theme, Renderer>> {
+    fn overlay<'b>(&'b mut self, tree: &'b mut Tree, layout: Layout<'b>, renderer: &Renderer, viewport: &Rectangle, translation: Vector) -> Option<overlay::Element<'b, M, Theme, Renderer>> {
+        let (field, menu) = tree.children.split_at_mut(1);
+        if !self.open {
+            return self.field.as_widget_mut().overlay(&mut field[0], layout, renderer, viewport, translation);
+        }
         let bounds = layout.bounds();
-        Some(overlay::Element::new(Box::new(List { menu: &mut self.menu, tree: &mut tree.children[1], at: bounds.position() + translation, field: bounds.size() })))
+        Some(overlay::Element::new(Box::new(List { menu: &mut self.menu, tree: &mut menu[0], at: bounds.position() + translation, field: bounds.size() })))
     }
 }
 

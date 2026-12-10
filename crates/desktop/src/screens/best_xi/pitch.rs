@@ -4,11 +4,13 @@
 
 use iced::mouse;
 use iced::widget::canvas::{self, Frame, Geometry, LineDash, Path, Stroke, Text};
+use iced::advanced::svg::Svg;
 use iced::{Color, Element, Font, Length, Point, Rectangle, Renderer, Size, Theme};
 use scoutreporter_core::best_xi::formations::{FormationSpot, PITCH_ROWS};
 use scoutreporter_core::grades::{GradeTier, grade_for};
 
 use crate::fonts;
+use crate::icons::{self, Icon};
 use crate::theme::{Colors, alpha, colors};
 use crate::widgets::pitch::{W, draw_pitch, fit};
 
@@ -65,7 +67,7 @@ fn with_titles<'a, M: 'a>(canvas: Element<'a, M>, size: Size, chips: Vec<(Rectan
     let mut layers = vec![canvas];
     for (r, title) in chips {
         let spot = iced::widget::space().width(r.width).height(r.height);
-        layers.push(iced::widget::pin(crate::widgets::tip(spot, title, iced::widget::tooltip::Position::Bottom)).x(r.x).y(r.y).into());
+        layers.push(iced::widget::pin(crate::widgets::title_tip(spot, title, iced::widget::tooltip::Position::Bottom)).x(r.x).y(r.y).into());
     }
     iced::widget::Stack::with_children(layers).width(size.width).height(size.height).into()
 }
@@ -245,32 +247,6 @@ impl<M> Health<M> {
     }
 }
 
-/// Lucide's circle-alert and triangle-alert (24 x 24 units), `size` px wide, centred at `at`.
-fn draw_alert(frame: &mut Frame, at: Point, size: f32, triangle: bool, ink: Color) {
-    let k = size / 24.0;
-    let p = |x: f32, y: f32| Point::new(at.x + (x - 12.0) * k, at.y + (y - 12.0) * k);
-    let stroke = Stroke { line_cap: canvas::LineCap::Round, line_join: canvas::LineJoin::Round, ..Stroke::default().with_color(ink).with_width(2.0 * k) };
-    let (mark, dot) = if triangle {
-        let outline = Path::new(|b| {
-            b.move_to(p(10.27, 4.0));
-            b.line_to(p(2.27, 18.0));
-            b.quadratic_curve_to(p(1.6, 21.0), p(4.0, 21.0));
-            b.line_to(p(20.0, 21.0));
-            b.quadratic_curve_to(p(22.4, 21.0), p(21.73, 18.0));
-            b.line_to(p(13.73, 4.0));
-            b.quadratic_curve_to(p(12.0, 1.5), p(10.27, 4.0));
-            b.close();
-        });
-        frame.stroke(&outline, stroke);
-        ((9.0, 13.0), 17.0)
-    } else {
-        frame.stroke(&Path::circle(at, 10.0 * k), stroke);
-        ((8.0, 12.0), 16.0)
-    };
-    frame.stroke(&Path::line(p(12.0, mark.0), p(12.0, mark.1)), stroke);
-    frame.stroke(&Path::line(p(12.0, dot), p(12.01, dot)), stroke);
-}
-
 impl<M> canvas::Program<M> for Health<M> {
     /// The chip under the pointer.
     type State = Option<usize>;
@@ -321,15 +297,13 @@ impl<M> canvas::Program<M> for Health<M> {
             if let Some(issue) = e.issue {
                 // A 16 px disc 6 px past the top right corner, with the legend's icon.
                 let at = Point::new(r.x + r.width - 2.0, r.y + 2.0);
-                let (fill, ink) = match issue {
-                    Issue::High => (c.red.fill, c.red.ink),
-                    Issue::Medium => (c.gold.fill, c.gold.ink),
+                let (fill, ink, icon, size) = match issue {
+                    Issue::High => (c.red.fill, c.red.ink, Icon::CircleAlert, 12.0),
+                    Issue::Medium => (c.gold.fill, c.gold.ink, Icon::Alert, 10.0),
                 };
                 frame.fill(&Path::circle(at, 8.0), fill);
-                match issue {
-                    Issue::High => draw_alert(&mut frame, at, 12.0, false, ink),
-                    Issue::Medium => draw_alert(&mut frame, Point::new(at.x, at.y - 0.5), 10.0, true, ink),
-                }
+                let square = Rectangle::new(Point::new(at.x - size / 2.0, at.y - size / 2.0), Size::new(size, size));
+                frame.draw_svg(square, Svg::new(icons::handle(icon)).color(ink));
             }
             if e.injured {
                 let at = Point::new(r.x - 4.0, r.y - 6.0);

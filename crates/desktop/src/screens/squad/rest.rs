@@ -46,7 +46,7 @@ pub fn view<'a>(ctx: &'a Ctx, comp: &'a SquadComputed, open: &'a HashSet<&'stati
         container(e).width(widths[i]).padding([6, 12]).align_x(if i == 3 { dir.end() } else { dir.start() }).into()
     };
     let th = |i: usize, label: String, title: Option<String>| -> Element<'a, Message> {
-        let t: Element<'a, Message> = text(label).size(theme::SMALL).font(fonts::SEMIBOLD).style(theme::muted).into();
+        let t: Element<'a, Message> = ui::th(label).into();
         cell(i, match title {
             Some(tt) => ui::tip(t, tt),
             None => t,

@@ -17,9 +17,10 @@ use super::bits::{self, Tone, chip, spot_badge, tag};
 use super::compute::SquadComputed;
 use super::{Message, Shown};
 use crate::ctx::Ctx;
+use crate::icons::Icon;
 use crate::i18n::{num, s};
 use crate::screens::best_xi::pitch::{Health, HealthEntry, Issue};
-use crate::screens::best_xi::ui::{self, Ico, delta, fixed, last_name, ltr};
+use crate::screens::best_xi::ui::{self, delta, fixed, last_name, ltr};
 use crate::widgets::{button, hr, panel};
 use crate::{fonts, icons, theme};
 
@@ -190,8 +191,8 @@ pub fn view<'a>(ctx: &'a Ctx, comp: &'a SquadComputed, shown: Shown, focus: Opti
     );
     let legend = dir
         .row([
-            dir.row([ui::icon(Ico::CircleAlert, 14.0).style(icons::red).into(), text(tr.t("squad.overview.legend.high")).size(theme::TINY).style(theme::muted).into()]).spacing(4).align_y(Alignment::Center).into(),
-            dir.row([ui::icon(Ico::TriangleAlert, 14.0).style(icons::gold).into(), text(tr.t("squad.overview.legend.medium")).size(theme::TINY).style(theme::muted).into()]).spacing(4).align_y(Alignment::Center).into(),
+            dir.row([ui::icon(Icon::CircleAlert, 14.0).style(icons::red).into(), text(tr.t("squad.overview.legend.high")).size(theme::TINY).style(theme::muted).into()]).spacing(4).align_y(Alignment::Center).into(),
+            dir.row([ui::icon(Icon::Alert, 14.0).style(icons::gold).into(), text(tr.t("squad.overview.legend.medium")).size(theme::TINY).style(theme::muted).into()]).spacing(4).align_y(Alignment::Center).into(),
             text(tr.t("squad.overview.legend.click")).size(theme::TINY).style(theme::muted).into(),
         ])
         .spacing(12)

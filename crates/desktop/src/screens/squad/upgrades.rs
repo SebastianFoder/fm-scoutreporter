@@ -10,9 +10,10 @@ use super::Message;
 use super::bits::{chip, fee_text};
 use super::compute::SquadComputed;
 use crate::ctx::Ctx;
+use crate::icons::Icon;
 use crate::i18n::num;
 use crate::screens::Route;
-use crate::screens::best_xi::ui::{self, Ico, delta, fixed, ltr};
+use crate::screens::best_xi::ui::{self, delta, fixed, ltr};
 use crate::widgets::button::{Kind, Size};
 use crate::widgets::{hr, panel, rich};
 use crate::{fonts, theme};
@@ -37,7 +38,7 @@ pub fn view<'a>(ctx: &'a Ctx, comp: &'a SquadComputed, trial_id: Option<&'a str>
     let name = |id: &str| comp.name(id).map_or_else(|| tr.t("squad.unknownPlayer"), str::to_string);
     let widths = [Length::Fixed(150.0), Length::FillPortion(2), Length::FillPortion(5)];
     let cell = |i: usize, e: Element<'a, Message>| -> Element<'a, Message> { container(e).width(widths[i]).padding([8, 12]).align_x(dir.start()).into() };
-    let th = |i: usize, key: &str| cell(i, text(tr.t(key)).size(theme::SMALL).font(fonts::SEMIBOLD).style(theme::muted).into());
+    let th = |i: usize, key: &str| cell(i, ui::th(tr.t(key)).into());
     let header = dir.row([th(0, "squad.upgrades.columns.pos"), th(1, "squad.upgrades.columns.starter"), th(2, "squad.upgrades.columns.best")]);
     let mut table = column![container(header).style(theme::table_header).width(Length::Fill), hr()].width(Length::Fill);
     for (k, u) in upgrades.iter().enumerate() {
@@ -46,7 +47,7 @@ pub fn view<'a>(ctx: &'a Ctx, comp: &'a SquadComputed, trial_id: Option<&'a str>
         if u.indices.len() > 1 {
             pos_line.push(text(tr.f("squad.upgrades.times", &[("count", num(u.indices.len() as f64))])).size(theme::SM).style(theme::muted).into());
         }
-        let find = ui::icon_button(Ico::Search, tr.t("scouting.squad.findTargets"), Kind::Link, Size::Sm, dir).height(22).padding(0).on_press(Message::FindTargets(k));
+        let find = ui::icon_button(Icon::Search, tr.t("scouting.squad.findTargets"), Kind::Link, Size::Sm, dir).height(22).padding(0).on_press(Message::FindTargets(k));
         let pos = column![dir.row(pos_line).spacing(4).align_y(Alignment::Center), find].spacing(4);
         let starter: Element<'a, Message> = match &u.starter {
             Some(st) => chip(ctx, &name(&st.id), Some(st.score), None, false, vec![]),
@@ -75,10 +76,10 @@ pub fn view<'a>(ctx: &'a Ctx, comp: &'a SquadComputed, trial_id: Option<&'a str>
                 let left = dir.row(items).spacing(8).align_y(Alignment::Center).wrap();
                 let mut actions: Vec<Element<'a, Message>> = Vec::new();
                 if u.starter.is_some() {
-                    actions.push(ui::icon_button(Ico::GitCompareArrows, tr.t("scouting.squad.compare"), Kind::Outline, Size::Sm, dir).height(28).on_press(Message::Compare(k, c.id.clone())).into());
+                    actions.push(ui::icon_button(Icon::Compare, tr.t("scouting.squad.compare"), Kind::Outline, Size::Sm, dir).height(28).on_press(Message::Compare(k, c.id.clone())).into());
                 }
                 let on = trial_id == Some(c.id.as_str());
-                actions.push(ui::icon_button(Ico::FlaskConical, tr.t("scouting.squad.tryInSquad"), if on { Kind::SolidAlt } else { Kind::Outline }, Size::Sm, dir).height(28).on_press(Message::Try(c.id.clone())).into());
+                actions.push(ui::icon_button(Icon::Flask, tr.t("scouting.squad.tryInSquad"), if on { Kind::SolidAlt } else { Kind::Outline }, Size::Sm, dir).height(28).on_press(Message::Try(c.id.clone())).into());
                 list = list.push(dir.row([container(left).width(Length::Fill).into(), dir.row(actions).spacing(4).into()]).spacing(8).align_y(Alignment::Center));
             }
             list.into()

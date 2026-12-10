@@ -1,9 +1,6 @@
-//! Small pieces Best XI and Squad analysis share: icons not in `crate::icons` yet, left-to-right
-//! runs, number and money formatting, labelled fields, checkboxes with a hint, panel headers.
+//! Small pieces Best XI and Squad analysis share: icons, left-to-right runs, number and money formatting, labelled fields, checkboxes with a hint, panel headers.
 
-use std::sync::LazyLock;
-
-use iced::widget::svg::{Handle, Svg};
+use iced::widget::svg::Svg;
 use iced::widget::text::Span;
 use iced::widget::{rich_text, span};
 use iced::widget::{Button, button as iced_button, checkbox, column, container, text};
@@ -14,7 +11,7 @@ use scoutreporter_i18n::Part;
 use crate::ctx::Ctx;
 use crate::fonts;
 use crate::i18n::Tr;
-use crate::icons;
+use crate::icons::{self, Icon};
 use crate::rtl::Dir;
 use crate::theme;
 use crate::widgets::button::{Kind, Size};
@@ -26,85 +23,14 @@ pub const XL: f32 = 1280.0;
 /// The setup column from `LG` (20rem).
 pub const SETUP_W: f32 = 320.0;
 
-// MERGE: move these into icons.rs (Icon) once the parallel screens have landed theirs.
-/// Lucide icons these screens use that `crate::icons` does not have yet.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum Ico {
-    RotateCcw,
-    Save,
-    Trash,
-    X,
-    ArrowLeft,
-    ArrowRight,
-    CircleAlert,
-    TriangleAlert,
-    FlaskConical,
-    Undo2,
-    GitCompareArrows,
-    Search,
-}
-
-const ALL: [Ico; 12] = [
-    Ico::RotateCcw,
-    Ico::Save,
-    Ico::Trash,
-    Ico::X,
-    Ico::ArrowLeft,
-    Ico::ArrowRight,
-    Ico::CircleAlert,
-    Ico::TriangleAlert,
-    Ico::FlaskConical,
-    Ico::Undo2,
-    Ico::GitCompareArrows,
-    Ico::Search,
-];
-
-fn body(i: Ico) -> &'static str {
-    match i {
-        Ico::RotateCcw => r#"<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>"#,
-        Ico::Save => {
-            r#"<path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/>"#
-        }
-        Ico::Trash => {
-            r#"<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/>"#
-        }
-        Ico::X => r#"<path d="M18 6 6 18"/><path d="m6 6 12 12"/>"#,
-        Ico::ArrowLeft => r#"<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>"#,
-        Ico::ArrowRight => r#"<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>"#,
-        Ico::CircleAlert => r#"<circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/>"#,
-        Ico::TriangleAlert => r#"<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/>"#,
-        Ico::FlaskConical => {
-            r#"<path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path d="M6.453 15h11.094"/><path d="M8.5 2h7"/>"#
-        }
-        Ico::Undo2 => r#"<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"/>"#,
-        Ico::GitCompareArrows => {
-            r#"<circle cx="5" cy="6" r="3"/><path d="M12 6h5a2 2 0 0 1 2 2v7"/><path d="m15 9-3-3 3-3"/><circle cx="19" cy="18" r="3"/><path d="M12 18H7a2 2 0 0 1-2-2V9"/><path d="m9 15 3 3-3 3"/>"#
-        }
-        Ico::Search => r#"<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>"#,
-    }
-}
-
-static HANDLES: LazyLock<Vec<Handle>> = LazyLock::new(|| {
-    ALL.iter()
-        .map(|&i| {
-            let svg = format!(
-                r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{}</svg>"#,
-                body(i)
-            );
-            Handle::from_memory(svg.into_bytes())
-        })
-        .collect()
-});
-
 /// An icon at `size` px, in the text colour until styled (`.style(icons::muted)`).
-pub fn icon<'a>(i: Ico, size: f32) -> Svg<'a> {
-    let h = HANDLES[ALL.iter().position(|&x| x == i).unwrap_or(0)].clone();
-    Svg::new(h).width(size).height(size).style(icons::ink)
+pub fn icon<'a>(i: Icon, size: f32) -> Svg<'a> {
+    icons::icon(i, size)
 }
 
 /// A direction arrow: mirrored for right to left, as `rtl:-scale-x-100` does.
 pub fn arrow<'a>(size: f32, dir: Dir) -> Svg<'a> {
-    icon(if dir.rtl { Ico::ArrowLeft } else { Ico::ArrowRight }, size).style(icons::muted)
+    icon(if dir.rtl { Icon::ArrowLeft } else { Icon::ArrowRight }, size).style(icons::muted)
 }
 
 fn button_style(kind: Kind) -> fn(&iced::Theme, iced_button::Status) -> iced_button::Style {
@@ -139,7 +65,7 @@ fn size_px(size: Size) -> (f32, f32, f32, f32) {
 }
 
 /// Icon and label, icon at the reading start (`widgets::button::with_icon` with these icons).
-pub fn icon_button<'a, M: Clone + 'a>(i: Ico, label: impl Into<String>, kind: Kind, size: Size, dir: Dir) -> Button<'a, M> {
+pub fn icon_button<'a, M: Clone + 'a>(i: Icon, label: impl Into<String>, kind: Kind, size: Size, dir: Dir) -> Button<'a, M> {
     let (h, px, ts, is) = size_px(size);
     let ic: Element<'a, M> = icon(i, is).style(icon_tint(kind)).into();
     let t: Element<'a, M> = text(label.into()).size(ts).font(fonts::SEMIBOLD).into();
@@ -150,7 +76,7 @@ pub fn icon_button<'a, M: Clone + 'a>(i: Ico, label: impl Into<String>, kind: Ki
 }
 
 /// A square icon-only button.
-pub fn icon_only<'a, M: Clone + 'a>(i: Ico, kind: Kind, size: Size) -> Button<'a, M> {
+pub fn icon_only<'a, M: Clone + 'a>(i: Icon, kind: Kind, size: Size) -> Button<'a, M> {
     let (h, _, _, is) = size_px(size);
     iced_button(container(icon(i, is).style(icon_tint(kind))).center(Length::Fill)).width(h).height(h).padding(0).style(button_style(kind))
 }
@@ -192,6 +118,11 @@ pub fn segmented_fill<'a, T: Copy + PartialEq, M: Clone + 'a>(options: Vec<(T, S
         .clip(true)
         .width(Length::Fill)
         .into()
+}
+
+/// A table header's label (`.data-table thead th`): condensed, muted, one line, as the shared table's.
+pub fn th<'a>(label: String) -> iced::widget::Text<'a> {
+    text(label).size(crate::widgets::table::HEADER_TEXT).font(fonts::SECTION).style(theme::muted).wrapping(text::Wrapping::None)
 }
 
 /// A hover title under `content` (`widgets::tip`, the app's one tooltip).

@@ -187,7 +187,8 @@ fn svg_text(icon: Icon) -> String {
 
 static HANDLES: LazyLock<Vec<Handle>> = LazyLock::new(|| ALL.iter().map(|&i| Handle::from_memory(svg_text(i).into_bytes())).collect());
 
-fn handle(icon: Icon) -> Handle {
+/// The icon's SVG, for canvases (`frame.draw_svg`).
+pub fn handle(icon: Icon) -> Handle {
     let i = ALL.iter().position(|&x| x == icon).unwrap_or(0);
     HANDLES[i].clone()
 }
