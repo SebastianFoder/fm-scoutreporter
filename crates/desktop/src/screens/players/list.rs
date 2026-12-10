@@ -969,7 +969,7 @@ impl State {
         // A header: its label, the sort arrow when sorted (3 + 13 px), the cell padding.
         let header = |sort: SortKey, label: &str| -> f32 {
             let arrow = if keys.iter().position(|k| *k == Some(sort)) == sorted_col { 16.0 } else { 0.0 };
-            measure::width(label, theme::TINY, fonts::SEMIBOLD) + arrow + CELL_PADS
+            table::header_label_width(label) + arrow + CELL_PADS
         };
         let cells = |w: f32| w + CELL_PADS;
         let w = |s: &str, size: f32, font: iced::Font| measure::width(s, size, font);

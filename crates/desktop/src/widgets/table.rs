@@ -25,9 +25,19 @@
 //! ```
 //!
 //! Sorting is the screen's job (it knows the data): [`TableEvent::Sort`] says which column and
-//! direction; [`TableState::sort`] shows the arrow. Columns are laid out by [`Width`]: when every
-//! column has a fixed width and they are wider than the window, the table scrolls sideways and the
-//! header follows.
+//! direction; [`TableState::sort`] shows the arrow and the underline. Columns are laid out by
+//! [`Width`]: when every column has a fixed width and they are wider than the window, the table
+//! scrolls sideways and the header follows.
+//!
+//! Headers stay on one line: a label that does not fit is cut with "…" and shows in full on hover
+//! (`Column::title`, or the label itself), and [`Column::tip`] explains a column.
+//!
+//! Two layouts:
+//! - virtualised (default): the table fills its box and scrolls inside it, building only the rows
+//!   in view. For long lists ("All" of 40,000 players).
+//! - in the page ([`TableState::in_page`]): every row of the current page is laid out in the
+//!   screen's own scrolling page, as on the website; no scrollbar of its own (a wide table still
+//!   scrolls sideways, header and rows together). For paged lists of up to a few hundred rows.
 
 use std::ops::Range;
 
@@ -87,6 +97,9 @@ pub struct Column<'a, M> {
     pub group: Option<String>,
     /// Shown when the header is hovered (the full name of an abbreviated column).
     pub tip: Option<String>,
+    /// The header's hover title (the website's `title`), shown after a moment; the label itself
+    /// when not set, so a label cut with "…" can still be read.
+    pub title: Option<String>,
     /// Header in bold ink instead of muted (highlighted columns).
     pub strong: bool,
     cell: Cell<'a, M>,
@@ -102,6 +115,7 @@ impl<'a, M: 'a> Column<'a, M> {
             first_dir: SortDir::Desc,
             group: None,
             tip: None,
+            title: None,
             strong: false,
             cell: Box::new(|_| space().into()),
         }
@@ -112,8 +126,15 @@ impl<'a, M: 'a> Column<'a, M> {
         self
     }
 
+    /// A tooltip on the header, shown at once (explains the column).
     pub fn tip(mut self, tip: impl Into<String>) -> Self {
         self.tip = Some(tip.into());
+        self
+    }
+
+    /// The header's hover title, shown after a moment (the website's `title` attribute).
+    pub fn title(mut self, title: impl Into<String>) -> Self {
+        self.title = Some(title.into());
         self
     }
 
@@ -213,6 +234,8 @@ pub struct TableState {
     offset_y: f32,
     offset_x: f32,
     viewport_h: f32,
+    /// Laid out in the page instead of scrolling in its own box.
+    in_page: bool,
     body: Id,
     header: Id,
 }
@@ -226,6 +249,7 @@ impl TableState {
             offset_y: 0.0,
             offset_x: 0.0,
             viewport_h: FIRST_VIEWPORT,
+            in_page: false,
             body: Id::unique(),
             header: Id::unique(),
         }
@@ -236,8 +260,27 @@ impl TableState {
         self
     }
 
+    /// Lay every row out in the screen's page (which scrolls) instead of scrolling inside the
+    /// table: `TableState::new(36.0).in_page()`. For paged lists; keep the default for "All".
+    pub fn in_page(mut self) -> Self {
+        self.in_page = true;
+        self
+    }
+
+    /// Switch between the two layouts (a page size of "All" wants the virtualised one).
+    pub fn set_in_page(&mut self, in_page: bool) {
+        self.in_page = in_page;
+    }
+
+    pub fn is_in_page(&self) -> bool {
+        self.in_page
+    }
+
     /// The rows to build for a list of `len`.
     pub fn visible(&self, len: usize) -> Range<usize> {
+        if self.in_page {
+            return 0..len;
+        }
         let h = self.row_height.max(1.0);
         let count = (self.viewport_h / h).ceil() as usize + 2 * OVERSCAN + 1;
         // An offset from longer data (before the scrollable clamps it) still shows the last rows.
@@ -332,8 +375,20 @@ fn h_align(a: Align, dir: Dir) -> iced::alignment::Horizontal {
     }
 }
 
-/// Horizontal padding inside each cell.
-const CELL_PAD: f32 = 10.0;
+/// Horizontal padding inside each cell (each side).
+pub const CELL_PAD: f32 = 10.0;
+/// Header height, its 2px underline included.
+pub const HEADER_H: f32 = 32.0;
+/// Header text: `.data-table thead th` (0.8rem, condensed semibold).
+pub const HEADER_TEXT: f32 = 12.8;
+/// The sort arrow and its gap, after a sorted column's label.
+pub const SORT_ARROW_W: f32 = 3.0 + 13.0;
+
+/// The width a header label needs on one line (without padding or arrow), for screens that size
+/// columns from their content.
+pub fn header_label_width(label: &str) -> f32 {
+    crate::widgets::text_width(label, HEADER_TEXT, fonts::SECTION)
+}
 
 /// The table: header, then the rows of a list of `len`.
 pub fn view<'a, M: Clone + 'a>(
@@ -348,33 +403,40 @@ pub fn view<'a, M: Clone + 'a>(
     let total: f32 = columns.iter().map(|c| if let Width::Px(px) = c.width { px } else { 0.0 }).sum();
     let table_width = if fixed { Length::Fixed(total) } else { Length::Fill };
 
-    // Header.
+    // Header: one line each, cut with "…" when narrow; the sorted column in ink, underlined.
     let headers: Vec<Element<'a, M>> = columns
         .iter()
         .enumerate()
         .map(|(i, c)| {
-            let label = text(c.header.clone()).size(theme::TINY).font(if c.strong { fonts::BOLD } else { fonts::SEMIBOLD });
-            let label = if c.strong { label.style(theme::ink) } else { label };
-            let content: Element<'a, M> = match state.sort {
-                Some((col, d)) if col == i => {
-                    let arrow = icons::icon(if d == SortDir::Asc { Icon::ArrowUp } else { Icon::ArrowDown }, 13.0).style(icons::muted);
+            let sorted = state.sort.filter(|(col, _)| *col == i).map(|(_, d)| d);
+            let label = crate::widgets::ellipsis(c.header.clone()).size(HEADER_TEXT).font(if c.strong { fonts::CONDENSED_HEAVY } else { fonts::SECTION });
+            let label = if c.strong || sorted.is_some() { label.style(theme::ink) } else { label.style(theme::muted) };
+            let content: Element<'a, M> = match sorted {
+                Some(d) => {
+                    let arrow = icons::icon(if d == SortDir::Asc { Icon::ArrowUp } else { Icon::ArrowDown }, 13.0).style(icons::ink);
                     dir.row([label.into(), arrow.into()]).spacing(3).align_y(Alignment::Center).into()
                 }
-                _ => label.into(),
+                None => label.into(),
             };
             let cell = container(content).width(Length::Fill).align_x(h_align(c.align, dir)).padding([0.0, CELL_PAD]);
+            let underline = container(space()).width(Length::Fill).height(2).style(move |t: &iced::Theme| container::Style {
+                background: sorted.map(|_| theme::colors(t).series1.into()),
+                ..Default::default()
+            });
+            let cell = column![container(cell).height(HEADER_H - 2.0).center_y(Length::Fixed(HEADER_H - 2.0)), underline].width(Length::Fill);
             let el: Element<'a, M> = if c.sortable {
                 let msg = on_msg(TableMsg::Header(i, c.first_dir));
-                button(cell.center_y(Length::Fill)).padding(0).width(length(c.width)).height(32).style(theme::header_button).on_press(msg).into()
+                let b = button(cell).padding(0).width(length(c.width)).height(HEADER_H).style(theme::header_button).on_press(msg.clone());
+                crate::widgets::focusable(b, msg).radius(0.0).into()
             } else {
-                container(cell).width(length(c.width)).height(32).center_y(Length::Fixed(32.0)).into()
+                container(cell).width(length(c.width)).height(HEADER_H).into()
             };
-            match &c.tip {
-                Some(tip) => {
-                    let tip = container(crate::widgets::small(tip.clone())).padding(6).style(theme::floating);
-                    iced::widget::tooltip(el, tip, iced::widget::tooltip::Position::Bottom).into()
-                }
-                None => el,
+            use iced::widget::tooltip::Position;
+            match (&c.tip, &c.title) {
+                (Some(tip), _) => crate::widgets::tip(el, tip.clone(), Position::Bottom),
+                (None, Some(title)) => crate::widgets::title_tip(el, title.clone(), Position::Bottom),
+                (None, None) if !c.header.trim().is_empty() => crate::widgets::title_tip(el, c.header.clone(), Position::Bottom),
+                (None, None) => el,
             }
         })
         .collect();
@@ -386,6 +448,9 @@ pub fn view<'a, M: Clone + 'a>(
     let header_row = container(header_row).style(theme::table_header);
     // Right to left, a wide table starts scrolled to its right end (where the first column is).
     let anchor_x = if dir.rtl { Anchor::End } else { Anchor::Start };
+    if state.in_page {
+        return in_page(state, len, &columns, header_row.into(), on_msg, dir, fixed, table_width, anchor_x);
+    }
     let header: Element<'a, M> = if fixed {
         scrollable(header_row)
             .id(state.header.clone())
@@ -401,17 +466,7 @@ pub fn view<'a, M: Clone + 'a>(
     let range = state.visible(len);
     let mut body = column![space().height(range.start as f32 * h)].width(table_width);
     for i in range.clone() {
-        let cells: Vec<Element<'a, M>> = columns
-            .iter()
-            .map(|c| container((c.cell)(i)).width(length(c.width)).height(h).align_x(h_align(c.align, dir)).center_y(Length::Fixed(h)).padding(Padding::from([0.0, CELL_PAD])).clip(true).into())
-            .collect();
-        let selected = state.selected == Some(i);
-        let r = button(dir.row(cells).width(table_width).height(h))
-            .padding(0)
-            .width(table_width)
-            .style(theme::table_row(selected, i % 2 == 1))
-            .on_press(on_msg(TableMsg::Click(i)));
-        body = body.push(r);
+        body = body.push(row(state, &columns, i, &on_msg, dir, table_width));
     }
     body = body.push(space().height(len.saturating_sub(range.end) as f32 * h));
 
@@ -433,6 +488,47 @@ pub fn view<'a, M: Clone + 'a>(
     column![header, crate::widgets::hr(), body].width(Length::Fill).height(Length::Fill).into()
 }
 
+/// Row `i`: its cells in a button (click selects and activates).
+fn row<'a, M: Clone + 'a>(state: &TableState, columns: &[Column<'a, M>], i: usize, on_msg: &impl Fn(TableMsg) -> M, dir: Dir, table_width: Length) -> Element<'a, M> {
+    let h = state.row_height;
+    let cells: Vec<Element<'a, M>> = columns
+        .iter()
+        .map(|c| container((c.cell)(i)).width(length(c.width)).height(h).align_x(h_align(c.align, dir)).center_y(Length::Fixed(h)).padding(Padding::from([0.0, CELL_PAD])).clip(true).into())
+        .collect();
+    let selected = state.selected == Some(i);
+    button(dir.row(cells).width(table_width).height(h)).padding(0).width(table_width).style(theme::table_row(selected, i % 2 == 1)).on_press(on_msg(TableMsg::Click(i))).into()
+}
+
+/// [`view`] laid out in the page: every row, no box of its own; a wide table scrolls sideways as a
+/// whole, its scrollbar under the last row rather than over it.
+#[allow(clippy::too_many_arguments)]
+fn in_page<'a, M: Clone + 'a>(
+    state: &'a TableState,
+    len: usize,
+    columns: &[Column<'a, M>],
+    header: Element<'a, M>,
+    on_msg: impl Fn(TableMsg) -> M + Clone + 'a,
+    dir: Dir,
+    fixed: bool,
+    table_width: Length,
+    anchor_x: Anchor,
+) -> Element<'a, M> {
+    let rows = (0..len).map(|i| row(state, columns, i, &on_msg, dir, table_width));
+    let table = column![header, crate::widgets::hr(), column(rows).width(table_width)].width(table_width);
+    if !fixed {
+        return table.width(Length::Fill).into();
+    }
+    let on_scroll = on_msg.clone();
+    scrollable(table)
+        .id(state.body.clone())
+        .direction(Direction::Horizontal(Scrollbar::new().width(8).scroller_width(8).spacing(4)))
+        .anchor_x(anchor_x)
+        .on_scroll(move |v| on_scroll(TableMsg::Scrolled(v)))
+        .style(theme::scrollbars)
+        .width(Length::Fill)
+        .into()
+}
+
 /// The group labels over runs of columns with the same [`Column::group`], centred in bold ink.
 fn group_row<'a, M: 'a>(columns: &[Column<'a, M>], dir: Dir) -> iced::widget::Row<'a, M> {
     let mut spans: Vec<(Option<&String>, Width)> = Vec::new();
@@ -449,8 +545,8 @@ fn group_row<'a, M: 'a>(columns: &[Column<'a, M>], dir: Dir) -> iced::widget::Ro
         }
     }
     let cells = spans.into_iter().map(|(g, w)| {
-        let label = text(g.cloned().unwrap_or_default()).size(theme::TINY).font(fonts::BOLD).style(theme::ink).wrapping(text::Wrapping::None);
-        container(label).width(length(w)).height(24).center_x(length(w)).center_y(Length::Fixed(24.0)).clip(true).into()
+        let label = crate::widgets::ellipsis(g.cloned().unwrap_or_default()).size(HEADER_TEXT).font(fonts::CONDENSED_HEAVY).style(theme::ink);
+        container(label).width(length(w)).height(24).center_x(length(w)).center_y(Length::Fixed(24.0)).into()
     });
     dir.row(cells)
 }
@@ -493,6 +589,16 @@ mod tests {
         t.offset_y = 1e9;
         assert_eq!(t.visible(10), 0..10);
         assert_eq!(t.visible(40_000).end, 40_000);
+    }
+
+    #[test]
+    fn in_the_page_every_row_is_built() {
+        let mut t = TableState::new(30.0).in_page();
+        t.viewport_h = 300.0;
+        t.offset_y = 3000.0;
+        assert_eq!(t.visible(250), 0..250);
+        t.set_in_page(false);
+        assert!(t.visible(250).len() < 250);
     }
 
     #[test]

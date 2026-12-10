@@ -5,11 +5,12 @@ greek), which the native text stack cannot load. The WOFF2 files are on the rust
     git archive rust-rewrite crates/ui/assets/fonts | tar -x -C target/fontsrc
 
 This writes one static TTF per family and weight, every script merged, to
-crates/desktop/assets/fonts (the app bundles Regular, SemiBold and Bold, and Semi Condensed
+crates/desktop/assets/fonts (the app bundles Regular, Medium, SemiBold and Bold, and Semi Condensed
 SemiBold and Bold). Ligatures and contextual
 alternates are dropped, as the website switches them off: FM's "AM (R)" must never become "AM ®".
 Tabular figures are made the default (the website sets font-variant-numeric: tabular-nums), so
-columns of numbers line up.
+columns of numbers line up. The standard Cyrillic forms are made the default (Sofia Sans' own
+default is Bulgarian; see `standard_cyrillic`).
 
     python -m venv target/fontvenv
     target/fontvenv/Scripts/python -m pip install fonttools brotli
@@ -29,10 +30,10 @@ SRC = os.path.join(ROOT, "target", "fontsrc", "crates", "ui", "assets", "fonts")
 OUT = os.path.join(ROOT, "crates", "desktop", "assets", "fonts")
 SUBSETS = ["latin", "latin-ext", "cyrillic", "cyrillic-ext", "greek"]
 FAMILIES = {
-    "sofia-sans": ("Sofia Sans", "SofiaSans", [400, 600, 700]),
+    "sofia-sans": ("Sofia Sans", "SofiaSans", [400, 500, 600, 700]),
     "sofia-sans-semi-condensed": ("Sofia Sans Semi Condensed", "SofiaSansSemiCondensed", [600, 700, 800]),
 }
-STYLE = {400: "Regular", 600: "SemiBold", 700: "Bold", 800: "ExtraBold"}
+STYLE = {400: "Regular", 500: "Medium", 600: "SemiBold", 700: "Bold", 800: "ExtraBold"}
 
 
 def static_instance(path, weight):
@@ -82,6 +83,43 @@ def tabular_by_default(font):
                 cmap.cmap[code] = mapping[glyph]
 
 
+def standard_cyrillic(font):
+    """Point the character map at the standard (Russian) Cyrillic forms.
+
+    Sofia Sans is Bulgarian: its default Cyrillic letters are the Bulgarian forms (т like m, д like
+    g, л like Λ), and the standard forms sit behind `locl` for language RUS. Browsers apply that for
+    lang="ru"; the native text engine shapes without a language, so it would always get the
+    Bulgarian forms. Bulgarian is not one of the app's languages, so the standard forms become the
+    default for everyone (Russian, Ukrainian, ...)."""
+    table = font["GSUB"].table
+    mapping = {}
+    for script in table.ScriptList.ScriptRecord:
+        if script.ScriptTag != "cyrl":
+            continue
+        for rec in script.Script.LangSysRecord:
+            if rec.LangSysTag.strip() != "RUS":
+                continue
+            for index in rec.LangSys.FeatureIndex:
+                feature = table.FeatureList.FeatureRecord[index]
+                if feature.FeatureTag != "locl":
+                    continue
+                for lookup_index in feature.Feature.LookupListIndex:
+                    lookup = table.LookupList.Lookup[lookup_index]
+                    for sub in lookup.SubTable:
+                        if lookup.LookupType == 7:
+                            sub = sub.ExtSubTable
+                        for src, dst in getattr(sub, "mapping", {}).items():
+                            if dst.endswith(".loclRUS"):
+                                mapping[src] = dst
+    if not mapping:
+        raise SystemExit("no Russian locl forms found")
+    for cmap in font["cmap"].tables:
+        for code, glyph in list(cmap.cmap.items()):
+            if glyph in mapping:
+                cmap.cmap[code] = mapping[glyph]
+    return len(mapping)
+
+
 def drop_features(font, tags):
     """Remove GSUB features by tag (their lookups stay, unreferenced)."""
     table = font["GSUB"].table
@@ -109,6 +147,7 @@ def main():
             merged = Merger().merge(parts)
             set_names(merged, family, weight)
             tabular_by_default(merged)
+            standard_cyrillic(merged)
             drop_features(merged, {"liga", "clig", "dlig", "calt"})
             target = os.path.join(OUT, f"{file_stem}-{STYLE[weight]}.ttf")
             merged.save(target)
