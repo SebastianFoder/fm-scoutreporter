@@ -7,9 +7,9 @@ use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 
 use iced::keyboard::{Key, Modifiers};
-use iced::widget::{button, column, container, space, text};
+use iced::widget::{column, container};
 use iced::window::{self, Mode};
-use iced::{Alignment, Element, Event, Length, Subscription, Task, Theme, event, keyboard};
+use iced::{Element, Event, Length, Subscription, Task, Theme, event, keyboard};
 use scoutreporter_core::desktop::bridge::{
     DesktopSettings, InstallPhase, InstallProgress, ScanOutcome, ScanProgress, SnapshotInfo, SnapshotLoadMode, SnapshotPatch, UpdateState,
 };
@@ -20,8 +20,7 @@ use scoutreporter_scan_db::{GrowthCache, SnapshotStore, load_settings, save_sett
 
 use crate::ctx::{Ctx, ScanStatus};
 use crate::datasets::{self, Datasets, LoadRequest};
-use crate::i18n::{Tr, s};
-use crate::icons::{self, Icon};
+use crate::i18n::Tr;
 use crate::paths::AppPaths;
 use crate::platform::{self, External};
 use crate::rtl::Dir;
@@ -31,14 +30,15 @@ use crate::store::{LocalStore, keys};
 use crate::theme::{self, ThemeChoice};
 use crate::tray::{self, Hotkey};
 use crate::update::{Ureq, download_installer, find_latest_release, start_installer};
-use crate::widgets::button::{Kind, Size};
-use crate::widgets::{self as w};
 use crate::{fonts, locale, work};
 
 /// How often the app asks GitHub for a newer version while it runs.
 const UPDATE_CHECK: Duration = Duration::from_secs(6 * 60 * 60);
 /// The first check, after the window is up.
 const FIRST_UPDATE_CHECK: Duration = Duration::from_secs(10);
+
+mod header;
+pub use header::{Menu, PAGE_MAX};
 
 pub struct App {
     pub ctx: Ctx,
@@ -63,6 +63,8 @@ pub struct App {
     first_frame: bool,
     /// Startup is "interactive" once the first frame is up and the scan in use is loaded.
     startup_load_pending: bool,
+    /// The header menu that is open (language, or the tabs that did not fit).
+    menu: Option<Menu>,
 }
 
 #[derive(Clone, Debug)]
@@ -78,6 +80,10 @@ pub enum Message {
     Staff(staff::Message),
     Backroom(backroom::Message),
     Language(screens::settings::look::LanguageChoice),
+    /// Open or close a header menu.
+    Menu(Option<Menu>),
+    /// A language from the header's menu.
+    PickLanguage(Locale),
     Scan(ScanEvent),
     Loaded(u64, Result<Arc<Datasets>, String>),
     Snapshots(Vec<SnapshotInfo>),
@@ -178,6 +184,7 @@ impl App {
             scan_clicked: None,
             first_frame: false,
             startup_load_pending: active.is_some(),
+            menu: None,
         };
         let mut tasks = vec![window::oldest().map(Message::WindowReady), iced::system::theme().map(Message::SystemTheme)];
         if let Some(id) = active {
@@ -210,6 +217,11 @@ impl App {
             iced::system::theme_changes().map(Message::SystemTheme),
             event::listen_with(|event, status, _window| match (event, status) {
                 (Event::Keyboard(keyboard::Event::KeyPressed { key, modifiers, .. }), event::Status::Ignored) => Some(Message::Key(key, modifiers)),
+                // A focused text field takes Escape (it lets go of the focus); the screen still
+                // gets it, to cancel what the field was for (a scan's new name).
+                (Event::Keyboard(keyboard::Event::KeyPressed { key: key @ Key::Named(keyboard::key::Named::Escape), modifiers, .. }), event::Status::Captured) => {
+                    Some(Message::Key(key, modifiers))
+                }
                 _ => None,
             }),
         ];
@@ -261,11 +273,21 @@ impl App {
                 self.act(a, Message::Backroom)
             }
             Message::Language(l) => self.request(Request::SetLanguage(Some(l.0))),
+            Message::Menu(m) => {
+                self.menu = m;
+                Task::none()
+            }
+            Message::PickLanguage(l) => {
+                self.menu = None;
+                if l == self.ctx.tr.locale() { Task::none() } else { self.request(Request::SetLanguage(Some(l))) }
+            }
             Message::Scan(e) => self.scan_event(e),
             Message::Loaded(generation, result) => self.loaded(generation, result),
             Message::Snapshots(list) => {
                 self.ctx.snapshots = list;
-                if self.route == Route::Growth { self.growth.refresh(&self.ctx).map(Message::Growth) } else { Task::none() }
+                let relabel = self.relabel();
+                let growth = if self.route == Route::Growth { self.growth.refresh(&self.ctx).map(Message::Growth) } else { Task::none() };
+                Task::batch([relabel, growth])
             }
             Message::SnapshotError(e) => {
                 self.ctx.load_error = Some(e);
@@ -343,6 +365,7 @@ impl App {
 
     fn navigate(&mut self, route: Route) -> Task<Message> {
         self.route = route;
+        self.menu = None;
         match route {
             Route::Growth => self.growth.refresh(&self.ctx).map(Message::Growth),
             Route::Players => {
@@ -484,7 +507,7 @@ impl App {
             ScanEvent::Done(outcome) => {
                 self.ctx.scan.running = false;
                 self.ctx.scan.progress = None;
-                if let Some((at, scope)) = self.scan_clicked {
+                if let (Some((at, scope)), ScanOutcome::Ok { .. }) = (self.scan_clicked, outcome.as_ref()) {
                     eprintln!("[timing] {scope:?} scan stored: {:.0} ms after the click", at.elapsed().as_secs_f64() * 1000.0);
                 }
                 for line in match outcome.as_ref() {
@@ -553,14 +576,9 @@ impl App {
                         timing("interactive");
                     }
                 }
-                let c = &self.ctx;
-                Task::batch([
-                    self.players.datasets_changed(c).map(Message::Players),
-                    self.best_xi.datasets_changed(c).map(Message::BestXi),
-                    self.squad.datasets_changed(c).map(Message::Squad),
-                    self.staff.datasets_changed(c).map(Message::Staff),
-                    self.backroom.datasets_changed(c).map(Message::Backroom),
-                ])
+                // Named while it loaded: a language change or rename since then shows at once.
+                let relabel = self.relabel();
+                Task::batch([self.datasets_changed(), relabel])
             }
             Err(e) => {
                 if self.startup_load_pending && self.first_frame {
@@ -572,6 +590,41 @@ impl App {
                 Task::none()
             }
         }
+    }
+
+    /// Tell every screen the datasets changed.
+    fn datasets_changed(&mut self) -> Task<Message> {
+        let c = &self.ctx;
+        Task::batch([
+            self.players.datasets_changed(c).map(Message::Players),
+            self.best_xi.datasets_changed(c).map(Message::BestXi),
+            self.squad.datasets_changed(c).map(Message::Squad),
+            self.staff.datasets_changed(c).map(Message::Staff),
+            self.backroom.datasets_changed(c).map(Message::Backroom),
+        ])
+    }
+
+    /// Name the scan in use again ("Scan of 24 May 2036"): the name is set when the scan loads, so
+    /// after a language change or a rename it would stay as it was. Swapped in place when nothing
+    /// else holds the datasets, else the scan is loaded again.
+    fn relabel(&mut self) -> Task<Message> {
+        if self.ctx.loading {
+            return Task::none();
+        }
+        let Some(info) = self.ctx.active_snapshot() else { return Task::none() };
+        if self.ctx.data.snapshot_id.as_deref() != Some(info.id.as_str()) {
+            return Task::none();
+        }
+        let label = self.ctx.scan_label(info);
+        if self.ctx.data.players.source.label == label {
+            return Task::none();
+        }
+        let generation = self.load_gen + 1;
+        if set_label(&mut self.ctx.data, &label, generation) {
+            self.load_gen = generation;
+            return self.datasets_changed();
+        }
+        self.request(Request::ReloadActive)
     }
 
     fn refresh_snapshots(&self) -> Task<Message> {
@@ -611,8 +664,10 @@ impl App {
         let s = self.ctx.settings.clone();
         self.hotkey.set(s.hotkey);
         let loc = locale::resolve(s.language.as_deref(), &self.system_languages);
+        let mut tasks = Vec::new();
         if loc != self.ctx.tr.locale() {
             self.set_locale(loc);
+            tasks.push(self.relabel());
         }
         if s.keep_running && self.tray.is_none() {
             self.tray = tray::create(loc);
@@ -620,9 +675,9 @@ impl App {
             self.tray = None;
         }
         if s.check_updates && !before.check_updates {
-            return self.check_update();
+            tasks.push(self.check_update());
         }
-        Task::none()
+        Task::batch(tasks)
     }
 
     fn set_locale(&mut self, loc: Locale) {
@@ -726,8 +781,23 @@ impl App {
 
     fn key(&mut self, key: Key, mods: Modifiers) -> Task<Message> {
         use iced::keyboard::key::Named;
-        if mods.command() && key.as_ref() == Key::Character("f") && self.route == Route::Players {
-            return self.players.list.focus_search().map(|m| Message::Players(players::Message::List(m)));
+        use iced::widget::operation;
+        // Tab and Shift+Tab move the focus between text fields and the controls in the Tab order
+        // (`widgets::focusable`).
+        if key == Key::Named(Named::Tab) && !mods.command() && !mods.alt() {
+            return if mods.shift() { operation::focus_previous() } else { operation::focus_next() };
+        }
+        if key == Key::Named(Named::Escape) && self.menu.is_some() {
+            self.menu = None;
+            return Task::none();
+        }
+        // Ctrl+F: the screen's search field.
+        if mods.command() && key.as_ref() == Key::Character("f") {
+            return match self.route {
+                Route::Players if self.players.view == players::View::List => self.players.list.focus_search().map(|m| Message::Players(players::Message::List(m))),
+                Route::Staff => self.staff.focus_search().map(Message::Staff),
+                _ => Task::none(),
+            };
         }
         match self.route {
             Route::Scans => match self.scans.key(&key) {
@@ -775,6 +845,8 @@ impl App {
                 "end" => Named::End,
                 "enter" => Named::Enter,
                 "escape" => Named::Escape,
+                "tab" => Named::Tab,
+                "space" => Named::Space,
                 _ => return None,
             }))
         };
@@ -806,6 +878,31 @@ impl App {
             }
             "search" => self.update(Message::Players(players::Message::List(players::list::Message::Search(arg.to_string())))),
             "key" => named(arg).map_or(Task::none(), |k| self.key(k, Modifiers::default())),
+            // A key with Shift or Ctrl: `keymod shift tab`, `keymod ctrl f`.
+            "keymod" => {
+                let (m, k) = arg.split_once(' ').unwrap_or((arg, ""));
+                let mods = match m {
+                    "shift" => Modifiers::SHIFT,
+                    "ctrl" => Modifiers::CTRL,
+                    _ => Modifiers::default(),
+                };
+                let key = named(k).or_else(|| (k.chars().count() == 1).then(|| Key::Character(k.into())));
+                key.map_or(Task::none(), |k| self.key(k, mods))
+            }
+            // Resize the window: `resize 1024 700`.
+            "resize" => {
+                let mut it = arg.split_whitespace().filter_map(|v| v.parse::<f32>().ok());
+                match (self.window, it.next(), it.next()) {
+                    (Some(id), Some(w), Some(h)) => window::resize(id, iced::Size::new(w, h)),
+                    _ => Task::none(),
+                }
+            }
+            // Open a header menu: `menu language`, `menu nav`, `menu none`.
+            "menu" => self.update(Message::Menu(match arg {
+                "language" => Some(Menu::Language),
+                "nav" => Some(Menu::Nav),
+                _ => None,
+            })),
             // The staff screens' own commands (see their `automation`).
             "staff" => self.staff.automation(arg).map_or(Task::none(), |m| self.update(Message::Staff(m))),
             "backroom" => self.backroom.automation(arg, &self.ctx).map_or(Task::none(), |m| self.update(Message::Backroom(m))),
@@ -918,116 +1015,27 @@ impl App {
         }
         container(col.push(container(body).height(Length::Fill).width(Length::Fill))).style(theme::page).width(Length::Fill).height(Length::Fill).into()
     }
+}
 
-    /// The dark app bar: name, navigation, scan buttons, player count, language, settings.
-    fn header(&self) -> Element<'_, Message> {
-        let ctx = &self.ctx;
-        let tr = &ctx.tr;
-        let dir = ctx.dir;
-        let brand: Element<'_, Message> = container(text("Scout Reporter").size(theme::SM).font(fonts::SEMIBOLD).style(theme::on_chrome)).padding(dir.pad_end(16.0)).center_y(Length::Fill).into();
-        let tabs: Vec<Element<'_, Message>> = Route::NAV
-            .iter()
-            .map(|&r| {
-                let active = self.route == r;
-                let label = text(tr.t(r.label_key())).size(theme::SM).font(if active { fonts::SEMIBOLD } else { fonts::REGULAR });
-                let underline = container(space()).height(2).width(Length::Fill).style(move |t: &Theme| container::Style {
-                    background: active.then(|| theme::colors(t).on_chrome.into()),
-                    ..Default::default()
-                });
-                let inner = column![container(label).center_y(Length::Fill).padding([0, 10]), underline].height(Length::Fill).width(Length::Shrink);
-                button(inner).padding(0).height(Length::Fill).style(theme::nav_tab(active)).on_press(Message::Go(r)).into()
-            })
-            .collect();
-        let nav = dir.row(tabs).height(Length::Fill);
-
-        let mut end: Vec<Element<'_, Message>> = vec![scans::scan_button(ctx, scans::Variant::Bar, |s| Message::Request(Request::StartScan(s)))];
-        let count = ctx.data.players.len();
-        if count > 0 {
-            let total = ctx.data.players.source.total.filter(|t| *t > count as u64);
-            let label = tr.f(
-                "chrome.playerCount.scanned",
-                &[
-                    ("count", crate::i18n::num(count as f64)),
-                    ("shown", s(tr.int(count as f64))),
-                    ("total", s(total.map(|t| tr.int(t as f64)).unwrap_or_default())),
-                    ("hasTotal", s(if total.is_some() { "yes" } else { "no" })),
-                ],
-            );
-            end.push(text(label).size(theme::SMALL).style(theme::on_chrome_muted).into());
-        }
-        end.push(screens::settings::look::language_picker(ctx, Message::Language, true));
-        let gear_active = self.route == Route::Settings;
-        end.push(
-            button(container(icons::icon(Icon::Settings, 18.0).style(icons::on_chrome)).center(Length::Fill))
-                .width(32)
-                .height(32)
-                .padding(0)
-                .style(move |t: &Theme, st| {
-                    let mut s = theme::bar_button(t, st);
-                    if gear_active {
-                        s.background = Some(theme::alpha(theme::colors(t).on_chrome, 0.15).into());
-                    }
-                    s.border.radius = theme::RADIUS.into();
-                    s
-                })
-                .on_press(Message::Go(Route::Settings))
-                .into(),
-        );
-        let end = dir.row(end).spacing(8).align_y(Alignment::Center);
-        let bar = dir.row([brand, nav.into(), space().width(Length::Fill).into(), end.into()]).height(48).align_y(Alignment::Center).padding([0, 16]);
-        container(bar).style(theme::chrome).width(Length::Fill).into()
+/// Put a new scan label in every source, as a new generation (screens rebuild what they show from
+/// it). False when another holder of the datasets keeps them from being changed in place.
+fn set_label(data: &mut Arc<Datasets>, label: &str, generation: u64) -> bool {
+    let Some(d) = Arc::get_mut(data) else { return false };
+    let free = Arc::get_mut(&mut d.players).is_some() && Arc::get_mut(&mut d.staff).is_some() && d.squad.as_mut().is_none_or(|s| Arc::get_mut(s).is_some());
+    if !free {
+        return false;
     }
-
-    /// A bar under the header when a newer version is out (UpdateBanner.tsx).
-    fn update_banner(&self) -> Option<Element<'_, Message>> {
-        let ctx = &self.ctx;
-        let u = &ctx.update;
-        let latest = u.latest.as_ref().filter(|_| u.available)?;
-        if ctx.store.get(keys::UPDATE_DISMISSED) == Some(latest.version.as_str()) && u.install.is_none() {
-            return None;
-        }
-        let tr = &ctx.tr;
-        let dir = ctx.dir;
-        let message: Element<'_, Message> = match u.install {
-            Some(InstallProgress { phase: InstallPhase::Starting, .. }) => w::para(tr.f("desktop.update.installing", &[("version", s(latest.version.clone()))]), dir).into(),
-            Some(p) => w::para(
-                tr.f("desktop.update.downloading", &[("version", s(latest.version.clone())), ("progress", crate::i18n::num((p.progress * 100.0).round() / 100.0))]),
-                dir,
-            )
-            .into(),
-            None => {
-                let mut c = column![w::rich::view(
-                    vec![
-                        scoutreporter_i18n::Part::Tag("b".into(), vec![scoutreporter_i18n::Part::Text(tr.f("desktop.update.available", &[("version", s(latest.version.clone()))]))]),
-                        scoutreporter_i18n::Part::Text(" ".into()),
-                    ],
-                    vec![],
-                    ctx.colors(),
-                    theme::SM,
-                    dir,
-                )];
-                c = c.push(w::para_muted(tr.f("desktop.update.availableDetail", &[("current", s(u.current.clone()))]), dir));
-                if let Some(e) = &u.error {
-                    c = c.push(w::para(e.clone(), dir).style(theme::red_text));
-                }
-                c.width(Length::Fill).into()
-            }
-        };
-        let mut items = vec![message];
-        if u.install.is_none() {
-            let mut actions: Vec<Element<'_, Message>> = vec![
-                w::button::with_icon(Icon::Download, tr.t("desktop.update.updateNow"), Kind::Primary, Size::Sm, dir).on_press(Message::Request(Request::InstallUpdate)).into(),
-                w::button::link(tr.t("desktop.update.whatsNew")).on_press(Message::Request(Request::OpenUrl(latest.page_url.clone()))).into(),
-            ];
-            if u.error.is_some() {
-                actions.push(w::button::link(tr.t("desktop.update.downloadYourself")).on_press(Message::Request(Request::OpenUrl(latest.download_url.clone()))).into());
-            }
-            actions.push(w::button::icon(Icon::X, Kind::Ghost, Size::Sm).on_press(Message::Request(Request::DismissUpdate(latest.version.clone()))).into());
-            items.push(w::button::group(actions, dir));
-        }
-        let row = dir.row(items).spacing(16).align_y(Alignment::Center);
-        Some(column![container(row).padding([8, 20]).width(Length::Fill).style(theme::banner), w::hr()].into())
+    if let Some(p) = Arc::get_mut(&mut d.players) {
+        p.source.label = label.to_string();
     }
+    if let Some(s) = Arc::get_mut(&mut d.staff) {
+        s.source.label = label.to_string();
+    }
+    if let Some(s) = d.squad.as_mut().and_then(Arc::get_mut) {
+        s.source.label = label.to_string();
+    }
+    d.generation = generation;
+    true
 }
 
 /// A message after `d`.

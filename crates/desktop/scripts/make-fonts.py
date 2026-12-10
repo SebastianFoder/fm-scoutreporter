@@ -5,7 +5,7 @@ greek), which the native text stack cannot load. The WOFF2 files are on the rust
     git archive rust-rewrite crates/ui/assets/fonts | tar -x -C target/fontsrc
 
 This writes one static TTF per family and weight, every script merged, to
-crates/desktop/assets/fonts (the app bundles Regular, SemiBold and Bold, and Semi Condensed
+crates/desktop/assets/fonts (the app bundles Regular, Medium, SemiBold and Bold, and Semi Condensed
 SemiBold and Bold). Ligatures and contextual
 alternates are dropped, as the website switches them off: FM's "AM (R)" must never become "AM ®".
 Tabular figures are made the default (the website sets font-variant-numeric: tabular-nums), so
@@ -30,10 +30,10 @@ SRC = os.path.join(ROOT, "target", "fontsrc", "crates", "ui", "assets", "fonts")
 OUT = os.path.join(ROOT, "crates", "desktop", "assets", "fonts")
 SUBSETS = ["latin", "latin-ext", "cyrillic", "cyrillic-ext", "greek"]
 FAMILIES = {
-    "sofia-sans": ("Sofia Sans", "SofiaSans", [400, 600, 700]),
+    "sofia-sans": ("Sofia Sans", "SofiaSans", [400, 500, 600, 700]),
     "sofia-sans-semi-condensed": ("Sofia Sans Semi Condensed", "SofiaSansSemiCondensed", [600, 700, 800]),
 }
-STYLE = {400: "Regular", 600: "SemiBold", 700: "Bold", 800: "ExtraBold"}
+STYLE = {400: "Regular", 500: "Medium", 600: "SemiBold", 700: "Bold", 800: "ExtraBold"}
 
 
 def static_instance(path, weight):

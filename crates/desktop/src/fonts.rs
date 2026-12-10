@@ -10,6 +10,7 @@ use iced::Font;
 use iced::font::{Family, Weight};
 
 pub const SOFIA_REGULAR: &[u8] = include_bytes!("../assets/fonts/SofiaSans-Regular.ttf");
+pub const SOFIA_MEDIUM: &[u8] = include_bytes!("../assets/fonts/SofiaSans-Medium.ttf");
 pub const SOFIA_SEMIBOLD: &[u8] = include_bytes!("../assets/fonts/SofiaSans-SemiBold.ttf");
 pub const SOFIA_BOLD: &[u8] = include_bytes!("../assets/fonts/SofiaSans-Bold.ttf");
 pub const CONDENSED_SEMIBOLD: &[u8] = include_bytes!("../assets/fonts/SofiaSansSemiCondensed-SemiBold.ttf");
@@ -17,7 +18,7 @@ pub const CONDENSED_BOLD: &[u8] = include_bytes!("../assets/fonts/SofiaSansSemiC
 
 /// Every bundled font, for iced's settings.
 pub fn all() -> Vec<Cow<'static, [u8]>> {
-    [SOFIA_REGULAR, SOFIA_SEMIBOLD, SOFIA_BOLD, CONDENSED_SEMIBOLD, CONDENSED_BOLD].into_iter().map(Cow::Borrowed).collect()
+    [SOFIA_REGULAR, SOFIA_MEDIUM, SOFIA_SEMIBOLD, SOFIA_BOLD, CONDENSED_SEMIBOLD, CONDENSED_BOLD].into_iter().map(Cow::Borrowed).collect()
 }
 
 const SOFIA: Family = Family::Name("Sofia Sans");
@@ -25,6 +26,8 @@ const CONDENSED: Family = Family::Name("Sofia Sans Semi Condensed");
 
 /// Body text.
 pub const REGULAR: Font = Font { family: SOFIA, ..Font::DEFAULT };
+/// `font-medium`: the header's quiet controls (language, Settings), small labels.
+pub const MEDIUM: Font = Font { family: SOFIA, weight: Weight::Medium, ..Font::DEFAULT };
 /// `font-semibold`: labels, names, buttons.
 pub const SEMIBOLD: Font = Font { family: SOFIA, weight: Weight::Semibold, ..Font::DEFAULT };
 /// `font-bold`: page titles.
