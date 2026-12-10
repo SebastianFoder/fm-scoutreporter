@@ -1001,6 +1001,18 @@ impl App {
                 use iced::widget::operation;
                 operation::scroll_to(iced::widget::Id::new(crate::widgets::PAGE_ID), operation::AbsoluteOffset { x: None, y: Some(y) })
             }),
+            // Save what the window shows as a PNG, drawn by the app's renderer (works off-screen,
+            // where PrintWindow gets a stale or blank picture).
+            "shot" => {
+                let Some(id) = self.window else { return Task::none() };
+                let path = std::path::PathBuf::from(arg);
+                window::screenshot(id).map(move |shot| {
+                    if let Err(e) = save_png(&path, &shot) {
+                        eprintln!("[auto] shot {}: {e}", path.display());
+                    }
+                    Message::None
+                })
+            }
             "quit" => self.quit(),
             _ => Task::none(),
         }
@@ -1055,4 +1067,14 @@ fn delay(d: Duration, msg: Message) -> Task<Message> {
         std::thread::sleep(d);
         msg
     })
+}
+
+/// Write a window screenshot as an RGBA PNG (test automation).
+fn save_png(path: &std::path::Path, shot: &iced::window::Screenshot) -> Result<(), String> {
+    let file = std::fs::File::create(path).map_err(|e| e.to_string())?;
+    let mut encoder = png::Encoder::new(std::io::BufWriter::new(file), shot.size.width, shot.size.height);
+    encoder.set_color(png::ColorType::Rgba);
+    encoder.set_depth(png::BitDepth::Eight);
+    let mut writer = encoder.write_header().map_err(|e| e.to_string())?;
+    writer.write_image_data(&shot.rgba).map_err(|e| e.to_string())
 }

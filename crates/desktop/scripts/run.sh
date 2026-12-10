@@ -7,5 +7,7 @@
 EXE="$1"; NAME="$2"
 OUT="$(cd "$(dirname "$0")/../../.." && pwd)/target/desktop-test"
 mkdir -p "$OUT/ud-$NAME" "$OUT/shots"
+# Off-screen and out of the taskbar unless SR_SHOW=1 (test windows must not pop up on the user).
+[ -z "$SR_SHOW" ] && export SR_HEADLESS=1
 export SR_AUTOMATION="$(cygpath -w "$OUT/auto-$NAME.txt")"
 "$EXE" --user-data-dir="$(cygpath -w "$OUT/ud-$NAME")" > "$OUT/shots/$NAME.log" 2>&1 &

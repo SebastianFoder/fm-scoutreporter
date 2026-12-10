@@ -47,6 +47,15 @@ impl Engine {
         let clip_mask = (!physical_bounds.is_within(&clip_bounds))
             .then_some(full_mask);
 
+        // Scout Reporter patch: a quad the clip cuts (a card scrolled partly out of view, the
+        // window's background in a layer) was filled through the clip mask over its whole area:
+        // 2-3 ms per big card per frame. Draw only the visible part instead, without the mask.
+        if clip_mask.is_some()
+            && draw_clipped_quad(quad, background, transformation, pixels, clip_bounds)
+        {
+            return;
+        }
+
         let transform = into_transform(transformation);
 
         // Make sure the border radius is not larger than the bounds
@@ -823,6 +832,98 @@ fn arc_to(
             path.line_to(x_to, y_to);
         }
     }
+}
+
+/// Scout Reporter patch: draw the part of `quad` inside `clip_bounds` (physical) without a clip
+/// mask. The mask is not anti-aliased, so the clip's edges are snapped to whole pixels as the mask
+/// would; the quad's own edges keep their anti-aliasing. A rounded corner is drawn when its whole
+/// corner area is inside the clip and left out when none of it is; a corner the clip edge runs
+/// through, a shadow, a gradient or an uneven border returns false (the masked path draws it).
+fn draw_clipped_quad(
+    quad: &Quad,
+    background: &Background,
+    transformation: Transformation,
+    pixels: &mut tiny_skia::PixmapMut<'_>,
+    clip_bounds: Rectangle,
+) -> bool {
+    let Background::Color(color) = background else { return false };
+    if quad.shadow.color.a > 0.0 || transformation.translation() != Vector::ZERO {
+        return false;
+    }
+    let scale = transformation.scale_factor();
+    let p = quad.bounds * transformation;
+    let (cx0, cy0) = (clip_bounds.x.round(), clip_bounds.y.round());
+    let (cx1, cy1) = ((clip_bounds.x + clip_bounds.width).round(), (clip_bounds.y + clip_bounds.height).round());
+    let (vx0, vy0) = (p.x.max(cx0), p.y.max(cy0));
+    let (vx1, vy1) = ((p.x + p.width).min(cx1), (p.y + p.height).min(cy1));
+    if vx1 <= vx0 || vy1 <= vy0 {
+        return true; // nothing of it is visible
+    }
+    let border_width = quad.border.width.min(quad.bounds.width / 2.0).min(quad.bounds.height / 2.0);
+    let mut radii = <[f32; 4]>::from(quad.border.radius);
+    for r in &mut radii {
+        *r = r.min(quad.bounds.width / 2.0).min(quad.bounds.height / 2.0);
+        if border_width > 0.0 && *r > 0.0 && *r <= border_width / 2.0 {
+            return false; // the uneven border case
+        }
+        *r *= scale;
+    }
+    let bw = border_width * scale;
+    // Corners: top left, top right, bottom right, bottom left (as the radii).
+    let corners = [(p.x, p.y, 1.0, 1.0), (p.x + p.width, p.y, -1.0, 1.0), (p.x + p.width, p.y + p.height, -1.0, -1.0), (p.x, p.y + p.height, 1.0, -1.0)];
+    let mut kept = [0.0f32; 4];
+    for (i, &(x, y, dx, dy)) in corners.iter().enumerate() {
+        let r = radii[i];
+        if r == 0.0 {
+            continue;
+        }
+        let size = r.max(bw);
+        let (bx0, bx1) = if dx > 0.0 { (x, x + size) } else { (x - size, x) };
+        let (by0, by1) = if dy > 0.0 { (y, y + size) } else { (y - size, y) };
+        let inside = bx0 >= cx0 && bx1 <= cx1 && by0 >= cy0 && by1 <= cy1;
+        let outside = bx1 <= cx0 || bx0 >= cx1 || by1 <= cy0 || by0 >= cy1;
+        if inside {
+            kept[i] = r;
+        } else if !outside {
+            return false;
+        }
+    }
+    let visible = Rectangle { x: vx0, y: vy0, width: vx1 - vx0, height: vy1 - vy0 };
+    let outer = rounded_rectangle(visible, kept);
+    let fill = |pixels: &mut tiny_skia::PixmapMut<'_>, path: &tiny_skia::Path, color: Color| {
+        pixels.fill_path(
+            path,
+            &tiny_skia::Paint { shader: tiny_skia::Shader::SolidColor(into_color(color)), anti_alias: true, ..tiny_skia::Paint::default() },
+            tiny_skia::FillRule::EvenOdd,
+            tiny_skia::Transform::identity(),
+            None,
+        );
+    };
+    fill(pixels, &outer, *color);
+    if bw > 0.0 && quad.border.color.a > 0.0 {
+        // The border is the band between the outer shape and one inset by the border width on
+        // the quad's own sides (not on the sides the clip cut).
+        let inset = |cut: bool| if cut { 0.0 } else { bw };
+        let ix0 = vx0 + inset(vx0 > p.x);
+        let iy0 = vy0 + inset(vy0 > p.y);
+        let ix1 = vx1 - inset(vx1 < p.x + p.width);
+        let iy1 = vy1 - inset(vy1 < p.y + p.height);
+        if ix1 - ix0 > 0.0 && iy1 - iy0 > 0.0 {
+            let inner = rounded_rectangle(
+                Rectangle { x: ix0, y: iy0, width: ix1 - ix0, height: iy1 - iy0 },
+                kept.map(|r| (r - bw).max(0.0)),
+            );
+            let mut band = tiny_skia::PathBuilder::new();
+            band.push_path(&outer);
+            band.push_path(&inner);
+            if let Some(band) = band.finish() {
+                fill(pixels, &band, quad.border.color);
+            }
+        } else {
+            fill(pixels, &outer, quad.border.color);
+        }
+    }
+    true
 }
 
 /// Scout Reporter patch: the area a quad paints, its shadow included.
