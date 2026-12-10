@@ -73,7 +73,7 @@
     },
     "about": {
       "title": "Om",
-      "version": "Scout Reporter desktop {version}. Understøtter Football Manager 27 (27.0) og 26 (26.3) på Windows fra Steam, Epic eller Game Pass.",
+      "version": "Scout Reporter desktop {version}. Understøtter Football Manager 27 ({fm27}) og 26 ({fm26}) på Windows fra Steam, Epic eller Game Pass.",
       "reader": "Læseren læser kun Football Managers hukommelse; den ændrer aldrig dit spil eller dit gemte spil. Den er tilpasset fra <link>FMSuperScout</link> af mavarobli (MIT-licens). Tak!",
       "credits": "FM27-rollevægte fra <matchLab>FM Match Lab</matchLab>; aldersbenchmarks, NE-omkostninger og personalevægte fra <scoring>jamiebolden/fm-scoring</scoring>; træningsforskning af harvestgreen22."
     }

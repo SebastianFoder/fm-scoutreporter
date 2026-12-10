@@ -108,6 +108,29 @@ players on screen; the C# run is the same app with the C# reader in `resources/r
 The reader alone (`scan-check.mjs`): a full scan to scan.ndjson took 6.2 s (C#) against 1.7 s
 (Rust) wall time; a full `--sqlite` scan 4.2 s against 1.7 s scanning (`elapsedMs`).
 
+## FM 27.2, 2026-12-10
+
+FM27 updated to 27.2 (game_plugin.dll 27.2); a save of 392,635 players and 167,339 staff, FM on
+one in-game day, 8 workers, no Player Search on screen (so no search scan). Other builds and a game
+were running on the PC. `scan-check.mjs` found both readers' scans identical: full (559,974 people)
+and club (188), and the `--sqlite` databases (every table; the meta apart from the scan time and
+reader version). Three alternating rounds, wall time from start to exit, "own" is `elapsedMs`:
+
+| | C# wall | Rust wall | C# own | Rust own |
+|---|---|---|---|---|
+| Club scan (`--only-club`) | 1.66 to 1.94 s | 0.71 to 0.76 s | 1.40 to 1.65 s | 0.65 to 0.68 s |
+| Full scan, scan.ndjson | 5.0 to 6.0 s | 1.69 to 1.73 s | 2.9 to 3.3 s | 1.14 to 1.22 s |
+| Full scan, `--sqlite` | 4.9 to 5.5 s | 2.08 to 2.22 s | 4.0 to 4.5 s | 1.68 to 1.82 s |
+
+Median steps (ms):
+
+```
+full    C#:   open 125, version 83, find 684, merge 116, contracts 154, squads 166, date 29, read people 1771, write 1885
+full    Rust: open 72, version 28, find 306, merge 40, contracts 92, squads 76, date 1, read people 519, write 399
+sqlite  C#:   open 119, version 72, find 727, merge 135, contracts 176, squads 176, date 30, read people 2891, write 440
+sqlite  Rust: open 74, version 32, find 334, merge 43, contracts 100, squads 86, date 1, read people 1090, write 277
+```
+
 ## The retry
 
 When more than 10 % of FM's memory cannot be read live, the reader scans again from a frozen copy

@@ -28,6 +28,9 @@ const ERROR_KEYS: Record<string, string> = {
   "missing-reader": "missingReader",
 };
 
+/** The game versions the reader is verified on (`verified_minors` in crates/reader/src/fields.rs). */
+const VERIFIED_VERSIONS = { fm27: "27.0, 27.1, 27.2", fm26: "26.3" };
+
 const bold = (chunks: ReactNode) => <span className="font-semibold text-ink">{chunks}</span>;
 const strong = (chunks: ReactNode) => <span className="font-semibold">{chunks}</span>;
 const pageLink = (href: string) => {
@@ -289,7 +292,7 @@ export function DesktopHomeClient() {
 
       <section className="panel space-y-1.5 px-4 py-3 text-[13px] text-muted" aria-labelledby="about-title">
         <h2 id="about-title" className="section-title text-ink">{t("home.about.title")}</h2>
-        <p>{t("home.about.version", { version: bridge.version })}</p>
+        <p>{t("home.about.version", { version: bridge.version, ...VERIFIED_VERSIONS })}</p>
         <p>{t.rich("home.about.reader", { link: externalLink("https://github.com/mavarobli/FMSuperScout") })}</p>
         <p>
           {t.rich("home.about.credits", {
