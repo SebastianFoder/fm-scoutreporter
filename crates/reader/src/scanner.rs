@@ -124,6 +124,60 @@ impl ScanResult {
     }
 }
 
+/// How an entry of FM's search list leads to its person: a pointer to the person at this offset
+/// (FM26, 27.0 and 27.1) or the person's UID as a u32 at this offset (27.2, where the entry starts
+/// with a small vector instead).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum EntryLink {
+    Person(u64),
+    Uid(u64),
+}
+
+/// The bytes of each search entry looked at to find the person.
+pub const SEARCH_ENTRY_BYTES: usize = 0x60;
+
+/// The link that leads the most entries (their first [`SEARCH_ENTRY_BYTES`] bytes; empty = not
+/// readable) to known people, with the UIDs in list order. The pinned links are tried first and
+/// win ties; then every 8-aligned pointer and 4-aligned UID place, so a patch that moves the person
+/// within the entry still reads (and is logged). `person` maps a person address to its UID; `known`
+/// says whether a UID is a person of the scan. None when no link reaches 90% of the entries.
+pub fn search_entry_link(
+    entries: &[Vec<u8>],
+    pinned: &[EntryLink],
+    person: impl Fn(u64) -> Option<u32>,
+    known: impl Fn(u32) -> bool,
+) -> Option<(EntryLink, Vec<u32>)> {
+    let at = |e: &[u8], link: EntryLink| -> Option<u32> {
+        match link {
+            EntryLink::Person(o) => {
+                let o = o as usize;
+                let p = u64::from_le_bytes(e.get(o..o + 8)?.try_into().ok()?);
+                if p < 0x10000 { None } else { person(p) }
+            }
+            EntryLink::Uid(o) => {
+                let o = o as usize;
+                let uid = u32::from_le_bytes(e.get(o..o + 4)?.try_into().ok()?);
+                (uid != 0 && uid != u32::MAX && known(uid)).then_some(uid)
+            }
+        }
+    };
+    let scanned = (0..SEARCH_ENTRY_BYTES as u64)
+        .step_by(8)
+        .map(EntryLink::Person)
+        .chain((0..SEARCH_ENTRY_BYTES as u64).step_by(4).map(EntryLink::Uid));
+    let mut best: Option<(EntryLink, Vec<u32>)> = None;
+    for link in pinned.iter().copied().chain(scanned) {
+        let uids: Vec<u32> = entries.iter().filter_map(|e| at(e, link)).collect();
+        if uids.len() > best.as_ref().map_or(0, |b| b.1.len()) {
+            best = Some((link, uids));
+        }
+        if pinned.contains(&link) && best.as_ref().is_some_and(|b| b.1.len() == entries.len()) {
+            break; // a pinned link that reads every entry: nothing can beat it
+        }
+    }
+    best.filter(|(_, uids)| uids.len() as f64 >= entries.len() as f64 * 0.9)
+}
+
 pub fn belongs_to_club(mine: Option<&str>, club: Option<&str>, owner: Option<&str>) -> bool {
     match mine {
         Some(m) if !m.is_empty() => club == Some(m) || owner == Some(m),
@@ -829,9 +883,10 @@ impl<'a> Scanner<'a> {
     }
 
     /// The people in FM's search result (the Player Search or Staff Search screen, after its filters
-    /// such as "Player's interest"), as UIDs. Each session object holds a vector of entry pointers;
-    /// an entry starts with a pointer to the person. With several lists of a kind, the longest wins.
-    /// A list where fewer than 90% of the entries are people we know is something else: ignored.
+    /// such as "Player's interest"), as UIDs. Each session object holds a vector of entry pointers,
+    /// one per row FM shows. How an entry leads to its person changed in 27.2 (see
+    /// [`search_entry_link`]). With several lists of a kind, the longest wins. A list where fewer
+    /// than 90% of the entries are people we know is something else: ignored.
     #[allow(clippy::too_many_arguments)]
     fn read_search_results(
         &self,
@@ -844,8 +899,12 @@ impl<'a> Scanner<'a> {
         result: &mut ScanResult,
     ) -> (FxHashSet<u32>, FxHashSet<u32>) {
         let f = self.f;
+        let pinned = [EntryLink::Person(f.search_entry_person), EntryLink::Uid(f.search_entry_uid)];
+        let person = |a: u64| person_to_uid.get(&a).or_else(|| staff_to_uid.get(&a)).copied();
+        let known = |uid: u32| players.contains(&uid) || staff.contains(&uid);
         let mut best_players: Option<Vec<u32>> = None;
         let mut best_staff: Option<Vec<u32>> = None;
+        let mut lists = Vec::new();
         for &session in sessions {
             let begin = mem.ptr(session + f.search_list);
             let end = mem.ptr(session + f.search_list + 8);
@@ -857,29 +916,31 @@ impl<'a> Scanner<'a> {
             if !mem.read_block(begin, &mut slots) {
                 continue;
             }
-            let mut found_players = Vec::new();
-            let mut found_staff = Vec::new();
-            for i in 0..n {
-                let entry = u64::from_le_bytes(slots[i * 8..i * 8 + 8].try_into().unwrap());
-                if entry < 0x10000 {
-                    continue;
-                }
-                let person = mem.ptr(entry + f.search_entry_person);
-                let Some(&uid) = person_to_uid.get(&person).or_else(|| staff_to_uid.get(&person)) else { continue };
-                if players.contains(&uid) {
-                    found_players.push(uid);
-                } else if staff.contains(&uid) {
-                    found_staff.push(uid);
-                }
-            }
-            if ((found_players.len() + found_staff.len()) as f64) < n as f64 * 0.9 {
+            let entries: Vec<Vec<u8>> = slots
+                .as_chunks::<8>()
+                .0
+                .iter()
+                .map(|s| {
+                    let entry = u64::from_le_bytes(*s);
+                    let mut buf = vec![0u8; SEARCH_ENTRY_BYTES];
+                    if entry < 0x10000 || !mem.read_block(entry, &mut buf) {
+                        buf.clear();
+                    }
+                    buf
+                })
+                .collect();
+            lists.push(n0(n as i64));
+            let Some((link, uids)) = search_entry_link(&entries, &pinned, person, known) else {
                 result.log.push(format!(
-                    "A search list of {} entries was ignored: only {} are known people.",
-                    n0(n as i64),
-                    n0((found_players.len() + found_staff.len()) as i64)
+                    "A search list of {} entries (session 0x{session:X}) was ignored: its entries do not lead to known people.",
+                    n0(n as i64)
                 ));
                 continue;
+            };
+            if !pinned.contains(&link) {
+                result.log.push(format!("The search entries lead to the person by {link:?}, not by a pinned offset: update search_entry_* in fields.rs."));
             }
+            let (found_players, found_staff): (Vec<u32>, Vec<u32>) = uids.into_iter().partition(|u| players.contains(u));
             if found_players.len() >= found_staff.len() {
                 if found_players.len() > best_players.as_ref().map_or(0, Vec::len) {
                     best_players = Some(found_players);
@@ -887,6 +948,9 @@ impl<'a> Scanner<'a> {
             } else if found_staff.len() > best_staff.as_ref().map_or(0, Vec::len) {
                 best_staff = Some(found_staff);
             }
+        }
+        if lists.len() > 1 {
+            result.log.push(format!("FM has {} search lists: {} entries.", lists.len(), lists.join(", ")));
         }
         let in_players: FxHashSet<u32> = best_players.unwrap_or_default().into_iter().collect();
         let in_staff: FxHashSet<u32> = best_staff.unwrap_or_default().into_iter().collect();

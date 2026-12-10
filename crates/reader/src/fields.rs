@@ -106,14 +106,19 @@ pub struct Fields {
 
     // FM's person search (see SEARCH_SESSION_TYPE).
     pub search_list: u64,         // vector begin (end at +8)
-    pub search_entry_person: u64, // ptr to the person
+    pub search_entry_person: u64, // ptr to the person (FM26 and 27.0/27.1 entries)
+    pub search_entry_uid: u64,    // u32 UID of the person (27.2 entries)
 }
 
 /// FM's person search (the Player Search and Staff Search screens). The game keeps the whole result
 /// of the search on screen, after its filters (also "Player's interest"), in an object of this
-/// class: a vector of pointers to entries, each starting with a pointer to the person. The class is
+/// class: a vector of pointers to entries, one per row FM shows (so exactly "N players found"). Up to
+/// 27.1 an entry starts with a pointer to the person (`search_entry_person`); 27.2 starts it with a
+/// small vector and holds the person's UID at +0x24 (`search_entry_uid`). The scan tries both and
+/// then looks for the person elsewhere in the entry (`scanner::search_entry_link`). The class is
 /// found by its RTTI name, so a patch that moves the vtable does not break it. Found on FM 27.0.1
-/// (13-11-2026) with `probe-chain` (see crates/reader/REPIN.md); not verified on FM26.
+/// (13-11-2026) with `probe-chain`, the 27.2 entry on 10-12-2026 (see crates/reader/REPIN.md); not
+/// verified on FM26.
 pub const SEARCH_SESSION_TYPE: &str = ".?AVPERSON_SEARCH_EDIT_SESSION@@";
 
 const FM26_LAYOUT: Fields = Fields {
@@ -182,6 +187,7 @@ const FM26_LAYOUT: Fields = Fields {
     nplo_attrs: 0x10,
     search_list: 0x10,
     search_entry_person: 0x00,
+    search_entry_uid: 0x24,
 };
 
 /// FM26, pinned on 26.3.x.
@@ -191,8 +197,9 @@ pub static FM26: Fields = FM26_LAYOUT;
 /// verified upstream on 02-11-2026 against a running FM 27.0 save. Pinned on 27.0.1; 27.1 (Update
 /// 27.1.0) moved nothing: confirmed working, SEARCH_LIST included, by a user scan on 17-11-2026.
 /// 27.2 moved nothing in the database: full, club and `--sqlite` scans identical to the C# reader's
-/// and consistent with a 27.1.1 scan of the same save (10-12-2026). Its search result is not
-/// checked yet (no Player Search was on screen): see crates/reader/REPIN.md.
+/// and consistent with a 27.1.1 scan of the same save (10-12-2026). Its search entries changed (the
+/// UID instead of the person pointer, see SEARCH_SESSION_TYPE): checked the same day against a
+/// Player Search of 4 players, exactly those 4 read.
 pub static FM27: Fields = Fields {
     game: "FM27",
     supported_major: 27,
