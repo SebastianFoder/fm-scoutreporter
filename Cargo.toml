@@ -1,7 +1,7 @@
 [workspace]
 resolver = "3"
 members = ["crates/*"]
-exclude = ["crates/desktop/vendor/iced_graphics"]
+exclude = ["crates/desktop/vendor/iced_graphics", "crates/desktop/vendor/iced_tiny_skia"]
 
 [workspace.package]
 version = "1.31.1"
@@ -17,10 +17,12 @@ scoutreporter-i18n = { path = "crates/i18n" }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 
-# iced_graphics 0.14.0 with a one-line fix for one-line right-to-left text (see the patch comment
-# in crates/desktop/vendor/iced_graphics/src/text.rs). Drop when iced ships the fix.
+# iced_graphics 0.14.0 with fixes for right-to-left text (see the patch comments in
+# crates/desktop/vendor/iced_graphics/src/text.rs) and iced_tiny_skia 0.14.1 with a fix for shadows
+# painted outside the redrawn area (engine.rs, layer.rs). Drop each when iced ships the fix.
 [patch.crates-io]
 iced_graphics = { path = "crates/desktop/vendor/iced_graphics" }
+iced_tiny_skia = { path = "crates/desktop/vendor/iced_tiny_skia" }
 
 [profile.release]
 opt-level = 3
