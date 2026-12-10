@@ -110,7 +110,7 @@ impl Ctx {
         if self.dark { &theme::DARK } else { &theme::LIGHT }
     }
 
-    /// A scan's name in the language: the name you gave it, "Sample scan", or "Scan of 14 August
+    /// A scan's name in the language: the name you gave it, "Sample scan", or "Scan of 14 Aug
     /// 2027" (its in-game date, else the day it was scanned).
     pub fn scan_label(&self, s: &SnapshotInfo) -> String {
         if let Some(name) = s.name.as_deref().filter(|n| !n.is_empty()) {
@@ -125,7 +125,7 @@ impl Ctx {
             return self.tr.t("desktop.scanLabel.sample");
         }
         let date = s.game_date.clone().unwrap_or_else(|| s.scanned_at.chars().take(10).collect());
-        self.tr.f("desktop.scanLabel.dated", &[("date", crate::i18n::s(self.tr.date(&date)))])
+        self.tr.f("desktop.scanLabel.dated", &[("date", crate::i18n::s(self.tr.date_short(&date)))])
     }
 
     pub fn active_snapshot(&self) -> Option<&SnapshotInfo> {

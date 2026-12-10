@@ -1,11 +1,15 @@
 //! Cells shared by the staff screens (port of StaffCells.tsx): the rating cell on its colour band,
 //! the score cell with its grade stamp, and the few Lucide icons only these screens use.
 
+use std::cell::RefCell;
+use std::collections::HashMap;
 use std::sync::LazyLock;
 
+use iced::advanced::text::Paragraph as _;
 use iced::widget::svg::{Handle, Svg};
+use iced::widget::tooltip::Position;
 use iced::widget::{button as iced_button, container, text};
-use iced::{Alignment, Border, Element, Length, Theme};
+use iced::{Alignment, Border, Element, Font, Length, Pixels, Size, Theme};
 use scoutreporter_core::settings::{AttributeBand, Thresholds, band_for_value};
 use scoutreporter_core::staff::staff_attributes::StaffRating;
 use scoutreporter_core::staff::staff_roles::StaffRoleScore;
@@ -33,13 +37,48 @@ pub fn dash<'a, M: 'a>() -> Element<'a, M> {
     text("\u{2013}").size(theme::SMALL).style(theme::muted).into()
 }
 
+/// The width of `s` on one line in `font` at `size` px (column widths), remembered per text.
+pub fn text_width(s: &str, font: Font, size: f32) -> f32 {
+    thread_local! {
+        static WIDTHS: RefCell<HashMap<(String, Font, u32), f32>> = RefCell::new(HashMap::new());
+    }
+    WIDTHS.with(|w| {
+        let key = (s.to_string(), font, size.to_bits());
+        if let Some(&v) = w.borrow().get(&key) {
+            return v;
+        }
+        let p = iced::advanced::graphics::text::Paragraph::with_text(iced::advanced::Text {
+            content: s,
+            bounds: Size::INFINITE,
+            size: Pixels(size),
+            line_height: text::LineHeight::default(),
+            font,
+            align_x: text::Alignment::Default,
+            align_y: iced::alignment::Vertical::Top,
+            shaping: text::Shaping::Advanced,
+            wrapping: text::Wrapping::None,
+        });
+        let v = p.min_width().ceil();
+        w.borrow_mut().insert(key, v);
+        v
+    })
+}
+
+/// The width of an attribute chip with `label` (`.attr`: at least 28 px, 5 px each side).
+pub fn chip_width(label: &str) -> f32 {
+    (text_width(label, fonts::SEMIBOLD, theme::SMALL) + 10.0).max(28.0)
+}
+
 /// An attribute: the word or range on its colour band (`.attr` with `data-band`).
 pub fn rating<'a, M: 'a>(r: Option<&StaffRating>, mode: ValueMode, t: &Thresholds) -> Element<'a, M> {
     let Some(r) = r else { return dash() };
     let band = band_for_value(r.value, t);
-    let label = text(copy::rating_text(r, mode)).size(theme::SMALL).font(fonts::SEMIBOLD).wrapping(text::Wrapping::None);
+    let s = copy::rating_text(r, mode);
+    let w = chip_width(&s);
+    let label = text(s).size(theme::SMALL).font(fonts::SEMIBOLD).wrapping(text::Wrapping::None);
     container(label.style(move |t: &Theme| text::Style { color: Some(band_colors(t, band).ink) }))
-        .padding([1, 6])
+        .center_x(w)
+        .center_y(22)
         .style(move |t: &Theme| container::Style {
             background: Some(band_colors(t, band).fill.into()),
             border: Border { radius: 3.0.into(), ..Default::default() },
@@ -70,10 +109,17 @@ pub fn score_with_tip<'a, M: 'a>(tr: &Tr, sc: Option<&StaffRoleScore>, size: Sta
     }
 }
 
+/// An attribute with its description on hover ("Good (12-14)").
+pub fn rating_with_tip<'a, M: 'a>(tr: &Tr, r: Option<&StaffRating>, mode: ValueMode, t: &Thresholds) -> Element<'a, M> {
+    match r {
+        Some(x) => tip(rating(r, mode, t), copy::describe(tr, x)),
+        None => dash(),
+    }
+}
+
 /// `content` with `tip` shown on hover (the website's `title`).
 pub fn tip<'a, M: 'a>(content: impl Into<Element<'a, M>>, tip: String) -> Element<'a, M> {
-    let bubble = container(crate::widgets::small(tip).style(theme::ink)).padding(6).max_width(360).style(theme::floating);
-    iced::widget::tooltip(content, bubble, iced::widget::tooltip::Position::Bottom).into()
+    crate::widgets::tip(content, tip, Position::Bottom)
 }
 
 /// The Lucide icons only the staff screens use.

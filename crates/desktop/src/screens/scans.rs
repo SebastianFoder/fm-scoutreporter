@@ -2,6 +2,7 @@
 //! FM, the scan's progress and outcome, the stored scans (use, load my club only, rename, star,
 //! delete), the sample scan, and the about box. Also the scan button group used in the app bar.
 
+use iced::widget::tooltip::Position;
 use iced::widget::{Id, column, container, operation, progress_bar, text, text_input};
 use iced::{Alignment, Element, Length, Theme};
 use scoutreporter_core::desktop::bridge::{SNAPSHOT_NAME_MAX, ScanOutcome, ScanScope as InfoScope, SnapshotInfo, SnapshotLoadMode, SnapshotPatch};
@@ -267,11 +268,7 @@ impl State {
             theme::star_button(scan.favorite),
         )
         .on_press(Message::Star(scan.id.clone(), !scan.favorite));
-        let star = iced::widget::tooltip(
-            star,
-            container(widgets::small(tr.t(if scan.favorite { "desktop.scanRow.starredTitle" } else { "desktop.scanRow.starTitle" }))).padding(6).style(theme::floating),
-            iced::widget::tooltip::Position::Bottom,
-        );
+        let star = widgets::tip(star, tr.t(if scan.favorite { "desktop.scanRow.starredTitle" } else { "desktop.scanRow.starTitle" }), Position::Bottom);
 
         let name_line: Element<'a, Message> = match &self.rename {
             Some((id, draft)) if id == &scan.id => {
@@ -299,10 +296,8 @@ impl State {
                 .into()
             }
             _ => {
-                let mut items: Vec<Element<'a, Message>> = vec![
-                    widgets::strong(label.clone()).into(),
-                    button::icon_styled(Icon::Pencil, 14.0, 24.0, icons::muted, theme::button_icon).on_press(Message::StartRename(scan.id.clone())).into(),
-                ];
+                let pencil = button::icon_styled(Icon::Pencil, 14.0, 24.0, icons::muted, theme::button_icon).on_press(Message::StartRename(scan.id.clone()));
+                let mut items: Vec<Element<'a, Message>> = vec![widgets::strong(label.clone()).into(), widgets::tip(pencil, tr.t("desktop.scanRow.renameTitle"), Position::Bottom)];
                 if in_use {
                     let badge = tr.t(if club_only { "desktop.scanRow.inUseClub" } else { "desktop.scanRow.inUse" });
                     items.push(container(text(badge).size(theme::TINY).font(fonts::SEMIBOLD)).padding([2, 6]).style(theme::badge_accent).into());
@@ -331,7 +326,7 @@ impl State {
         }
         actions.push(button::icon(Icon::Trash, Kind::Red, Size::Sm).on_press(Message::Delete(scan.id.clone())).into());
 
-        container(dir.row([star.into(), info.into(), button::group(actions, dir)]).spacing(12).align_y(Alignment::Center))
+        container(dir.row([star, info.into(), button::group(actions, dir)]).spacing(12).align_y(Alignment::Center))
             .padding([10, 16])
             .width(Length::Fill)
             .into()
@@ -349,7 +344,7 @@ pub fn details_line(ctx: &Ctx, scan: &SnapshotInfo) -> String {
         tr.f("desktop.counts.staff", &[("count", num(scan.staff as f64))]),
         scan.my_club.clone().unwrap_or_else(|| tr.t("desktop.home.details.noClub")),
         format!("{} {}", scan.game, scan.game_version.clone().unwrap_or_default()).trim().to_string(),
-        tr.f("desktop.home.details.scanned", &[("time", s(tr.date_time(&scan.scanned_at)))]),
+        tr.f("desktop.home.details.scanned", &[("time", s(tr.date_time_medium(&scan.scanned_at)))]),
     ];
     if let Some(b) = scan.bytes {
         parts.push(tr.bytes(b));
@@ -472,8 +467,7 @@ pub fn scan_button<'a, M: Clone + 'a>(ctx: &Ctx, variant: Variant, on_scan: impl
                 .padding([0, if bar { 10 } else { 16 }])
                 .style(style)
                 .on_press(on_scan(scope));
-            let tip = container(widgets::small(tr.t(tip))).padding(6).max_width(280).style(theme::floating);
-            items.push(iced::widget::tooltip(b, tip, iced::widget::tooltip::Position::Bottom).into());
+            items.push(widgets::tip(b, tr.t(tip), Position::Bottom));
         }
     }
     container(dir.row(items).align_y(Alignment::Center)).height(h).style(frame).clip(true).into()

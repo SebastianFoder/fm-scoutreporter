@@ -4,7 +4,7 @@
 
 use std::fmt;
 
-use iced::widget::{column, container, pick_list, text_input};
+use iced::widget::{column, container, pick_list, rich_text, span, text_input};
 use iced::{Alignment, Element, Length};
 
 use super::cells::{self, StaffIcon};
@@ -142,10 +142,17 @@ pub fn view<'a>(p: &Pager, total: usize, tr: &Tr, c: &crate::theme::Colors, dir:
     let prev = cells::icon_button(StaffIcon::ChevronLeft, tr.t("common.pagination.prev"), theme::button_outline, true, false, dir).on_press_maybe((page > 1).then(|| Msg::Page(page - 1)));
     let next = cells::icon_button(StaffIcon::ChevronRight, tr.t("common.pagination.next"), theme::button_outline, true, true, dir).on_press_maybe((page < count).then(|| Msg::Page(page + 1)));
     let last = button::ghost(tr.t("common.pagination.last"), Size::Sm).on_press_maybe((page < count).then_some(Msg::Page(count)));
-    let at = dir
-        .row([widgets::small(tr.int(page as f64)).font(fonts::SEMIBOLD).style(theme::ink).into(), widgets::small(format!("/ {}", tr.int(count as f64))).into()])
-        .spacing(4)
-        .align_y(Alignment::Center);
+    // "1 / 2,939" as one line; right to left inside a right-to-left isolate, so it reads from the
+    // right as the website's ("2,939 / 1" on screen), not in a mixed order.
+    let (open, close) = if dir.rtl { ("\u{2067}", "\u{2069}") } else { ("", "") };
+    let at = rich_text([
+        span::<(), iced::Font>(open),
+        span(tr.int(page as f64)).font(fonts::SEMIBOLD).color(c.ink),
+        span(format!(" / {}", tr.int(count as f64))).font(fonts::REGULAR).color(c.muted),
+        span(close),
+    ])
+    .size(theme::SMALL)
+    .wrapping(iced::widget::text::Wrapping::None);
     let right = dir.row([first.into(), prev.into(), container(at).padding([0, 6]).into(), next.into(), last.into()]).spacing(4).align_y(Alignment::Center);
     let space: Element<'a, Msg> = iced::widget::space().width(Length::Fill).into();
     dir.row([left.into(), space, right.into()]).spacing(12).align_y(Alignment::Center).into()

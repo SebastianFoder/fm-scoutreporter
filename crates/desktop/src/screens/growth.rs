@@ -7,8 +7,8 @@ use std::fmt;
 use std::sync::Arc;
 use std::time::Duration;
 
-use iced::widget::{column, container, pick_list, text, text_input};
-use iced::{Alignment, Element, Length, Task};
+use iced::widget::{column, container, mouse_area, pick_list, rich_text, span, text, text_input};
+use iced::{Alignment, Element, Length, Task, mouse};
 use scoutreporter_core::desktop::bridge::{GrowthPage, GrowthQuery, ScanScope as InfoScope};
 use scoutreporter_core::scan::growth::{GrowthSort, SortDir};
 use scoutreporter_scan_db::SnapshotStore;
@@ -59,6 +59,8 @@ pub struct State {
     /// Bumped per request; an older answer is dropped.
     request: u64,
     table: TableState,
+    /// The row whose player name is under the mouse (underlined).
+    hovered: Option<usize>,
 }
 
 impl Default for State {
@@ -79,6 +81,7 @@ impl Default for State {
             typing: 0,
             request: 0,
             table: TableState::new(32.0),
+            hovered: None,
         }
     }
 }
@@ -96,6 +99,7 @@ pub enum Message {
     Table(TableMsg),
     Go(Route),
     OpenPlayer(String),
+    Hover(Option<usize>),
 }
 
 fn optional_number(v: &str) -> Option<f64> {
@@ -266,6 +270,10 @@ impl State {
             }
             Message::Go(r) => Action::request(Request::Navigate(r)),
             Message::OpenPlayer(uid) => Action::request(Request::OpenPlayer(uid)),
+            Message::Hover(row) => {
+                self.hovered = row;
+                Action::none()
+            }
         }
     }
 
@@ -293,7 +301,7 @@ impl State {
             ]
             .spacing(2);
             col = col.push(notice::notice_with(body.into(), dir));
-            return container(col).padding([24, 20]).center_x(Length::Fill).into();
+            return frame(col);
         }
 
         let choices: Vec<ScanChoice> = ctx
@@ -373,13 +381,14 @@ impl State {
             }
             col = col.push(panel(section).height(Length::Fill));
         }
-        container(container(col).max_width(1280).height(Length::Fill)).padding([24, 20]).center_x(Length::Fill).height(Length::Fill).into()
+        frame(col)
     }
 
     fn table<'a>(&'a self, ctx: &'a Ctx, report: &'a GrowthPage) -> Element<'a, Message> {
         let tr = &ctx.tr;
         let hide = Self::hide(ctx);
         let loaded: std::rc::Rc<HashSet<&str>> = std::rc::Rc::new(ctx.data.players.players.iter().map(|p| p.raw.unique_id.as_str()).collect());
+        let (ink, hovered) = (ctx.colors().ink, self.hovered);
         let rows = &report.rows;
         let changed = |n: i32| -> fn(&iced::Theme) -> text::Style {
             match n.signum() {
@@ -398,7 +407,9 @@ impl State {
                     let r = &rows[i];
                     let uid = r.player.uid.to_string();
                     if loaded.contains(uid.as_str()) {
-                        button::link(r.player.name.clone()).on_press(Message::OpenPlayer(uid)).into()
+                        // Semibold body text, underlined on hover (PlayerLink with `hover:underline`).
+                        let name = rich_text([span::<(), iced::Font>(r.player.name.clone()).font(fonts::SEMIBOLD).color(ink).underline(hovered == Some(i))]).size(theme::SM).wrapping(text::Wrapping::None);
+                        mouse_area(name).interaction(mouse::Interaction::Pointer).on_enter(Message::Hover(Some(i))).on_exit(Message::Hover(None)).on_press(Message::OpenPlayer(uid)).into()
                     } else {
                         table::cell_strong(r.player.name.clone()).into()
                     }
@@ -428,6 +439,11 @@ impl State {
         }
         table::view(&self.table, rows.len(), cols, Message::Table, ctx.dir)
     }
+}
+
+/// The screen: centred, at most 1280 wide, filling the height (the table scrolls).
+fn frame<'a>(col: impl Into<Element<'a, Message>>) -> Element<'a, Message> {
+    container(container(col).max_width(1280).height(Length::Fill)).padding([24, 20]).center_x(Length::Fill).height(Length::Fill).into()
 }
 
 #[cfg(test)]

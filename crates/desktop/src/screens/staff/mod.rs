@@ -9,6 +9,7 @@
 
 pub mod cells;
 pub mod detail;
+pub mod flow;
 pub mod pager;
 pub mod text;
 
@@ -18,10 +19,11 @@ use std::time::Instant;
 use iced::widget::{Id, column, container, pick_list, rich_text, span, text_input};
 use iced::{Alignment, Element, Font, Length, Task};
 use scoutreporter_core::staff::staff_attributes::{STAFF_ATTRIBUTE_GROUPS, STAFF_ATTRIBUTES, STAFF_RATING_BANDS, StaffAttributeKey, StaffRating};
-use scoutreporter_core::staff::staff_parser::is_free_agent;
+use scoutreporter_core::staff::staff_parser::{StaffMember, is_free_agent};
 use scoutreporter_core::staff::staff_roles::{STAFF_ROLES, StaffRole, StaffRoleScore, roles_for_job, weighted_attributes};
 use scoutreporter_core::text::compare_names;
 use scoutreporter_core::util::js_cmp;
+use unicode_normalization::char::decompose_canonical;
 use scoutreporter_i18n::Part;
 
 use self::cells::StaffIcon;
@@ -37,7 +39,7 @@ use crate::store::keys;
 use crate::theme::{self, Colors};
 use crate::widgets::grade::StampSize;
 use crate::widgets::table::{self, Column, Nav, SortDir, TableEvent, TableMsg, TableState, Width};
-use crate::widgets::{self, overlay, page_header, panel, rich, segmented};
+use crate::widgets::{self, overlay, page, page_header, panel, rich, segmented};
 
 /// Prints how long a step took (test builds only).
 macro_rules! timing {
@@ -51,6 +53,15 @@ macro_rules! timing {
 pub(crate) use timing;
 
 const ROW_HEIGHT: f32 = 44.0;
+/// Room for the table's vertical scrollbar at the right edge, so it does not cover the last
+/// column (the first one right to left).
+// MERGE: drop with the inner scroll once the table lays its rows out in the page.
+const SCROLLBAR_ROOM: f32 = 10.0;
+/// The table lays all rows of the page out in the page, which scrolls (the website's layout), with
+/// "How staff are scored" under it as a section; until the table can, it scrolls inside a page that
+/// fills the window and the method opens in a dialog.
+// MERGE: set to true and switch `table::view` to its page layout.
+const TABLE_IN_PAGE: bool = false;
 const FM_SCORING: &str = "https://github.com/jamiebolden/fm-scoring/blob/main/weights/fm27_staff.md";
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -159,8 +170,114 @@ fn ranked(data: &StaffData, i: usize, rank_by: RankBy) -> Option<StaffRoleScore>
     }
 }
 
+/// Secondary and tertiary weights of a name for `locale_tie`: per character, its accents (ICU root
+/// order of the combining marks; 0 for none) and whether it is upper case.
+fn accent_case_keys(s: &str) -> (Vec<u8>, Vec<u8>) {
+    let (mut accents, mut cases) = (Vec::with_capacity(s.len()), Vec::with_capacity(s.len()));
+    for c in s.chars() {
+        // Zero-width characters weigh nothing (as in `compare_names`).
+        if matches!(c, '\u{200b}'..='\u{200f}' | '\u{feff}' | '\u{ad}') || c.is_control() {
+            continue;
+        }
+        let upper = c.is_uppercase() as u8;
+        decompose_canonical(c, |d| match mark_rank(d) {
+            Some(r) => {
+                accents.push(2 * r);
+                cases.push(0);
+            }
+            None => {
+                accents.push(0);
+                cases.push(upper);
+                if let Some(r) = letter_accent(d) {
+                    accents.push(r);
+                    cases.push(0);
+                }
+            }
+        });
+    }
+    (accents, cases)
+}
+
+/// A combining mark's place in ICU's root secondary order (taken from `Intl.Collator`).
+fn mark_rank(c: char) -> Option<u8> {
+    Some(match c as u32 {
+        0x332 => 1,
+        0x313 | 0x343 => 2,
+        0x314 => 3,
+        0x301 | 0x341 => 4,
+        0x300 | 0x340 => 5,
+        0x306 => 6,
+        0x302 => 7,
+        0x30c => 8,
+        0x30a => 9,
+        0x342 => 10,
+        0x308 => 11,
+        0x344 => 12,
+        0x30b => 13,
+        0x303 => 14,
+        0x307 => 15,
+        0x338 => 16,
+        0x327 => 17,
+        0x328 => 18,
+        0x304 => 19,
+        0x30d | 0x30e | 0x312 | 0x315 | 0x31a | 0x33d..=0x33f | 0x346 | 0x34a..=0x34c | 0x350..=0x352 | 0x357 | 0x35b | 0x35d | 0x35e => 20,
+        0x316..=0x319 | 0x31c..=0x320 | 0x329 | 0x32a..=0x32c | 0x32f | 0x333 | 0x33a..=0x33c | 0x347..=0x349 | 0x34d | 0x34e | 0x353..=0x356 | 0x359 | 0x35a | 0x35c | 0x35f | 0x362 => 21,
+        0x336 | 0x337 => 22,
+        0x335 => 23,
+        0x305 => 24,
+        0x309 => 25,
+        0x30f => 26,
+        0x310 => 27,
+        0x311 => 28,
+        0x31b => 29,
+        0x321 => 30,
+        0x322 => 31,
+        0x323 => 32,
+        0x324 => 33,
+        0x325 => 34,
+        0x326 => 35,
+        0x32d => 36,
+        0x32e => 37,
+        0x330 => 38,
+        0x331 => 39,
+        0x334 => 40,
+        0x339 => 41,
+        0x345 => 42,
+        0x358 => 43,
+        0x360 => 44,
+        0x361 => 45,
+        _ => return None,
+    })
+}
+
+/// The accent of letters with no decomposition that read as a plain letter (ø is o with a
+/// stroke), in `accent_case_keys`' scale.
+fn letter_accent(c: char) -> Option<u8> {
+    Some(match c {
+        'ø' | 'Ø' => 32,
+        'đ' | 'Đ' | 'ħ' | 'Ħ' | 'ł' | 'Ł' => 46,
+        'ð' | 'Ð' | 'ŀ' | 'Ŀ' | 'ſ' => 91,
+        _ => return None,
+    })
+}
+
+/// `localeCompare` between names `compare_names` finds equal: accents first ("Jose" before
+/// "José", "Muller" before "Müller"), then case (lower before upper).
+fn locale_tie(a: &str, b: &str) -> std::cmp::Ordering {
+    if a == b {
+        return std::cmp::Ordering::Equal;
+    }
+    let (ka, kb) = (accent_case_keys(a), accent_case_keys(b));
+    ka.0.cmp(&kb.0).then_with(|| ka.1.cmp(&kb.1))
+}
+
+/// Names in `localeCompare` order (ICU root): `compare_names`, then accents and case.
+fn locale_cmp(a: &str, b: &str) -> std::cmp::Ordering {
+    compare_names(a, b).then_with(|| locale_tie(a, b))
+}
+
 /// Every member's index in the table's order (React's sort: names ignore case and accents; numbers
-/// tie-break on the name, ascending; the sort is stable).
+/// tie-break on the name with `localeCompare`, ascending; the sort is stable).
 fn sort_order(data: &StaffData, key: SortKey, asc: bool, rank_by: RankBy) -> Vec<u32> {
     let staff = &data.staff;
     let mut order: Vec<u32> = (0..staff.len() as u32).collect();
@@ -179,7 +296,7 @@ fn sort_order(data: &StaffData, key: SortKey, asc: bool, rank_by: RankBy) -> Vec
         .collect();
     order.sort_by(|&a, &b| {
         let d = values[a as usize] - values[b as usize];
-        js_cmp(if asc { d } else { -d }).then_with(|| names(a, b))
+        js_cmp(if asc { d } else { -d }).then_with(|| locale_cmp(&staff[a as usize].name, &staff[b as usize].name))
     });
     order
 }
@@ -304,7 +421,7 @@ impl State {
             }
         }
         let mut jobs: Vec<(String, usize)> = counts.into_iter().map(|(k, v)| (k.to_string(), v)).collect();
-        jobs.sort_by(|a, b| compare_names(&a.0, &b.0).then_with(|| a.0.cmp(&b.0)));
+        jobs.sort_by(|a, b| locale_cmp(&a.0, &b.0).then_with(|| a.0.cmp(&b.0)));
         self.jobs = jobs;
         self.mine = Self::my_club(ctx).map_or(0, |c| data.staff.iter().filter(|s| s.club == c).count());
         self.resort(ctx);
@@ -474,14 +591,15 @@ impl State {
         let data = &ctx.data.staff;
         let back = cells::icon_button(StaffIcon::ArrowRight, tr.t("staff.list.bestBackroom"), theme::button_outline, false, true, dir).on_press(Message::Go(Route::Backroom));
         let intro = widgets::para_muted(tr.t("staff.list.intro"), dir).size(theme::TEXT).into();
-        let mut col = column![page_header(tr.t("staff.list.title"), Some(intro), Some(back.into()), dir)].spacing(16).width(Length::Fill).height(Length::Fill);
+        let fill = if TABLE_IN_PAGE { Length::Shrink } else { Length::Fill };
+        let mut col = column![page_header(tr.t("staff.list.title"), Some(intro), Some(back.into()), dir)].spacing(20).width(Length::Fill).height(fill);
 
         if data.is_empty() || self.generation != ctx.data.generation {
-            col = col.push(panel(rich::muted(tr.parts("staff.noImport.desktop", &[]), vec![], ctx.colors(), theme::SM, dir)).padding([24, 16]));
-            return frame(col);
+            col = col.push(crate::screens::placeholder::no_import(ctx, "staff.noImport.desktop"));
+            return if TABLE_IN_PAGE { page(col, 1280.0) } else { frame(col) };
         }
 
-        let mut list = column![self.filters(ctx)].width(Length::Fill).height(Length::Fill);
+        let mut list = column![self.filters(ctx)].width(Length::Fill).height(fill);
         if let Some(bar) = self.job_bar(ctx) {
             list = list.push(widgets::hr()).push(bar);
         }
@@ -490,13 +608,15 @@ impl State {
             let parts = tr.parts("staff.list.rankRole", &[("role", s(copy::role_name(tr, role))), ("summary", s(copy::role_summary(tr, role)))]);
             list = list.push(widgets::hr()).push(container(rich::muted(parts, vec![], ctx.colors(), theme::SMALL, dir)).padding([8, 16]));
         }
-        list = list.push(widgets::hr()).push(container(self.table(ctx)).height(Length::Fill));
-        list = list.push(widgets::hr()).push(container(pager::view(&self.pager, self.filtered.len(), tr, ctx.colors(), dir).map(Message::Pager)).padding([10, 16]));
-        col = col.push(panel(list).height(Length::Fill));
-        let method = widgets::button::link(tr.t("staff.list.method.title")).on_press(Message::Method(true));
-        col = col.push(container(method).width(Length::Fill).align_x(dir.start()));
-
-        let screen = frame(col);
+        list = list.push(widgets::hr()).push(container(self.table(ctx)).height(fill));
+        list = list.push(widgets::hr()).push(container(pager::view(&self.pager, self.filtered.len(), tr, ctx.colors(), dir).map(Message::Pager)).padding([12, 16]));
+        col = col.push(panel(list).height(fill));
+        let screen = if TABLE_IN_PAGE {
+            page(col.push(container(self.method_section(ctx)).max_width(768)), 1280.0)
+        } else {
+            let method = widgets::button::link(tr.t("staff.list.method.title")).on_press(Message::Method(true));
+            frame(col.push(container(method).width(Length::Fill).align_x(dir.start())))
+        };
         if self.method {
             return overlay::modal(screen, self.method_view(ctx), Message::Method(false), 760.0);
         }
@@ -558,8 +678,8 @@ impl State {
             ctx.colors(),
             theme::SM,
         );
-        items.push(container(count).height(36).center_y(Length::Fixed(36.0)).into());
-        container(dir.row(items).spacing(16).align_y(Alignment::End).wrap().vertical_spacing(12).align_x(dir.start())).padding([12, 16]).width(Length::Fill).into()
+        items.push(container(count).padding(iced::Padding { bottom: 8.0, ..Default::default() }).into());
+        container(flow::flow(items).spacing(16.0, 12.0).last_at_end().rtl(dir.rtl)).padding([12, 16]).width(Length::Fill).into()
     }
 
     /// What a job filter scores on (and the "Show all attributes" box).
@@ -594,7 +714,12 @@ impl State {
         Some(container(dir.row(items).spacing(16).align_y(Alignment::Center)).padding([8, 16]).width(Length::Fill).into())
     }
 
+    /// The table, its columns widened to fill the width when they leave room (`w-full`).
     fn table<'a>(&'a self, ctx: &'a Ctx) -> Element<'a, Message> {
+        iced::widget::responsive(move |size| self.table_in(ctx, size.width)).into()
+    }
+
+    fn table_in<'a>(&'a self, ctx: &'a Ctx, room: f32) -> Element<'a, Message> {
         let tr = &ctx.tr;
         let dir = ctx.dir;
         let data = &ctx.data.staff;
@@ -616,26 +741,60 @@ impl State {
             RankBy::Best => tr.t("staff.bestRole"),
         };
         let member = move |i: usize| &data.staff[rows[i] as usize];
+        // Right to left the first column is under the scrollbar: room at its start.
+        let room_rtl = if dir.rtl && !TABLE_IN_PAGE { SCROLLBAR_ROOM } else { 0.0 };
         let free_agent = tr.t("staff.freeAgent");
+        let sorted_col = self.table.sort.map(|(c, _)| c);
+        // Text columns as wide as the page's widest text (the website's table sizes them so),
+        // fixed widths for long pages.
+        let fits = rows.len() <= FIT_ROWS;
+        let header = |label: &str, col: usize| cells::text_width(label, fonts::SEMIBOLD, theme::TINY) + 2.0 * HEADER_PAD + if sorted_col == Some(col) { 16.0 } else { 0.0 };
+        let widest = |f: &dyn Fn(&StaffMember) -> f32| rows.iter().map(|&i| f(&data.staff[i as usize])).fold(0.0, f32::max) + 2.0 * HEADER_PAD;
+        let sub_line = |m: &StaffMember| -> String {
+            let sub = if m.club.is_empty() { free_agent.clone() } else { m.club.clone() };
+            if m.personality.is_empty() { sub } else { format!("{sub} \u{b7} {}", m.personality) }
+        };
+        let (name_w, job_w, role_w) = if fits {
+            let name = widest(&|m| cells::text_width(&m.name, fonts::SEMIBOLD, theme::SM).max(cells::text_width(&sub_line(m), fonts::REGULAR, theme::TINY)));
+            let job = widest(&|m| cells::text_width(if m.preferred_job.is_empty() { "\u{2013}" } else { &m.preferred_job }, fonts::REGULAR, theme::SMALL));
+            let role = rows
+                .iter()
+                .filter_map(|&i| data.best(i as usize))
+                .map(|b| {
+                    let name = cells::text_width(&copy::role_name(tr, b.role), fonts::REGULAR, theme::SMALL);
+                    if rank_by == RankBy::Best { name } else { name + 4.0 + cells::text_width(&copy::score(tr, b.score), fonts::REGULAR, theme::SMALL) }
+                })
+                .fold(0.0, f32::max)
+                + 2.0 * HEADER_PAD;
+            (name, job, role)
+        } else {
+            (240.0, 160.0, 210.0)
+        };
+        let best_label = if rank_by == RankBy::Best { tr.t("fm.terms.role") } else { tr.t("staff.bestRole") };
+        let name_w = name_w.max(header(&tr.t("staff.list.name"), 0)).ceil() + room_rtl;
+        let job_w = job_w.max(header(&tr.t("staff.list.job"), 1)).ceil();
+        let score_w = SCORE_CELL.max(header(&score_label, 2)).ceil();
+        let role_w = role_w.max(header(&best_label, 3)).ceil();
         let mut cols = vec![
-            Column::new(tr.t("staff.list.name"), Width::Px(240.0)).sortable().ascending_first().cell(move |i| {
+            Column::new(tr.t("staff.list.name"), Width::Px(name_w)).sortable().ascending_first().cell(move |i| {
                 let m = member(i);
                 let mut sub = if m.club.is_empty() { free_agent.clone() } else { m.club.clone() };
                 if !m.personality.is_empty() {
                     sub = format!("{sub} \u{b7} {}", m.personality);
                 }
-                column![table::cell_strong(m.name.clone()), table::cell_small(sub).size(theme::TINY)].spacing(1).align_x(dir.start()).into()
+                let who = column![table::cell_strong(m.name.clone()), table::cell_small(sub).size(theme::TINY)].spacing(1).align_x(dir.start());
+                container(who).padding(dir.pad_start(room_rtl)).into()
             }),
-            Column::new(tr.t("staff.list.job"), Width::Px(160.0)).cell(move |i| {
+            Column::new(tr.t("staff.list.job"), Width::Px(job_w)).cell(move |i| {
                 let j = &member(i).preferred_job;
                 table::cell_small(if j.is_empty() { "\u{2013}".to_string() } else { j.clone() }).style(theme::ink).into()
             }),
-            Column::new(score_label, Width::Px(150.0)).end().sortable().tip(tr.t("staff.list.scoreTitle")).cell(move |i| {
+            Column::new(score_label, Width::Px(score_w)).end().sortable().tip(tr.t("staff.list.scoreTitle")).cell(move |i| {
                 let sc = ranked(data, rows[i] as usize, rank_by);
-                cells::score(tr, sc.as_ref(), StampSize::Sm, dir)
+                cells::score_with_tip(tr, sc.as_ref(), StampSize::Sm, dir)
             }),
         ];
-        let best = Column::new(if rank_by == RankBy::Best { tr.t("fm.terms.role") } else { tr.t("staff.bestRole") }, Width::Px(210.0)).cell(move |i| {
+        let best = Column::new(best_label, Width::Px(role_w)).cell(move |i| {
             let Some(b) = data.best(rows[i] as usize) else { return cells::dash() };
             let name = table::cell_small(copy::role_name(tr, b.role)).style(theme::ink);
             if rank_by == RankBy::Best {
@@ -645,28 +804,68 @@ impl State {
             }
         });
         cols.push(if rank_by == RankBy::Best { best } else { best.sortable() });
-        for k in self.shown_attrs(ctx) {
+        let mut prev_group = None;
+        for (n, k) in self.shown_attrs(ctx).into_iter().enumerate() {
             let weight = weights.iter().find(|(a, _)| *a == k).map(|(_, w)| *w);
             let name = copy::attribute_name(tr, k);
             let tip = match weight {
                 Some(w) => tr.f("staff.list.attributeWeight", &[("label", s(name)), ("weight", num(w))]),
                 None => name,
             };
+            let group = k.def().group;
+            let first = prev_group != Some(group);
+            prev_group = Some(group);
+            let abbr = copy::attribute_abbr(tr, k);
+            let head = AttrHead { abbr: &abbr, strong: weight.is_some(), sorted: sorted_col == Some(n + 4), first };
+            let width = attr_width(&head, k, rows, data, mode);
             cols.push(
-                Column::new(copy::attribute_abbr(tr, k), Width::Px(60.0))
+                Column::new(abbr.clone(), Width::Px(width))
                     .center()
                     .sortable()
-                    .group(copy::attribute_group(tr, k.def().group))
+                    .group(copy::attribute_group(tr, group))
                     .tip(tip)
                     .strong(weight.is_some())
-                    .cell(move |i| cells::rating(member(i).attributes[k].as_ref(), mode, &t)),
+                    .border_start(first)
+                    .pad(ATTR_PAD)
+                    .cell(move |i| cells::rating_with_tip(tr, member(i).attributes[k].as_ref(), mode, &t)),
             );
+        }
+        if !TABLE_IN_PAGE && !dir.rtl {
+            cols.push(Column::new("", Width::Px(SCROLLBAR_ROOM)).pad(0.0));
+        }
+        // Extra room goes to every column by its width, as an auto-sized table spreads it.
+        let total: f32 = cols.iter().map(|c| if let Width::Px(w) = c.width { w } else { 0.0 }).sum();
+        if total > 0.0 && room > total {
+            let scale = room / total;
+            for c in &mut cols {
+                if let Width::Px(w) = c.width {
+                    c.width = Width::Px((w * scale).floor());
+                }
+            }
         }
         table::view(&self.table, rows.len(), cols, Message::Table, dir)
     }
 
-    /// "How staff are scored": the rating words and the role weights' source.
+    /// "How staff are scored" under the table (the website's section).
+    fn method_section<'a>(&'a self, ctx: &'a Ctx) -> Element<'a, Message> {
+        let title = widgets::section_title(ctx.tr.t("staff.list.method.title")).width(Length::Fill).align_x(ctx.dir.text_start());
+        column![title, self.method_body(ctx)].spacing(10).into()
+    }
+
+    /// "How staff are scored" in a dialog.
     fn method_view<'a>(&'a self, ctx: &'a Ctx) -> Element<'a, Message> {
+        let (tr, dir) = (&ctx.tr, ctx.dir);
+        let head = dir
+            .row([
+                widgets::section_title(tr.t("staff.list.method.title")).width(Length::Fill).align_x(dir.text_start()).into(),
+                widgets::button::icon(crate::icons::Icon::X, widgets::button::Kind::Icon, widgets::button::Size::Sm).on_press(Message::Method(false)).into(),
+            ])
+            .align_y(Alignment::Center);
+        column![head, self.method_body(ctx)].spacing(12).into()
+    }
+
+    /// The rating words and the role weights' source.
+    fn method_body<'a>(&'a self, ctx: &'a Ctx) -> Element<'a, Message> {
         let tr = &ctx.tr;
         let dir = ctx.dir;
         let t = copy::thresholds(ctx);
@@ -677,21 +876,54 @@ impl State {
                 dir.row([cells::rating(Some(&r), ValueMode::Words, &t), widgets::sm(format!("{} {}", b.word, copy::band_range(b.min, b.max))).into()]).spacing(6).align_y(Alignment::Center).into()
             })
             .collect();
-        let head = dir
-            .row([
-                widgets::section_title(tr.t("staff.list.method.title")).width(Length::Fill).align_x(dir.text_start()).into(),
-                widgets::button::icon(crate::icons::Icon::X, widgets::button::Kind::Icon, widgets::button::Size::Sm).on_press(Message::Method(false)).into(),
-            ])
-            .align_y(Alignment::Center);
         column![
-            head,
             widgets::para_muted(tr.t("staff.list.method.words"), dir).size(theme::SM),
-            dir.row(bands).spacing(16).wrap().vertical_spacing(8).align_x(dir.start()),
+            flow::flow(bands).spacing(16.0, 6.0).rtl(dir.rtl),
             rich::muted(tr.parts("staff.list.method.roles", &[]), vec![("link", Message::OpenUrl(FM_SCORING.into()))], ctx.colors(), theme::SM, dir),
         ]
         .spacing(12)
         .into()
     }
+}
+
+/// Pages up to this long size their columns to their text.
+const FIT_ROWS: usize = 200;
+
+/// A score cell: "20.0", the asterisk and the grade stamp.
+const SCORE_CELL: f32 = 100.0;
+
+/// Body cell padding of the attribute columns (`px-1`).
+const ATTR_PAD: f32 = 4.0;
+
+/// The table's padding in header cells.
+const HEADER_PAD: f32 = 10.0;
+
+/// An attribute column's header.
+struct AttrHead<'s> {
+    abbr: &'s str,
+    strong: bool,
+    sorted: bool,
+    /// First of its group (the group line at its start).
+    first: bool,
+}
+
+/// An attribute column as wide as its widest content, as the website's table sizes it: the header
+/// (with the sort arrow when sorted) or the widest rating on the page (every word or range for
+/// long pages), plus the group line.
+fn attr_width(head: &AttrHead, k: StaffAttributeKey, rows: &[u32], data: &StaffData, mode: ValueMode) -> f32 {
+    let font = if head.strong { fonts::BOLD } else { fonts::SEMIBOLD };
+    let header = cells::text_width(head.abbr, font, theme::TINY) + 2.0 * HEADER_PAD + if head.sorted { 16.0 } else { 0.0 };
+    let widest = if rows.len() <= FIT_ROWS {
+        rows.iter().filter_map(|&i| data.staff[i as usize].attributes[k].as_ref()).map(|r| cells::chip_width(&copy::rating_text(r, mode))).fold(0.0, f32::max)
+    } else {
+        STAFF_RATING_BANDS
+            .iter()
+            .map(|b| cells::chip_width(&copy::rating_text(&StaffRating { band: b, value: b.value, exact: false }, mode)))
+            .fold(0.0, f32::max)
+    };
+    // A dash for missing ratings.
+    let cell = widest.max(cells::text_width("\u{2013}", fonts::REGULAR, theme::SMALL)) + 2.0 * ATTR_PAD;
+    header.max(cell).ceil() + if head.first { 1.0 } else { 0.0 }
 }
 
 /// The screen's frame: centred, at most 1280 wide, filling the height (the table scrolls).

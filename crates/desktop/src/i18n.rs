@@ -95,6 +95,27 @@ impl Tr {
         }
     }
 
+    /// A date with a short month ("7 Dec 2026"), as the website's scan labels.
+    pub fn date_short(&self, iso: &str) -> String {
+        match scoutreporter_i18n::date::parse_iso_date(iso) {
+            Some((y, m, d)) => scoutreporter_i18n::date::format_short_date(self.locale(), y, m, d),
+            None => iso.to_string(),
+        }
+    }
+
+    /// A moment in local time as the website's `dateStyle: "medium", timeStyle: "short"` ("7 Dec
+    /// 2026, 16:19"; "scanned ..." on the Scans page).
+    pub fn date_time_medium(&self, iso: &str) -> String {
+        use chrono::{DateTime, Datelike, Local, Timelike};
+        match DateTime::parse_from_rfc3339(iso) {
+            Ok(t) => {
+                let l = t.with_timezone(&Local);
+                scoutreporter_i18n::date::format_medium_date_time(self.locale(), l.year(), l.month(), l.day(), l.hour(), l.minute())
+            }
+            Err(_) => self.date_short(iso),
+        }
+    }
+
     /// "1.4 GB" or "140 MB".
     pub fn bytes(&self, bytes: u64) -> String {
         if bytes >= 1_000_000_000 {
