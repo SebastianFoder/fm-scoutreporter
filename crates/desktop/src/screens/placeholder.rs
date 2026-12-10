@@ -6,7 +6,7 @@
 
 use iced::widget::canvas::{self, Geometry, LineDash, Path, Stroke};
 use iced::widget::text::Span;
-use iced::widget::{column, container, rich_text, span, stack};
+use iced::widget::{column, container, rich_text, span, stack, text};
 use iced::{Border, Element, Font, Length, Point, Rectangle, Renderer, Size, Theme, mouse};
 use scoutreporter_i18n::Part;
 
@@ -48,31 +48,50 @@ pub fn view<'a, M: Clone + 'static>(ctx: &'a Ctx, title: &str, intro: &str, empt
 /// (`rounded-md border border-dashed px-6 py-10`), `<kbd>` as a key cap and `<b>` in semibold.
 pub fn no_import<'a, M: 'a>(ctx: &Ctx, key: &str) -> Element<'a, M> {
     let c = ctx.colors();
+    // Text runs and key caps side by side in reading order: iced draws span backgrounds where
+    // unaligned left-to-right text would be, so a key cap is its own widget.
+    let mut items: Vec<Element<'a, M>> = Vec::new();
     let mut spans: Vec<Span<'static, (), Font>> = Vec::new();
     for p in &ctx.tr.parts(key, &[]) {
-        push(&mut spans, p, None, c);
+        push(&mut items, &mut spans, p, None, c);
     }
-    let message = rich_text(spans).size(theme::SM).width(Length::Fill).align_x(iced::widget::text::Alignment::Center);
-    let body = container(message).padding([40, 24]).width(Length::Fill);
+    flush(&mut items, &mut spans);
+    let message = ctx.dir.row(items).spacing(4).align_y(iced::Alignment::Center);
+    let body = container(message).padding([40, 24]).center_x(Length::Fill);
     let border = canvas::Canvas::new(Dashed).width(Length::Fill).height(Length::Fill);
     stack![body, border].width(Length::Fill).into()
 }
 
-/// Spans of a message part: plain text muted, `<b>` semibold, `<kbd>` a small key cap.
-fn push(out: &mut Vec<Span<'static, (), Font>>, part: &Part, tag: Option<&str>, c: &Colors) {
+fn flush<'a, M: 'a>(items: &mut Vec<Element<'a, M>>, spans: &mut Vec<Span<'static, (), Font>>) {
+    // The row's spacing stands in for the spaces around a key cap.
+    if let Some(first) = spans.first_mut() {
+        first.text = first.text.trim_start().to_string().into();
+    }
+    if let Some(last) = spans.last_mut() {
+        last.text = last.text.trim_end().to_string().into();
+    }
+    if !spans.is_empty() {
+        items.push(rich_text(std::mem::take(spans)).size(theme::SM).into());
+    }
+}
+
+/// A message part: plain text muted, `<b>` semibold, `<kbd>` a key cap (`rounded border
+/// border-line bg-surface px-1.5 text-[12px] font-semibold text-ink`).
+fn push<'a, M: 'a>(items: &mut Vec<Element<'a, M>>, spans: &mut Vec<Span<'static, (), Font>>, part: &Part, tag: Option<&str>, c: &Colors) {
     match part {
-        Part::Text(t) => out.push(match tag {
-            Some("kbd") => span(format!("\u{a0}{t}\u{a0}"))
-                .size(theme::TINY)
-                .font(fonts::SEMIBOLD)
-                .color(c.ink)
-                .background(c.surface)
-                .border(Border { color: c.line, width: 1.0, radius: 4.0.into() })
-                .padding([0, 2]),
+        Part::Text(t) if tag == Some("kbd") => {
+            flush(items, spans);
+            let cap = container(text(t.clone()).size(theme::TINY).font(fonts::SEMIBOLD).style(theme::ink)).padding([0, 6]).style(|t: &Theme| {
+                let c = theme::colors(t);
+                iced::widget::container::Style { background: Some(c.surface.into()), border: Border { color: c.line, width: 1.0, radius: 4.0.into() }, ..Default::default() }
+            });
+            items.push(cap.into());
+        }
+        Part::Text(t) => spans.push(match tag {
             Some("b" | "strong") => span(t.clone()).font(fonts::SEMIBOLD).color(c.ink),
             _ => span(t.clone()).font(fonts::REGULAR).color(c.muted),
         }),
-        Part::Tag(name, children) => children.iter().for_each(|p| push(out, p, Some(name.as_str()).or(tag), c)),
+        Part::Tag(name, children) => children.iter().for_each(|p| push(items, spans, p, Some(name.as_str()).or(tag), c)),
     }
 }
 
