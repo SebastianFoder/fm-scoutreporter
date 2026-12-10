@@ -166,10 +166,13 @@ choices (a checklist per screen); every screen usable with the keyboard.
 
 **Exit:** the installer test script passes every case.
 
-### Phase 5: beta, switch, clean up (medium, mostly waiting and fixing)
+### Phase 5: polish, test, switch, clean up (medium)
 
-- **Beta:** the native app as a GitHub *prerelease*. The Electron updater ignores prereleases, so only people
-  who download it by hand get it; everyone else stays on Electron. Run for at least two releases.
+Decided 2026-12-10: no public beta. The app gets a polish pass (an audit of every screen against the
+Electron app, then fixes), the user tests it, and then it ships.
+
+- **Polish:** fix what the audit finds before release.
+- **Test:** the user tests the release build on their own PC (with their own scans and settings).
 - **Switch:** publish the native app as a normal release. From that moment every Electron user is offered it
   through the Update button.
 - **Keep a way back for a while:** the last Electron installer stays linked on the download page.
@@ -216,7 +219,7 @@ offers it.
 ### Test matrix (optional)
 
 Decided 2026-12-10: no VM run. The release gate is the scripted installer test (a fake Electron install
-under a test registry key, run the way each updater version runs it), then the beta. The full matrix below
+under a test registry key, run the way each updater version runs it), then the user's own testing. The full matrix below
 stays as a checklist if a problem shows up in the field.
 
 On a clean Windows VM, for each of: desktop-v0.3.0 (oldest with Update, old arguments), v0.7.5 (last with old
@@ -238,7 +241,7 @@ that updater first. Only needed if the matrix finds a problem.
 - **No Update button, no automatic switch:** desktop-v0.1.0 and v0.2.0 users download the installer once, as
   they would today.
 - **No automatic rollback:** if the native app fails on someone's PC, the way back is the old Electron installer
-  on the download page. The beta period and the test matrix are what keep this rare.
+  on the download page. The polish pass, the user's testing and the installer test are what keep this rare.
 - **SmartScreen:** unchanged for updates. The app downloads the installer itself, so Windows does not mark it as
   downloaded from the internet and runs it without a prompt, as today. Fresh downloads from the website show
   the SmartScreen warning, as they do now (no certificate, see Decisions).
@@ -257,7 +260,7 @@ that updater first. Only needed if the matrix finds a problem.
 - **Reader correctness:** `scan-check` against C# reference scans on a paused save until the C# reader is deleted.
 - **Screens:** a per-screen checklist against the Electron app on the same scan; iced's test helpers for the
   table, settings and the scan flow where practical.
-- **Update path:** the scripted installer test, before the beta and before the switch.
+- **Update path:** the scripted installer test, before the switch.
 - **Smoke test on every release build:** start, load the sample scan, open every screen, search scan with FM
   running if available, quit.
 
@@ -291,7 +294,7 @@ full scan.
 | Right to left is manual in iced | The shared helper; an Arabic review pass per screen |
 | IME and text input for Japanese, Korean, Chinese | Tested in Phase 2 |
 | Screen reader support is weaker than the web's | Keyboard use everywhere; check iced's accessibility support at each upgrade |
-| The switch breaks someone's install or loses settings | Read-only settings import with fallback; scripted installer test; beta via prerelease; old installer kept on the download page |
+| The switch breaks someone's install or loses settings | Read-only settings import with fallback; scripted installer test; polish pass and the user's own testing; old installer kept on the download page |
 | A FM update moves memory offsets | Unchanged from today: the reader's re-pin process (`crates/reader/REPIN.md`) |
 
 ## Rough effort
@@ -303,4 +306,4 @@ full scan.
 | 2: shell and desktop-only screens | medium (about the size of the Tauri port) |
 | 3: feature screens | large (about 10k lines of UI, three parallel workstreams) |
 | 4: migration, installer, updater, CI | medium |
-| 5: beta, switch, clean up | medium, mostly elapsed time |
+| 5: polish, test, switch, clean up | medium |
