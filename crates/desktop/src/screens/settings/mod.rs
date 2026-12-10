@@ -9,6 +9,7 @@ pub mod app;
 pub mod colours;
 pub mod columns;
 pub mod look;
+pub mod profiles;
 pub mod weights;
 
 use iced::widget::column;

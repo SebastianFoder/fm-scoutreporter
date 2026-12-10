@@ -136,6 +136,7 @@ impl App {
         hotkey.set(settings.hotkey);
         let tray = settings.keep_running.then(|| tray::create(loc)).flatten();
 
+        let prefs = crate::prefs::Prefs::load(&store);
         let ctx = Ctx {
             dir: if tr.is_rtl() { Dir::RTL } else { Dir::LTR },
             tr,
@@ -154,6 +155,7 @@ impl App {
             paths,
             growth: Arc::new(Mutex::new(GrowthCache::new())),
             version,
+            prefs,
         };
         let mut app = App {
             ctx,
@@ -342,8 +344,9 @@ impl App {
         self.route = route;
         match route {
             Route::Growth => self.growth.refresh(&self.ctx).map(Message::Growth),
-            Route::Players if self.players.view != players::View::List => {
+            Route::Players => {
                 self.players.view = players::View::List;
+                self.players.shown(&self.ctx);
                 Task::none()
             }
             Route::BestXi => self.best_xi.shown(&self.ctx).map(Message::BestXi),
@@ -359,10 +362,18 @@ impl App {
                 self.route = Route::Players;
                 self.players.open(id).map(Message::Players)
             }
-            // MERGE: the Players screen applies the position, role and reference filters.
-            Request::FindTargets { .. } => self.navigate(Route::Players),
-            // MERGE: the Players screen opens its compare view with these players.
-            Request::ComparePlayers { .. } => self.navigate(Route::Players),
+            Request::PlayersSearch(q) => {
+                self.route = Route::Players;
+                self.players.search(&q, &self.ctx).map(Message::Players)
+            }
+            Request::ComparePlayers(q) => {
+                self.route = Route::Players;
+                self.players.compare_query(&q).map(Message::Players)
+            }
+            Request::OpenSettings(tab) => {
+                self.route = Route::Settings;
+                self.update(Message::Settings(settings::Message::Tab(tab)))
+            }
             Request::TryInSquad(id) => {
                 self.route = Route::Squad;
                 self.squad.try_player(id, &self.ctx).map(Message::Squad)
@@ -726,7 +737,7 @@ impl App {
                 Some(nav) => self.growth.nav(nav).map(Message::Growth),
                 None => Task::none(),
             },
-            Route::Players => self.players.key(&key).map(Message::Players),
+            Route::Players => self.players.key(&key, &self.ctx).map(Message::Players),
             Route::Staff => self.staff.key(&key).map(Message::Staff),
             Route::Backroom => self.backroom.key(&key).map(Message::Backroom),
             Route::BestXi => self.best_xi.key(&key, &mut self.ctx).map(Message::BestXi),
@@ -797,6 +808,36 @@ impl App {
             // The staff screens' own commands (see their `automation`).
             "staff" => self.staff.automation(arg).map_or(Task::none(), |m| self.update(Message::Staff(m))),
             "backroom" => self.backroom.automation(arg, &self.ctx).map_or(Task::none(), |m| self.update(Message::Backroom(m))),
+            // Players: a list query, a compare query, a profile, the active weight profile.
+            "query" => self.request(Request::PlayersSearch(arg.to_string())),
+            "compare" => self.request(Request::ComparePlayers(arg.to_string())),
+            "open" => self.request(Request::OpenPlayer(arg.to_string())),
+            // Set a web-app key (`store weightProfiles {...}`) and reload the shared settings.
+            "store" => {
+                let (key, value) = arg.split_once(' ').unwrap_or((arg, ""));
+                self.ctx.store.set(key, value);
+                let revs = (self.ctx.prefs.weights_rev, self.ctx.prefs.highlights_rev, self.ctx.prefs.colours_rev);
+                self.ctx.prefs = crate::prefs::Prefs::load(&self.ctx.store);
+                (self.ctx.prefs.weights_rev, self.ctx.prefs.highlights_rev, self.ctx.prefs.colours_rev) = (revs.0 + 1, revs.1 + 1, revs.2 + 1);
+                Task::none()
+            }
+            "benchlist" => {
+                let n: u32 = arg.parse().unwrap_or(50);
+                let ms = self.players.list.bench(&self.ctx, iced::Size::new(1440.0, 860.0), n);
+                eprintln!("[bench] player list widgets: {ms:.2} ms each over {n}");
+                Task::none()
+            }
+            "weights" => {
+                let started = Instant::now();
+                let mut config = self.ctx.prefs.weights.clone();
+                config.active_id = arg.to_string();
+                self.ctx.set_weight_config(config);
+                if self.route == Route::Players {
+                    std::hint::black_box(self.players.list.derived(&self.ctx));
+                }
+                eprintln!("[timing] weight profile {arg}: {:.1} ms to rescore", started.elapsed().as_secs_f64() * 1000.0);
+                Task::none()
+            }
             "close" => self.window.map_or(Task::none(), |id| self.update(Message::CloseRequested(id))),
             "show" => self.show_window(),
             // Change settings.json: `setting {"keepRunning":false}`.
@@ -828,14 +869,20 @@ impl App {
                 eprintln!("[bench] view of {:?}: {:.2} ms each over {n}", self.route, started.elapsed().as_secs_f64() * 1000.0 / n as f64);
                 Task::none()
             }
-            // Print what Best XI or Squad analysis shows, to compare with the Electron app.
+            // Print what Best XI, Squad analysis or the player list shows, to compare with the Electron app.
             "dump" => {
                 match self.route {
                     Route::BestXi => eprintln!("[dump] best xi
 {}", self.best_xi.describe(&self.ctx)),
                     Route::Squad => eprintln!("[dump] squad
 {}", self.squad.describe()),
-                    _ => {}
+                    // The first n rows of the player list.
+                    _ => {
+                        for line in self.players.list.dump(&self.ctx, arg.parse().unwrap_or(100)) {
+                            eprintln!("[dump] {line}");
+                        }
+                        eprintln!("[dump] end");
+                    }
                 }
                 Task::none()
             }

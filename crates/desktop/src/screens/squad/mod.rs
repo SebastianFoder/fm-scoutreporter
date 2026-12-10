@@ -21,6 +21,7 @@ use iced::widget::{column, container};
 use iced::{Alignment, Element, Length, Task};
 use scoutreporter_core::best_xi::formations::slot_label;
 use scoutreporter_core::best_xi::roles::{Role, resolve_role};
+use scoutreporter_core::url_params::UrlParams;
 
 use self::compute::{ScoutPool, SquadComputed, SquadInput, SquadSettings, compute};
 use crate::ctx::Ctx;
@@ -209,14 +210,29 @@ impl State {
                 let Some(c) = &self.computed else { return Action::none() };
                 let Some(u) = c.upgrades.as_ref().and_then(|u| u.get(k)) else { return Action::none() };
                 let i = u.indices[0];
-                Action::request(Request::FindTargets { slot: c.slots[i].slot, role: c.roles[i].id.clone(), reference: u.starter.as_ref().map(|s| s.id.clone()) })
+                // `targetSearchHref`: the slot's natural position, its role, the starter as the reference.
+                let slot = c.slots[i].slot.as_str();
+                let mut q = UrlParams::new();
+                q.set("pos", slot);
+                q.set("slot", slot);
+                q.set("role", &c.roles[i].id);
+                if let Some(st) = &u.starter {
+                    q.set("ref", &st.id);
+                }
+                Action::request(Request::PlayersSearch(q.to_string()))
             }
             Message::Compare(k, id) => {
                 let Some(c) = &self.computed else { return Action::none() };
                 let Some(u) = c.upgrades.as_ref().and_then(|u| u.get(k)) else { return Action::none() };
                 let Some(st) = &u.starter else { return Action::none() };
                 let i = u.indices[0];
-                Action::request(Request::ComparePlayers { ids: vec![st.id.clone(), id], slot: c.slots[i].slot, role: c.roles[i].id.clone() })
+                // `compareHref`: the starter and the candidate on the slot's role, the starter as the reference.
+                let mut q = UrlParams::new();
+                q.set("ids", &format!("{},{id}", st.id));
+                q.set("slot", c.slots[i].slot.as_str());
+                q.set("role", &c.roles[i].id);
+                q.set("ref", &st.id);
+                Action::request(Request::ComparePlayers(q.to_string()))
             }
             Message::Computed(req, c) => {
                 if req == self.request {

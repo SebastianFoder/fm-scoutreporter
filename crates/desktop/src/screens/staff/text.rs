@@ -2,14 +2,13 @@
 //! in the language (core keeps them in English; FM's own role names come from `fm.staffRoles`, the
 //! coaching-group coaches from `staff.roles.names`), scores, rating texts and descriptions.
 
-use scoutreporter_core::settings::{ColourConfig, Thresholds};
+use scoutreporter_core::settings::Thresholds;
 use scoutreporter_core::staff::staff_attributes::{StaffAttributeGroup, StaffAttributeKey, StaffRating, band_for_value};
 use scoutreporter_core::staff::staff_roles::{StaffRole, StaffRoleGroup, StaffRoleScore};
 use scoutreporter_core::util::js_number_string;
 
 use crate::ctx::Ctx;
 use crate::i18n::{Tr, num, s};
-use crate::store::keys;
 
 /// How attribute cells read: FM26's words, or the 1-20 range.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
@@ -20,9 +19,8 @@ pub enum ValueMode {
 }
 
 /// The active attribute colour profile's thresholds.
-// MERGE: use the Ctx accessor (Players workstream) once it exists.
 pub fn thresholds(ctx: &Ctx) -> Thresholds {
-    ColourConfig::load(ctx.store.get(keys::ATTRIBUTE_COLOR_PROFILES)).thresholds()
+    ctx.thresholds()
 }
 
 /// "coach-set-pieces" -> "setPieces": the coaching role's key in `fm.coachingGroups`.

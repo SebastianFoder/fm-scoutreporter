@@ -20,6 +20,19 @@ fn band_colors(theme: &Theme, band: AttributeBand) -> Band {
     }
 }
 
+/// A cell for a band with any text (the colour settings' samples).
+pub fn cell_text<'a, M: 'a>(label: String, band: AttributeBand, width: f32, height: f32) -> Element<'a, M> {
+    container(text(label).size(13).font(fonts::SEMIBOLD).style(move |t: &Theme| text::Style { color: Some(band_colors(t, band).ink) }))
+        .center_x(Length::Fixed(width))
+        .center_y(Length::Fixed(height))
+        .style(move |t: &Theme| container::Style {
+            background: Some(band_colors(t, band).fill.into()),
+            border: Border { radius: 3.0.into(), ..Default::default() },
+            ..Default::default()
+        })
+        .into()
+}
+
 /// The cell: `value` centred on its band's fill, `width` x `height` px. 0 shows as "-".
 pub fn cell<'a, M: 'a>(value: u8, thresholds: &Thresholds, estimated: bool, width: f32, height: f32) -> Element<'a, M> {
     let band = band_for_value(value as f64, thresholds);

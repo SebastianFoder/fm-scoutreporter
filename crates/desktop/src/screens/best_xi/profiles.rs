@@ -4,33 +4,31 @@
 use std::sync::Arc;
 
 use scoutreporter_core::best_xi::roles::{Role, short_role};
-use scoutreporter_core::settings::{load_weight_config, profile_name as core_profile_name};
+use scoutreporter_core::settings::profile_name as core_profile_name;
 use scoutreporter_core::weights::{BuiltIn, WeightProfile};
 
 use crate::ctx::Ctx;
 use crate::i18n::Tr;
-use crate::store::keys;
 
-/// Every weight profile, read once per change of the stored value.
+/// Every weight profile, copied once per change of the shared settings.
 #[derive(Clone, Debug, Default)]
 pub struct Profiles {
-    /// The stored value they were read from (None: never read).
-    raw: Option<Option<String>>,
+    /// The settings revision (`ctx.prefs.weights_rev`) they were copied at (None: never).
+    rev: Option<u64>,
     pub list: Arc<Vec<WeightProfile>>,
     /// Bumped on every change (role scores cached per version).
     pub version: u64,
 }
 
 impl Profiles {
-    /// Read the profiles again if the stored value changed; true when it did.
+    /// Copy the profiles again if the weight settings changed; true when they did.
     pub fn refresh(&mut self, ctx: &Ctx) -> bool {
-        // MERGE: use the Ctx accessor for the weight profiles (and its change marker) instead.
-        let raw = ctx.store.get(keys::WEIGHT_PROFILES).map(str::to_string);
-        if self.raw.as_ref() == Some(&raw) {
+        let rev = ctx.prefs.weights_rev;
+        if self.rev == Some(rev) {
             return false;
         }
-        self.list = Arc::new(load_weight_config(raw.as_deref()).profiles);
-        self.raw = Some(raw);
+        self.list = Arc::new(ctx.weight_profiles().to_vec());
+        self.rev = Some(rev);
         self.version += 1;
         true
     }

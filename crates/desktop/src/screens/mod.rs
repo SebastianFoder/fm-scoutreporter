@@ -14,7 +14,6 @@ pub mod staff;
 
 use iced::Task;
 use scoutreporter_core::desktop::bridge::{SnapshotLoadMode, SnapshotPatch};
-use scoutreporter_core::position_slots::PositionSlot;
 use scoutreporter_i18n::Locale;
 use scoutreporter_reader::ScanScope;
 
@@ -58,12 +57,13 @@ pub enum Request {
     Navigate(Route),
     /// Show a player (Players' profile, Phase 3) by Unique ID.
     OpenPlayer(String),
-    /// Players searched for targets at a squad position: its natural position, its role, and the
-    /// starter as the reference (Squad's "Find targets", `/players?pos=&slot=&role=&ref=`).
-    FindTargets { slot: PositionSlot, role: String, reference: Option<String> },
-    /// Compare players on a slot's role, the first as the reference (`/players/compare?ids=..`).
-    ComparePlayers { ids: Vec<String>, slot: PositionSlot, role: String },
-    /// Try a scouted player in the squad (Squad analysis' trial, `/squad?trial=<id>`).
+    /// The player list with a web-app list query ("pos=DC&slot=DC&role=fm27-cb&ref=123").
+    PlayersSearch(String),
+    /// Compare players with a web-app compare query ("ids=1,2&slot=DC&role=fm27-cb&ref=1").
+    ComparePlayers(String),
+    /// Settings at a tab (Players' Weights and Columns buttons).
+    OpenSettings(settings::Tab),
+    /// Try a player in the squad (Squad's `?trial=<id>`).
     TryInSquad(String),
     StartScan(ScanScope),
     LoadSample,
