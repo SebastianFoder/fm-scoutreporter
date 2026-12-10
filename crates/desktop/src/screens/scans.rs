@@ -122,7 +122,7 @@ impl State {
             theme::TEXT,
             dir,
         );
-        col = col.push(page_header(tr.t("desktop.home.title"), Some(intro), Some(scan_button(ctx, Variant::Page, Message::Scan)), dir));
+        col = col.push(page_header(tr.t("desktop.home.title"), Some(intro), None, dir));
 
         if ctx.scan.running {
             let p = ctx.scan.progress.as_ref();
