@@ -37,6 +37,8 @@ pub mod keys {
     pub const SCOUTING: &str = "scoutReporterScouting";
     pub const PLAYERS_SHOW_MY_CLUB: &str = "playersShowMyClub";
     pub const STAFF_SHOW_MY_CLUB: &str = "staffShowMyClub";
+    /// When the Electron app's settings were copied in (electron_import.rs); set once.
+    pub const ELECTRON_IMPORT: &str = "desktopElectronImport";
 }
 
 #[derive(Debug, Default)]

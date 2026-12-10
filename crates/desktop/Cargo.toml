@@ -36,6 +36,8 @@ png = "0.17"
 # Windows' own TLS and certificate store (no bundled crypto library).
 ureq = { version = "3", default-features = false, features = ["native-tls-no-default", "gzip"] }
 sha2 = "0.10"
+# Snappy blocks in the Electron app's Local Storage (LevelDB), read once on the first start.
+snap = "1"
 
 [features]
 # Test automation through a command file (SR_AUTOMATION); never in user builds.

@@ -7,12 +7,14 @@
 //! - `widgets`: the shared widgets (table, buttons, segmented control, panels, grade, pitch, ...).
 //! - `ctx`: the app-wide state screens read; `datasets`: players, squad and staff from a scan.
 //! - `theme`, `fonts`, `icons`, `i18n`, `rtl`: the look, the copy and right to left.
-//! - `store`: the web app's localStorage keys in a JSON file.
+//! - `store`: the web app's localStorage keys in a JSON file; `electron_import`: the Electron
+//!   app's settings copied in on the first start.
 //! - `scan`, `update`, `paths`, `locale`, `tray`, `platform`, `work`: the native side.
 
 pub mod app;
 pub mod ctx;
 pub mod datasets;
+pub mod electron_import;
 pub mod fonts;
 pub mod i18n;
 pub mod icons;

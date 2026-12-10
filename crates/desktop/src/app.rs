@@ -121,7 +121,8 @@ impl App {
     /// The first state and the tasks that run at start.
     pub fn boot(paths: AppPaths) -> (App, Task<Message>) {
         let settings = load_settings(&paths.settings_file());
-        let store = LocalStore::open(&paths.user_data);
+        let mut store = LocalStore::open(&paths.user_data);
+        crate::electron_import::import_once(&paths.user_data, &mut store);
         let system_languages = locale::system_languages();
         let loc = locale::resolve(settings.language.as_deref(), &system_languages);
         fonts::set_language(locale::font_language(loc));
