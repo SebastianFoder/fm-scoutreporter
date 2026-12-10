@@ -15,7 +15,6 @@ use super::compute::SquadComputed;
 use crate::ctx::Ctx;
 use crate::i18n::num;
 use crate::screens::best_xi::ui::{self, delta, fixed, ltr};
-use crate::widgets::grade::{StampSize, stamp};
 use crate::widgets::{button, hr, panel};
 use crate::{fonts, theme};
 
@@ -47,7 +46,7 @@ pub fn view<'a>(ctx: &'a Ctx, comp: &'a SquadComputed, open: &'a HashSet<&'stati
         container(e).width(widths[i]).padding([6, 12]).align_x(if i == 3 { dir.end() } else { dir.start() }).into()
     };
     let th = |i: usize, label: String, title: Option<String>| -> Element<'a, Message> {
-        let t: Element<'a, Message> = text(label).size(theme::SMALL).font(fonts::SEMIBOLD).style(theme::muted).into();
+        let t: Element<'a, Message> = ui::th(label).into();
         cell(i, match title {
             Some(tt) => ui::tip(t, tt),
             None => t,
@@ -116,7 +115,10 @@ fn member_row<'a>(ctx: &'a Ctx, comp: &'a SquadComputed, m: &'a SquadMember, sho
     ]
     .spacing(1);
     let score: Element<'a, Message> = match m.score {
-        Some(sc) => dir.row([stamp(sc, StampSize::Sm), text(fixed(tr, sc, 1)).size(theme::SM).into()]).spacing(6).align_y(Alignment::Center).into(),
+        Some(sc) => {
+            let label = spot.map_or_else(|| tr.t("squad.rest.score"), |sp| tr.f("squad.rest.scoreAt", &[("spot", crate::i18n::s(sp.as_str()))]));
+            dir.row([ui::stamp_tip(tr, sc, Some(&label)), text(fixed(tr, sc, 1)).size(theme::SM).into()]).spacing(6).align_y(Alignment::Center).into()
+        }
         None => dash(),
     };
     let mut cells = vec![
@@ -130,7 +132,7 @@ fn member_row<'a>(ctx: &'a Ctx, comp: &'a SquadComputed, m: &'a SquadMember, sho
             Some(p) => {
                 let t = text(fixed(tr, p, 1)).size(theme::SM);
                 let t = if m.status == MemberStatus::Prospect { t.font(fonts::SEMIBOLD).style(theme::positive_text) } else { t };
-                dir.row([stamp(p, StampSize::Sm), t.into()]).spacing(6).align_y(Alignment::Center).into()
+                dir.row([ui::stamp_tip(tr, p, Some(&tr.t("squad.rest.atFullPotential"))), t.into()]).spacing(6).align_y(Alignment::Center).into()
             }
             None => dash(),
         };

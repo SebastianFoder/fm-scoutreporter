@@ -24,7 +24,7 @@ pub fn view<'a>(ctx: &'a Ctx, comp: &'a SquadComputed) -> Element<'a, Message> {
         container(e).width(widths[i]).padding([8, 12]).align_x(if i == 3 { dir.end() } else { dir.start() }).into()
     };
     let th = |i: usize, key: &str, title: Option<&str>| -> Element<'a, Message> {
-        let t: Element<'a, Message> = text(tr.t(key)).size(theme::SMALL).font(fonts::SEMIBOLD).style(theme::muted).into();
+        let t: Element<'a, Message> = ui::th(tr.t(key)).into();
         cell(i, match title {
             Some(k) => ui::tip(t, tr.t(k)),
             None => t,

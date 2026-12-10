@@ -17,7 +17,7 @@ use std::sync::{Arc, Mutex};
 use std::time::Instant;
 
 use iced::keyboard::Key;
-use iced::widget::{column, container};
+use iced::widget::{column, container, responsive};
 use iced::{Alignment, Element, Length, Task};
 use scoutreporter_core::best_xi::formations::slot_label;
 use scoutreporter_core::best_xi::roles::{Role, resolve_role};
@@ -25,12 +25,14 @@ use scoutreporter_core::url_params::UrlParams;
 
 use self::compute::{ScoutPool, SquadComputed, SquadInput, SquadSettings, compute};
 use crate::ctx::Ctx;
+use crate::icons::Icon;
 use crate::datasets::PlayersData;
 use crate::i18n::num;
 use crate::screens::best_xi::basis::{self, ScoreBasis};
 use crate::screens::best_xi::formation::{self, Change, Editor};
 use crate::screens::best_xi::profiles::Profiles;
-use crate::screens::best_xi::ui::{self, Ico, ltr};
+use crate::screens::best_xi::ui::{self, ltr};
+use crate::screens::players::panel::{self as player_panel, Panel, Scoring};
 use crate::screens::{Action, Request, Route};
 use crate::store::keys;
 use crate::widgets::button::{Kind, Size};
@@ -61,6 +63,8 @@ pub struct State {
     busy: bool,
     request: u64,
     computed_for: Option<(u64, u64)>,
+    /// The player side panel (a click on a player).
+    panel: Panel,
 }
 
 #[derive(Clone, Debug)]
@@ -79,7 +83,9 @@ pub enum Message {
     FindTargets(usize),
     Compare(usize, String),
     Computed(u64, Arc<SquadComputed>),
+    /// Show a player in the side panel.
     OpenPlayer(String),
+    Panel(player_panel::Message),
     Go(Route),
 }
 
@@ -175,6 +181,7 @@ impl State {
                     self.changed(ctx).into()
                 }
                 Change::GoPlayers => Action::request(Request::Navigate(Route::Players)),
+                Change::ScrollMenu(y) => Change::scroll_task(y).into(),
                 Change::None => Action::none(),
             },
             Message::Shown(s) => {
@@ -241,7 +248,8 @@ impl State {
                 }
                 Action::none()
             }
-            Message::OpenPlayer(id) => Action::request(Request::OpenPlayer(id)),
+            Message::OpenPlayer(id) => Action::task(self.panel.open(id, Scoring::Fm27)),
+            Message::Panel(m) => self.panel.update(m).map(Message::Panel),
             Message::Go(r) => Action::request(Request::Navigate(r)),
         }
     }
@@ -255,6 +263,7 @@ impl State {
 
     pub fn datasets_changed(&mut self, ctx: &Ctx) -> Task<Message> {
         self.ensure_loaded(ctx);
+        self.panel.datasets_changed(ctx);
         self.focus = None;
         self.compute(ctx)
     }
@@ -268,12 +277,17 @@ impl State {
     /// Keys no text field took: the formation editor's.
     pub fn key(&mut self, key: &Key, ctx: &mut Ctx) -> Task<Message> {
         self.ensure_loaded(ctx);
-        match self.editor.key(key, &self.settings.slots) {
+        // Escape closes the player panel first.
+        if self.panel.key(key) {
+            return Task::none();
+        }
+        match self.editor.key(key, &self.settings.slots, ctx) {
             Some(Change::Slots(slots)) => {
                 self.settings.slots = slots;
                 self.focus = None;
                 self.changed(ctx)
             }
+            Some(Change::ScrollMenu(y)) => Change::scroll_task(y),
             _ => Task::none(),
         }
     }
@@ -312,6 +326,16 @@ impl State {
     }
 
     pub fn view<'a>(&'a self, ctx: &'a Ctx) -> Element<'a, Message> {
+        if squad(ctx).is_none() {
+            return self.page(ctx, 0.0);
+        }
+        // The website's layout follows the window's width (Tailwind's lg and xl breakpoints).
+        let screen = responsive(move |size| self.page(ctx, size.width));
+        self.panel.view(ctx, screen, Message::Panel)
+    }
+
+    /// The page for a window `width` px wide.
+    fn page<'a>(&'a self, ctx: &'a Ctx, width: f32) -> Element<'a, Message> {
         let tr = &ctx.tr;
         let dir = ctx.dir;
         let header = page_header(tr.t("squad.title"), Some(widgets::para_muted(tr.t("squad.intro"), dir).size(theme::TEXT).into()), None, dir);
@@ -321,15 +345,20 @@ impl State {
             col = col.push(panel(container(empty).center_x(Length::Fill)).padding([40, 24]));
             return page(col, 1280.0);
         };
-        let setup = container(self.setup(ctx, &sq)).width(Length::Fixed(320.0));
-        col = col.push(dir.row([setup.into(), container(self.main(ctx)).width(Length::Fill).into()]).spacing(20).align_y(Alignment::Start));
+        let main = container(self.main(ctx, width >= ui::XL)).width(Length::Fill);
+        col = if width >= ui::LG {
+            let setup = container(self.setup(ctx, &sq)).width(Length::Fixed(ui::SETUP_W));
+            col.push(dir.row([setup.into(), main.into()]).spacing(20).align_y(Alignment::Start))
+        } else {
+            col.push(column![self.setup(ctx, &sq), main].spacing(20))
+        };
         page(col, 1280.0)
     }
 
     fn setup<'a>(&'a self, ctx: &'a Ctx, sq: &PlayersData) -> Element<'a, Message> {
         let tr = &ctx.tr;
         let dir = ctx.dir;
-        let reset: Element<'a, Message> = ui::icon_button(Ico::RotateCcw, tr.t("squad.setup.reset"), Kind::Ghost, Size::Sm, dir).on_press(Message::Reset).into();
+        let reset: Element<'a, Message> = ui::icon_button(Icon::RotateCcw, tr.t("squad.setup.reset"), Kind::Ghost, Size::Sm, dir).on_press(Message::Reset).into();
         let mut body = column![basis::toggle(ctx, self.basis(ctx), Message::Basis, Self::has_potential(ctx), "Squad Hidden Attributes")].spacing(14).padding([14, 16]);
         // A scan has no squad status column: loans can be counted when the scan lists any.
         let loans = sq.source.loaned_out.as_ref().map_or(0, Vec::len);
@@ -344,7 +373,7 @@ impl State {
         panel(column![ui::panel_head(tr.t("squad.setup.title"), vec![], Some(reset), dir), body, hr(), editor]).into()
     }
 
-    fn main<'a>(&'a self, ctx: &'a Ctx) -> Element<'a, Message> {
+    fn main<'a>(&'a self, ctx: &'a Ctx, wide: bool) -> Element<'a, Message> {
         let tr = &ctx.tr;
         let dir = ctx.dir;
         let mut col = column![].spacing(16).width(Length::Fill);
@@ -371,7 +400,7 @@ impl State {
             _ => {}
         }
         let focus = self.focus.filter(|f| *f < c.slots.len());
-        col = col.push(overview::view(ctx, c, self.shown, focus));
+        col = col.push(overview::view(ctx, c, self.shown, focus, wide));
         col = col.push(depth::view(ctx, c));
         let show_potential = Self::has_potential(ctx) && !c.potential_basis;
         if let Some(r) = rest::view(ctx, c, &self.open, show_potential) {

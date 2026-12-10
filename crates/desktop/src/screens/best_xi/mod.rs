@@ -9,6 +9,7 @@
 pub mod basis;
 pub mod compute;
 pub mod formation;
+pub mod menu;
 pub mod pitch;
 pub mod profiles;
 #[cfg(test)]
@@ -20,7 +21,7 @@ use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 
 use iced::keyboard::Key;
-use iced::widget::{column, container, pick_list, text, text_input};
+use iced::widget::{column, container, pick_list, responsive, scrollable, text, text_input};
 use iced::{Alignment, Element, Length, Task};
 use scoutreporter_core::best_xi::formations::slot_label;
 use scoutreporter_core::best_xi::money::{Valuation, format_money, parse_budget_input};
@@ -31,10 +32,12 @@ use self::compute::{Outcome, PlayerIndex, ScoreCache, SolveInput, XiSettings, bu
 use self::formation::{Change, Editor};
 use self::pitch::{Lineup, LineupEntry};
 use self::profiles::{Profiles, role_name};
-use self::ui::{Ico, fixed, ltr};
+use self::ui::{fixed, ltr};
 use crate::ctx::Ctx;
+use crate::icons::Icon;
 use crate::datasets::PlayersData;
 use crate::i18n::{num, s};
+use crate::screens::players::panel::{self as player_panel, Panel, Scoring};
 use crate::screens::{Action, Request, Route};
 use crate::store::keys;
 use crate::widgets::button::{Kind, Size};
@@ -43,6 +46,8 @@ use crate::{fonts, icons, theme, work};
 
 /// Wait this long after typing a budget before solving.
 const DEBOUNCE: Duration = Duration::from_millis(250);
+/// The result table's narrowest width; narrower space scrolls it sideways.
+const TABLE_MIN: f32 = 710.0;
 
 /// What the worker keeps between solves: the index and role scores of one import and profile set.
 #[derive(Default)]
@@ -77,6 +82,8 @@ pub struct State {
     typing: u64,
     /// The inputs of the last solve (import generation and profile version), to tell when to solve again.
     solved_for: Option<(u64, u64)>,
+    /// The player side panel (a click on a player).
+    panel: Panel,
 }
 
 #[derive(Clone, Debug)]
@@ -93,7 +100,9 @@ pub enum Message {
     Allow(String),
     ClearExcluded,
     Solved(u64, Arc<Solved>),
+    /// Show a player in the side panel.
     OpenPlayer(String),
+    Panel(player_panel::Message),
     Go(Route),
 }
 
@@ -224,6 +233,7 @@ impl State {
                     self.changed(ctx).into()
                 }
                 Change::GoPlayers => Action::request(Request::Navigate(Route::Players)),
+                Change::ScrollMenu(y) => Change::scroll_task(y).into(),
                 Change::None => Action::none(),
             },
             Message::Exclude(id) => {
@@ -247,7 +257,8 @@ impl State {
                 }
                 Action::none()
             }
-            Message::OpenPlayer(id) => Action::request(Request::OpenPlayer(id)),
+            Message::OpenPlayer(id) => Action::task(self.panel.open(id, Scoring::Fm27)),
+            Message::Panel(m) => self.panel.update(m).map(Message::Panel),
             Message::Go(r) => Action::request(Request::Navigate(r)),
         }
     }
@@ -267,6 +278,7 @@ impl State {
     /// New datasets were loaded (a new scan: excluded players are cleared, as after an import).
     pub fn datasets_changed(&mut self, ctx: &Ctx) -> Task<Message> {
         self.ensure_loaded(ctx);
+        self.panel.datasets_changed(ctx);
         if !self.settings.excluded.is_empty() && self.solved_for.is_some_and(|(g, _)| g != ctx.data.generation) {
             self.settings.excluded.clear();
         }
@@ -282,11 +294,16 @@ impl State {
     /// Keys no text field took: the formation editor's.
     pub fn key(&mut self, key: &Key, ctx: &mut Ctx) -> Task<Message> {
         self.ensure_loaded(ctx);
-        match self.editor.key(key, &self.settings.slots) {
+        // Escape closes the player panel first.
+        if self.panel.key(key) {
+            return Task::none();
+        }
+        match self.editor.key(key, &self.settings.slots, ctx) {
             Some(Change::Slots(slots)) => {
                 self.settings.slots = slots;
                 self.changed(ctx)
             }
+            Some(Change::ScrollMenu(y)) => Change::scroll_task(y),
             _ => Task::none(),
         }
     }
@@ -312,21 +329,35 @@ impl State {
     }
 
     pub fn view<'a>(&'a self, ctx: &'a Ctx) -> Element<'a, Message> {
+        if ctx.data.players.is_empty() {
+            return self.page(ctx, None);
+        }
+        // The website's layout follows the window's width (Tailwind's lg and xl breakpoints).
+        let screen = responsive(move |size| self.page(ctx, Some(size.width)));
+        self.panel.view(ctx, screen, Message::Panel)
+    }
+
+    /// The page for a window `width` px wide (None: no import).
+    fn page<'a>(&'a self, ctx: &'a Ctx, width: Option<f32>) -> Element<'a, Message> {
         let tr = &ctx.tr;
         let dir = ctx.dir;
-        let back: Element<'a, Message> = ui::icon_button(if dir.rtl { Ico::ArrowRight } else { Ico::ArrowLeft }, tr.t("fm.terms.players"), Kind::Outline, Size::Md, dir)
+        let back: Element<'a, Message> = ui::icon_button(if dir.rtl { Icon::ArrowRight } else { Icon::ArrowLeft }, tr.t("fm.terms.players"), Kind::Outline, Size::Md, dir)
             .on_press(Message::Go(Route::Players))
             .into();
         let header = page_header(tr.t("fm.terms.bestXi"), Some(widgets::para_muted(tr.t("bestXi.intro"), dir).size(theme::TEXT).into()), Some(back), dir);
         let mut col = column![header].spacing(20).width(Length::Fill);
-        if ctx.data.players.is_empty() {
+        let Some(width) = width else {
             let empty = rich::muted(tr.parts("bestXi.noImport.desktop", &[]), vec![], ctx.colors(), theme::SM, dir);
             col = col.push(panel(container(empty).center_x(Length::Fill)).padding([40, 24]));
             return page(col, 1280.0);
-        }
-        let setup = container(self.setup(ctx)).width(Length::Fixed(320.0));
-        let results = container(self.results(ctx)).width(Length::Fill);
-        col = col.push(dir.row([setup.into(), results.into()]).spacing(20).align_y(Alignment::Start));
+        };
+        let results = container(self.results(ctx, width >= ui::XL)).width(Length::Fill);
+        col = if width >= ui::LG {
+            let setup = container(self.setup(ctx)).width(Length::Fixed(ui::SETUP_W));
+            col.push(dir.row([setup.into(), results.into()]).spacing(20).align_y(Alignment::Start))
+        } else {
+            col.push(column![self.setup(ctx), results].spacing(20))
+        };
         page(col, 1280.0)
     }
 
@@ -365,7 +396,7 @@ impl State {
             Message::IncludeUnknown,
             dir,
         );
-        let reset: Element<'a, Message> = ui::icon_button(Ico::RotateCcw, tr.t("bestXi.setup.reset"), Kind::Ghost, Size::Sm, dir).on_press(Message::Reset).into();
+        let reset: Element<'a, Message> = ui::icon_button(Icon::RotateCcw, tr.t("bestXi.setup.reset"), Kind::Ghost, Size::Sm, dir).on_press(Message::Reset).into();
         let body = column![
             column![budgets, budget_hint].spacing(6),
             ui::labelled(tr.t("bestXi.setup.valuation"), valuation, dir),
@@ -378,7 +409,7 @@ impl State {
         panel(column![ui::panel_head(tr.t("bestXi.setup.title"), vec![], Some(reset), dir), body, hr(), editor]).into()
     }
 
-    fn results<'a>(&'a self, ctx: &'a Ctx) -> Element<'a, Message> {
+    fn results<'a>(&'a self, ctx: &'a Ctx, wide: bool) -> Element<'a, Message> {
         let tr = &ctx.tr;
         let dir = ctx.dir;
         let currency = self.currency();
@@ -424,7 +455,7 @@ impl State {
             }
             Some(Outcome::Ok { .. }) => {
                 if let Some(s) = &self.solved {
-                    col = col.push(self.result_panel(ctx, s, min.value, max.value));
+                    col = col.push(self.result_panel(ctx, s, min.value, max.value, wide));
                 }
             }
             _ => {}
@@ -435,7 +466,7 @@ impl State {
             let mut chips: Vec<Element<'a, Message>> = vec![text(tr.t("bestXi.excluded.label")).size(theme::SM).style(theme::muted).into()];
             for p in players.players.iter().filter(|p| ids.contains(p.raw.unique_id.as_str())) {
                 let chip = iced::widget::button(
-                    dir.row([text(p.raw.player.clone()).size(theme::SMALL).into(), ui::icon(Ico::X, 14.0).style(icons::muted).into()]).spacing(4).align_y(Alignment::Center),
+                    dir.row([text(p.raw.player.clone()).size(theme::SMALL).into(), ui::icon(Icon::X, 14.0).style(icons::muted).into()]).spacing(4).align_y(Alignment::Center),
                 )
                 .padding([4, 8])
                 .style(theme::button_outline)
@@ -459,7 +490,7 @@ impl State {
         col.push(container(ui::muted_line(foot, theme::SMALL, dir)).max_width(768)).into()
     }
 
-    fn result_panel<'a>(&'a self, ctx: &'a Ctx, solved: &'a Solved, min: Option<f64>, max: Option<f64>) -> Element<'a, Message> {
+    fn result_panel<'a>(&'a self, ctx: &'a Ctx, solved: &'a Solved, min: Option<f64>, max: Option<f64>, wide: bool) -> Element<'a, Message> {
         let Outcome::Ok { picks, total_score, total_cost, optimal, gap } = &solved.outcome else { return column![].into() };
         let tr = &ctx.tr;
         let dir = ctx.dir;
@@ -502,15 +533,54 @@ impl State {
 
         let entries = picks
             .iter()
-            .map(|p| LineupEntry {
-                spot: p.setting.spot,
-                name: Some(ui::last_name(&players[p.player].raw.player).to_string()),
-                sub: format!("{} {}", p.setting.spot.as_str(), fixed(tr, p.score, 1)),
+            .map(|p| {
+                let full = &players[p.player].raw.player;
+                let title = tr.f(
+                    "bestXi.pitch.entryTitle",
+                    &[("name", s(full.clone())), ("spot", s(p.setting.spot.as_str())), ("position", s(slot_label(p.setting.slot))), ("score", s(fixed(tr, p.score, 1)))],
+                );
+                LineupEntry { spot: p.setting.spot, name: Some(ui::last_name(full).to_string()), sub: format!("{} {}", p.setting.spot.as_str(), fixed(tr, p.score, 1)), title }
             })
             .collect();
         let lineup = Lineup { entries, nobody: tr.t("bestXi.pitch.nobody") }.view(344.0);
 
-        // The table: Pos, Player, Age, Role, Score, Value, Counted, Wage, exclude.
+        // The table scrolls sideways when the space left is narrower than it needs (overflow-x-auto).
+        let table = responsive(move |size| {
+            let w = size.width.max(TABLE_MIN);
+            let t = self.table(ctx, solved, Length::Fixed(w));
+            if w > size.width + 0.5 {
+                let bar = scrollable::Scrollbar::new().width(6).scroller_width(6).spacing(2);
+                let s = scrollable(t).direction(scrollable::Direction::Horizontal(bar)).style(theme::scrollbars);
+                // Right to left the table starts at the right end.
+                if ctx.dir.rtl { s.anchor_right().into() } else { s.into() }
+            } else {
+                t
+            }
+        })
+        .height(Length::Shrink);
+
+        // From 1280 px wide the pitch stands beside the table, else above it (xl:flex-row).
+        let head = ui::panel_head(tr.t("bestXi.result.title"), head, None, dir);
+        let body: Element<'a, Message> = if wide {
+            let pitch_box = container(lineup).padding(16).width(Length::Fixed(376.0)).center_x(Length::Fixed(376.0));
+            let divider = container(iced::widget::space()).width(1).height(Length::Fill).style(theme::divider);
+            dir.row([pitch_box.into(), divider.into(), container(table).width(Length::Fill).into()]).height(Length::Shrink).into()
+        } else {
+            column![container(lineup).padding(16).center_x(Length::Fill), hr(), table].into()
+        };
+        panel(column![head, body]).into()
+    }
+
+    /// The eleven as a table `width` wide: Pos, Player, Age, Role, Score, Value, Counted, Wage, exclude.
+    fn table<'a>(&'a self, ctx: &'a Ctx, solved: &'a Solved, width: Length) -> Element<'a, Message> {
+        let Outcome::Ok { picks, total_score, total_cost, .. } = &solved.outcome else { return column![].into() };
+        let tr = &ctx.tr;
+        let dir = ctx.dir;
+        let currency = solved.currency.as_str();
+        let plain = |n: f64| ui::money(ctx, n, currency);
+        let money = |n: f64| ltr(&plain(n), dir);
+        let players = &solved.data.players;
+        let wages: f64 = picks.iter().map(|p| p.wage.unwrap_or(0.0)).sum();
         let valuation = match self.settings.valuation {
             Valuation::Low => "low",
             Valuation::Mid => "mid",
@@ -522,7 +592,7 @@ impl State {
             container(e).width(widths[i]).padding([6, 8]).align_x(if ends[i] { dir.end() } else { dir.start() }).into()
         };
         let th = |i: usize, label: String, title: Option<String>| -> Element<'a, Message> {
-            let t: Element<'a, Message> = text(label).size(theme::SMALL).font(fonts::SEMIBOLD).style(theme::muted).wrapping(text::Wrapping::None).into();
+            let t: Element<'a, Message> = ui::th(label).into();
             cell(i, match title {
                 Some(tt) => ui::tip(t, tt),
                 None => t,
@@ -539,7 +609,7 @@ impl State {
             th(7, tr.t("fm.terms.wage"), None),
             cell(8, text("").into()),
         ]);
-        let mut table = column![container(header).style(theme::table_header).width(Length::Fill), hr()].width(Length::Fill);
+        let mut table = column![container(header).style(theme::table_header).width(Length::Fill), hr()].width(width);
         for pick in picks {
             let raw = &players[pick.player].raw;
             let small = |t: String| -> Element<'a, Message> { text(t).size(theme::SMALL).style(theme::muted).wrapping(text::Wrapping::None).into() };
@@ -551,7 +621,7 @@ impl State {
                 text(plain(pick.cost)).size(theme::SM).wrapping(text::Wrapping::None).into()
             };
             let who = column![ui::name_link(raw.player.clone(), theme::SM, Message::OpenPlayer(raw.unique_id.clone())), small(ltr(&raw.position, dir))].spacing(1);
-            let exclude = ui::tip(ui::icon_only(Ico::X, Kind::Ghost, Size::Sm).on_press(Message::Exclude(raw.unique_id.clone())), tr.t("bestXi.result.excludeTitle"));
+            let exclude = ui::tip(ui::icon_only(Icon::X, Kind::Ghost, Size::Sm).on_press(Message::Exclude(raw.unique_id.clone())), tr.t("bestXi.result.excludeTitle"));
             let r = dir
                 .row([
                     cell(0, ui::tip(text(pick.setting.spot.as_str()).size(theme::SM), slot_label(pick.setting.slot).to_string())),
@@ -577,12 +647,6 @@ impl State {
             cell(7, strong(tr.f("bestXi.result.perWeek", &[("amount", s(money(wages)))]))),
             cell(8, text("").into()),
         ]);
-        table = table.push(foot);
-
-        // Pitch above the table: beside it the table would scroll sideways in a 1280 px page.
-        let head = ui::panel_head(tr.t("bestXi.result.title"), head, None, dir);
-        let pitch_box = container(lineup).padding(16).center_x(Length::Fill);
-        let body = column![pitch_box, hr(), table];
-        panel(column![head, body]).into()
+        table.push(foot).into()
     }
 }
