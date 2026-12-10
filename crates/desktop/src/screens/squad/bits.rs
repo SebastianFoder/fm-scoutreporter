@@ -9,7 +9,6 @@ use scoutreporter_core::scouting::fee::FeeStatus;
 use crate::ctx::Ctx;
 use crate::screens::best_xi::ui;
 use crate::theme::{self, alpha, colors};
-use crate::widgets::grade::{StampSize, stamp};
 use crate::fonts;
 
 /// FM's code for a spot (DCL, AMR, ...) in a small box, with the export position as tooltip.
@@ -17,14 +16,20 @@ pub fn spot_badge<'a, M: 'a>(spot: FormationSpot) -> Element<'a, M> {
     ui::tip(badge(spot.as_str().to_string(), false), slot_label(spot.slot()).to_string())
 }
 
+/// The badges are at least 3rem wide (`min-w-[3rem]`), so rows with DC and DMCL line up.
+const BADGE_MIN: f32 = 48.0;
+
 /// A box like the spot badge with any text ("Squad" for findings about the whole squad).
 pub fn badge<'a, M: 'a>(label: String, muted: bool) -> Element<'a, M> {
-    let t = text(label).size(if muted { 11.0 } else { theme::TINY }).font(fonts::BOLD);
+    // iced has no minimum width: the label's width is estimated (11 px semibold; wide for CJK).
+    let width = label.chars().map(|c| if c >= '\u{1100}' { 11.5 } else { 6.6 }).sum::<f32>() + 14.0;
+    let t = text(label).size(if muted { 11.0 } else { theme::TINY }).font(if muted { fonts::SEMIBOLD } else { fonts::BOLD }).wrapping(text::Wrapping::None);
     let t = if muted { t.style(theme::muted) } else { t };
     container(t)
         .height(24)
-        .width(Length::Shrink)
+        .width(width.max(BADGE_MIN))
         .padding([0, 6])
+        .center_x(Length::Fixed(width.max(BADGE_MIN)))
         .center_y(24)
         .style(|th: &Theme| {
             let c = colors(th);
@@ -63,7 +68,7 @@ pub fn chip<'a, M: 'a>(ctx: &Ctx, name: &str, score: Option<f64>, age: Option<u1
     let tr = &ctx.tr;
     let mut items: Vec<Element<'a, M>> = Vec::new();
     if let Some(sc) = score {
-        items.push(stamp(sc, StampSize::Sm));
+        items.push(ui::stamp_tip(tr, sc, Some(name)));
     }
     let n = text(name.to_string()).size(theme::SM).font(fonts::SEMIBOLD);
     items.push(if muted { n.style(theme::muted).into() } else { n.into() });

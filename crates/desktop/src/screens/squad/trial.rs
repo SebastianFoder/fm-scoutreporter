@@ -12,8 +12,9 @@ use super::Message;
 use super::bits::{chip, fee_text, spot_badge};
 use super::compute::SquadComputed;
 use crate::ctx::Ctx;
+use crate::icons::Icon;
 use crate::i18n::{num, s};
-use crate::screens::best_xi::ui::{self, Ico, delta, fixed, ltr};
+use crate::screens::best_xi::ui::{self, delta, fixed, ltr};
 use crate::widgets::button::{Kind, Size};
 use crate::widgets::hr;
 use crate::{fonts, icons, theme};
@@ -33,7 +34,7 @@ pub fn view<'a>(ctx: &'a Ctx, comp: &'a SquadComputed, player: &'a Player, trial
     let title = ui::styled(tr.parts("scouting.trial.title", &[("name", s(raw.player.clone()))]), &[("link", fonts::SECTION, theme::SECTION, c.accent)], (fonts::SECTION, theme::SECTION, c.ink), dir);
     let title = dir
         .row([
-            ui::icon(Ico::FlaskConical, 16.0).style(icons::accent).into(),
+            ui::icon(Icon::Flask, 16.0).style(icons::accent).into(),
             iced::widget::button(title).padding(0).style(|_: &Theme, _| iced::widget::button::Style::default()).on_press(Message::OpenPlayer(raw.unique_id.clone())).into(),
         ])
         .spacing(6)
@@ -59,7 +60,7 @@ pub fn view<'a>(ctx: &'a Ctx, comp: &'a SquadComputed, player: &'a Player, trial
         .spacing(5)
         .align_y(Alignment::Center)
         .wrap();
-    let undo = ui::icon_button(Ico::Undo2, tr.t("scouting.trial.undo"), Kind::Outline, Size::Md, dir).on_press(Message::Undo);
+    let undo = ui::icon_button(Icon::Undo2, tr.t("scouting.trial.undo"), Kind::Outline, Size::Md, dir).on_press(Message::Undo);
     let head_left = column![title, text(verdict).size(theme::SM).font(fonts::SEMIBOLD).width(Length::Fill).align_x(dir.text_start()), info].spacing(4).width(Length::Fill);
     let head = container(dir.row([head_left.into(), undo.into()]).spacing(12).align_y(Alignment::Start)).padding([12, 16]).width(Length::Fill).style(|t: &Theme| {
         let c = theme::colors(t);
@@ -96,7 +97,7 @@ pub fn view<'a>(ctx: &'a Ctx, comp: &'a SquadComputed, player: &'a Player, trial
     } else {
         let widths = [Length::Fixed(80.0), Length::Fixed(64.0), Length::FillPortion(1), Length::FillPortion(1)];
         let cell = |i: usize, e: Element<'a, Message>| -> Element<'a, Message> { container(e).width(widths[i]).padding([5, 8]).align_x(dir.start()).into() };
-        let th = |i: usize, key: &str| cell(i, text(tr.t(key)).size(theme::SMALL).font(fonts::SEMIBOLD).style(theme::muted).into());
+        let th = |i: usize, key: &str| cell(i, ui::th(tr.t(key)).into());
         let mut t = column![
             container(dir.row([th(0, "scouting.trial.columns.eleven"), th(1, "scouting.trial.columns.pos"), th(2, "scouting.trial.columns.before"), th(3, "scouting.trial.columns.after")]))
                 .style(theme::table_header)

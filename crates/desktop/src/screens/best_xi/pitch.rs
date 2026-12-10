@@ -4,11 +4,13 @@
 
 use iced::mouse;
 use iced::widget::canvas::{self, Frame, Geometry, LineDash, Path, Stroke, Text};
+use iced::advanced::svg::Svg;
 use iced::{Color, Element, Font, Length, Point, Rectangle, Renderer, Size, Theme};
 use scoutreporter_core::best_xi::formations::{FormationSpot, PITCH_ROWS};
 use scoutreporter_core::grades::{GradeTier, grade_for};
 
 use crate::fonts;
+use crate::icons::{self, Icon};
 use crate::theme::{Colors, alpha, colors};
 use crate::widgets::pitch::{W, draw_pitch, fit};
 
@@ -47,7 +49,27 @@ pub fn nearest_spot(x: f32, y: f32, from: FormationSpot) -> Option<FormationSpot
 
 /// The pitch's size for a width (68:100).
 pub fn size_for(width: f32) -> (Length, Length) {
-    (Length::Fixed(width), Length::Fixed((width * 100.0 / 68.0).round()))
+    let s = pixel_size(width);
+    (Length::Fixed(s.width), Length::Fixed(s.height))
+}
+
+fn pixel_size(width: f32) -> Size {
+    Size::new(width, (width * 100.0 / 68.0).round())
+}
+
+/// `canvas` (`size` px) with a hover title over each chip (rectangles in the canvas's coordinates):
+/// empty boxes with a tooltip, stacked over the canvas. They take no clicks, so the canvas under
+/// them still gets every press and drag.
+fn with_titles<'a, M: 'a>(canvas: Element<'a, M>, size: Size, chips: Vec<(Rectangle, String)>) -> Element<'a, M> {
+    if chips.is_empty() {
+        return canvas;
+    }
+    let mut layers = vec![canvas];
+    for (r, title) in chips {
+        let spot = iced::widget::space().width(r.width).height(r.height);
+        layers.push(iced::widget::pin(crate::widgets::title_tip(spot, title, iced::widget::tooltip::Position::Bottom)).x(r.x).y(r.y).into());
+    }
+    iced::widget::Stack::with_children(layers).width(size.width).height(size.height).into()
 }
 
 fn text(content: impl Into<String>, at: Point, size: f32, font: Font, color: Color) -> Text {
@@ -117,6 +139,8 @@ pub struct LineupEntry {
     pub spot: FormationSpot,
     pub name: Option<String>,
     pub sub: String,
+    /// The hover title ("Harry Kane, STC (Striker), 16.1").
+    pub title: String,
 }
 
 pub struct Lineup {
@@ -124,10 +148,20 @@ pub struct Lineup {
     pub nobody: String,
 }
 
+const LINEUP_CHIP_H: f32 = 34.0;
+
 impl Lineup {
-    pub fn view<'a, M: 'a>(self, width: f32) -> Element<'a, M> {
-        let (w, h) = size_for(width);
-        canvas::Canvas::new(self).width(w).height(h).into()
+    pub fn view<'a, M: 'a>(mut self, width: f32) -> Element<'a, M> {
+        let size = pixel_size(width);
+        let chips = (0..self.entries.len()).map(|i| (Self::chip(size, self.entries[i].spot), std::mem::take(&mut self.entries[i].title))).collect();
+        with_titles(canvas::Canvas::new(self).width(size.width).height(size.height).into(), size, chips)
+    }
+
+    fn chip(bounds: Size, spot: FormationSpot) -> Rectangle {
+        let (scale, o) = fit(bounds);
+        let (x, y) = spot_xy(spot);
+        let cw = 0.19 * W * scale;
+        Rectangle::new(Point::new(o.x + x * scale - cw / 2.0, o.y + y * scale - LINEUP_CHIP_H / 2.0), Size::new(cw, LINEUP_CHIP_H))
     }
 }
 
@@ -137,13 +171,10 @@ impl<M> canvas::Program<M> for Lineup {
     fn draw(&self, _: &(), renderer: &Renderer, theme: &Theme, bounds: Rectangle, _: mouse::Cursor) -> Vec<Geometry> {
         let c = colors(theme);
         let mut frame = Frame::new(renderer, bounds.size());
-        let (scale, o) = grass(&mut frame, bounds.size());
-        let cw = 0.19 * W * scale;
-        let ch = 34.0;
+        grass(&mut frame, bounds.size());
         for e in &self.entries {
-            let (x, y) = spot_xy(e.spot);
-            let centre = Point::new(o.x + x * scale, o.y + y * scale);
-            let tl = Point::new(centre.x - cw / 2.0, centre.y - ch / 2.0);
+            let r = Self::chip(bounds.size(), e.spot);
+            let (centre, tl, cw, ch) = (r.center(), r.position(), r.width, r.height);
             let (name, ink, sub_ink) = match &e.name {
                 Some(n) => {
                     rect(&mut frame, tl, Size::new(cw, ch), Some(c.surface), c.line, 1.0, false);
@@ -180,6 +211,8 @@ pub struct HealthEntry {
     /// Not in the FM starting eleven ("IN").
     pub incoming: bool,
     pub focused: bool,
+    /// The hover title ("DCL: Messi Enow, 15.6 worth watching").
+    pub title: String,
 }
 
 pub struct Health<M> {
@@ -193,12 +226,13 @@ pub struct Health<M> {
 const HEALTH_H: f32 = 40.0;
 
 impl<M> Health<M> {
-    pub fn view<'a>(self, width: f32) -> Element<'a, M>
+    pub fn view<'a>(mut self, width: f32) -> Element<'a, M>
     where
         M: 'a,
     {
-        let (w, h) = size_for(width);
-        canvas::Canvas::new(self).width(w).height(h).into()
+        let size = pixel_size(width);
+        let chips = (0..self.entries.len()).map(|i| (self.chip(size, i), std::mem::take(&mut self.entries[i].title))).collect();
+        with_titles(canvas::Canvas::new(self).width(size.width).height(size.height).into(), size, chips)
     }
 
     fn chip(&self, bounds: Size, i: usize) -> Rectangle {
@@ -214,15 +248,23 @@ impl<M> Health<M> {
 }
 
 impl<M> canvas::Program<M> for Health<M> {
-    type State = ();
+    /// The chip under the pointer.
+    type State = Option<usize>;
 
-    fn update(&self, _: &mut (), event: &canvas::Event, bounds: Rectangle, cursor: mouse::Cursor) -> Option<canvas::Action<M>> {
-        let canvas::Event::Mouse(mouse::Event::ButtonPressed(mouse::Button::Left)) = event else { return None };
-        let at = cursor.position_in(bounds)?;
-        self.hit(bounds.size(), at).map(|i| canvas::Action::publish((self.on_click)(i)).and_capture())
+    fn update(&self, hovered: &mut Option<usize>, event: &canvas::Event, bounds: Rectangle, cursor: mouse::Cursor) -> Option<canvas::Action<M>> {
+        let canvas::Event::Mouse(e) = event else { return None };
+        let over = cursor.position_in(bounds).and_then(|at| self.hit(bounds.size(), at));
+        match e {
+            mouse::Event::ButtonPressed(mouse::Button::Left) => over.map(|i| canvas::Action::publish((self.on_click)(i)).and_capture()),
+            _ if over != *hovered => {
+                *hovered = over;
+                Some(canvas::Action::request_redraw())
+            }
+            _ => None,
+        }
     }
 
-    fn draw(&self, _: &(), renderer: &Renderer, theme: &Theme, bounds: Rectangle, _: mouse::Cursor) -> Vec<Geometry> {
+    fn draw(&self, hovered: &Option<usize>, renderer: &Renderer, theme: &Theme, bounds: Rectangle, _: mouse::Cursor) -> Vec<Geometry> {
         let c = colors(theme);
         let mut frame = Frame::new(renderer, bounds.size());
         grass(&mut frame, bounds.size());
@@ -237,6 +279,9 @@ impl<M> canvas::Program<M> for Health<M> {
             if e.focused {
                 let o = 3.0;
                 rect(&mut frame, Point::new(r.x - o, r.y - o), Size::new(r.width + 2.0 * o, r.height + 2.0 * o), None, Color::WHITE, 2.0, false);
+            } else if *hovered == Some(i) {
+                let o = 2.0;
+                rect(&mut frame, Point::new(r.x - o, r.y - o), Size::new(r.width + 2.0 * o, r.height + 2.0 * o), None, alpha(Color::WHITE, 0.7), 1.0, false);
             }
             rect(&mut frame, r.position(), r.size(), Some(c.surface), border, width, e.player.is_none());
             match &e.player {
@@ -250,13 +295,15 @@ impl<M> canvas::Program<M> for Health<M> {
                 }
             }
             if let Some(issue) = e.issue {
-                let at = Point::new(r.x + r.width, r.y);
-                let (fill, ink) = match issue {
-                    Issue::High => (c.red.fill, c.red.ink),
-                    Issue::Medium => (c.gold.fill, c.gold.ink),
+                // A 16 px disc 6 px past the top right corner, with the legend's icon.
+                let at = Point::new(r.x + r.width - 2.0, r.y + 2.0);
+                let (fill, ink, icon, size) = match issue {
+                    Issue::High => (c.red.fill, c.red.ink, Icon::CircleAlert, 12.0),
+                    Issue::Medium => (c.gold.fill, c.gold.ink, Icon::Alert, 10.0),
                 };
                 frame.fill(&Path::circle(at, 8.0), fill);
-                frame.fill_text(text("!", at, 11.0, fonts::BOLD, ink));
+                let square = Rectangle::new(Point::new(at.x - size / 2.0, at.y - size / 2.0), Size::new(size, size));
+                frame.draw_svg(square, Svg::new(icons::handle(icon)).color(ink));
             }
             if e.injured {
                 let at = Point::new(r.x - 4.0, r.y - 6.0);
@@ -272,7 +319,7 @@ impl<M> canvas::Program<M> for Health<M> {
         vec![frame.into_geometry()]
     }
 
-    fn mouse_interaction(&self, _: &(), bounds: Rectangle, cursor: mouse::Cursor) -> mouse::Interaction {
+    fn mouse_interaction(&self, _: &Option<usize>, bounds: Rectangle, cursor: mouse::Cursor) -> mouse::Interaction {
         match cursor.position_in(bounds) {
             Some(at) if self.hit(bounds.size(), at).is_some() => mouse::Interaction::Pointer,
             _ => mouse::Interaction::default(),
@@ -324,12 +371,20 @@ const EDIT_W: f32 = 0.16;
 const EDIT_H: f32 = 0.07;
 
 impl<M> Editor<M> {
-    pub fn view<'a>(self, width: f32) -> Element<'a, M>
+    /// The editor `width` px wide, with a hover title per spot (none while dragging).
+    pub fn view<'a>(self, width: f32, titles: Vec<(FormationSpot, String)>) -> Element<'a, M>
     where
         M: 'a,
     {
-        let (w, h) = size_for(width);
-        canvas::Canvas::new(self).width(w).height(h).into()
+        let size = pixel_size(width);
+        let chips = titles
+            .into_iter()
+            .map(|(spot, t)| {
+                let (x, y) = spot_xy(spot);
+                (Self::chip_at(size, x, y), t)
+            })
+            .collect();
+        with_titles(canvas::Canvas::new(self).width(size.width).height(size.height).into(), size, chips)
     }
 
     fn chip_at(bounds: Size, x: f32, y: f32) -> Rectangle {
@@ -354,26 +409,39 @@ impl<M> Editor<M> {
 impl<M> canvas::Program<M> for Editor<M> {
     type State = DragState;
 
+    /// A drag follows the pointer anywhere in the window (Windows keeps sending the moves and the
+    /// release while the button is down, also outside the window), as the website's pointer
+    /// capture does. Off the pitch nothing is under it, so a release there puts the position back.
+    /// When the window loses focus mid-drag (no release will come) the drag is dropped.
     fn update(&self, state: &mut DragState, event: &canvas::Event, bounds: Rectangle, cursor: mouse::Cursor) -> Option<canvas::Action<M>> {
-        let canvas::Event::Mouse(e) = event else { return None };
+        let publish = |ev: EditorEvent| canvas::Action::publish((self.on_event)(ev));
+        // Drop a drag whose release never came; says so if it had started.
+        let cancel = |state: &mut DragState| state.drag.take().filter(|d| d.moved).map(|_| publish(EditorEvent::Drag(None)));
+        let e = match event {
+            canvas::Event::Mouse(e) => e,
+            canvas::Event::Window(iced::window::Event::Unfocused) => return cancel(state),
+            _ => return None,
+        };
         match e {
             mouse::Event::ButtonPressed(mouse::Button::Left) => {
-                let at = cursor.position_in(bounds)?;
-                let spot = self.hit(bounds.size(), at)?;
+                let stale = cancel(state);
+                let Some(at) = cursor.position_in(bounds) else { return stale };
+                let Some(spot) = self.hit(bounds.size(), at) else { return stale };
                 if spot == FormationSpot::GK {
-                    return Some(canvas::Action::capture());
+                    return Some(stale.unwrap_or_else(canvas::Action::capture).and_capture());
                 }
                 if self.used.contains(&spot) {
                     let (x, y) = spot_xy(spot);
                     state.drag = Some(Drag { spot, start: at, moved: false, x, y, target: None });
-                    Some(canvas::Action::capture())
+                    Some(stale.unwrap_or_else(canvas::Action::capture).and_capture())
                 } else {
-                    Some(canvas::Action::publish((self.on_event)(EditorEvent::Click(spot))).and_capture())
+                    Some(publish(EditorEvent::Click(spot)).and_capture())
                 }
             }
             mouse::Event::CursorMoved { .. } => {
                 let d = state.drag.as_mut()?;
-                let p = cursor.position()?;
+                // Over the app's header the page's scrollable lets the cursor "levitate"; it still says where it is.
+                let p = cursor.land().position()?;
                 let at = Point::new(p.x - bounds.x, p.y - bounds.y);
                 if !d.moved && at.distance(d.start) <= DRAG_THRESHOLD {
                     return None;
@@ -386,9 +454,15 @@ impl<M> canvas::Program<M> for Editor<M> {
                 let target = nearest_spot(x, y, d.spot);
                 if started || target != d.target {
                     d.target = target;
-                    return Some(canvas::Action::publish((self.on_event)(EditorEvent::Drag(Some((d.spot, target))))));
+                    return Some(publish(EditorEvent::Drag(Some((d.spot, target)))));
                 }
                 Some(canvas::Action::request_redraw())
+            }
+            // Out of the window: nothing is under the pointer until it comes back.
+            mouse::Event::CursorLeft => {
+                let d = state.drag.as_mut().filter(|d| d.moved && d.target.is_some())?;
+                d.target = None;
+                Some(publish(EditorEvent::Drag(Some((d.spot, None)))))
             }
             mouse::Event::ButtonReleased(mouse::Button::Left) => {
                 let d = state.drag.take()?;
@@ -397,7 +471,7 @@ impl<M> canvas::Program<M> for Editor<M> {
                     (true, Some(to)) => EditorEvent::Move(d.spot, to),
                     (true, None) => EditorEvent::Drag(None),
                 };
-                Some(canvas::Action::publish((self.on_event)(ev)).and_capture())
+                Some(publish(ev).and_capture())
             }
             _ => None,
         }
@@ -515,5 +589,116 @@ mod tests {
         assert_eq!(send(&mut state, press, at(FormationSpot::GK)), None);
         assert_eq!(send(&mut state, release, at(FormationSpot::GK)), None);
         assert_eq!(send(&mut state, press, at(FormationSpot::MC)), Some(EditorEvent::Click(FormationSpot::MC)));
+    }
+
+    /// The editor in a page scrolled by nothing, at (100, 50), with its drag state.
+    struct Rig {
+        editor: Editor<EditorEvent>,
+        bounds: Rectangle,
+        state: DragState,
+    }
+
+    impl Rig {
+        fn new() -> Self {
+            use scoutreporter_core::best_xi::formations::default_formation;
+            let editor = Editor { used: default_formation().spots.clone(), selected: None, cursor: None, on_event: Box::new(|e| e) };
+            Rig { editor, bounds: Rectangle::new(Point::new(100.0, 50.0), Size::new(288.0, 424.0)), state: DragState::default() }
+        }
+
+        /// A spot's centre in window coordinates.
+        fn at(&self, spot: FormationSpot) -> Point {
+            let (x, y) = spot_xy(spot);
+            let r = Editor::<EditorEvent>::chip_at(self.bounds.size(), x, y).center();
+            Point::new(self.bounds.x + r.x, self.bounds.y + r.y)
+        }
+
+        fn send(&mut self, event: canvas::Event, cursor: mouse::Cursor) -> Option<EditorEvent> {
+            use canvas::Program;
+            self.editor.update(&mut self.state, &event, self.bounds, cursor).and_then(|a| a.into_inner().0)
+        }
+
+        fn mouse(&mut self, e: mouse::Event, cursor: mouse::Cursor) -> Option<EditorEvent> {
+            self.send(canvas::Event::Mouse(e), cursor)
+        }
+
+        fn press(&mut self, p: Point) -> Option<EditorEvent> {
+            self.mouse(mouse::Event::ButtonPressed(mouse::Button::Left), mouse::Cursor::Available(p))
+        }
+
+        fn move_to(&mut self, cursor: mouse::Cursor) -> Option<EditorEvent> {
+            let position = cursor.land().position().unwrap_or(Point::ORIGIN);
+            self.mouse(mouse::Event::CursorMoved { position }, cursor)
+        }
+
+        fn release(&mut self, cursor: mouse::Cursor) -> Option<EditorEvent> {
+            self.mouse(mouse::Event::ButtonReleased(mouse::Button::Left), cursor)
+        }
+    }
+
+    /// What Windows and iced send during real drags: moves past the canvas, a release outside it,
+    /// the cursor levitating over the app's header, leaving the window and coming back, the window
+    /// losing focus, and a release that never came.
+    #[test]
+    fn drags_follow_the_real_event_sequence() {
+        use mouse::Cursor::{Available, Levitating, Unavailable};
+        use FormationSpot::{AMC, DR, GK, STCL, WBR};
+        let drag = |from, to| Some(EditorEvent::Drag(Some((from, to))));
+
+        // Past the pitch nothing is under the pointer; a release outside the canvas puts the position back.
+        let mut r = Rig::new();
+        assert_eq!(r.press(r.at(AMC)), None);
+        let p = r.at(STCL);
+        assert_eq!(r.move_to(Available(Point::new(p.x + 2.0, p.y + 1.0))), drag(AMC, Some(STCL)));
+        let outside = Point::new(r.bounds.x + r.bounds.width + 200.0, r.bounds.y + 40.0);
+        assert_eq!(r.move_to(Available(outside)), drag(AMC, None));
+        assert_eq!(r.move_to(Available(Point::new(outside.x + 30.0, outside.y))), None);
+        assert_eq!(r.release(Available(outside)), Some(EditorEvent::Drag(None)));
+        assert!(r.state.drag.is_none());
+        assert_eq!(r.release(Available(outside)), None);
+
+        // Over the header the page's scrollable passes a levitating cursor: the drag still follows,
+        // and the release lands wherever the cursor is reported.
+        let mut r = Rig::new();
+        r.press(r.at(AMC));
+        assert_eq!(r.move_to(Levitating(r.at(STCL))), drag(AMC, Some(STCL)));
+        assert_eq!(r.release(Unavailable), Some(EditorEvent::Move(AMC, STCL)));
+
+        // Out of the window and back: nothing is under it outside, the drop lands where it comes back.
+        let mut r = Rig::new();
+        r.press(r.at(DR));
+        assert_eq!(r.move_to(Available(r.at(WBR))), drag(DR, Some(WBR)));
+        assert_eq!(r.mouse(mouse::Event::CursorLeft, Unavailable), drag(DR, None));
+        assert_eq!(r.move_to(Available(Point::new(-40.0, -20.0))), None);
+        assert_eq!(r.move_to(Available(r.at(WBR))), drag(DR, Some(WBR)));
+        assert_eq!(r.release(Available(r.at(WBR))), Some(EditorEvent::Move(DR, WBR)));
+
+        // The window loses focus mid-drag (the release goes elsewhere): the drag is dropped.
+        let mut r = Rig::new();
+        r.press(r.at(AMC));
+        r.move_to(Available(r.at(STCL)));
+        assert_eq!(r.send(canvas::Event::Window(iced::window::Event::Unfocused), Unavailable), Some(EditorEvent::Drag(None)));
+        assert_eq!(r.release(Available(r.at(STCL))), None);
+        assert_eq!(r.move_to(Available(r.at(AMC))), None);
+
+        // A release that never came: the next press drops the old drag, also on the keeper or off the
+        // pitch, and starts a new one on a position.
+        let mut r = Rig::new();
+        r.press(r.at(AMC));
+        r.move_to(Available(r.at(STCL)));
+        assert_eq!(r.press(r.at(GK)), Some(EditorEvent::Drag(None)));
+        assert!(r.state.drag.is_none());
+        r.press(r.at(AMC));
+        r.move_to(Available(r.at(STCL)));
+        assert_eq!(r.press(r.at(DR)), Some(EditorEvent::Drag(None)));
+        assert_eq!(r.release(Available(r.at(DR))), Some(EditorEvent::Click(DR)));
+        r.press(r.at(AMC));
+        r.move_to(Available(r.at(STCL)));
+        assert_eq!(r.press(Point::new(0.0, 0.0)), Some(EditorEvent::Drag(None)));
+
+        // A press that has not moved yet is not a drag: leaving the window keeps it a click.
+        let mut r = Rig::new();
+        r.press(r.at(DR));
+        assert_eq!(r.mouse(mouse::Event::CursorLeft, Unavailable), None);
+        assert_eq!(r.release(Available(r.at(DR))), Some(EditorEvent::Click(DR)));
     }
 }

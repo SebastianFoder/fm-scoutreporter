@@ -17,10 +17,12 @@ use scoutreporter_core::best_xi::roles::{AUTO, SlotSetting, resolve_role, settin
 use scoutreporter_core::weights::WeightProfile;
 use serde::Serialize;
 
+use super::menu::{self, MenuEvent, Row};
 use super::pitch::{self, EditorEvent};
 use super::profiles::{profile_name, role_name};
-use super::ui::{self, Ico, ltr};
+use super::ui::{self, ltr};
 use crate::ctx::Ctx;
+use crate::icons::Icon;
 use crate::fonts;
 use crate::i18n::s;
 use crate::store::keys;
@@ -95,6 +97,28 @@ fn saved(ctx: &Ctx) -> Vec<Formation> {
     parse_saved(ctx.store.get(keys::SAVED_FORMATIONS))
 }
 
+/// The formation list as FormationEditor.tsx's select has it: "Custom" when the formation is none
+/// of the others, "Your formations", then "FM presets". With the current item's index and label.
+fn menu_rows(ctx: &Ctx, spots: &[FormationSpot]) -> (Vec<Row<String>>, Option<usize>, String) {
+    let tr = &ctx.tr;
+    let saved = saved(ctx);
+    let current = find_formation(spots, formations()).or_else(|| find_formation(spots, &saved)).cloned();
+    let mut rows = Vec::new();
+    if current.is_none() {
+        rows.push(Row::Item("custom".to_string(), tr.t("bestXi.formation.custom")));
+    }
+    if !saved.is_empty() {
+        rows.push(Row::Heading(tr.t("bestXi.formation.yours")));
+        rows.extend(saved.iter().map(|f| Row::Item(f.id.clone(), f.name.clone())));
+    }
+    rows.push(Row::Heading(tr.t("bestXi.formation.presets")));
+    rows.extend(formations().iter().map(|f| Row::Item(f.id.clone(), f.name.clone())));
+    let id = current.as_ref().map_or("custom", |f| f.id.as_str());
+    let index = menu::items(&rows).position(|(v, _)| v == id);
+    let label = current.map_or_else(|| tr.t("bestXi.formation.custom"), |f| f.name);
+    (rows, index, label)
+}
+
 // ---------- moves ----------
 
 /// `slots` with the position at `from` moved to `to` (keeping its role); onto another position the
@@ -163,11 +187,14 @@ pub struct Editor {
     /// While dragging: the position and the spot it would land on.
     dragging: Option<(FormationSpot, Option<FormationSpot>)>,
     name: String,
+    /// The formation list is open, with this item highlighted.
+    menu: Option<usize>,
 }
 
 #[derive(Clone, Debug)]
 pub enum Msg {
-    Choose(Choice),
+    /// The formation list.
+    Menu(MenuEvent),
     Pitch(EditorEvent),
     Name(String),
     Save,
@@ -181,6 +208,15 @@ pub enum Change {
     None,
     Slots(Vec<SlotSetting>),
     GoPlayers,
+    /// Scroll the formation list to this offset (`menu::LIST_ID`).
+    ScrollMenu(f32),
+}
+
+impl Change {
+    /// The scroll of `ScrollMenu` as a task.
+    pub fn scroll_task<T: Send + 'static>(y: f32) -> iced::Task<T> {
+        iced::widget::operation::scroll_to(iced::widget::Id::new(menu::LIST_ID), iced::widget::operation::AbsoluteOffset { x: None, y: Some(y) })
+    }
 }
 
 impl Editor {
@@ -207,18 +243,53 @@ impl Editor {
         }
     }
 
+    /// Start from a preset or saved formation ("custom" and unknown ids change nothing).
+    fn choose(&mut self, id: &str, ctx: &Ctx) -> Change {
+        let f = formations().iter().find(|f| f.id == id).cloned().or_else(|| saved(ctx).into_iter().find(|f| f.id == id));
+        match f {
+            Some(f) => {
+                self.picked = None;
+                Change::Slots(settings_for(&f.spots))
+            }
+            None => Change::None,
+        }
+    }
+
+    /// Pick item `index` of the formation list and close it.
+    fn pick(&mut self, index: usize, slots: &[SlotSetting], ctx: &Ctx) -> Change {
+        self.menu = None;
+        let spots: Vec<FormationSpot> = slots.iter().map(|s| s.spot).collect();
+        let (rows, ..) = menu_rows(ctx, &spots);
+        match menu::items(&rows).nth(index) {
+            Some((id, _)) => self.choose(&id.clone(), ctx),
+            None => Change::None,
+        }
+    }
+
     pub fn update(&mut self, msg: Msg, slots: &[SlotSetting], ctx: &mut Ctx) -> Change {
         match msg {
-            Msg::Choose(c) => {
-                let f = formations().iter().find(|f| f.id == c.id).cloned().or_else(|| saved(ctx).into_iter().find(|f| f.id == c.id));
-                match f {
-                    Some(f) => {
-                        self.picked = None;
-                        Change::Slots(settings_for(&f.spots))
-                    }
-                    None => Change::None,
-                }
+            Msg::Menu(MenuEvent::Toggle) if self.menu.is_some() => {
+                self.menu = None;
+                Change::None
             }
+            Msg::Menu(MenuEvent::Toggle) => {
+                let spots: Vec<FormationSpot> = slots.iter().map(|s| s.spot).collect();
+                let (rows, current, _) = menu_rows(ctx, &spots);
+                let at = current.unwrap_or(0);
+                self.menu = Some(at);
+                Change::ScrollMenu(menu::offset_of(&rows, at))
+            }
+            Msg::Menu(MenuEvent::Dismiss) => {
+                self.menu = None;
+                Change::None
+            }
+            Msg::Menu(MenuEvent::Hover(i)) => {
+                if self.menu.is_some() {
+                    self.menu = Some(i);
+                }
+                Change::None
+            }
+            Msg::Menu(MenuEvent::Pick(i)) => self.pick(i, slots, ctx),
             Msg::Pitch(ev) => {
                 self.cursor = None;
                 match ev {
@@ -261,8 +332,31 @@ impl Editor {
         }
     }
 
-    /// Keys no text field took. None when the key is not the editor's.
-    pub fn key(&mut self, key: &Key, slots: &[SlotSetting]) -> Option<Change> {
+    /// Keys no text field took. None when the key is not the editor's. While the formation list is
+    /// open the keys are the list's.
+    pub fn key(&mut self, key: &Key, slots: &[SlotSetting], ctx: &Ctx) -> Option<Change> {
+        let Key::Named(named) = key else { return None };
+        if let Some(at) = self.menu {
+            let spots: Vec<FormationSpot> = slots.iter().map(|s| s.spot).collect();
+            let (rows, ..) = menu_rows(ctx, &spots);
+            return Some(match menu::key(*named, at, menu::items(&rows).count()) {
+                menu::Key::To(next) => {
+                    self.menu = Some(next);
+                    Change::ScrollMenu(menu::offset_of(&rows, next))
+                }
+                menu::Key::Pick => self.pick(at, slots, ctx),
+                menu::Key::Close => {
+                    self.menu = None;
+                    Change::None
+                }
+                menu::Key::Ignore => Change::None,
+            });
+        }
+        self.pitch_key(key, slots)
+    }
+
+    /// The pitch's keys: arrows move the cursor, Enter or Space picks or moves, Escape cancels.
+    fn pitch_key(&mut self, key: &Key, slots: &[SlotSetting]) -> Option<Change> {
         let Key::Named(named) = key else { return None };
         let (dr, dl) = match named {
             Named::ArrowUp => (-1, 0),
@@ -296,24 +390,31 @@ impl Editor {
         let selected = self.selected(slots);
         let preset = find_formation(&spots, formations());
         let saved_match = find_formation(&spots, &saved).cloned();
-        let current = preset.cloned().or_else(|| saved_match.clone());
 
-        // The formation list: yours first, then FM's presets.
-        let mut choices: Vec<Choice> = Vec::new();
-        if current.is_none() {
-            choices.push(Choice { id: "custom".into(), label: tr.t("bestXi.formation.custom") });
-        }
-        choices.extend(saved.iter().map(|f| Choice { id: f.id.clone(), label: f.name.clone() }));
-        choices.extend(formations().iter().map(|f| Choice { id: f.id.clone(), label: f.name.clone() }));
-        let chosen = choices.iter().find(|c| c.id == current.as_ref().map_or("custom", |f| f.id.as_str())).cloned();
-        let list = pick_list(choices, chosen, move |c| wrap(Msg::Choose(c)))
-            .text_size(theme::SM)
-            .padding([7, 10])
-            .width(Length::Fill)
-            .style(theme::select)
-            .menu_style(theme::menu);
+        let (rows, _, label) = menu_rows(ctx, &spots);
+        let list = menu::view(&rows, label, self.menu, move |e| wrap(Msg::Menu(e)), dir);
 
-        let board = pitch::Editor { used: spots.clone(), selected, cursor: self.cursor, on_event: Box::new(move |e| wrap(Msg::Pitch(e))) }.view(width);
+        // Hover titles as FormationEditor.tsx's buttons have them (none while dragging).
+        let titles: Vec<(FormationSpot, String)> = if self.dragging.is_some() {
+            Vec::new()
+        } else {
+            pitch::all_spots()
+                .map(|spot| {
+                    let position = s(slot_label(spot.slot()));
+                    let title = if spot == FormationSpot::GK && spots.contains(&spot) {
+                        tr.t("bestXi.formation.keeperStays")
+                    } else if spots.contains(&spot) {
+                        tr.f("bestXi.formation.dragTitle", &[("position", position)])
+                    } else if let Some(sel) = selected {
+                        tr.f("bestXi.formation.moveHere", &[("from", s(sel.as_str()))])
+                    } else {
+                        spot.as_str().to_string()
+                    };
+                    (spot, title)
+                })
+                .collect()
+        };
+        let board = pitch::Editor { used: spots.clone(), selected, cursor: self.cursor, on_event: Box::new(move |e| wrap(Msg::Pitch(e))) }.view(width, titles);
 
         let hint = match (self.dragging, selected) {
             (Some((from, Some(to))), _) if spots.contains(&to) => tr.f("bestXi.formation.hint.dropSwap", &[("from", s(from.as_str())), ("to", s(to.as_str()))]),
@@ -324,7 +425,7 @@ impl Editor {
         };
 
         let save_row: Element<'a, M> = match &saved_match {
-            Some(f) => container(ui::icon_button(Ico::Trash, tr.f("bestXi.formation.delete", &[("name", s(f.name.clone()))]), Kind::Red, Size::Sm, dir).on_press(wrap(Msg::Delete(f.id.clone()))))
+            Some(f) => container(ui::icon_button(Icon::Trash, tr.f("bestXi.formation.delete", &[("name", s(f.name.clone()))]), Kind::Red, Size::Sm, dir).on_press(wrap(Msg::Delete(f.id.clone()))))
                 .width(Length::Fill)
                 .align_x(dir.start())
                 .into(),
@@ -340,7 +441,7 @@ impl Editor {
                     .padding([6, 8])
                     .width(Length::Fill)
                     .style(theme::field);
-                let mut save = ui::icon_button(Ico::Save, tr.t("bestXi.formation.save"), Kind::Outline, Size::Sm, dir);
+                let mut save = ui::icon_button(Icon::Save, tr.t("bestXi.formation.save"), Kind::Outline, Size::Sm, dir);
                 if !self.name.trim().is_empty() {
                     save = save.on_press(wrap(Msg::Save));
                 }
@@ -452,12 +553,12 @@ mod tests {
         assert!(next.iter().any(|s| s.spot == FormationSpot::MC));
         assert!(!next.iter().any(|s| s.spot == FormationSpot::AMC));
         // Keyboard: arrows put a cursor on a position, Enter picks it, Escape drops it.
-        assert!(e.key(&Key::Named(Named::ArrowUp), &slots).is_some());
+        assert!(e.pitch_key(&Key::Named(Named::ArrowUp), &slots).is_some());
         assert!(e.cursor.is_some());
         e.cursor = Some(FormationSpot::AMC);
-        e.key(&Key::Named(Named::Enter), &slots);
+        e.pitch_key(&Key::Named(Named::Enter), &slots);
         assert_eq!(e.selected(&slots), Some(FormationSpot::AMC));
-        e.key(&Key::Named(Named::Escape), &slots);
+        e.pitch_key(&Key::Named(Named::Escape), &slots);
         assert_eq!(e.selected(&slots), None);
     }
 }
