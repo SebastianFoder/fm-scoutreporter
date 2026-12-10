@@ -90,8 +90,19 @@ The scan reads the result of FM's Player Search and Staff Search from an object 
 `PERSON_SEARCH_EDIT_SESSION`. The class is found by its RTTI name, so a patch that only moves code
 does not break it. Two offsets are pinned (found on FM 27.0.1): `search_list` (0x10), a vector
 (begin and end pointer) of pointers to entries, and `search_entry_person` (0x00), the pointer to
-the person at the start of each entry. A list where fewer than 90% of the entries are known people
-is ignored, so a wrong offset gives "no search result", not wrong data.
+the person at the start of each entry. 27.2 changed the entry: it now starts with a small vector
+(begin, end, capacity), and the person's UID is a u32 at +0x24 (`search_entry_uid`). The scan
+tries the two pinned links, then every pointer and UID place in the first 0x60 bytes of the entry,
+and takes the link that reaches the most known people; a link that is not pinned is logged
+("update search_entry_* in fields.rs"). A list where fewer than 90% of the entries are known
+people is ignored, so a wrong offset gives "no search result", not wrong data.
+
+The list holds exactly the rows FM shows, after its filters ("4 Players Found (Filtered)" was a
+4-entry list on 27.2; the unfiltered result is not kept next to it). Pointers past the list's end
+lead to entries of earlier searches (probe-chain walks into them, 30 players for a 4-row search),
+so the list must be read from begin to end, never by walking until the slots stop leading to
+people. Only one session object was live on 27.2; when there are several, the scan logs "FM has N
+search lists" and the longest list of each kind (players, staff) wins.
 
 Check after a patch: open Player Search in FM, note "N players found", scan, and compare with
 "FM search result: N players" in the reader's log (`diagnostics.txt`). If it is 0 or differs:
@@ -105,7 +116,14 @@ Check after a patch: open Player Search in FM, note "N players found", scan, and
    list's begin and end pointer next to each other (end = begin + 8 x players found). The value two
    slots before the begin pointer is the object's vtable.
 4. `probe-peek --addr <vtable> --rtti` prints the class name. Update `SEARCH_SESSION_TYPE`,
-   `search_list` (begin pointer minus object start) and `search_entry_person`.
+   `search_list` (begin pointer minus object start) and `search_entry_person` / `search_entry_uid`.
+
+The log line "A search list of N entries (session 0x...) was ignored" gives the session address
+directly: when N matches FM's "N players found", only the entry link moved. `probe-peek --addr
+<session> --count 4` shows the list's begin pointer at +0x10, `probe-peek --addr <begin>` the entry
+pointers and `probe-peek --addr <entry> --count 12` an entry. In `probe-chain`'s output the link is
+the list with 8-byte slots: `uid via offsets [0x24]` means the UID is at entry + 0x24 and `pointer
+via offsets [0x0]` a person pointer at entry + 0x0.
 
 ## Reference: what pins where
 

@@ -532,3 +532,88 @@ fn fills_a_scan_database_made_from_the_core_schema() {
     drop(conn);
     std::fs::remove_dir_all(&dir).unwrap();
 }
+
+// ---------- FM's search list ----------
+
+mod search_entries {
+    use crate::scanner::{EntryLink, SEARCH_ENTRY_BYTES, search_entry_link};
+
+    const PINNED: [EntryLink; 2] = [EntryLink::Person(0x00), EntryLink::Uid(0x24)];
+    // Person addresses and their UIDs (the scan's person_to_uid), plus UIDs of people it knows.
+    const PEOPLE: [(u64, u32); 4] = [(0x2_7000_1000, 2000447273), (0x2_7000_2000, 2000433203), (0x2_7000_3000, 2000299145), (0x2_7000_4000, 2000094715)];
+
+    fn person(a: u64) -> Option<u32> {
+        PEOPLE.iter().find(|p| p.0 == a).map(|p| p.1)
+    }
+    fn known(uid: u32) -> bool {
+        PEOPLE.iter().any(|p| p.1 == uid)
+    }
+    fn put(e: &mut [u8], at: usize, bytes: &[u8]) {
+        e[at..at + bytes.len()].copy_from_slice(bytes);
+    }
+    /// An FM 27.0/27.1 entry: the person pointer first.
+    fn entry_27_1(person: u64) -> Vec<u8> {
+        let mut e = vec![0u8; SEARCH_ENTRY_BYTES];
+        put(&mut e, 0, &person.to_le_bytes());
+        e
+    }
+    /// An FM 27.2 entry (as read on 10-12-2026): a one-item vector (begin, end, end) of heap
+    /// pointers, two words of flags, then the UID at +0x24.
+    fn entry_27_2(uid: u32, uid_at: usize) -> Vec<u8> {
+        let mut e = vec![0u8; SEARCH_ENTRY_BYTES];
+        put(&mut e, 0x00, &0x0274_CD85_BE60_u64.to_le_bytes());
+        put(&mut e, 0x08, &0x0274_CD85_BE68_u64.to_le_bytes());
+        put(&mut e, 0x10, &0x0274_CD85_BE68_u64.to_le_bytes());
+        put(&mut e, 0x18, &0x076C_0001_07F5_8220u64.to_le_bytes());
+        put(&mut e, 0x20, &0x0006_D4CFu32.to_le_bytes());
+        put(&mut e, 0x28, &0xFFFF_FFFF_0000_0000u64.to_le_bytes());
+        put(&mut e, uid_at, &uid.to_le_bytes());
+        e
+    }
+
+    #[test]
+    fn reads_27_1_entries_by_the_person_pointer() {
+        let entries: Vec<Vec<u8>> = PEOPLE.iter().map(|p| entry_27_1(p.0)).collect();
+        let (link, uids) = search_entry_link(&entries, &PINNED, person, known).unwrap();
+        assert_eq!(link, EntryLink::Person(0));
+        assert_eq!(uids, PEOPLE.map(|p| p.1).to_vec(), "in FM's order");
+    }
+
+    #[test]
+    fn reads_27_2_entries_by_the_uid() {
+        let entries: Vec<Vec<u8>> = PEOPLE.iter().map(|p| entry_27_2(p.1, 0x24)).collect();
+        let (link, uids) = search_entry_link(&entries, &PINNED, person, known).unwrap();
+        assert_eq!(link, EntryLink::Uid(0x24));
+        assert_eq!(uids, PEOPLE.map(|p| p.1).to_vec());
+    }
+
+    #[test]
+    fn finds_the_uid_when_a_patch_moves_it() {
+        let entries: Vec<Vec<u8>> = PEOPLE.iter().map(|p| entry_27_2(p.1, 0x34)).collect();
+        let (link, uids) = search_entry_link(&entries, &PINNED, person, known).unwrap();
+        assert_eq!(link, EntryLink::Uid(0x34));
+        assert_eq!(uids.len(), 4);
+    }
+
+    #[test]
+    fn a_pinned_link_wins_a_tie() {
+        // Both the pointer at +0 and the UID at +0x24 lead to the person: the first pin is used.
+        let entries: Vec<Vec<u8>> = PEOPLE
+            .iter()
+            .map(|p| {
+                let mut e = entry_27_1(p.0);
+                put(&mut e, 0x24, &p.1.to_le_bytes());
+                e
+            })
+            .collect();
+        assert_eq!(search_entry_link(&entries, &PINNED, person, known).unwrap().0, EntryLink::Person(0));
+    }
+
+    #[test]
+    fn a_list_that_is_not_people_is_ignored() {
+        // Three of four entries unreadable (empty) or leading nowhere: under 90%.
+        let entries = vec![entry_27_2(PEOPLE[0].1, 0x24), Vec::new(), entry_27_2(12345, 0x24), entry_27_1(0x1234_5678)];
+        assert_eq!(search_entry_link(&entries, &PINNED, person, known), None);
+        assert_eq!(search_entry_link(&[], &PINNED, person, known), None);
+    }
+}
