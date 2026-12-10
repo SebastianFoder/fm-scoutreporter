@@ -101,3 +101,9 @@ pub fn page<'a, M: 'a>(content: impl Into<Element<'a, M>>, max: f32) -> Element<
 
 /// The id of [`page`]'s scrollable (test automation scrolls it).
 pub const PAGE_ID: &str = "page";
+
+/// A hover title in the app's style (the website's `title` attributes and tooltips). Every screen
+/// uses this one, so tooltips look and behave the same everywhere.
+pub fn tip<'a, M: 'a>(content: impl Into<Element<'a, M>>, label: impl text::IntoFragment<'a>, position: iced::widget::tooltip::Position) -> Element<'a, M> {
+    iced::widget::tooltip(content, container(small(label)).padding([4, 8]).max_width(320).style(theme::floating), position).gap(4).into()
+}
