@@ -39,6 +39,8 @@ ureq = { version = "3", default-features = false, features = ["native-tls-no-def
 sha2 = "0.10"
 # Snappy blocks in the Electron app's Local Storage (LevelDB), read once on the first start.
 snap = "1"
+# Accents of staff names for localeCompare's tie-break (core uses the same crate).
+unicode-normalization = "0.1"
 
 [features]
 # Test automation through a command file (SR_AUTOMATION); never in user builds.

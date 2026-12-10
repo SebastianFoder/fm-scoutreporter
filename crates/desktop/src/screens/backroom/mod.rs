@@ -23,7 +23,7 @@ use crate::datasets::StaffData;
 use crate::fonts;
 use crate::i18n::{num, s};
 use crate::icons::{self, Icon};
-use crate::screens::staff::cells::{self, StaffIcon, tip};
+use crate::screens::staff::cells::{self, tip};
 use crate::screens::staff::detail::{self, RankBy};
 use crate::screens::staff::text::{self as copy, ValueMode};
 use crate::screens::{Action, Request, Route};
@@ -338,11 +338,11 @@ impl State {
         let tr = &ctx.tr;
         let dir = ctx.dir;
         let data = &ctx.data.staff;
-        let back = cells::icon_button(StaffIcon::ArrowLeft, tr.t("staff.backroom.staffList"), theme::button_outline, false, false, dir).on_press(Message::Go(Route::Staff));
+        let back = cells::icon_button(Icon::ArrowLeft, tr.t("staff.backroom.staffList"), theme::button_outline, false, false, dir).on_press(Message::Go(Route::Staff));
         let intro = widgets::para_muted(tr.t("staff.backroom.intro"), dir).size(theme::TEXT).into();
         let mut col = column![page_header(tr.t("staff.backroom.title"), Some(intro), Some(back.into()), dir)].spacing(20).width(Length::Fill);
         if data.is_empty() {
-            col = col.push(panel(rich::muted(tr.parts("staff.noImport.desktop", &[]), vec![], ctx.colors(), theme::SM, dir)).padding([24, 16]));
+            col = col.push(crate::screens::placeholder::no_import(ctx, "staff.noImport.desktop"));
             return page(col, 1280.0);
         }
 
@@ -380,7 +380,7 @@ impl State {
     fn setup<'a>(&'a self, ctx: &'a Ctx) -> Element<'a, Message> {
         let tr = &ctx.tr;
         let dir = ctx.dir;
-        let reset = cells::icon_button(StaffIcon::RotateCcw, tr.t("staff.backroom.reset"), theme::button_ghost, true, false, dir).on_press(Message::Reset);
+        let reset = cells::icon_button(Icon::RotateCcw, tr.t("staff.backroom.reset"), theme::button_ghost, true, false, dir).on_press(Message::Reset);
         let head = dir.row([widgets::section_title(tr.t("fm.terms.roles")).width(Length::Fill).align_x(dir.text_start()).into(), reset.into()]).align_y(Alignment::Center);
 
         let label = |key: &str| -> String {
@@ -408,12 +408,14 @@ impl State {
                 let name = widgets::sm(copy::role_short_name(tr, r)).wrapping(text::Wrapping::None);
                 let name = if n > 0 { name } else { name.style(theme::muted) };
                 let name = container(tip(name, copy::role_summary(tr, r))).width(Length::Fill).align_x(dir.start()).clip(true);
-                let step = |icon: StaffIcon, msg: Option<Message>| -> Element<'a, Message> {
-                    cells::icon_only(icon, 28.0, 14.0, icons::muted, stepper, dir).on_press_maybe(msg).into()
+                // `disabled:opacity-40` at 0 and at the most per role.
+                let step = |icon: Icon, msg: Option<Message>| -> Element<'a, Message> {
+                    let svg = if msg.is_some() { icons::muted } else { faint_icon };
+                    cells::icon_only(icon, 28.0, 14.0, svg, stepper, dir).on_press_maybe(msg).into()
                 };
                 let count = text(tr.int(n)).size(theme::SM).font(if n > 0 { fonts::SEMIBOLD } else { fonts::REGULAR }).width(20).align_x(iced::alignment::Horizontal::Center);
                 let count = if n > 0 { count } else { count.style(theme::muted) };
-                let stepper_row = dir.row([step(StaffIcon::Minus, (n > 0).then(|| Message::Count(i, n - 1))), count.into(), step(StaffIcon::Plus, (n < MAX_PER_ROLE).then(|| Message::Count(i, n + 1)))]).spacing(4).align_y(Alignment::Center);
+                let stepper_row = dir.row([step(Icon::Minus, (n > 0).then(|| Message::Count(i, n - 1))), count.into(), step(Icon::Plus, (n < MAX_PER_ROLE).then(|| Message::Count(i, n + 1)))]).spacing(4).align_y(Alignment::Center);
                 list = list.push(container(dir.row([name.into(), stepper_row.into()]).spacing(8).align_y(Alignment::Center)).padding([4, 0]));
                 if k + 1 < roles.len() {
                     list = list.push(hr());
@@ -441,7 +443,13 @@ impl State {
         let mut summary: Vec<Element<'a, Message>> = vec![
             widgets::sm(tr.f("staff.backroom.result.summary", &[("count", num(wanted))])).style(theme::muted).into(),
             widgets::strong(tr.fixed(average, 2)).into(),
-            tip(grade::stamp::<Message>(average, StampSize::Sm), tr.t("staff.backroom.result.averageLabel")),
+            tip(
+                grade::stamp::<Message>(average, StampSize::Sm),
+                tr.f(
+                    "common.grade.titleWithLabel",
+                    &[("label", s(tr.t("staff.backroom.result.averageLabel"))), ("grade", s(scoutreporter_core::grades::grade_for(average).grade)), ("score", s(tr.fixed(average, 1)))],
+                ),
+            ),
         ];
         if off_job > 0 {
             summary.push(widgets::sm(tr.f("staff.backroom.result.offJob", &[("count", num(off_job as f64))])).style(theme::muted).into());
@@ -486,7 +494,9 @@ impl State {
                 let first_of_role = k == 0 || rows[k - 1].role.id != p.role.id;
                 let m = &data.staff[p.index];
                 let role_i = staff_role_index(p.role);
-                let role: Element<'a, Message> = if first_of_role { tip(widgets::small(copy::role_name(tr, p.role)).style(theme::ink), copy::role_summary(tr, p.role)) } else { iced::widget::space().into() };
+                // The summary on the whole cell, also under the first row of a role (the website's `td` title).
+                let role_text: Element<'a, Message> = if first_of_role { widgets::small(copy::role_name(tr, p.role)).style(theme::ink).into() } else { iced::widget::space().into() };
+                let role = tip(container(role_text).width(Length::Fill).center_y(Length::Fixed(48.0)).align_x(dir.start()), copy::role_summary(tr, p.role));
                 let mut sub = if m.club.is_empty() { tr.t("staff.freeAgent") } else { m.club.clone() };
                 if !m.personality.is_empty() {
                     sub = format!("{sub} \u{b7} {}", m.personality);
@@ -502,7 +512,7 @@ impl State {
                 let score = StaffRoleScore { role: p.role, score: p.score, coverage: p.coverage };
                 let lock_tip = tr.t(if p.locked { "staff.backroom.result.lockedTitle" } else { "staff.backroom.result.lockTitle" });
                 let lock = cells::icon_only(
-                    if p.locked { StaffIcon::Lock } else { StaffIcon::LockOpen },
+                    if p.locked { Icon::Lock } else { Icon::LockOpen },
                     32.0,
                     16.0,
                     if p.locked { icons::accent } else { icons::muted },
@@ -545,11 +555,21 @@ fn name_link(t: &Theme, status: iced_button::Status) -> iced_button::Style {
     iced_button::Style { background: None, text_color: if hover { c.accent } else { c.ink }, ..Default::default() }
 }
 
-/// The steppers' square outline buttons.
+/// The steppers' square outline buttons (`border border-line hover:bg-paper`), at 40% when
+/// disabled.
 fn stepper(t: &Theme, status: iced_button::Status) -> iced_button::Style {
     let c = colors(t);
-    let s = theme::button_outline(t, status);
-    iced_button::Style { border: Border { color: c.line, width: 1.0, radius: theme::RADIUS.into() }, ..s }
+    let (background, border) = match status {
+        iced_button::Status::Hovered | iced_button::Status::Pressed => (Some(c.paper.into()), c.line),
+        iced_button::Status::Disabled => (None, alpha(c.line, 0.4)),
+        iced_button::Status::Active => (None, c.line),
+    };
+    iced_button::Style { background, text_color: c.muted, border: Border { color: border, width: 1.0, radius: theme::RADIUS.into() }, ..Default::default() }
+}
+
+/// A disabled stepper's icon.
+fn faint_icon(t: &Theme, _: iced::widget::svg::Status) -> iced::widget::svg::Style {
+    iced::widget::svg::Style { color: Some(alpha(colors(t).muted, 0.4)) }
 }
 
 #[cfg(test)]

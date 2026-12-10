@@ -102,6 +102,10 @@ pub struct Column<'a, M> {
     pub title: Option<String>,
     /// Header in bold ink instead of muted (highlighted columns).
     pub strong: bool,
+    /// A line at the column's start edge (`border-s`: the first column of a group).
+    pub border_start: bool,
+    /// Horizontal padding of the body cells, when not the table's.
+    pub pad: Option<f32>,
     cell: Cell<'a, M>,
 }
 
@@ -117,6 +121,8 @@ impl<'a, M: 'a> Column<'a, M> {
             tip: None,
             title: None,
             strong: false,
+            border_start: false,
+            pad: None,
             cell: Box::new(|_| space().into()),
         }
     }
@@ -140,6 +146,18 @@ impl<'a, M: 'a> Column<'a, M> {
 
     pub fn strong(mut self, strong: bool) -> Self {
         self.strong = strong;
+        self
+    }
+
+    /// A line at the start edge, in the header, the group row and every row.
+    pub fn border_start(mut self, on: bool) -> Self {
+        self.border_start = on;
+        self
+    }
+
+    /// Horizontal padding of the body cells (`px-1`: 4).
+    pub fn pad(mut self, px: f32) -> Self {
+        self.pad = Some(px);
         self
     }
 
@@ -431,6 +449,7 @@ pub fn view<'a, M: Clone + 'a>(
             } else {
                 container(cell).width(length(c.width)).height(HEADER_H).into()
             };
+            let el = start_line(el, c.border_start, c.width, HEADER_H, dir);
             use iced::widget::tooltip::Position;
             match (&c.tip, &c.title) {
                 (Some(tip), _) => crate::widgets::tip(el, tip.clone(), Position::Bottom),
@@ -493,7 +512,10 @@ fn row<'a, M: Clone + 'a>(state: &TableState, columns: &[Column<'a, M>], i: usiz
     let h = state.row_height;
     let cells: Vec<Element<'a, M>> = columns
         .iter()
-        .map(|c| container((c.cell)(i)).width(length(c.width)).height(h).align_x(h_align(c.align, dir)).center_y(Length::Fixed(h)).padding(Padding::from([0.0, CELL_PAD])).clip(true).into())
+        .map(|c| {
+            let el = container((c.cell)(i)).width(length(c.width)).height(h).align_x(h_align(c.align, dir)).center_y(Length::Fixed(h)).padding(Padding::from([0.0, c.pad.unwrap_or(CELL_PAD)])).clip(true).into();
+            start_line(el, c.border_start, c.width, h, dir)
+        })
         .collect();
     let selected = state.selected == Some(i);
     button(dir.row(cells).width(table_width).height(h)).padding(0).width(table_width).style(theme::table_row(selected, i % 2 == 1)).on_press(on_msg(TableMsg::Click(i))).into()
@@ -531,24 +553,33 @@ fn in_page<'a, M: Clone + 'a>(
 
 /// The group labels over runs of columns with the same [`Column::group`], centred in bold ink.
 fn group_row<'a, M: 'a>(columns: &[Column<'a, M>], dir: Dir) -> iced::widget::Row<'a, M> {
-    let mut spans: Vec<(Option<&String>, Width)> = Vec::new();
+    let mut spans: Vec<(Option<&String>, Width, bool)> = Vec::new();
     for c in columns {
         match spans.last_mut() {
-            Some((g, w)) if *g == c.group.as_ref() => {
+            Some((g, w, _)) if *g == c.group.as_ref() && !c.border_start => {
                 *w = match (*w, c.width) {
                     (Width::Px(a), Width::Px(b)) => Width::Px(a + b),
                     (Width::Fill(a), Width::Fill(b)) => Width::Fill(a + b),
                     (a, _) => a,
                 }
             }
-            _ => spans.push((c.group.as_ref(), c.width)),
+            _ => spans.push((c.group.as_ref(), c.width, c.border_start)),
         }
     }
-    let cells = spans.into_iter().map(|(g, w)| {
+    let cells = spans.into_iter().map(|(g, w, line)| {
         let label = crate::widgets::ellipsis(g.cloned().unwrap_or_default()).size(HEADER_TEXT).font(fonts::CONDENSED_HEAVY).style(theme::ink);
-        container(label).width(length(w)).height(24).center_x(length(w)).center_y(Length::Fixed(24.0)).into()
+        start_line(container(label).width(length(w)).height(24).center_x(length(w)).center_y(Length::Fixed(24.0)).into(), line, w, 24.0, dir)
     });
     dir.row(cells)
+}
+
+/// `el` with a 1px line at its start edge when `on` (inside its width).
+fn start_line<'a, M: 'a>(el: Element<'a, M>, on: bool, w: Width, h: f32, dir: Dir) -> Element<'a, M> {
+    if !on {
+        return el;
+    }
+    let line = container(container(space()).width(1).height(h).style(theme::divider)).width(Length::Fill).height(h).align_x(dir.start());
+    iced::widget::stack![el, line].width(length(w)).height(h).into()
 }
 
 /// Text for a cell: one line, cut at the column's edge (`text-sm`).
