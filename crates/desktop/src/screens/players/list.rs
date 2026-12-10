@@ -28,7 +28,6 @@ use scoutreporter_core::weights::BuiltIn;
 use scoutreporter_core::{AttributeWeights, Player, WeightEmphasis, WeightProfile};
 
 use super::criteria::{self, Outcome as CritOutcome};
-use super::glyphs::{Glyph, glyph};
 use super::model::{
     CONTEXT_PARAMS, DEFAULT_SORT, ListIndex, ListQuery, ListSort, PageSize, Scores, SortDir, SortKey, filter_rows, next_sort_from_click, search_tokens,
     sort_rows,
@@ -727,7 +726,7 @@ impl State {
     pub fn view<'a>(&'a self, ctx: &'a Ctx) -> Element<'a, Message> {
         let tr = &ctx.tr;
         let dir = ctx.dir;
-        let best_xi = btn::outline(format!("{} {}", tr.t("fm.terms.bestXi"), dir.forward()), BSize::Md).on_press(Message::Request(Request::Navigate(Route::BestXi)));
+        let best_xi = btn::onward(tr.t("fm.terms.bestXi"), Kind::Outline, BSize::Md, dir).on_press(Message::Request(Request::Navigate(Route::BestXi)));
         let header = widgets::page_header(tr.t("fm.terms.players"), Some(widgets::para_muted(tr.t("players.home.intro"), dir).size(theme::TEXT).into()), Some(best_xi.into()), dir);
 
         if ctx.data.players.is_empty() {
@@ -761,7 +760,7 @@ impl State {
         let tr = &ctx.tr;
         let dir = ctx.dir;
         let d = self.derived(ctx);
-        let best_xi = btn::outline(format!("{} {}", tr.t("fm.terms.bestXi"), dir.forward()), BSize::Md).on_press(Message::Request(Request::Navigate(Route::BestXi)));
+        let best_xi = btn::onward(tr.t("fm.terms.bestXi"), Kind::Outline, BSize::Md, dir).on_press(Message::Request(Request::Navigate(Route::BestXi)));
         let header = widgets::page_header(tr.t("fm.terms.players"), Some(widgets::para_muted(tr.t("players.home.intro"), dir).size(theme::TEXT).into()), Some(best_xi.into()), dir);
         let mut parts: Vec<Element<'a, Message>> = vec![header, source::view(ctx, &d.dataset, Message::Request(Request::Navigate(Route::Scans)))];
         if let Some(c) = self.context_section(ctx, &d) {
@@ -803,7 +802,7 @@ impl State {
         };
         let dot = || -> Element<'a, Message> { widgets::small("·").into() };
         let mut items: Vec<Element<'a, Message>> = vec![
-            glyph(Glyph::Target, 16.0).style(|t: &Theme, _| iced::widget::svg::Style { color: Some(colors(t).series1) }).into(),
+            icons::icon(Icon::Target, 16.0).style(|t: &Theme, _| iced::widget::svg::Style { color: Some(colors(t).series1) }).into(),
             text(finding).size(theme::SM).font(fonts::SEMIBOLD).into(),
             dot(),
             text(tr.f("scouting.context.scoredAs", &[("role", s(d.scoring.name.clone()))])).size(theme::SM).into(),
@@ -825,7 +824,7 @@ impl State {
                 None => items.push(widgets::small(tr.t("scouting.context.starterMissing")).size(theme::SM).into()),
             }
         }
-        let back_icon: Element<'a, Message> = glyph(if dir.rtl { Glyph::ArrowRight } else { Glyph::ArrowLeft }, 14.0).into();
+        let back_icon: Element<'a, Message> = icons::directed(Icon::ArrowLeft, 14.0, dir).into();
         let back = button(container(dir.row([back_icon, text(tr.t("scouting.context.backToSquad")).size(theme::SMALL).into()]).spacing(4).align_y(Alignment::Center)).center_y(Length::Fill))
             .height(32)
             .padding([0, 12])
@@ -873,8 +872,8 @@ impl State {
             let item = dir.row([cb.into(), label.into()]).spacing(8).align_y(Alignment::Center);
             top.push(widgets::tip(item, tr.t("players.home.myPlayersTitle"), Position::Bottom));
         }
-        let icon_button = |g: Glyph, label: String, primary: bool, msg: Option<Message>| -> Element<'a, Message> {
-            let i: Element<'a, Message> = glyph(g, 16.0).style(if primary { icons::on_accent } else { icons::ink }).into();
+        let icon_button = |g: Icon, label: String, primary: bool, msg: Option<Message>| -> Element<'a, Message> {
+            let i: Element<'a, Message> = icons::icon(g, 16.0).style(if primary { icons::on_accent } else { icons::ink }).into();
             let content = dir.row([i, text(label).size(theme::SM).font(fonts::SEMIBOLD).into()]).spacing(6).align_y(Alignment::Center);
             button(container(content).center_y(Length::Fill))
                 .height(36)
@@ -892,9 +891,9 @@ impl State {
         top.push(
             btn::group(
                 vec![
-                    icon_button(Glyph::Sliders, tr.t("players.home.weights"), false, Some(Message::Request(Request::OpenSettings(Tab::Weights)))),
-                    icon_button(Glyph::Columns, tr.t("players.home.columns"), false, Some(Message::Request(Request::OpenSettings(Tab::Columns)))),
-                    icon_button(Glyph::Compare, compare_label, true, (self.selected.len() >= need).then_some(Message::CompareSelected)),
+                    icon_button(Icon::Sliders, tr.t("players.home.weights"), false, Some(Message::Request(Request::OpenSettings(Tab::Weights)))),
+                    icon_button(Icon::Columns, tr.t("players.home.columns"), false, Some(Message::Request(Request::OpenSettings(Tab::Columns)))),
+                    icon_button(Icon::Compare, compare_label, true, (self.selected.len() >= need).then_some(Message::CompareSelected)),
                 ],
                 dir,
             ),
@@ -902,7 +901,7 @@ impl State {
         let top = container(dir.row(top).spacing(20).align_y(Alignment::Center)).padding([12, 16]);
 
         // Title and search.
-        let search_icon: Element<'a, Message> = glyph(Glyph::Search, 16.0).style(icons::muted).into();
+        let search_icon: Element<'a, Message> = icons::icon(Icon::Search, 16.0).style(icons::muted).into();
         let input = text_input(&tr.t("players.list.searchPlaceholder"), &self.search).id(self.search_id.clone()).on_input(Message::Search).size(theme::SM).padding([7, 8]).style(theme::field);
         let input = if dir.rtl { input.align_x(iced::alignment::Horizontal::Right) } else { input };
         let mut search_row = vec![search_icon, input.into()];

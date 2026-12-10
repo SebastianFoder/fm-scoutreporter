@@ -11,7 +11,6 @@ use scoutreporter_core::scouting::fee::fee_status_of;
 use scoutreporter_core::scouting::shortlists::{ENTRY_STATUSES, EntryStatus, ScoutingStore, Shortlist, resolve_entries};
 
 use super::fee_cell;
-use super::glyphs::{Glyph, glyph};
 use crate::ctx::Ctx;
 use crate::fonts;
 use crate::i18n::{num, s};
@@ -261,7 +260,7 @@ pub fn toggle<'a, M: Clone + 'a>(ctx: &Ctx, name: &str, on: bool, list_name: Opt
     } else {
         tr.f("scouting.shortlist.addNew", &[("name", s(name))])
     };
-    let icon = if on { glyph(Glyph::BookmarkCheck, 16.0).style(|t: &Theme, _| iced::widget::svg::Style { color: Some(theme::colors(t).series1) }) } else { glyph(Glyph::Bookmark, 16.0).style(icons::faint) };
+    let icon = if on { icons::icon(Icon::BookmarkCheck, 16.0).style(|t: &Theme, _| iced::widget::svg::Style { color: Some(theme::colors(t).series1) }) } else { icons::icon(Icon::Bookmark, 16.0).style(icons::faint) };
     let b = button(icon).padding(4).style(theme::button_icon).on_press(msg);
     widgets::tip(b, label, iced::widget::tooltip::Position::Left)
 }
@@ -310,13 +309,13 @@ pub fn view<'a>(
             actions.push(btn::icon(Icon::Pencil, Kind::Ghost, Size::Md).on_press(Message::StartRename).into());
             actions.push(btn::icon(Icon::Trash, Kind::Ghost, Size::Md).on_press(Message::Delete).into());
         }
-        let plus: Element<'a, Message> = glyph(Glyph::Plus, 16.0).into();
+        let plus: Element<'a, Message> = icons::icon(Icon::Plus, 16.0).into();
         let new_label = dir.row([plus, text(t("new")).size(theme::SM).font(fonts::SEMIBOLD).into()]).spacing(6).align_y(Alignment::Center);
         actions.push(button(container(new_label).center_y(Length::Fill)).height(36).padding([0, 14]).style(theme::button_outline).on_press(Message::StartNew).into());
         let can = to_compare >= 1 && (to_compare >= 2 || has_ref);
         let count = num(to_compare as f64);
         let label = if has_ref { tr.f("scouting.shortlist.compareWithStarter", &[("count", count)]) } else { tr.f("scouting.shortlist.compare", &[("count", count)]) };
-        let cmp: Element<'a, Message> = glyph(Glyph::Compare, 16.0).style(icons::on_accent).into();
+        let cmp: Element<'a, Message> = icons::icon(Icon::Compare, 16.0).style(icons::on_accent).into();
         let cmp_label = dir.row([cmp, text(label).size(theme::SM).font(fonts::SEMIBOLD).into()]).spacing(6).align_y(Alignment::Center);
         actions.push(button(container(cmp_label).center_y(Length::Fill)).height(36).padding([0, 14]).style(theme::button_primary).on_press_maybe(can.then_some(Message::Compare)).into());
     }

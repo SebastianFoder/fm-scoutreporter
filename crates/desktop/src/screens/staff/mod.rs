@@ -54,7 +54,7 @@ pub(crate) use timing;
 const ROW_HEIGHT: f32 = 44.0;
 /// Room for the scrolling table's vertical scrollbar at the right edge ("All" rows), so it does not
 /// cover the last column (the first one right to left).
-const SCROLLBAR_ROOM: f32 = 10.0;
+const SCROLLBAR_ROOM: f32 = table::SCROLLBAR_ROOM;
 
 const FM_SCORING: &str = "https://github.com/jamiebolden/fm-scoring/blob/main/weights/fm27_staff.md";
 

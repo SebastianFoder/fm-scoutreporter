@@ -11,7 +11,6 @@ use scoutreporter_core::scouting::shortlists::SavedView;
 
 use super::dropdown::drop_down;
 use super::fm27::wrap_row;
-use super::glyphs::{Glyph, glyph};
 use super::money;
 use crate::ctx::Ctx;
 use crate::fonts;
@@ -351,7 +350,7 @@ pub fn view<'a>(
         288.0,
     );
     let views_label: Element<'a, Message> = dir
-        .row([glyph(Glyph::Bookmark, 16.0).into(), text(tr.f("scouting.filters.views.label", &[("count", num(views.len() as f64))])).size(theme::SM).into()])
+        .row([icons::icon(Icon::Bookmark, 16.0).into(), text(tr.f("scouting.filters.views.label", &[("count", num(views.len() as f64))])).size(theme::SM).into()])
         .spacing(6)
         .align_y(Alignment::Center)
         .into();

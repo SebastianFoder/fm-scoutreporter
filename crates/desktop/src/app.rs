@@ -913,6 +913,7 @@ impl App {
             })),
             // The staff screens' own commands (see their `automation`).
             "staff" => self.staff.automation(arg).map_or(Task::none(), |m| self.update(Message::Staff(m))),
+            "growth" => self.growth.automation(arg).map_or(Task::none(), |m| self.update(Message::Growth(m))),
             "backroom" => self.backroom.automation(arg, &self.ctx).map_or(Task::none(), |m| self.update(Message::Backroom(m))),
             "players" => self.players.automation(arg, &self.ctx).map_or(Task::none(), |m| self.update(Message::Players(m))),
             // Players: a list query, a compare query, a profile, the active weight profile.

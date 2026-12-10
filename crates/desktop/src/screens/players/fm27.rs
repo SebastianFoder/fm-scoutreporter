@@ -402,7 +402,7 @@ pub fn development_panel<'a, M: Clone + 'static>(ctx: &'a Ctx, player: &Player, 
         let (title, detail) = item_text(tr, player, &plan, scores, it);
         let (icon, style): (Element<'a, M>, fn(&Theme) -> text::Style) = match it.tone {
             AdviceTone::Positive => (icons::icon(Icon::CircleCheck, 16.0).style(icons::positive).into(), theme::positive_text),
-            AdviceTone::Info => (super::glyphs::glyph(super::glyphs::Glyph::Info, 16.0).style(icons::muted).into(), theme::ink),
+            AdviceTone::Info => (icons::icon(Icon::Info, 16.0).style(icons::muted).into(), theme::ink),
             AdviceTone::Warning => (icons::icon(Icon::Alert, 16.0).style(icons::ink).into(), theme::ink),
         };
         dir.row([
