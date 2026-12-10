@@ -114,6 +114,11 @@ fn versions_resolve_to_their_layout() {
     assert!(ok271);
     assert!(std::ptr::eq(fm27, fm271));
 
+    let (fm272, ok272) = Fields::resolve(27, 2);
+    assert_eq!(fm272.game, "FM27");
+    assert!(ok272);
+    assert!(std::ptr::eq(fm27, fm272));
+
     let (fm26, ok26) = Fields::resolve(26, 3);
     assert_eq!(fm26.game, "FM26");
     assert!(ok26);
@@ -122,9 +127,9 @@ fn versions_resolve_to_their_layout() {
 
 #[test]
 fn minors_outside_the_verified_set_keep_their_layout_and_are_flagged() {
-    let (fm272, ok272) = Fields::resolve(27, 2);
-    assert_eq!(fm272.game, "FM27");
-    assert!(!ok272);
+    let (fm273, ok273) = Fields::resolve(27, 3);
+    assert_eq!(fm273.game, "FM27");
+    assert!(!ok273);
     let (fm262, ok262) = Fields::resolve(26, 2);
     assert_eq!(fm262.game, "FM26");
     assert!(!ok262);
@@ -132,9 +137,9 @@ fn minors_outside_the_verified_set_keep_their_layout_and_are_flagged() {
 
 #[test]
 fn supported_version_lists_the_verified_versions() {
-    assert_eq!(fields::FM27.supported_version(), "27.0, 27.1");
+    assert_eq!(fields::FM27.supported_version(), "27.0, 27.1, 27.2");
     assert_eq!(fields::FM26.supported_version(), "26.3");
-    assert_eq!(crate::supported_versions(), "FM27 27.0, 27.1; FM26 26.3");
+    assert_eq!(crate::supported_versions(), "FM27 27.0, 27.1, 27.2; FM26 26.3");
 }
 
 #[test]

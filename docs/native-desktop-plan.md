@@ -119,6 +119,12 @@ On a live FM27 save scan-check found no difference for full, search, club and `-
 smoke test passed on the packaged app with real scans; a search scan in the app takes 0.75 to 0.9 s from
 click to players on screen (C# reader: 1.9 to 2.7 s). See `crates/reader/PERFORMANCE.md`.
 
+Re-checked on FM 27.2 (2026-12-10, 392,635 players and 167,339 staff): scan-check found no difference
+between the readers for full, club and `--sqlite` scans (no Player Search was on screen, so the search
+result is not checked on 27.2 yet). The reader alone, Rust against C#: full scan 1.7 s against 5.0 to
+6.0 s wall, full `--sqlite` 2.1 to 2.2 s against 4.9 to 5.5 s, club scan 0.71 to 0.76 s against 1.7
+to 1.9 s. 27.2 is now in the verified list.
+
 ### Phase 2: native app shell and desktop-only screens (medium)
 
 - The iced application, theming, fonts, 20 languages, the right-to-left helper, persistence, single instance,

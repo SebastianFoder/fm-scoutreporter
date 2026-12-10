@@ -4,7 +4,7 @@ Adapted from FMSuperScout's `docs/repin-guide.md` (MIT).
 
 The reader reads FM's memory at fixed places (offsets in `src/fields.rs`, one layout per FM
 version). A big patch (a new minor version such as 27.2) or a new edition (FM28) can move them, though
-many patches move nothing (27.1 did not). Signs: the scan has rubbish or (almost) nothing in it.
+many patches move nothing (27.1 and 27.2 did not). Signs: the scan has rubbish or (almost) nothing in it.
 The app also shows the "game version differs" warning, but it shows that for every version not
 yet marked as verified, also one where the data is fine. With the
 hints in `diagnostics.txt` this is usually hours of work, not days.
@@ -13,7 +13,7 @@ hints in `diagnostics.txt` this is usually hours of work, not days.
 
 Scan the new version first (step 1) and check the data as in step 4, point 2. If it is right,
 no re-pin is needed: add the new minor to the layout's `verified_minors` in `src/fields.rs` (for
-27.1 that was `verified_minors: &[0, 1]`), add a case to the `Fields::resolve` tests in
+27.2 that was `verified_minors: &[0, 1, 2]`), add a case to the `Fields::resolve` tests in
 `src/tests.rs`, and update the support tables in `README.md` and `crates/reader/README.md`.
 Then do step 4, points 3 and 4.
 
@@ -33,7 +33,7 @@ A new edition gets its own layout with only the fields that moved, plus a line i
 pub static FM27: Fields = Fields {
     game: "FM27",
     supported_major: 27,
-    verified_minors: &[0, 1],
+    verified_minors: &[0, 1, 2],
     human_manager_offset: 0x440,
     ..FM26_LAYOUT
 };
