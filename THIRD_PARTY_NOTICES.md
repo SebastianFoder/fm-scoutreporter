@@ -93,7 +93,8 @@ SOFTWARE.
 ## Native desktop app (crates/desktop)
 
 The native desktop app bundles or adapts these; their licences are not MIT, or are MIT with their
-own notice. The installer (Phase 4) ships the full licence texts.
+own notice. The installer puts the full licence texts in the install folder's `licenses` folder
+(`crates/desktop/assets/fonts/OFL.txt`, `crates/desktop/assets/LICENSE-Lucide.txt`).
 
 | Project | Licence | What the app uses |
 | --- | --- | --- |

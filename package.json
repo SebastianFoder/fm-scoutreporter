@@ -29,6 +29,8 @@
     "desktop:dist": "bun run --cwd apps/desktop dist",
     "desktop:smoke": "node apps/desktop/scripts/smoke.mjs",
     "desktop:time-scan": "node apps/desktop/scripts/time-scan.mjs",
+    "desktop:native:dist": "powershell -NoProfile -ExecutionPolicy Bypass -File crates/desktop/installer/build.ps1",
+    "desktop:native:test-install": "powershell -NoProfile -ExecutionPolicy Bypass -File crates/desktop/installer/test-install.ps1",
     "screenshots": "node scripts/screenshots/screenshots.mjs"
   },
   "devDependencies": {

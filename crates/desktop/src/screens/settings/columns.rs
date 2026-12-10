@@ -14,7 +14,7 @@ use crate::i18n::{num, s};
 use crate::screens::Action;
 use crate::screens::players::profile::sorted_by_label;
 use crate::theme::{self, alpha, colors};
-use crate::widgets::{self, panel};
+use crate::widgets;
 
 /// The Columns tab's groups (the React component's own lists: First Touch and Passing are
 /// technical here, unlike the goalkeeper attribute panel).
@@ -137,6 +137,6 @@ impl State {
             column![title, column(rows).padding([6, 0])].into()
         };
         let groups = column![group("technical", TECHNICAL), group("mental", MENTAL), group("physical", PHYSICAL), group("goalkeeping", GOALKEEPING)];
-        panel(column![widgets::para_muted(tr.t("settings.columns.intro"), dir), head, groups].spacing(16)).padding([16, 20]).into()
+        column![widgets::para_muted(tr.t("settings.columns.intro"), dir), head, groups].spacing(16).into()
     }
 }

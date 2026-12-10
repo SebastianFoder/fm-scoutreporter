@@ -5,9 +5,9 @@
 //! `rust-rewrite` (Leptos).
 //!
 //! Three views: `list` (with the side panel), `profile`, `compare`. `Request::OpenPlayer(id)` from
-//! any screen lands in [`State::open`]; `Request::PlayersSearch(query)` and
+//! any screen lands in [`State::open`] (the full page); `Request::PlayersSearch(query)` and
 //! `Request::ComparePlayers(query)` take the web app's URL queries (Squad's "Find targets" and
-//! "Compare").
+//! "Compare"). The player side panel is [`panel::Panel`]: other screens show it over themselves.
 
 pub mod compare;
 mod criteria;
@@ -15,7 +15,9 @@ mod dropdown;
 mod fm27;
 mod glyphs;
 pub mod list;
+mod measure;
 pub mod model;
+pub mod panel;
 pub mod profile;
 mod shortlists;
 mod source;
@@ -28,6 +30,7 @@ use scoutreporter_i18n::number::format_number;
 use crate::ctx::Ctx;
 use crate::i18n::{Tr, s};
 use crate::screens::Action;
+use crate::screens::staff::pager as staff_pager;
 
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub enum View {
@@ -91,10 +94,6 @@ impl State {
 
     pub fn update(&mut self, msg: Message, ctx: &mut Ctx) -> Action<Message> {
         match msg {
-            Message::List(list::Message::Open(id)) => {
-                self.show_profile(id);
-                Action::none()
-            }
             Message::List(list::Message::CompareIds(query)) => {
                 self.compare.start(&query);
                 self.view = View::Compare;
@@ -106,10 +105,6 @@ impl State {
                 Action::none()
             }
             Message::Profile(m) => self.profile.update(m, ctx).map(Message::Profile),
-            Message::Compare(compare::Message::Open(id)) => {
-                self.show_profile(id);
-                Action::none()
-            }
             Message::Compare(compare::Message::Back) => {
                 self.view = View::List;
                 Action::none()
@@ -126,6 +121,7 @@ impl State {
     pub fn key(&mut self, key: &iced::keyboard::Key, ctx: &Ctx) -> Task<Message> {
         match self.view {
             View::List => self.list.key(key, ctx).map(Message::List),
+            View::Compare if self.compare.panel.key(key) => Task::none(),
             View::Profile(_) | View::Compare => match key {
                 iced::keyboard::Key::Named(iced::keyboard::key::Named::Escape) => {
                     self.view = if matches!(self.view, View::Profile(_)) { std::mem::take(&mut self.back) } else { View::List };
@@ -136,10 +132,28 @@ impl State {
         }
     }
 
+    /// Test commands (`players <cmd>`): `bookmark <row>` (the page's row), `deletelist` (the delete
+    /// dialog of the active shortlist), `pagesize <n|all>`, `name <n>` (compare: open the nth
+    /// compared player's panel).
+    pub fn automation(&self, arg: &str, ctx: &Ctx) -> Option<Message> {
+        let (verb, rest) = arg.split_once(' ').unwrap_or((arg, ""));
+        match verb {
+            "bookmark" => self.list.row_index(ctx, rest.parse().ok()?).map(|i| Message::List(list::Message::Bookmark(i))),
+            "deletelist" => Some(Message::List(list::Message::Shortlist(shortlists::Message::Delete))),
+            "pagesize" => {
+                let size = if rest == "all" { staff_pager::PageSize::All } else { staff_pager::PageSize::Rows(rest.parse().ok()?) };
+                Some(Message::List(list::Message::Pager(staff_pager::Msg::Size(size))))
+            }
+            "name" => self.compare.selected_id(rest.parse().ok()?).map(|id| Message::Compare(compare::Message::Open(id))),
+            _ => None,
+        }
+    }
+
     pub fn datasets_changed(&mut self, ctx: &Ctx) -> Task<Message> {
         if matches!(&self.view, View::Profile(id) if find_player(ctx, id).is_none()) {
             self.view = View::List;
         }
+        self.compare.panel.datasets_changed(ctx);
         self.list.datasets_changed(ctx).map(Message::List)
     }
 

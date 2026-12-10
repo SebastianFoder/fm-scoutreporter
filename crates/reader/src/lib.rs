@@ -36,7 +36,7 @@ use crate::util::StepTimer;
 /// The reader's version (the workspace version).
 pub const READER_VERSION: &str = env!("CARGO_PKG_VERSION");
 
-/// The FM versions the offsets are verified on: "FM27 27.0, 27.1; FM26 26.3".
+/// The FM versions the offsets are verified on: "FM27 27.0, 27.1, 27.2; FM26 26.3".
 pub fn supported_versions() -> String {
     fields::ALL.iter().map(|f| format!("{} {}", f.game, f.supported_version())).collect::<Vec<_>>().join("; ")
 }

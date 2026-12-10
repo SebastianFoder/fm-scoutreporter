@@ -73,7 +73,7 @@
     },
     "about": {
       "title": "Acerca de",
-      "version": "Scout Reporter de escritorio {version}. Compatible con Football Manager 27 (27.0) y 26 (26.3) en Windows, de Steam, Epic o Game Pass.",
+      "version": "Scout Reporter de escritorio {version}. Compatible con Football Manager 27 ({fm27}) y 26 ({fm26}) en Windows, de Steam, Epic o Game Pass.",
       "reader": "El lector solo lee la memoria de Football Manager; nunca modifica tu juego ni tu partida. Está adaptado de <link>FMSuperScout</link> de mavarobli (licencia MIT). ¡Gracias!",
       "credits": "Pesos de rol de FM27 de <matchLab>FM Match Lab</matchLab>; referencias por edad, costos de CA y pesos del equipo técnico de <scoring>jamiebolden/fm-scoring</scoring>; investigación sobre entrenamientos de harvestgreen22."
     }
