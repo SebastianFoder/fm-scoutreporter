@@ -62,3 +62,6 @@ winresource = "0.1"
 [dev-dependencies]
 tempfile = "3"
 rusqlite = { version = "0.43", features = ["bundled"] }
+# Headless frames through the software renderer (tests/software_text_clip.rs); the versions iced uses.
+iced_tiny_skia = { version = "=0.14.1", default-features = false }
+tiny-skia = { version = "0.11", default-features = false, features = ["std"] }

@@ -424,18 +424,17 @@ impl Engine {
                 shaping,
                 clip_bounds: local_clip_bounds,
             } => {
-                let physical_bounds = *local_clip_bounds * transformation;
-
-                if !clip_bounds.intersects(&physical_bounds) {
+                // Scout Reporter patch: clip to the text's own clip bounds as well as to the
+                // layer, and decide on the mask from where the glyphs land (the pipeline knows,
+                // it measures the text). Upstream skipped the mask whenever the clip bounds lay
+                // inside the layer: a pick list in a scrolled page is given the page's viewport,
+                // which is the page layer itself, so a label half under the header was drawn
+                // whole, over the header, whenever a frame redrew the whole page (a jump or a
+                // long scroll step).
+                let Some(clip_bounds) = clip_bounds
+                    .intersection(&(*local_clip_bounds * transformation))
+                else {
                     return;
-                }
-
-                let clip_mask = match physical_bounds.is_within(&clip_bounds) {
-                    true => None,
-                    false => {
-                        adjust_clip_mask(clip_mask, clip_bounds);
-                        Some(clip_mask as &_)
-                    }
                 };
 
                 self.text_pipeline.draw_cached(
@@ -450,6 +449,7 @@ impl Engine {
                     *shaping,
                     pixels,
                     clip_mask,
+                    clip_bounds,
                     transformation,
                 );
             }
@@ -476,8 +476,15 @@ impl Engine {
                     return;
                 }
 
-                let clip_mask = (!physical_bounds.is_within(&clip_bounds))
-                    .then_some(clip_mask as &_);
+                // Scout Reporter patch: set the mask to this text's clip. The mask is shared, and
+                // a paragraph drawn before this one may have left it set to its own clip bounds.
+                let clip_mask = match physical_bounds.is_within(&clip_bounds) {
+                    true => None,
+                    false => {
+                        adjust_clip_mask(clip_mask, clip_bounds);
+                        Some(clip_mask as &_)
+                    }
+                };
 
                 self.text_pipeline.draw_raw(
                     &buffer,
