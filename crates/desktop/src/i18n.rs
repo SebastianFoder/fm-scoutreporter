@@ -95,6 +95,19 @@ impl Tr {
         }
     }
 
+    /// A moment as day, short month and local time, no year ("7 Dec, 16:19"; the source bar's
+    /// "Scanned").
+    pub fn short_date_time(&self, iso: &str) -> String {
+        use chrono::{DateTime, Datelike, Local, Timelike};
+        match DateTime::parse_from_rfc3339(iso) {
+            Ok(t) => {
+                let l = t.with_timezone(&Local);
+                scoutreporter_i18n::date::format_short_date_time(self.locale(), l.month(), l.day(), l.hour(), l.minute())
+            }
+            Err(_) => self.date(iso),
+        }
+    }
+
     /// "1.4 GB" or "140 MB".
     pub fn bytes(&self, bytes: u64) -> String {
         if bytes >= 1_000_000_000 {

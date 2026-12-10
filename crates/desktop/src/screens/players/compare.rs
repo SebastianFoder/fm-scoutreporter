@@ -6,7 +6,7 @@
 use std::cell::RefCell;
 use std::sync::Arc;
 
-use iced::widget::{button, checkbox, column, container, scrollable, text, text_input};
+use iced::widget::{button, checkbox, column, container, responsive, scrollable, text, text_input};
 use iced::{Alignment, Element, Length, Theme};
 use scoutreporter_core::best_xi::formations::slot_label;
 use scoutreporter_core::best_xi::money::Valuation;
@@ -19,6 +19,7 @@ use scoutreporter_core::{AttributeKey, Player};
 use super::glyphs::{Glyph, glyph};
 use super::list::search_scoring;
 use super::model::CONTEXT_PARAMS;
+use super::panel::{self as side, Scoring};
 use super::{fee_cell, signed};
 use crate::ctx::Ctx;
 use crate::fonts;
@@ -31,6 +32,11 @@ use crate::widgets::{self, panel};
 
 const FALLBACK_KEYS: [AttributeKey; 3] = [AttributeKey::Finishing, AttributeKey::OffTheBall, AttributeKey::Pace];
 const PAGE_SIZE: usize = 50;
+/// The player picker's width.
+const PICKER_W: f32 = 320.0;
+/// The comparison's least label and player column widths.
+const LABEL_W: f32 = 200.0;
+const COL_W: f32 = 150.0;
 
 type FilterCache = ((u64, String), Arc<Vec<usize>>);
 
@@ -44,6 +50,8 @@ pub struct State {
     page: usize,
     /// (generation, query) and the matching pool positions.
     cache: RefCell<Option<FilterCache>>,
+    /// The player side panel (a click on a player's name).
+    pub panel: side::Panel,
 }
 
 #[derive(Clone, Debug)]
@@ -54,8 +62,9 @@ pub enum Message {
     SelectFirst,
     Page(usize),
     Differences(bool),
-    /// A player's profile (handled by the Players screen).
+    /// Show a player in the side panel.
     Open(String),
+    Panel(side::Message),
     /// Back to the list (handled by the Players screen).
     Back,
 }
@@ -163,6 +172,12 @@ impl State {
         self.differences_only = false;
         self.query.clear();
         self.page = 1;
+        self.panel.close();
+    }
+
+    /// The `n`th player picked (test automation).
+    pub fn selected_id(&self, n: usize) -> Option<String> {
+        self.selected.get(n).cloned()
     }
 
     fn filtered(&self, ctx: &Ctx, pool: &Pool) -> Arc<Vec<usize>> {
@@ -208,12 +223,20 @@ impl State {
             }
             Message::Page(p) => self.page = p.max(1),
             Message::Differences(on) => self.differences_only = on,
-            Message::Open(_) | Message::Back => {}
+            Message::Open(id) => return Action::task(self.panel.open(id, Scoring::Profile)),
+            Message::Panel(m) => return self.panel.update(m).map(Message::Panel),
+            Message::Back => {}
         }
         Action::none()
     }
 
     pub fn view<'a>(&'a self, ctx: &'a Ctx) -> Element<'a, Message> {
+        let screen: Element<'a, Message> = responsive(move |size| self.page(ctx, size.width)).into();
+        self.panel.view(ctx, screen, Message::Panel)
+    }
+
+    /// The page for a window `width` wide.
+    fn page<'a>(&'a self, ctx: &'a Ctx, width: f32) -> Element<'a, Message> {
         let tr = &ctx.tr;
         let dir = ctx.dir;
         let pool = Pool::new(ctx, &self.context);
@@ -258,7 +281,9 @@ impl State {
             right.push(super::fm27::wrap_row(chips.collect(), dir));
         }
         if !selected.is_empty() {
-            right.push(self.comparison(ctx, &selected));
+            // The page's content width, less the picker, the gap and the panel's border.
+            let room = (width - 40.0).min(1280.0) - PICKER_W - 20.0 - 2.0;
+            right.push(self.comparison(ctx, &selected, room));
         }
         let missing = self.selected.iter().filter(|id| pool.find(id).is_none()).count();
         if missing > 0 {
@@ -274,7 +299,7 @@ impl State {
                     .into(),
             );
         }
-        let grid = dir.row([container(picker).width(320).into(), column(right).spacing(12).width(Length::Fill).into()]).spacing(20).align_y(Alignment::Start);
+        let grid = dir.row([container(picker).width(PICKER_W).into(), column(right).spacing(12).width(Length::Fill).into()]).spacing(20).align_y(Alignment::Start);
         widgets::page(column![container(back).width(Length::Fill).align_x(dir.start()), header, grid].spacing(16), 1280.0)
     }
 
@@ -351,7 +376,8 @@ impl State {
         panel(column(col)).into()
     }
 
-    fn comparison<'a>(&'a self, ctx: &'a Ctx, selected: &[&'a Player]) -> Element<'a, Message> {
+    /// The comparison table, filling `room` px when the players fit in it.
+    fn comparison<'a>(&'a self, ctx: &'a Ctx, selected: &[&'a Player], room: f32) -> Element<'a, Message> {
         let tr = &ctx.tr;
         let dir = ctx.dir;
         let (slot, role, scoring) = search_scoring(ctx, &self.context);
@@ -456,10 +482,13 @@ impl State {
         let shown_keys: Vec<AttributeKey> = keys.iter().copied().filter(|&k| !diff || !all_same(&scored.iter().map(|(p, _)| p.raw.attrs[k].to_string()).collect::<Vec<_>>())).collect();
         let hidden = info_total - shown_info.len() + keys.len() - shown_keys.len();
 
-        const LABEL_W: f32 = 200.0;
-        const COL_W: f32 = 150.0;
-        let label_cell = |el: Element<'a, Message>| -> Element<'a, Message> { container(el).width(LABEL_W).padding([8, 12]).align_x(dir.start()).into() };
-        let value_cell = |el: Element<'a, Message>| -> Element<'a, Message> { container(el).width(COL_W).padding([8, 12]).align_x(dir.end()).into() };
+        // At least 200 px for the labels and 150 per player; room to spare is shared out evenly (the
+        // website's table fills its panel).
+        let least = LABEL_W + COL_W * scored.len() as f32;
+        let extra = ((room - least) / (scored.len() + 1) as f32).max(0.0).floor();
+        let (label_w, col_w) = (LABEL_W + extra, COL_W + extra);
+        let label_cell = |el: Element<'a, Message>| -> Element<'a, Message> { container(el).width(label_w).padding([8, 12]).align_x(dir.start()).into() };
+        let value_cell = |el: Element<'a, Message>| -> Element<'a, Message> { container(el).width(col_w).padding([8, 12]).align_x(dir.end()).into() };
         let line = |cells: Vec<Element<'a, Message>>| -> Element<'a, Message> { column![dir.row(cells).align_y(Alignment::Center), widgets::hr()].into() };
 
         let mut table: Vec<Element<'a, Message>> = Vec::new();
@@ -504,7 +533,7 @@ impl State {
             }
             table.push(line(row));
         }
-        let table = scrollable(column(table).width(LABEL_W + COL_W * scored.len() as f32))
+        let table = scrollable(column(table).width(label_w + col_w * scored.len() as f32))
             .direction(scrollable::Direction::Horizontal(scrollable::Scrollbar::new().width(8).scroller_width(8)))
             .style(theme::scrollbars)
             .width(Length::Fill);

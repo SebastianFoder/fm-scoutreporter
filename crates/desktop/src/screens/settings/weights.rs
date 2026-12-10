@@ -20,7 +20,7 @@ use crate::screens::players::profile::sorted_by_label;
 use crate::screens::{Action, Request};
 use crate::theme::{self, alpha, colors};
 use crate::widgets::button::{self as btn, Size};
-use crate::widgets::{self, panel};
+use crate::widgets;
 
 const STUDY_13B_URL: &str = "https://github.com/caiograco289/Fm-Match-Lab/blob/main/docs/studies/13b-value-by-position-random.md";
 
@@ -218,10 +218,8 @@ impl State {
             let key = format!("settings.weights.profileDescriptions.{}", active.id);
             let key = if tr.has(&key) { key } else { "settings.weights.benchmark".to_string() };
             let text = widgets::rich::muted(tr.parts(&key, &[]), vec![("link", Message::OpenUrl(STUDY_13B_URL.into()))], ctx.colors(), theme::SMALL, dir);
-            dir.row([container(text).width(Length::Fill).into(), btn::outline(tr.t("settings.weights.resetToBenchmark"), Size::Sm).on_press(Message::Reset).into()])
-                .spacing(8)
-                .align_y(Alignment::Center)
-                .into()
+            let reset = container(btn::outline(tr.t("settings.weights.resetToBenchmark"), Size::Sm).on_press(Message::Reset)).width(Length::Fill).align_x(dir.start());
+            column![container(text).width(Length::Fill), reset].spacing(8).into()
         } else {
             widgets::para_muted(tr.t("settings.weights.linearNote"), dir).into()
         };
@@ -272,7 +270,7 @@ impl State {
             ..Default::default()
         });
 
-        panel(column![widgets::para_muted(tr.t("settings.weights.intro"), dir), head, basis, groups, json].spacing(16)).padding([16, 20]).into()
+        column![widgets::para_muted(tr.t("settings.weights.intro"), dir), head, basis, groups, json].spacing(16).into()
     }
 
     fn group<'a>(&'a self, ctx: &'a Ctx, key: &str, keys: &'static [AttributeKey], active: &WeightProfile) -> Element<'a, Message> {

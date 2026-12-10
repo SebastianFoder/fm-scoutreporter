@@ -10,7 +10,7 @@ use crate::screens::settings::colours;
 use crate::screens::{Action, Request};
 use crate::theme::{self, ThemeChoice};
 use crate::widgets::button::Size;
-use crate::widgets::{self, panel, segmented};
+use crate::widgets::{self, segmented};
 
 #[derive(Debug, Default)]
 pub struct State {
@@ -77,20 +77,17 @@ impl State {
             dir,
         );
         let start = |e: Element<'a, Message>| -> Element<'a, Message> { container(e).width(Length::Fill).align_x(dir.start()).into() };
-        panel(
-            column![
-                start(widgets::section_title(tr.t("settings.look.theme")).into()),
-                start(theme_row),
-                widgets::hr(),
-                start(widgets::section_title(tr.t("chrome.language.title")).into()),
-                start(language_picker(ctx, Message::Language, false)),
-                widgets::hr(),
-                start(widgets::section_title(tr.t("settings.look.attributeColours")).into()),
-                self.colours.view(ctx).map(Message::Colours),
-            ]
-            .spacing(12),
-        )
-        .padding([16, 20])
+        column![
+            start(widgets::section_title(tr.t("settings.look.theme")).into()),
+            start(theme_row),
+            widgets::hr(),
+            start(widgets::section_title(tr.t("chrome.language.title")).into()),
+            start(language_picker(ctx, Message::Language, false)),
+            widgets::hr(),
+            start(widgets::section_title(tr.t("settings.look.attributeColours")).into()),
+            self.colours.view(ctx).map(Message::Colours),
+        ]
+        .spacing(12)
         .into()
     }
 }
