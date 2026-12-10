@@ -82,8 +82,8 @@ fn window_icon() -> Option<window::Icon> {
 pub fn run() -> Result<(), String> {
     app::timing("main");
     // The software renderer by default: the window is up in under 100 ms instead of about 450 ms
-    // (GPU setup) and uses about half the memory; scrolling a full table costs about 13 ms of CPU
-    // per frame at 1440 x 900 (about 4 ms with the GPU). `ICED_BACKEND=wgpu` picks the GPU.
+    // (GPU setup) and uses about half the memory; a scroll frame costs 1-8 ms of drawing at
+    // 1440 x 900 (scrollbench.sh, 10-12-2026). `ICED_BACKEND=wgpu` picks the GPU.
     if std::env::var_os("ICED_BACKEND").is_none() {
         // SAFETY: first thing in the process, before any other thread exists.
         unsafe { std::env::set_var("ICED_BACKEND", "tiny-skia") };
@@ -103,6 +103,18 @@ pub fn run() -> Result<(), String> {
         // Closing may only hide the window (keep running in the tray): the app decides.
         exit_on_close_request: false,
         ..Default::default()
+    };
+    // Test runs (`SR_HEADLESS`, automation builds only) keep the window off the screens and out of
+    // the taskbar, so they never pop up in front of the user; PrintWindow still screenshots it.
+    #[cfg(feature = "automation")]
+    let window = if std::env::var_os("SR_HEADLESS").is_some() {
+        window::Settings {
+            position: window::Position::Specific(iced::Point::new(-32000.0, -32000.0)),
+            platform_specific: window::settings::PlatformSpecific { skip_taskbar: true, ..Default::default() },
+            ..window
+        }
+    } else {
+        window
     };
     let settings = iced::Settings {
         id: Some(platform::APP_ID.to_string()),

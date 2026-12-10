@@ -150,7 +150,7 @@ export interface DesktopSettings {
   hotkey: boolean;
   /**
    * Closing the window hides it and the app stays in the tray, so opening it again is instant (and
-   * F9 keeps working). Quit from the tray icon.
+   * F9 keeps working). Quit from the tray icon. Off by default: closing the window quits.
    */
   keepRunning: boolean;
   /** Which half of FM's database to scan. */
@@ -172,7 +172,7 @@ export interface DesktopSettings {
 export const DEFAULT_DESKTOP_SETTINGS: DesktopSettings = {
   retention: 10,
   hotkey: true,
-  keepRunning: true,
+  keepRunning: false,
   database: "men",
   hideHidden: false,
   checkUpdates: true,

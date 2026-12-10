@@ -211,7 +211,7 @@ pub struct DesktopSettings {
     /// F9 starts a search scan from anywhere (also inside FM) while the app runs.
     pub hotkey: bool,
     /// Closing the window hides it and the app stays in the tray, so opening it again is instant
-    /// (and F9 keeps working). Quit from the tray icon.
+    /// (and F9 keeps working). Quit from the tray icon. Off by default: closing the window quits.
     pub keep_running: bool,
     /// Which half of FM's database to scan.
     pub database: ScanDatabase,
@@ -231,7 +231,7 @@ pub struct DesktopSettings {
 pub const DEFAULT_DESKTOP_SETTINGS: DesktopSettings = DesktopSettings {
     retention: 10,
     hotkey: true,
-    keep_running: true,
+    keep_running: false,
     database: ScanDatabase::Men,
     hide_hidden: false,
     check_updates: true,
@@ -479,7 +479,7 @@ mod tests {
         // The JSON written to settings.json, in the TypeScript key order.
         assert_eq!(
             serde_json::to_string(&DEFAULT_DESKTOP_SETTINGS).unwrap(),
-            r#"{"retention":10,"hotkey":true,"keepRunning":true,"database":"men","hideHidden":false,"checkUpdates":true,"usageStats":true,"language":null}"#
+            r#"{"retention":10,"hotkey":true,"keepRunning":false,"database":"men","hideHidden":false,"checkUpdates":true,"usageStats":true,"language":null}"#
         );
     }
 

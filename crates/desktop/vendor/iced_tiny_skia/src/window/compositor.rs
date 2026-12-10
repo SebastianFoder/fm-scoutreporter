@@ -154,6 +154,8 @@ pub fn present(
     on_pre_present: impl FnOnce(),
 ) -> Result<(), compositor::SurfaceError> {
     let physical_size = viewport.physical_size();
+    // Scout Reporter patch: `SR_FRAME_LOG` prints what each frame costs (tests and benchmarks).
+    let frame_log = frame_log_enabled().then(std::time::Instant::now);
 
     let mut buffer = surface
         .window
@@ -198,6 +200,12 @@ pub fn present(
             damage,
             Rectangle::with_size(viewport.logical_size()),
         );
+        // Scout Reporter patch: a scroll damages almost everything in many small pieces, and each
+        // piece redraws every layer it touches (the window's background quad included). Past a few
+        // pieces, or a good part of the window, one redraw of the whole window is much cheaper.
+        let whole = Rectangle::with_size(viewport.logical_size());
+        let damaged: f32 = damage.iter().map(Rectangle::area).sum();
+        let damage = if damage.len() > 6 || damaged > whole.area() * 0.4 { vec![whole] } else { damage };
 
         let mut pixels = tiny_skia::PixmapMut::from_bytes(
             bytemuck::cast_slice_mut(&mut buffer),
@@ -216,7 +224,76 @@ pub fn present(
     }
 
     on_pre_present();
-    buffer.present().map_err(|_| compositor::SurfaceError::Lost)
+    let drawn = frame_log.map(|t| t.elapsed());
+    let result = buffer.present().map_err(|_| compositor::SurfaceError::Lost);
+    if let (Some(started), Some(drawn)) = (frame_log, drawn) {
+        eprintln!(
+            "[frame] {}x{} draw {:.2} ms, present {:.2} ms",
+            physical_size.width,
+            physical_size.height,
+            drawn.as_secs_f64() * 1000.0,
+            (started.elapsed() - drawn).as_secs_f64() * 1000.0
+        );
+    }
+    result
+}
+
+/// Scout Reporter patch: what a frame's drawing spent per kind (clip masks, quads, primitives,
+/// images, text), printed with SR_FRAME_LOG.
+pub(crate) struct FrameProfile {
+    last: Option<std::time::Instant>,
+    spent: [f64; 5],
+    pub layers: usize,
+    pub quads: usize,
+    pub images: usize,
+    pub texts: usize,
+}
+
+impl FrameProfile {
+    pub fn start() -> Self {
+        Self { last: frame_log_enabled().then(std::time::Instant::now), spent: [0.0; 5], layers: 0, quads: 0, images: 0, texts: 0 }
+    }
+
+    /// Charge the time since the last mark to `kind` (None: not charged).
+    pub fn mark(&mut self, kind: Option<usize>) {
+        let Some(last) = self.last else { return };
+        let now = std::time::Instant::now();
+        if let Some(k) = kind {
+            self.spent[k] += (now - last).as_secs_f64() * 1000.0;
+        }
+        self.last = Some(now);
+    }
+
+    /// Start timing one item (None when the log is off).
+    pub fn slow_start(&self) -> Option<std::time::Instant> {
+        self.last.map(|_| std::time::Instant::now())
+    }
+
+    /// Print the item when it took over 1 ms (SR_FRAME_LOG=slow).
+    pub fn slow_end(&self, t0: Option<std::time::Instant>, what: impl FnOnce() -> String) {
+        if let Some(t0) = t0 {
+            let ms = t0.elapsed().as_secs_f64() * 1000.0;
+            if ms > 1.0 && std::env::var("SR_FRAME_LOG").is_ok_and(|v| v == "slow") {
+                eprintln!("[slow] {ms:.2} ms {}", what());
+            }
+        }
+    }
+
+    pub fn finish(&self) {
+        if self.last.is_some() {
+            let [mask, quads, prims, images, text] = self.spent;
+            eprintln!(
+                "[frame]   {} layers (masks {mask:.2} ms), {} quads {quads:.2} ms, primitives {prims:.2} ms, {} images {images:.2} ms, {} texts {text:.2} ms",
+                self.layers, self.quads, self.images, self.texts
+            );
+        }
+    }
+}
+
+/// Scout Reporter patch: whether `SR_FRAME_LOG` is set (read once).
+fn frame_log_enabled() -> bool {
+    static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+    *ON.get_or_init(|| std::env::var_os("SR_FRAME_LOG").is_some())
 }
 
 pub fn screenshot(

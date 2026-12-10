@@ -75,6 +75,8 @@ impl Renderer {
         let scale_factor = viewport.scale_factor();
 
         self.layers.flush();
+        // Scout Reporter patch: per-kind costs for SR_FRAME_LOG (layers, quads, images, text).
+        let mut prof = crate::window::compositor::FrameProfile::start();
 
         for &damage_bounds in damage {
             let damage_bounds = damage_bounds * scale_factor;
@@ -111,11 +113,16 @@ impl Renderer {
                     continue;
                 };
 
+                prof.mark(None);
                 engine::adjust_clip_mask(clip_mask, layer_bounds);
+                prof.mark(Some(0));
+                prof.layers += 1;
 
                 if !layer.quads.is_empty() {
+                    prof.quads += layer.quads.len();
                     let render_span = debug::render(debug::Primitive::Quad);
                     for (quad, background) in &layer.quads {
+                        let t0 = prof.slow_start();
                         self.engine.draw_quad(
                             quad,
                             background,
@@ -124,9 +131,11 @@ impl Renderer {
                             clip_mask,
                             layer_bounds,
                         );
+                        prof.slow_end(t0, || format!("quad {:?} radius {:?} border {} clip {:?}", quad.bounds, quad.border.radius, quad.border.width, layer_bounds));
                     }
                     render_span.finish();
                 }
+                prof.mark(Some(1));
 
                 if !layer.primitives.is_empty() {
                     let render_span = debug::render(debug::Primitive::Triangle);
@@ -158,7 +167,9 @@ impl Renderer {
                     render_span.finish();
                 }
 
+                prof.mark(Some(2));
                 if !layer.images.is_empty() {
+                    prof.images += layer.images.len();
                     let render_span = debug::render(debug::Primitive::Image);
 
                     for image in &layer.images {
@@ -174,7 +185,9 @@ impl Renderer {
                     render_span.finish();
                 }
 
+                prof.mark(Some(3));
                 if !layer.text.is_empty() {
+                    prof.texts += layer.text.iter().map(|g| g.as_slice().len()).sum::<usize>();
                     let render_span = debug::render(debug::Primitive::Image);
 
                     for group in &layer.text {
@@ -192,10 +205,12 @@ impl Renderer {
 
                     render_span.finish();
                 }
+                prof.mark(Some(4));
             }
         }
 
         self.engine.trim();
+        prof.finish();
     }
 }
 
