@@ -22,7 +22,7 @@ use crate::screens::Action;
 use crate::theme;
 use crate::widgets::button::{self, Kind, Size};
 use crate::widgets::grade::{self, StampSize};
-use crate::widgets::{self, attribute, panel, position_map, segmented};
+use crate::widgets::{self, attribute, panel, position_map, segmented, selectable as sel};
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum Layout {
@@ -97,9 +97,9 @@ fn grade_line<'a, M: 'a>(ctx: &'a Ctx, label: String, name: String, value: Strin
         v.push_str(&m);
     }
     v.push_str(&value);
-    let line = dir.row([text(name).size(theme::SM).font(fonts::SEMIBOLD).into(), text(v).size(theme::SM).style(theme::muted).into()]).spacing(4);
+    let line = dir.row([sel(text(name).size(theme::SM).font(fonts::SEMIBOLD)), sel(text(v).size(theme::SM).style(theme::muted))]).spacing(4);
     let stamp = widgets::tip(grade::stamp(score, StampSize::Lg), grade_title(ctx, &label, score), iced::widget::tooltip::Position::Bottom);
-    dir.row([stamp, column![text(label).size(theme::TINY).style(theme::muted), line].spacing(1).align_x(dir.start()).into()])
+    dir.row([stamp, column![sel(text(label).size(theme::TINY).style(theme::muted)), line].spacing(1).align_x(dir.start()).into()])
         .spacing(10)
         .align_y(Alignment::Center)
         .into()
@@ -109,7 +109,7 @@ fn fact<'a, M: 'a>(label: String, value: String, strong: bool, muted: bool, dir:
     let v = text(value).wrapping(text::Wrapping::None);
     let v = if strong { v.size(18).font(fonts::BOLD) } else { v.size(theme::SM).font(fonts::SEMIBOLD) };
     let v = if muted { v.style(theme::muted) } else { v };
-    column![text(label).size(theme::TINY).style(theme::muted), v].spacing(1).width(Length::Fill).align_x(dir.start()).clip(true).into()
+    column![sel(text(label).size(theme::TINY).style(theme::muted)), sel(v)].spacing(1).width(Length::Fill).align_x(dir.start()).clip(true).into()
 }
 
 /// Lay out cells in rows of `per_row`.
@@ -182,16 +182,15 @@ pub fn view_player<'a, M: Clone + 'static>(
     facts.push(fact(tr.t("players.profile.id"), raw.unique_id.clone(), false, true, dir));
     let facts = grid(facts, if is_panel { 2 } else { 3 }, 24.0, 12.0, dir);
 
-    // Selectable, so the name can be copied (to look the player up elsewhere).
-    let name = widgets::selectable(&raw.player, if is_panel { 22.4 } else { 28.0 }, fonts::BOLD, dir);
-    let subtitle = widgets::para_muted(
+    let name = sel(text(raw.player.clone()).size(if is_panel { 22.4 } else { 28.0 }).font(fonts::BOLD).width(Length::Fill).align_x(dir.text_start()));
+    let subtitle = sel(widgets::para_muted(
         tr.f(
             "players.profile.subtitle",
             &[("position", s(raw.position.clone())), ("age", num(raw.age)), ("eu", s(if raw.eu_national { "yes" } else { "no" }))],
         ),
         dir,
     )
-    .size(theme::TEXT);
+    .size(theme::TEXT));
     let map = position_map::view(&raw.position, 102.0);
     let header: Element<'a, M> = if is_panel {
         let facts_row = dir.row([container(facts).width(Length::Fill).into(), map]).spacing(20).align_y(Alignment::Start);
@@ -218,7 +217,7 @@ pub fn view_player<'a, M: Clone + 'static>(
                 note.push(' ');
                 note.push_str(&tr.t("players.profile.capped"));
             }
-            items.push(widgets::para_muted(note, dir).into());
+            items.push(sel(widgets::para_muted(note, dir)));
         }
         parts.push(dir.row(items).spacing(12).align_y(Alignment::Center).into());
     }
@@ -262,14 +261,14 @@ fn attr_row<'a, M: 'a>(ctx: &'a Ctx, label: String, value: u8, base: Option<u8>,
     }
     end.push(attribute::cell(value, t, false, 28.0, 22.0));
     let label = text(label).size(if small { theme::SMALL } else { theme::SM }).wrapping(text::Wrapping::None).width(Length::Fill).align_x(dir.text_start());
-    let r = dir.row([label.into(), dir.row(end).spacing(6).align_y(Alignment::Center).into()]).spacing(12).align_y(Alignment::Center);
+    let r = dir.row([sel(label), dir.row(end).spacing(6).align_y(Alignment::Center).into()]).spacing(12).align_y(Alignment::Center);
     column![container(r).padding([3, 0]), widgets::hr()].into()
 }
 
 fn attr_column<'a, M: 'a>(ctx: &'a Ctx, title: String, keys: &[AttributeKey], attrs: &AttrMap<u8>, base: Option<&AttrMap<u8>>, small: bool) -> Element<'a, M> {
     let t = ctx.thresholds();
     let rows = sorted_by_label(ctx, keys).into_iter().map(|(k, label)| attr_row(ctx, label, attrs[k], base.map(|b| b[k]), &t, small));
-    column![widgets::section_title(title).width(Length::Fill).align_x(ctx.dir.text_start()), column(rows)].spacing(6).width(Length::Fill).into()
+    column![sel(widgets::section_title(title).width(Length::Fill).align_x(ctx.dir.text_start())), column(rows)].spacing(6).width(Length::Fill).into()
 }
 
 /// FM-style attribute columns: label at the start, banded value at the end. `base`: show gains over it.
@@ -308,7 +307,7 @@ pub fn attributes_panel<'a, M: 'a>(ctx: &'a Ctx, attrs: &AttrMap<u8>, base: Opti
             ])
             .spacing(24),
             widgets::hr(),
-            widgets::section_title(g("goalkeeping")).width(Length::Fill).align_x(dir.text_start()),
+            sel(widgets::section_title(g("goalkeeping")).width(Length::Fill).align_x(dir.text_start())),
             dir.row(cols).spacing(24),
         ]
         .spacing(12)

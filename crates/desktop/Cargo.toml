@@ -29,6 +29,9 @@ serde.workspace = true
 serde_json.workspace = true
 # Pinned: iced is pre-1.0 and changes its API between releases. wgpu first, tiny-skia as fallback.
 iced = { version = "=0.14.0", default-features = false, features = ["wgpu", "tiny-skia", "tokio", "canvas", "svg", "advanced", "crisp", "web-colors"] }
+# The paragraph type behind iced's Text (its cosmic-text buffer), for selectable text.
+iced_graphics = { version = "=0.14.0", default-features = false }
+unicode-segmentation = "1"
 tray-icon = "0.28"
 global-hotkey = "0.11"
 sys-locale = "0.3"

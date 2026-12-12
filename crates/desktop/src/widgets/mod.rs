@@ -12,7 +12,7 @@
 //! - [`ellipsis`]: one line of text cut with "…"; [`text_width`] measures text.
 //! - [`focus`]: puts a button or any control in the Tab order, with a focus ring.
 //! - [`dropdown`]: a panel that opens under a button; [`flag`]: the language flags.
-//! - [`selectable`]: text the user can select and copy (a player's name).
+//! - [`selectable`]: wraps a text so the user can select and copy it (player and staff views).
 //!
 //! The text helpers below set the website's sizes and fonts.
 

@@ -18,7 +18,7 @@ use crate::i18n::{num, s};
 use crate::icons::{self, Icon};
 use crate::rtl::Dir;
 use crate::theme::{self, alpha, colors};
-use crate::widgets::{self, panel};
+use crate::widgets::{self, panel, selectable as sel};
 use crate::{fonts, i18n::Tr};
 
 /// A horizontal bar on a canvas: a track, an optional outlined bar behind, a solid bar, and
@@ -123,7 +123,7 @@ fn share_bar<'a, M: 'a>(tr: &Tr, value: f64, dir: Dir) -> Element<'a, M> {
         cache: Cache::new(),
     };
     let label = text(pct(tr, value)).size(theme::SMALL).width(44).align_x(dir.text_end());
-    dir.row([canvas::Canvas::new(bar).width(Length::Fill).height(10).into(), label.into()]).spacing(8).align_y(Alignment::Center).into()
+    dir.row([canvas::Canvas::new(bar).width(Length::Fill).height(10).into(), sel(label)]).spacing(8).align_y(Alignment::Center).into()
 }
 
 /// A small legend swatch.
@@ -152,22 +152,18 @@ pub fn role_panel<'a, M: 'a>(ctx: &'a Ctx, scores: &Fm27PlayerScores, age: u16) 
     let bench = age_benchmark(age as f64);
     let rows = scores.roles().iter().map(|r| {
         let best = r.role == scores.best.role;
-        let name: Element<'a, M> = text(r.role.as_str())
+        let name: Element<'a, M> = sel(text(r.role.as_str())
             .size(theme::SM)
             .font(if best { fonts::BOLD } else { fonts::REGULAR })
             .style(if best { theme::ink } else { theme::muted })
-            .width(44)
-            .into();
-        let mut value = vec![text(one(r.current)).size(theme::SMALL).font(if best { fonts::BOLD } else { fonts::REGULAR }).into()];
+            .width(44));
+        let mut value = vec![sel(text(one(r.current)).size(theme::SMALL).font(if best { fonts::BOLD } else { fonts::REGULAR }))];
         if let Some(p) = r.potential.filter(|_| has_potential) {
             let good = p >= PRIME_BENCHMARK;
-            value.push(
-                text(format!(" {} {}", dir.forward(), one(p)))
-                    .size(theme::SMALL)
-                    .font(if good { fonts::SEMIBOLD } else { fonts::REGULAR })
-                    .style(if good { theme::positive_text } else { theme::muted })
-                    .into(),
-            );
+            value.push(sel(text(format!(" {} {}", dir.forward(), one(p)))
+                .size(theme::SMALL)
+                .font(if good { fonts::SEMIBOLD } else { fonts::REGULAR })
+                .style(if good { theme::positive_text } else { theme::muted })));
         }
         let value: Element<'a, M> = container(dir.row(value)).width(80).align_x(dir.end()).into();
         dir.row([name, role_bar(r.current, r.potential.filter(|_| has_potential), bench, dir), value]).spacing(8).align_y(Alignment::Center).into()
@@ -180,8 +176,8 @@ pub fn role_panel<'a, M: 'a>(ctx: &'a Ctx, scores: &Fm27PlayerScores, age: u16) 
     legend.push(legend_item(swatch(3), tr.f("fm27.roles.prime", &[("value", s(one(PRIME_BENCHMARK)))]), dir));
     let stat = |label: String, v: f64| -> Element<'a, M> {
         container(column![
-            text(label).size(theme::TINY).style(theme::muted).width(Length::Fill).align_x(dir.text_start()),
-            text(pct(tr, v)).size(18).font(fonts::BOLD).style(if v >= 1.0 { theme::positive_text } else { theme::ink }).width(Length::Fill).align_x(dir.text_start()),
+            sel(text(label).size(theme::TINY).style(theme::muted).width(Length::Fill).align_x(dir.text_start())),
+            sel(text(pct(tr, v)).size(18).font(fonts::BOLD).style(if v >= 1.0 { theme::positive_text } else { theme::ink }).width(Length::Fill).align_x(dir.text_start())),
         ])
         .padding([8, 12])
         .width(Length::Fill)
@@ -201,15 +197,15 @@ pub fn role_panel<'a, M: 'a>(ctx: &'a Ctx, scores: &Fm27PlayerScores, age: u16) 
     });
     let head = dir
         .row([
-            widgets::section_title(tr.t("fm27.roles.title")).width(Length::Fill).align_x(dir.text_start()).into(),
-            widgets::small(tr.t("fm27.roles.scale")).size(theme::TINY).into(),
+            sel(widgets::section_title(tr.t("fm27.roles.title")).width(Length::Fill).align_x(dir.text_start())),
+            sel(widgets::small(tr.t("fm27.roles.scale")).size(theme::TINY)),
         ])
         .align_y(Alignment::Center);
     panel(column![head, column(rows).spacing(6), wrap_row(legend, dir), stats].spacing(12)).padding([14, 16]).into()
 }
 
 fn legend_item<'a, M: 'a>(swatch: Element<'a, M>, label: String, dir: Dir) -> Element<'a, M> {
-    dir.row([swatch, text(label).size(theme::TINY).style(theme::muted).into()]).spacing(6).align_y(Alignment::Center).into()
+    dir.row([swatch, sel(text(label).size(theme::TINY).style(theme::muted))]).spacing(6).align_y(Alignment::Center).into()
 }
 
 /// Items in rows that wrap (flex-wrap).
@@ -302,7 +298,7 @@ fn item_text(tr: &Tr, player: &Player, plan: &DevelopmentPlan, scores: &Fm27Play
 }
 
 fn line<'a, M: 'a>(left: Element<'a, M>, right: String, dir: Dir) -> Element<'a, M> {
-    dir.row([container(left).width(Length::Fill).align_x(dir.start()).into(), text(right).size(theme::TINY).style(theme::muted).wrapping(text::Wrapping::None).into()])
+    dir.row([container(left).width(Length::Fill).align_x(dir.start()).into(), sel(text(right).size(theme::TINY).style(theme::muted).wrapping(text::Wrapping::None))])
         .spacing(12)
         .align_y(Alignment::Center)
         .into()
@@ -345,14 +341,14 @@ pub fn development_panel<'a, M: Clone + 'static>(ctx: &'a Ctx, player: &Player, 
     };
     let fact = |label: String, name: String, reason: String| -> Element<'a, M> {
         column![
-            widgets::para_muted(label, dir).size(theme::TINY),
-            widgets::para(name, dir).font(fonts::SEMIBOLD),
-            widgets::para_muted(reason, dir),
+            sel(widgets::para_muted(label, dir).size(theme::TINY)),
+            sel(widgets::para(name, dir).font(fonts::SEMIBOLD)),
+            sel(widgets::para_muted(reason, dir)),
         ]
         .spacing(2)
         .into()
     };
-    let sub_title = |s: String| -> Element<'a, M> { widgets::para(s, dir).size(theme::SMALL).font(fonts::SEMIBOLD).into() };
+    let sub_title = |s: String| -> Element<'a, M> { sel(widgets::para(s, dir).size(theme::SMALL).font(fonts::SEMIBOLD)) };
 
     let mut sessions: Vec<Element<'a, M>> = vec![sub_title(tr.f("fm27.plan.sessions.title", &[("role", s(role))]))];
     match &plan.sessions {
@@ -364,12 +360,12 @@ pub fn development_panel<'a, M: Clone + 'static>(ctx: &'a Ctx, player: &Player, 
                 } else {
                     tr.f("fm27.plan.sessions.more", &[("attributes", s(ses.builds.iter().map(|k| tr.attribute(*k)).collect::<Vec<_>>().join(", ")))])
                 };
-                column![line(text(label).size(theme::SM).font(fonts::SEMIBOLD).into(), builds, dir), share_bar(tr, ses.relative, dir)].spacing(2).into()
+                column![line(sel(text(label).size(theme::SM).font(fonts::SEMIBOLD)), builds, dir), share_bar(tr, ses.relative, dir)].spacing(2).into()
             });
             sessions.push(column(items).spacing(8).into());
-            sessions.push(widgets::para_muted(p("sessions.note"), dir).size(theme::TINY).into());
+            sessions.push(sel(widgets::para_muted(p("sessions.note"), dir).size(theme::TINY)));
         }
-        None => sessions.push(widgets::para_muted(p("sessions.goalkeeper"), dir).into()),
+        None => sessions.push(sel(widgets::para_muted(p("sessions.goalkeeper"), dir))),
     }
 
     let left = column![
@@ -386,12 +382,12 @@ pub fn development_panel<'a, M: Clone + 'static>(ctx: &'a Ctx, player: &Player, 
             let label = tr.t(&format!("fm.coachingGroups.{}", camel_id(c.group.id)));
             let names: Vec<String> = coach_attributes(c.group.id).iter().map(|k| tr.t(&format!("fm.staffAttributes.{k}"))).collect();
             let coach = tr.f("fm27.plan.coaching.coach", &[("attributes", s(tr.list(&names)))]);
-            column![line(text(label).size(theme::SM).font(fonts::SEMIBOLD).into(), coach, dir), share_bar(tr, c.share, dir)].spacing(2).into()
+            column![line(sel(text(label).size(theme::SM).font(fonts::SEMIBOLD)), coach, dir), share_bar(tr, c.share, dir)].spacing(2).into()
         });
         right.push(
             column![
                 sub_title(p("coaching.title")),
-                widgets::para_muted(tr.f("fm27.plan.coaching.subtitle", &[("role", s(role))]), dir).size(theme::TINY),
+                sel(widgets::para_muted(tr.f("fm27.plan.coaching.subtitle", &[("role", s(role))]), dir).size(theme::TINY)),
                 column(items).spacing(8),
             ]
             .spacing(4)
@@ -407,7 +403,7 @@ pub fn development_panel<'a, M: Clone + 'static>(ctx: &'a Ctx, player: &Player, 
         };
         dir.row([
             container(icon).padding(iced::Padding { top: 2.0, ..Default::default() }).into(),
-            column![widgets::para(title, dir).font(fonts::SEMIBOLD).style(style), widgets::para_muted(detail, dir)].spacing(2).into(),
+            column![sel(widgets::para(title, dir).font(fonts::SEMIBOLD).style(style)), sel(widgets::para_muted(detail, dir))].spacing(2).into(),
         ])
         .spacing(10)
         .align_y(Alignment::Start)
@@ -424,8 +420,8 @@ pub fn development_panel<'a, M: Clone + 'static>(ctx: &'a Ctx, player: &Player, 
     );
     let head = dir
         .row([
-            widgets::section_title(p("title")).width(Length::Fill).align_x(dir.text_start()).into(),
-            widgets::small(built_for).size(theme::TINY).into(),
+            sel(widgets::section_title(p("title")).width(Length::Fill).align_x(dir.text_start())),
+            sel(widgets::small(built_for).size(theme::TINY)),
         ])
         .spacing(12)
         .align_y(Alignment::Center);

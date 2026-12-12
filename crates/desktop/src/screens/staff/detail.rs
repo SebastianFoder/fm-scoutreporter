@@ -16,7 +16,7 @@ use crate::rtl::Dir;
 use crate::theme::{self, colors};
 use crate::widgets::button::{self, Kind, Size};
 use crate::widgets::grade::StampSize;
-use crate::widgets::{self, hr};
+use crate::widgets::{self, hr, selectable as sel};
 
 /// What staff are ranked by: their best role, the best role for their FM preferred job, or one
 /// role (an index into `STAFF_ROLES`).
@@ -66,7 +66,7 @@ pub fn view<'a, M: Clone + 'a>(ctx: &'a Ctx, i: usize, rank_by: RankBy, mode: Va
     }
     let head = dir
         .row([
-            column![widgets::section_title(member.name.clone()).size(20).width(Length::Fill).align_x(dir.text_start()), widgets::para_muted(facts.join(" \u{b7} "), dir)].spacing(4).width(Length::Fill).into(),
+            column![sel(widgets::section_title(member.name.clone()).size(20).width(Length::Fill).align_x(dir.text_start())), sel(widgets::para_muted(facts.join(" \u{b7} "), dir))].spacing(4).width(Length::Fill).into(),
             button::icon(Icon::X, Kind::Icon, Size::Sm).on_press(close).into(),
         ])
         .spacing(8)
@@ -75,17 +75,17 @@ pub fn view<'a, M: Clone + 'a>(ctx: &'a Ctx, i: usize, rank_by: RankBy, mode: Va
     let mut body = column![head].spacing(16).padding(20);
 
     if let Some(h) = headline {
-        let mut lines = column![widgets::para_muted(headline_label, dir), widgets::para(copy::role_name(tr, h.role), dir).font(fonts::SEMIBOLD)].spacing(2).width(Length::Fill);
+        let mut lines = column![sel(widgets::para_muted(headline_label, dir)), sel(widgets::para(copy::role_name(tr, h.role), dir).font(fonts::SEMIBOLD))].spacing(2).width(Length::Fill);
         if let (Some(r), Some(b)) = (ranked, scores.best)
             && b.role.id != r.role.id
         {
-            lines = lines.push(widgets::para_muted(tr.f("staff.detail.bestScore", &[("role", s(copy::role_name(tr, b.role))), ("score", s(copy::score(tr, b.score)))]), dir));
+            lines = lines.push(sel(widgets::para_muted(tr.f("staff.detail.bestScore", &[("role", s(copy::role_name(tr, b.role))), ("score", s(copy::score(tr, b.score)))]), dir)));
         }
         if let Some(p) = scores.preferred
             && p.role.id != h.role.id
             && rank_by != RankBy::Preferred
         {
-            lines = lines.push(widgets::para_muted(tr.f("staff.detail.preferredScore", &[("role", s(copy::role_name(tr, p.role))), ("score", s(copy::score(tr, p.score)))]), dir));
+            lines = lines.push(sel(widgets::para_muted(tr.f("staff.detail.preferredScore", &[("role", s(copy::role_name(tr, p.role))), ("score", s(copy::score(tr, p.score)))]), dir)));
         }
         let card = dir.row([lines.into(), cells::score_with_tip(tr, Some(&h), StampSize::Lg, dir)]).spacing(16).align_y(Alignment::Center);
         body = body.push(container(card).padding([10, 14]).width(Length::Fill).style(card_style));
@@ -93,30 +93,30 @@ pub fn view<'a, M: Clone + 'a>(ctx: &'a Ctx, i: usize, rank_by: RankBy, mode: Va
 
     // Every role, best first, on a 0-20 bar.
     let preferred_id = scores.preferred.map(|p| p.role.id);
-    let mut roles = column![widgets::section_title(tr.t("fm.terms.roles")).width(Length::Fill).align_x(dir.text_start())].spacing(6);
+    let mut roles = column![sel(widgets::section_title(tr.t("fm.terms.roles")).width(Length::Fill).align_x(dir.text_start()))].spacing(6);
     for r in &scores.all {
         let preferred = preferred_id == Some(r.role.id);
-        let mut name_parts: Vec<Element<'a, M>> = vec![widgets::sm(copy::role_name(tr, r.role)).font(if preferred { fonts::SEMIBOLD } else { fonts::REGULAR }).wrapping(iced::widget::text::Wrapping::None).into()];
+        let mut name_parts: Vec<Element<'a, M>> = vec![sel(widgets::sm(copy::role_name(tr, r.role)).font(if preferred { fonts::SEMIBOLD } else { fonts::REGULAR }).wrapping(iced::widget::text::Wrapping::None))];
         if preferred {
-            name_parts.push(widgets::small(tr.t("staff.detail.preferred")).wrapping(iced::widget::text::Wrapping::None).into());
+            name_parts.push(sel(widgets::small(tr.t("staff.detail.preferred")).wrapping(iced::widget::text::Wrapping::None)));
         }
         let name = container(dir.row(name_parts).spacing(4).align_y(Alignment::Center)).width(176).clip(true);
         let row = dir.row([tip(name, copy::role_summary(tr, r.role)), bar(r.score, dir), container(cells::score_with_tip(tr, Some(r), StampSize::Sm, dir)).width(96).align_x(dir.end()).into()]).spacing(12).align_y(Alignment::Center);
         roles = roles.push(row);
     }
-    roles = roles.push(widgets::para_muted(tr.t("staff.detail.barsNote"), dir).size(theme::TINY));
+    roles = roles.push(sel(widgets::para_muted(tr.t("staff.detail.barsNote"), dir).size(theme::TINY)));
     body = body.push(roles);
 
     // Attributes by group, two per line.
     for g in STAFF_ATTRIBUTE_GROUPS {
-        let mut list = column![widgets::section_title(copy::attribute_group(tr, g)).width(Length::Fill).align_x(dir.text_start())].spacing(4);
+        let mut list = column![sel(widgets::section_title(copy::attribute_group(tr, g)).width(Length::Fill).align_x(dir.text_start()))].spacing(4);
         let attrs: Vec<_> = STAFF_ATTRIBUTES.iter().filter(|a| a.group == g).collect();
         for pair in attrs.chunks(2) {
             let cells: Vec<Element<'a, M>> = pair
                 .iter()
                 .map(|a| {
                     let r = member.attributes[a.key].as_ref();
-                    let line = dir.row([widgets::sm(copy::attribute_name(tr, a.key)).width(Length::Fill).align_x(dir.text_start()).into(), cells::rating(r, mode, t)]).spacing(8).align_y(Alignment::Center);
+                    let line = dir.row([sel(widgets::sm(copy::attribute_name(tr, a.key)).width(Length::Fill).align_x(dir.text_start())), cells::rating(r, mode, t)]).spacing(8).align_y(Alignment::Center);
                     let line = column![container(line).padding([4, 0]), hr()];
                     let title = r.map_or_else(|| tr.t("staff.detail.notInExport"), |r| copy::describe(tr, r));
                     container(tip(line, title)).width(Length::Fill).into()
