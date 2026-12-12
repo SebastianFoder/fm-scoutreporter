@@ -182,7 +182,8 @@ pub fn view_player<'a, M: Clone + 'static>(
     facts.push(fact(tr.t("players.profile.id"), raw.unique_id.clone(), false, true, dir));
     let facts = grid(facts, if is_panel { 2 } else { 3 }, 24.0, 12.0, dir);
 
-    let name = text(raw.player.clone()).size(if is_panel { 22.4 } else { 28.0 }).font(fonts::BOLD).width(Length::Fill).align_x(dir.text_start());
+    // Selectable, so the name can be copied (to look the player up elsewhere).
+    let name = widgets::selectable(&raw.player, if is_panel { 22.4 } else { 28.0 }, fonts::BOLD, dir);
     let subtitle = widgets::para_muted(
         tr.f(
             "players.profile.subtitle",

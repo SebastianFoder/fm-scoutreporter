@@ -12,6 +12,7 @@
 //! - [`ellipsis`]: one line of text cut with "…"; [`text_width`] measures text.
 //! - [`focus`]: puts a button or any control in the Tab order, with a focus ring.
 //! - [`dropdown`]: a panel that opens under a button; [`flag`]: the language flags.
+//! - [`selectable`]: text the user can select and copy (a player's name).
 //!
 //! The text helpers below set the website's sizes and fonts.
 
@@ -28,10 +29,12 @@ pub mod pitch;
 pub mod position_map;
 pub mod rich;
 pub mod segmented;
+pub mod selectable;
 pub mod table;
 
 pub use ellipsis::ellipsis;
 pub use focus::focusable;
+pub use selectable::selectable;
 
 use std::cell::RefCell;
 use std::collections::HashMap;
