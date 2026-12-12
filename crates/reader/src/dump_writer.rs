@@ -152,7 +152,7 @@ fn write_meta(j: &mut JsonWriter, r: &ScanResult, reader_version: &str, db: Data
     match r.game_date {
         Some(gd) => {
             j.prop_str("gameDate", Some(&gd.iso()));
-            j.prop_str("gameDateSource", Some("schedule"));
+            j.prop_str("gameDateSource", Some(r.game_date_source.as_str()));
         }
         None => {
             j.prop_null("gameDate");

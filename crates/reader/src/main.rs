@@ -16,7 +16,8 @@
 //! --force-retry (developer): do the snapshot retry even when memory read fine, to test it
 //! (PERFORMANCE.md).
 //!
-//! Developer commands (plain text, see REPIN.md): probe-lists, probe-find, probe-chain, probe-peek.
+//! Developer commands (plain text, see REPIN.md): probe-lists, probe-find, probe-chain, probe-peek,
+//! probe-date.
 //! Hidden: `create-db <file>` makes an empty scan database (the app's tables), for tests and
 //! benchmarks of --sqlite.
 //!
@@ -196,6 +197,7 @@ fn main() -> ExitCode {
         "probe-find" => probe::probe_find(&args),
         "probe-chain" => probe::probe_chain(&args),
         "probe-peek" => probe::probe_peek(&args),
+        "probe-date" => probe::probe_date(&args),
         "create-db" => create_db(&args),
         "version" => Ok(print_version()),
         _ => Ok(usage()),

@@ -125,6 +125,26 @@ pointers and `probe-peek --addr <entry> --count 12` an entry. In `probe-chain`'s
 the list with 8-byte slots: `uid via offsets [0x24]` means the UID is at entry + 0x24 and `pointer
 via offsets [0x0]` a person pointer at entry + 0x0.
 
+## FM's current date (`TRANSFER_MANAGER_TYPE`, `transfer_today` in `src/fields.rs`)
+
+Ages are worked out on the scan's game date, so a wrong date makes players near their birthday a
+year too young or too old. FM's own date is in its transfer manager (one per save): an FM date at
+`transfer_today` (0x7F4 on 27.2) and the same date again 4 bytes later. Before 12-12-2026 the reader
+used the managed team's fixture schedule, which held the last match (28 Jan with FM on 1 Feb).
+
+Check it: `diagnostics.txt` prints "In-game date", and the scan file's `gameDateSource` is `game`
+when it came from the transfer manager. The log line "FM's transfer manager: N found, M usable
+dates" means the class or the offset moved (the scan falls back to the schedule).
+
+Find it again (FM running, a save loaded; it needs one day of play):
+
+1. `scoutreporter-reader probe-date --date <FM's date> --save before.txt --show 0`: every place
+   holding today's date (hundreds of thousands, most of them old news and history).
+2. Let FM go on one day (Continue).
+3. `scoutreporter-reader probe-date --date <the new date> --keep before.txt --show 5000`: the places
+   that changed with the day, each with the class of the object around it. Most sit in big tables
+   (`PLAYING_DATA`); look for a single object, like `TRANSFER_MANAGER +0x7F4` on 27.2.
+
 ## Reference: what pins where
 
 | Field (`src/fields.rs`) | Meaning | Moves |
@@ -134,6 +154,7 @@ via offsets [0x0]` a person pointer at entry + 0x0.
 | `pero_*` | person block (name/birth date/contract pointer) | rarely |
 | `con_*` | contract block (wage/expiry/status flags) | rarely |
 | `team_*` / `comp_*` / `club_*` | team, club and competition chain | rarely |
+| `transfer_today` | FM's current date (ages) | not seen yet |
 
 Every scan on a broken version is free measurement data, and the scan itself (vtable detection) is
 designed to survive patches.

@@ -44,9 +44,9 @@ export interface ScanMeta {
   supportedVersion: string;
   /** False when the game version differs from the pinned one: the data may be wrong. */
   versionOk: boolean;
-  /** In-game date (the manager's next match date), null when not found. */
+  /** In-game date (FM's own date; older scans: a match date near it), null when not found. */
   gameDate: string | null;
-  gameDateSource: "schedule" | "none";
+  gameDateSource: "game" | "schedule" | "none";
   gameYear: number;
   manager: string | null;
   myClub: string | null;

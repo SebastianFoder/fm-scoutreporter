@@ -619,3 +619,89 @@ pub fn probe_peek(args: &[String]) -> Result<i32, ScanError> {
     }
     Ok(0)
 }
+
+/// `probe-date --date 2037-02-01 [--save f] [--keep f] [--show n]`: every place in memory holding
+/// that FM date (year << 16 | day of year in the low 9 bits), the class of the object around each
+/// one (the nearest RTTI vtable before it) and the 4-byte words around it. To find FM's current
+/// date after a patch: `--save` the places holding today's date, let FM go on a day, then `--keep`
+/// the saved places that now hold the new date (see crates/reader/REPIN.md).
+pub fn probe_date(args: &[String]) -> Result<i32, ScanError> {
+    let Some(d) = arg(args, "--date") else { return Ok(64) };
+    let parts: Vec<i32> = d.split('-').filter_map(|p| p.parse().ok()).collect();
+    let [year, month, day] = parts[..] else { return Ok(64) };
+    let date = crate::date::Date::new(year, month as u32, day as u32);
+    let (y, doy) = (date.year as u32, date.day_of_year() as u32);
+    let game = open()?;
+    let mem = MemScan::new(&game, false);
+    let is_hit = |v: u32| v >> 16 == y && v & 0x1ff == doy;
+    let mut hits: Vec<(u64, u32)> = Vec::new();
+    if let Some(keep) = arg(args, "--keep") {
+        for line in std::fs::read_to_string(keep).unwrap_or_default().lines() {
+            let a = u64::from_str_radix(line.trim(), 16).unwrap_or(0);
+            let v = mem.u32(a);
+            if a != 0 && is_hit(v) {
+                hits.push((a, v));
+            }
+        }
+    } else {
+        let found = Mutex::new(Vec::new());
+        for_each_piece(&mem, 6, |base, buf| {
+            let mut mine = Vec::new();
+            let mut i = 0;
+            while i + 4 <= buf.len() {
+                let v = u32_at(buf, i);
+                if is_hit(v) {
+                    mine.push((base + i as u64, v));
+                }
+                i += 4;
+            }
+            found.lock().unwrap().extend(mine);
+        });
+        hits = found.into_inner().unwrap();
+        // game_plugin's own data (globals).
+        let mut buf = vec![0u8; 4096];
+        let mut a = mem.gp_base;
+        while a < mem.gp_end {
+            if mem.read_block(a, &mut buf) {
+                for i in (0..4096).step_by(4) {
+                    let v = u32_at(&buf, i);
+                    if is_hit(v) {
+                        hits.push((a + i as u64, v));
+                    }
+                }
+            }
+            a += 4096;
+        }
+    }
+    hits.sort_unstable();
+    hits.dedup();
+    let mut by_raw: FxHashMap<u32, usize> = FxHashMap::default();
+    for h in &hits {
+        *by_raw.entry(h.1).or_insert(0) += 1;
+    }
+    say!("{} hits; raw values: {:?}", hits.len(), by_raw.iter().map(|(k, v)| format!("{k:#X}x{v}")).collect::<Vec<_>>());
+    if let Some(save) = arg(args, "--save") {
+        let text: String = hits.iter().map(|h| format!("{:X}\n", h.0)).collect();
+        let _ = std::fs::write(save, text);
+    }
+    for (a, v) in hits.iter().take(arg(args, "--show").and_then(|s| s.parse().ok()).unwrap_or(40)) {
+        let gp = if *a >= mem.gp_base && *a < mem.gp_end { format!(" game_plugin+{:#X}", a - mem.gp_base) } else { String::new() };
+        let ctx: Vec<String> = (-4i64..=4).map(|k| format!("{:08X}", mem.u32(a.wrapping_add((k * 4) as u64)))).collect();
+        let mut cls = String::new();
+        for k in 0..512u64 {
+            let p = mem.ptr((a & !7) - k * 8);
+            if mem.in_gp(p) {
+                let meta = mem.ptr(p.wrapping_sub(8));
+                let td = mem.gp_base.wrapping_add(mem.u32(meta + 12) as u64);
+                let name = mem.c_str(td + 16, 200).unwrap_or_default();
+                if name.starts_with(".?A") {
+                    cls = format!("{name} +{:#X}", a - ((a & !7) - k * 8));
+                    break;
+                }
+            }
+        }
+        say!("0x{a:X} = {v:#X}{gp}  [{}] {cls}", ctx.join(" "));
+    }
+    Ok(0)
+}
+

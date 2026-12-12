@@ -69,6 +69,27 @@ impl ScanScope {
 }
 
 /// Everything one scan found, ready for the writers.
+/// Where the scan's game date came from (`gameDateSource` in the scan file).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum GameDateSource {
+    /// FM's own current date (the transfer manager's).
+    Game,
+    /// My team's fixture schedule (a match date near today).
+    Schedule,
+    #[default]
+    None,
+}
+
+impl GameDateSource {
+    pub fn as_str(self) -> &'static str {
+        match self {
+            GameDateSource::Game => "game",
+            GameDateSource::Schedule => "schedule",
+            GameDateSource::None => "none",
+        }
+    }
+}
+
 #[derive(Default)]
 pub struct ScanResult {
     pub players: Vec<Person>,
@@ -77,8 +98,11 @@ pub struct ScanResult {
     pub game_version: Option<String>,
     pub supported_version: Option<String>,
     pub version_ok: bool,
-    /// From my team's fixture schedule; None = not found.
+    /// FM's current date (see fields::TRANSFER_MANAGER_TYPE), else my team's next match date; None =
+    /// not found.
     pub game_date: Option<Date>,
+    /// Where `game_date` came from.
+    pub game_date_source: GameDateSource,
     pub game_year: i32,
     pub manager: Option<String>,
     pub my_club: Option<Name>,
@@ -210,6 +234,7 @@ struct PieceFinds {
     staff_addrs: Vec<(u64, u32)>,
     clubs: Vec<u64>,
     search_sessions: Vec<u64>,
+    transfer_managers: Vec<u64>,
 }
 
 /// Per worker: the class histogram and where its time went, for the log.
@@ -304,6 +329,8 @@ pub struct Scanner<'a> {
     f: &'static Fields,
     /// Vtable of FM's person search session (0 = not found), see fields::SEARCH_SESSION_TYPE.
     search_vt: u64,
+    /// Vtable of FM's transfer manager (0 = not found), see fields::TRANSFER_MANAGER_TYPE.
+    transfer_vt: u64,
     // Hundreds of thousands of people share a few hundred nations and a few tens of thousands of
     // teams: each one's name, reputation and competition is read once per scan, not once per person
     // (a few memory pages each, which made up about half of reading a person).
@@ -326,6 +353,7 @@ impl<'a> Scanner<'a> {
             sink: None,
             f: fields::ALL[0],
             search_vt: 0,
+            transfer_vt: 0,
             nation_of: ShardedMap::new(),
             team_club: ShardedMap::new(),
             buf_pool: Mutex::new(Vec::new()),
@@ -419,6 +447,7 @@ impl<'a> Scanner<'a> {
                 if search_vts.is_empty() { "search results are not read" } else { "using the first" }
             ));
         }
+        self.transfer_vt = mem.game_plugin_vtables(fields::TRANSFER_MANAGER_TYPE).first().copied().unwrap_or(0);
         steps.lap(&mut result.timings, "version");
 
         let unread = self.scan(&mem, &pool, max_dop, &mut result, sw, &mut steps, use_snapshot);
@@ -601,6 +630,7 @@ impl<'a> Scanner<'a> {
         let mut club_objs: Vec<u64> = Vec::new();
         let mut staff_to_uid: FxHashMap<u64, u32> = FxHashMap::with_capacity_and_hasher(1 << 17, Default::default());
         let mut search_sessions: OrderedSet<u64> = OrderedSet::new();
+        let mut transfer_managers: Vec<u64> = Vec::new();
         for &pi in &order {
             let Some(p) = &finds[pi] else { continue };
             let lane = pieces[pi].0 % max_dop;
@@ -610,6 +640,7 @@ impl<'a> Scanner<'a> {
             for &s in &p.search_sessions {
                 search_sessions.add(s);
             }
+            transfer_managers.extend_from_slice(&p.transfer_managers);
             for fp in &p.players {
                 if !lane_players[lane].insert(fp.uid) {
                     continue;
@@ -706,7 +737,7 @@ impl<'a> Scanner<'a> {
         let youngest = by_year.iter().filter(|(_, n)| **n >= 30).map(|(y, _)| *y).max().unwrap_or(0);
         let now = DateTime::local_now();
         result.game_year = if youngest > 0 { youngest + 16 } else { now.date.year };
-        self.find_game_date(mem, my_team, result);
+        self.find_game_date(mem, my_team, &transfer_managers, result);
         let today = result.game_date.unwrap_or_else(|| Date::new(result.game_year, now.date.month, now.date.day.min(28)));
         result.log.push(format!(
             "Found {} players and {} staff ({} staff entries were players).",
@@ -983,6 +1014,10 @@ impl<'a> Scanner<'a> {
             let p = chunk_base + at as u64;
             if vt == self.search_vt {
                 l.search_sessions.push(p);
+                continue;
+            }
+            if vt == self.transfer_vt {
+                l.transfer_managers.push(p);
                 continue;
             }
             let off = match w.offsets.get(&vt) {
@@ -1378,12 +1413,39 @@ impl<'a> Scanner<'a> {
         Some(events)
     }
 
-    /// The in-game date from my team's fixture schedule ([team+0xA0]+0x94): the next match date, so
-    /// exactly "today" on match days and up to about two weeks ahead between matches. Upstream found
-    /// no readable world clock, so this is the best available.
-    fn find_game_date(&self, mem: &MemScan, my_team: u64, result: &mut ScanResult) {
+    /// FM's current date. First the transfer manager's (see fields::TRANSFER_MANAGER_TYPE): FM's
+    /// own "today", two copies that must agree. Else my team's fixture schedule
+    /// ([team+0xA0]+0x94), which is not today: on 27.2 it held the last match (28 Jan with FM on
+    /// 1 Feb), so ages around a birthday came out a year low.
+    fn find_game_date(&self, mem: &MemScan, my_team: u64, transfer_managers: &[u64], result: &mut ScanResult) {
         let f = self.f;
         result.game_date = None;
+        result.game_date_source = GameDateSource::None;
+        let near = |y: i32, year: i32| y >= year - 1 && y <= year + 1;
+        let mut dates: Vec<u32> = transfer_managers
+            .iter()
+            .filter_map(|&tm| {
+                let raw = mem.u32(tm + f.transfer_today);
+                (raw == mem.u32(tm + f.transfer_today + 4)).then_some(raw)
+            })
+            .filter(|&raw| near(decode::fm_date(raw).0, result.game_year))
+            .collect();
+        dates.sort_unstable();
+        dates.dedup();
+        if transfer_managers.len() != 1 || dates.len() != 1 {
+            result.log.push(format!(
+                "FM's transfer manager: {} found, {} usable dates (expected 1 and 1).",
+                transfer_managers.len(),
+                dates.len()
+            ));
+        }
+        if let [raw] = dates[..] {
+            let (y, d) = decode::fm_date(raw);
+            result.game_date = Some(Date::from_ordinal(y, d));
+            result.game_date_source = GameDateSource::Game;
+            result.game_year = y;
+            return;
+        }
         if my_team == 0 {
             return;
         }
@@ -1393,10 +1455,11 @@ impl<'a> Scanner<'a> {
         }
         for off in [f.sched_next_match, f.sched_next_match_alt] {
             let (y, d) = decode::fm_date(mem.u32(sched + off));
-            if y < result.game_year - 1 || y > result.game_year + 1 {
+            if !near(y, result.game_year) {
                 continue;
             }
             result.game_date = Some(Date::from_ordinal(y, d));
+            result.game_date_source = GameDateSource::Schedule;
             result.game_year = y;
             return;
         }

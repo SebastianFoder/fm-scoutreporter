@@ -87,7 +87,8 @@ pub struct Fields {
     pub team_rep: u64,      // u16 reputation (~0..10000)
     pub comp_name: u64,       // indirect string, full name
     pub comp_short_name: u64, // indirect string, short name
-    // [team+0xA0]+0x94 = the team's next match date: "today" on match days, otherwise a few days ahead.
+    // [team+0xA0]+0x94 = a match date near today (on 27.2 the last match), the fallback when the
+    // transfer manager's date is not found.
     pub sched_next_match: u64,
     pub sched_next_match_alt: u64,
 
@@ -108,6 +109,9 @@ pub struct Fields {
     pub search_list: u64,         // vector begin (end at +8)
     pub search_entry_person: u64, // ptr to the person (FM26 and 27.0/27.1 entries)
     pub search_entry_uid: u64,    // u32 UID of the person (27.2 entries)
+
+    // FM's current date (see TRANSFER_MANAGER_TYPE): an FM date, then the same date again.
+    pub transfer_today: u64,
 }
 
 /// FM's person search (the Player Search and Staff Search screens). The game keeps the whole result
@@ -120,6 +124,14 @@ pub struct Fields {
 /// (13-11-2026) with `probe-chain`, the 27.2 entry on 10-12-2026 (see crates/reader/REPIN.md); not
 /// verified on FM26.
 pub const SEARCH_SESSION_TYPE: &str = ".?AVPERSON_SEARCH_EDIT_SESSION@@";
+
+/// FM's transfer manager, one per save. It holds the game's current date at `transfer_today` (an FM
+/// date, then the same date again), which moves with every day FM plays on. Found on FM 27.2
+/// (12-12-2026, see crates/reader/REPIN.md) with `probe-date`: the copies of the date FM showed that
+/// changed with it when the game went on a day. Not verified on FM26 or older 27 versions; a value
+/// that is not a date near the save's year (or two copies that differ) falls back to the fixture
+/// schedule. Found by its RTTI name, like the search session.
+pub const TRANSFER_MANAGER_TYPE: &str = ".?AVTRANSFER_MANAGER@@";
 
 const FM26_LAYOUT: Fields = Fields {
     game: "FM26",
@@ -188,6 +200,7 @@ const FM26_LAYOUT: Fields = Fields {
     search_list: 0x10,
     search_entry_person: 0x00,
     search_entry_uid: 0x24,
+    transfer_today: 0x7F4,
 };
 
 /// FM26, pinned on 26.3.x.

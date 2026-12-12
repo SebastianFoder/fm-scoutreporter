@@ -43,8 +43,9 @@ The records, shown as the whole-file JSON form (`scan-sample.json`):
     "supportedVersion": "27.0",             // versions the offsets are verified on ("27.0, 27.1");
                                             // older scans hold one pinned version ("27.0")
     "versionOk": true,                      // false: the game version differs, data may be wrong
-    "gameDate": "2027-08-14",               // the manager's next match date, or null
-    "gameDateSource": "schedule",           // or "none"
+    "gameDate": "2027-08-14",               // FM's current date, or null
+    "gameDateSource": "game",               // "game" (FM's date), "schedule" (a match date of
+                                            // the managed team near today: older scans), "none"
     "gameYear": 2027,
     "manager": "Name",
     "myClub": "Club",

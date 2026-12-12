@@ -79,6 +79,9 @@ impl ScanDatabase {
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum GameDateSource {
+    /// FM's own current date.
+    Game,
+    /// A match date of the managed team near today (older readers, or when FM's date is not found).
     Schedule,
     #[default]
     None,
@@ -99,7 +102,7 @@ pub struct ScanMeta {
     pub supported_version: String,
     /// False when the game version differs from the pinned one: the data may be wrong.
     pub version_ok: bool,
-    /// In-game date (the manager's next match date), None when not found.
+    /// In-game date (FM's own date; older scans: a match date near it), None when not found.
     pub game_date: Option<String>,
     pub game_date_source: GameDateSource,
     pub game_year: i32,

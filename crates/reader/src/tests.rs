@@ -11,7 +11,7 @@ use crate::error::ErrorCode;
 use crate::fields::{self, Fields};
 use crate::json::JsonWriter;
 use crate::person::{Person, name};
-use crate::scanner::{DatabaseChoice, ScanResult, ScanScope};
+use crate::scanner::{DatabaseChoice, GameDateSource, ScanResult, ScanScope};
 
 // ---------- decode ----------
 
@@ -237,6 +237,7 @@ pub(crate) fn sample() -> ScanResult {
         supported_version: Some("27.0".to_string()),
         version_ok: true,
         game_date: Some(Date::new(2027, 8, 14)),
+        game_date_source: GameDateSource::Game,
         game_year: 2027,
         manager: Some("Me".to_string()),
         my_club: name("Parent FC"),
@@ -406,7 +407,7 @@ fn writes_players_field_by_field() {
     let meta_line = lines.split('\n').next().unwrap();
     assert_eq!(
         meta_line,
-        r#"{"schema":"scoutreporter-scan","schemaVersion":2,"meta":{"scannedAt":"2026-11-12T18:00:00Z","readerVersion":"0.1.0","game":"FM27","gameVersion":"27.0.1.0","supportedVersion":"27.0","versionOk":true,"gameDate":"2027-08-14","gameDateSource":"schedule","gameYear":2027,"manager":"Me","myClub":"Parent FC","database":"men","currency":"GBP","unreadFraction":0,"searchPlayers":0,"searchStaff":0,"scope":"full"}}"#
+        r#"{"schema":"scoutreporter-scan","schemaVersion":2,"meta":{"scannedAt":"2026-11-12T18:00:00Z","readerVersion":"0.1.0","game":"FM27","gameVersion":"27.0.1.0","supportedVersion":"27.0","versionOk":true,"gameDate":"2027-08-14","gameDateSource":"game","gameYear":2027,"manager":"Me","myClub":"Parent FC","database":"men","currency":"GBP","unreadFraction":0,"searchPlayers":0,"searchStaff":0,"scope":"full"}}"#
     );
 }
 
