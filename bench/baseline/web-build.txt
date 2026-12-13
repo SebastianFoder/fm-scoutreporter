@@ -1,0 +1,125 @@
+$ bun run --cwd apps/web build
+$ next build
+▲ Next.js 16.1.7 (Turbopack)
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 3.4s
+  Running TypeScript ...
+  Collecting page data using 15 workers ...
+  Generating static pages using 15 workers (0/311) ...
+⚠ metadataBase property in metadata export is not set for resolving social open graph or twitter images, using "http://localhost:3000". See https://nextjs.org/docs/app/api-reference/functions/generate-metadata#metadatabase
+⚠ metadataBase property in metadata export is not set for resolving social open graph or twitter images, using "http://localhost:3000". See https://nextjs.org/docs/app/api-reference/functions/generate-metadata#metadatabase
+⚠ metadataBase property in metadata export is not set for resolving social open graph or twitter images, using "http://localhost:3000". See https://nextjs.org/docs/app/api-reference/functions/generate-metadata#metadatabase
+⚠ metadataBase property in metadata export is not set for resolving social open graph or twitter images, using "http://localhost:3000". See https://nextjs.org/docs/app/api-reference/functions/generate-metadata#metadatabase
+⚠ metadataBase property in metadata export is not set for resolving social open graph or twitter images, using "http://localhost:3000". See https://nextjs.org/docs/app/api-reference/functions/generate-metadata#metadatabase
+⚠ metadataBase property in metadata export is not set for resolving social open graph or twitter images, using "http://localhost:3000". See https://nextjs.org/docs/app/api-reference/functions/generate-metadata#metadatabase
+⚠ metadataBase property in metadata export is not set for resolving social open graph or twitter images, using "http://localhost:3000". See https://nextjs.org/docs/app/api-reference/functions/generate-metadata#metadatabase
+⚠ metadataBase property in metadata export is not set for resolving social open graph or twitter images, using "http://localhost:3000". See https://nextjs.org/docs/app/api-reference/functions/generate-metadata#metadatabase
+⚠ metadataBase property in metadata export is not set for resolving social open graph or twitter images, using "http://localhost:3000". See https://nextjs.org/docs/app/api-reference/functions/generate-metadata#metadatabase
+⚠ metadataBase property in metadata export is not set for resolving social open graph or twitter images, using "http://localhost:3000". See https://nextjs.org/docs/app/api-reference/functions/generate-metadata#metadatabase
+⚠ metadataBase property in metadata export is not set for resolving social open graph or twitter images, using "http://localhost:3000". See https://nextjs.org/docs/app/api-reference/functions/generate-metadata#metadatabase
+⚠ metadataBase property in metadata export is not set for resolving social open graph or twitter images, using "http://localhost:3000". See https://nextjs.org/docs/app/api-reference/functions/generate-metadata#metadatabase
+⚠ metadataBase property in metadata export is not set for resolving social open graph or twitter images, using "http://localhost:3000". See https://nextjs.org/docs/app/api-reference/functions/generate-metadata#metadatabase
+  Generating static pages using 15 workers (77/311) 
+  Generating static pages using 15 workers (155/311) 
+  Generating static pages using 15 workers (233/311) 
+✓ Generating static pages using 15 workers (311/311) in 3.1s
+  Finalizing page optimization ...
+
+Route (app)                          Revalidate  Expire
+┌ ○ /_not-found
+├ ● /[locale]
+│ ├ /en
+│ ├ /fr
+│ ├ /de
+│ └ [+17 more paths]
+├ ƒ /[locale]/[...rest]
+├ ● /[locale]/compare
+│ ├ /en/compare
+│ ├ /fr/compare
+│ ├ /de/compare
+│ └ [+17 more paths]
+├ ● /[locale]/compare/fmrte
+│ ├ /en/compare/fmrte
+│ ├ /fr/compare/fmrte
+│ ├ /de/compare/fmrte
+│ └ [+17 more paths]
+├ ● /[locale]/compare/genie-scout
+│ ├ /en/compare/genie-scout
+│ ├ /fr/compare/genie-scout
+│ ├ /de/compare/genie-scout
+│ └ [+17 more paths]
+├ ● /[locale]/download                      10m      1y
+│ ├ /en/download                            10m      1y
+│ ├ /fr/download                            10m      1y
+│ ├ /de/download                            10m      1y
+│ └ [+17 more paths]
+├ ● /[locale]/faq
+│ ├ /en/faq
+│ ├ /fr/faq
+│ ├ /de/faq
+│ └ [+17 more paths]
+├ ● /[locale]/how-to-use
+│ ├ /en/how-to-use
+│ ├ /fr/how-to-use
+│ ├ /de/how-to-use
+│ └ [+17 more paths]
+├ ● /[locale]/how-to-use/players
+│ ├ /en/how-to-use/players
+│ ├ /fr/how-to-use/players
+│ ├ /de/how-to-use/players
+│ └ [+17 more paths]
+├ ● /[locale]/how-to-use/wonderkids
+│ ├ /en/how-to-use/wonderkids
+│ ├ /fr/how-to-use/wonderkids
+│ ├ /de/how-to-use/wonderkids
+│ └ [+17 more paths]
+├ ● /[locale]/players
+│ ├ /en/players
+│ ├ /fr/players
+│ ├ /de/players
+│ └ [+17 more paths]
+├ ƒ /[locale]/players/[id]
+├ ● /[locale]/players/best-xi
+│ ├ /en/players/best-xi
+│ ├ /fr/players/best-xi
+│ ├ /de/players/best-xi
+│ └ [+17 more paths]
+├ ● /[locale]/players/compare
+│ ├ /en/players/compare
+│ ├ /fr/players/compare
+│ ├ /de/players/compare
+│ └ [+17 more paths]
+├ ● /[locale]/squad
+│ ├ /en/squad
+│ ├ /fr/squad
+│ ├ /de/squad
+│ └ [+17 more paths]
+├ ● /[locale]/staff
+│ ├ /en/staff
+│ ├ /fr/staff
+│ ├ /de/staff
+│ └ [+17 more paths]
+├ ● /[locale]/staff/backroom
+│ ├ /en/staff/backroom
+│ ├ /fr/staff/backroom
+│ ├ /de/staff/backroom
+│ └ [+17 more paths]
+├ ƒ /api/fixtures/[name]
+├ ○ /apple-icon
+├ ○ /icon.svg
+├ ○ /llms-full.txt
+├ ○ /llms.txt
+├ ○ /manifest.webmanifest
+├ ○ /opengraph-image
+├ ○ /robots.txt
+└ ○ /sitemap.xml
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)   prerendered as static content
+●  (SSG)      prerendered as static HTML (uses generateStaticParams)
+ƒ  (Dynamic)  server-rendered on demand
+
+build seconds: 18

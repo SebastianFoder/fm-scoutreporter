@@ -1,0 +1,2 @@
+# ICU's Han order for crates/core/src/text.rs (scripts/parity/han-ranks.ts): bytes, never line ends.
+*.bin binary

@@ -51,6 +51,9 @@ const eslintConfig = defineConfig([
     "reader/**",
     "apps/desktop/release/**",
     "apps/desktop/dist/**",
+    // Rust build output (wasm-bindgen glue and the like) and local agent worktrees.
+    "target/**",
+    ".claude/**",
   ]),
   // CommonJS build hooks (electron-builder loads them with require).
   {

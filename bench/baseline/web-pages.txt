@@ -1,0 +1,4 @@
+en html=203185 js=851107 js_gz=257804
+en/players html=126456 js=904425 js_gz=272520
+en/squad html=124989 js=915090 js_gz=275988
+en/faq html=173072 js=835600 js_gz=252454

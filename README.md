@@ -51,7 +51,7 @@ your save.
   [download page](https://fmscouting.sebastianfoder.com/download) or the
   [desktop releases](https://github.com/SebastianFoder/fm-scoutreporter/releases?q=%22Scout+Reporter+desktop%22&expanded=true).
   It is not code-signed yet, so SmartScreen warns on first run: **More info** > **Run anyway**.
-- **Supported:** FM27 (27.0 and 27.1) and FM26 (26.3) on Windows, from Steam, Epic or Game Pass. A big FM
+- **Supported:** FM27 (27.0, 27.1 and 27.2) and FM26 (26.3) on Windows, from Steam, Epic or Game Pass. A big FM
   patch can move the data the reader looks for; the app warns when the game version differs. Mac is
   planned.
 - **Updates:** the app tells you when a new version is out; **Update now** downloads it, checks its
@@ -60,7 +60,8 @@ your save.
 
 ## Development
 
-Needs [Bun](https://bun.sh); the desktop reader also needs the .NET 10 SDK.
+Needs [Bun](https://bun.sh); the desktop app's memory reader and the Rust crates also need
+[Rust](https://rustup.rs) (stable).
 
 ```bash
 bun install
@@ -69,7 +70,9 @@ bun run test             # tests in every workspace
 bun run lint
 bun run storybook        # components on http://localhost:6006
 
-bun run reader:build     # the memory reader: reader/dist/ScoutReporter.Reader.exe
+cargo test --workspace --release   # the Rust crates' tests
+bun run parity           # packages/core (website) and crates/core (desktop) give the same results
+bun run reader:build     # the memory reader: target/release/scoutreporter-reader.exe
 bun run desktop:dev      # desktop app with hot-reloading pages
 bun run desktop:dist     # Windows installer in apps/desktop/release
 ```
@@ -80,7 +83,10 @@ bun run desktop:dist     # Windows installer in apps/desktop/release
 | `apps/desktop` | Electron app: window, scanning, scan storage (SQLite) |
 | `packages/core` | Shared logic: CSV parsing, scoring, roles and potential, Best XI, squad, staff, scan format |
 | `packages/ui` | Shared React components and screens, styles and Storybook |
-| `reader` | C# memory reader for FM ([README](reader/README.md), [re-pinning after a patch](reader/REPIN.md), [speed](reader/PERFORMANCE.md)) |
+| `crates/core` | The Rust twin of `packages/core`, for the native desktop app; kept identical by `bun run parity` |
+| `crates/reader` | The memory reader for FM, shipped in the desktop app ([README](crates/reader/README.md), [re-pinning after a patch](crates/reader/REPIN.md), [speed](crates/reader/PERFORMANCE.md)) |
+| `crates/scan-db`, `crates/i18n` | Scan databases and stored scans; the message catalogue for Rust (see [the plan](docs/native-desktop-plan.md)) |
+| `reader` | The earlier C# reader, no longer built or shipped: kept as the reference for `reader:check` until the native app ships |
 
 ## Releases
 
@@ -95,7 +101,7 @@ bun run desktop:dist     # Windows installer in apps/desktop/release
 ## Credits
 
 The reader is adapted from [FMSuperScout](https://github.com/mavarobli/FMSuperScout) by mavarobli
-(MIT, see `reader/LICENSE-FMSuperScout`). The FM27 role weights come from
+(MIT, see `crates/reader/LICENSE-FMSuperScout`). The FM27 role weights come from
 [FM Match Lab](https://github.com/caiograco289/Fm-Match-Lab) by caiograco289
 ([Study 13b](https://github.com/caiograco289/Fm-Match-Lab/blob/main/docs/studies/13b-value-by-position-random.md),
 attribute value by position), checked against Purity's

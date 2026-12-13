@@ -8,7 +8,7 @@
  *   node apps/desktop/scripts/time-scan.mjs [--runs 3] [--exe <Scout Reporter.exe>]
  *
  * Without --exe it runs the unpackaged app (node apps/desktop/scripts/build.mjs all, then
- * build.mjs electron), which uses reader/dist/ScoutReporter.Reader.exe.
+ * build.mjs electron), which uses target/release/scoutreporter-reader.exe.
  */
 import { spawn } from "node:child_process";
 import { mkdtempSync, rmSync } from "node:fs";

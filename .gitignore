@@ -52,3 +52,14 @@ apps/desktop/resources/reader/
 reader/**/bin/
 reader/**/obj/
 reader/dist/
+bench/**/scan.ndjson
+bench/**/*.db
+bench/**/diagnostics.txt
+
+# rust
+/target/
+bench/**/*.sqlite*
+bench/ts/out/
+
+# agent worktrees
+.claude/worktrees/

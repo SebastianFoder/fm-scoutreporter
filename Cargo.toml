@@ -1,0 +1,38 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+exclude = ["crates/desktop/vendor/iced_graphics", "crates/desktop/vendor/iced_tiny_skia"]
+
+[workspace.package]
+version = "1.31.1"
+edition = "2024"
+license = "MIT"
+repository = "https://github.com/SebastianFoder/fm-scoutreporter"
+
+[workspace.dependencies]
+scoutreporter-core = { path = "crates/core" }
+scoutreporter-scan-db = { path = "crates/scan-db" }
+scoutreporter-reader = { path = "crates/reader" }
+scoutreporter-i18n = { path = "crates/i18n" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# iced_graphics 0.14.0 with fixes for right-to-left text (see the patch comments in
+# crates/desktop/vendor/iced_graphics/src/text.rs) and iced_tiny_skia 0.14.1 with fixes for shadows
+# painted outside the redrawn area and text painted outside its layer (engine.rs, layer.rs, text.rs),
+# and for slow scrolling: a scroll's damage is redrawn as one area and clipped quads are drawn without
+# the clip mask (window/compositor.rs, engine.rs; SR_FRAME_LOG=1 prints what each frame costs).
+# Drop each when iced ships the fix.
+[patch.crates-io]
+iced_graphics = { path = "crates/desktop/vendor/iced_graphics" }
+iced_tiny_skia = { path = "crates/desktop/vendor/iced_tiny_skia" }
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+
+# Tests run optimised: the large-dataset and solver tests are slow in debug builds.
+[profile.test]
+opt-level = 2

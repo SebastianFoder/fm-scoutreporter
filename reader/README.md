@@ -1,4 +1,11 @@
-# Scout Reporter reader
+# Scout Reporter reader (C#, reference only)
+
+**Not shipped any more.** The desktop app runs the Rust reader in [`crates/reader`](../crates/reader/README.md)
+(same command line, same output, same data), and the build and CI no longer build this one. It is kept,
+unchanged, as the reference that `reader/tools/scan-check.mjs` compares the Rust reader with (see
+[PERFORMANCE.md](PERFORMANCE.md), "Checking a change"), until the native desktop app ships
+(`docs/native-desktop-plan.md`, Phase 5). Re-pin offsets in `crates/reader` (its `REPIN.md`); change this
+one only to keep a reference for a new FM version.
 
 A small Windows program that reads the database of a running Football Manager 27 (or 26) from
 `fm.exe`'s memory and writes it as one JSON file. The desktop app (`apps/desktop`) runs it when you
@@ -50,11 +57,11 @@ scan still runs, but `meta.versionOk` is false and the app warns.
 
 ## Build and test
 
-Needs the .NET 10 SDK.
+Needs the .NET 10 SDK. (`bun run reader:build` and `reader:test` build and test the Rust reader now.)
 
 ```bash
-bun run reader:build   # dotnet publish: reader/dist/ScoutReporter.Reader.exe (single file, self-contained)
-bun run reader:test    # dotnet test reader/tests
+dotnet publish reader/ScoutReporter.Reader.csproj -c Release   # reader/dist/ScoutReporter.Reader.exe (single file, self-contained)
+dotnet test reader/tests
 ```
 
 The unit tests cover what does not need the game: value decoding, version resolution, the JSON

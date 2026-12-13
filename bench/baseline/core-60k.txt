@@ -1,0 +1,5 @@
+60k import: 780ms total (parse: 32ms -> 275ms, potential: 31ms -> 275ms, group: 2ms -> 19ms, list scores: 2ms -> 8ms, role scores: 13ms -> 112ms, name sort: 4ms -> 43ms, best xi: 1ms -> 48ms)
+60k import: 733ms total (parse: 29ms -> 261ms, potential: 29ms -> 274ms, group: 1ms -> 20ms, list scores: 1ms -> 8ms, role scores: 12ms -> 112ms, name sort: 3ms -> 46ms, best xi: 1ms -> 11ms)
+60k import: 757ms total (parse: 30ms -> 281ms, potential: 28ms -> 274ms, group: 2ms -> 22ms, list scores: 1ms -> 8ms, role scores: 11ms -> 114ms, name sort: 3ms -> 46ms, best xi: 1ms -> 12ms)
+60k import: 757ms total (parse: 29ms -> 271ms, potential: 41ms -> 274ms, group: 4ms -> 22ms, list scores: 2ms -> 8ms, role scores: 15ms -> 119ms, name sort: 4ms -> 50ms, best xi: 1ms -> 12ms)
+60k import: 738ms total (parse: 41ms -> 272ms, potential: 46ms -> 271ms, group: 5ms -> 20ms, list scores: 2ms -> 8ms, role scores: 18ms -> 114ms, name sort: 4ms -> 43ms, best xi: 1ms -> 10ms)

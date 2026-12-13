@@ -5,13 +5,13 @@ which are also MIT licensed. Their licence texts follow.
 
 | Project | What Scout Reporter uses |
 | --- | --- |
-| [FMSuperScout](https://github.com/mavarobli/FMSuperScout) by mavarobli | The memory reader in `reader/` is adapted from it (see `reader/UPSTREAM.md`). |
+| [FMSuperScout](https://github.com/mavarobli/FMSuperScout) by mavarobli | The memory reader in `crates/reader/` (and the earlier C# one in `reader/`) is adapted from it (see `crates/reader/UPSTREAM.md`). |
 | [fm-scoring](https://github.com/jamiebolden/fm-scoring) by Jamie Bolden | Age benchmarks, CA costs, staff weights, training research and the role weights up to v1.23 (`packages/core/fm27/`, `packages/core/staff/`). |
 | [FM Match Lab](https://github.com/caiograco289/Fm-Match-Lab) by caiograco289 | The FM27 role weights are based on its studies (Study 13b, attribute value by position). |
 
 ## FMSuperScout
 
-Also in `reader/LICENSE-FMSuperScout`.
+Also in `crates/reader/LICENSE-FMSuperScout`, shipped next to the reader in the desktop app.
 
 ```text
 MIT License
@@ -89,3 +89,15 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
+
+## Native desktop app (crates/desktop)
+
+The native desktop app bundles or adapts these; their licences are not MIT, or are MIT with their
+own notice. The installer puts the full licence texts in the install folder's `licenses` folder
+(`crates/desktop/assets/fonts/OFL.txt`, `crates/desktop/assets/LICENSE-Lucide.txt`).
+
+| Project | Licence | What the app uses |
+| --- | --- | --- |
+| [Sofia Sans](https://fonts.google.com/specimen/Sofia+Sans) by Lettersoup | SIL Open Font License 1.1 | Static TTF instances in `crates/desktop/assets/fonts` (made by `crates/desktop/scripts/make-fonts.py`), the same faces as the website. |
+| [Lucide](https://lucide.dev) | ISC | Icon paths in `crates/desktop/src/icons.rs`, as on the website. |
+| [iced](https://github.com/iced-rs/iced) | MIT | `crates/desktop/vendor/iced_graphics` is iced_graphics 0.14.0 with a one-line fix. |

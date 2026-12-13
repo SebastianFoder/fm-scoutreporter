@@ -346,10 +346,10 @@ test("the language setting is a language code or null (follow Windows)", () => {
   assert.equal(normaliseSettings({ language: 5 }).language, null);
 });
 
-test("keeping the app running in the background is on unless turned off", () => {
-  assert.equal(normaliseSettings({}).keepRunning, true);
-  assert.equal(normaliseSettings({ keepRunning: false }).keepRunning, false);
-  assert.equal(normaliseSettings({ keepRunning: "no" }).keepRunning, true);
+test("keeping the app running in the background is off unless turned on", () => {
+  assert.equal(normaliseSettings({}).keepRunning, false);
+  assert.equal(normaliseSettings({ keepRunning: true }).keepRunning, true);
+  assert.equal(normaliseSettings({ keepRunning: "no" }).keepRunning, false);
 });
 
 test("starts the installer as an update, so it keeps the shortcuts and taskbar pin", () => {

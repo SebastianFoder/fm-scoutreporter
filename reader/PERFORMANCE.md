@@ -2,6 +2,10 @@
 
 How the reader spends its time, and how to check that a faster reader still reads the same data.
 
+This page describes the C# reader, which is no longer shipped (see [README.md](README.md)). The
+shipped Rust reader has its own: [crates/reader/PERFORMANCE.md](../crates/reader/PERFORMANCE.md).
+"Checking a change" below is how the Rust reader is checked against this one.
+
 ## Where the time goes
 
 A scan has these steps. Each is timed: the times are in the reader's log (`Steps: ...`), in
@@ -112,11 +116,15 @@ club are found only through their contracts. So the retry stays.
 `bun run reader:check` runs a reader against the running FM, prints the wall time and the steps,
 and with `--ref` compares the scan with a reference scan, person by person and field by field.
 
-```bash
-# 1. A reference scan with the reader before the change (keep a copy of that exe):
-bun run reader:check -- --exe C:\path\to\old\ScoutReporter.Reader.exe --out C:\tmp\ref
+Without `--exe` it runs the shipped Rust reader (`target/release/scoutreporter-reader.exe`); this C#
+reader makes the reference.
 
-# 2. Build the changed reader and compare:
+```bash
+# 1. A reference scan with the C# reader (or a copy of the reader before the change):
+dotnet publish reader/ScoutReporter.Reader.csproj -c Release
+bun run reader:check -- --exe reader\dist\ScoutReporter.Reader.exe --out C:\tmp\ref
+
+# 2. Build the (changed) Rust reader and compare:
 bun run reader:build
 bun run reader:check -- --out C:\tmp\new --ref C:\tmp\ref\scan.ndjson
 

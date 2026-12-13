@@ -1,0 +1,9 @@
+[package]
+name = "scoutreporter-i18n"
+description = "Scout Reporter's translations without a UI framework: the 20 languages, the ICU message parser and formatter, plurals, numbers, dates and the message catalogs. Shared by the website (ui crate) and the native desktop app."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+serde_json.workspace = true

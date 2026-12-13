@@ -1,10 +1,10 @@
 /**
  * Scout Reporter desktop: the website's screens in a window, plus scanning Football Manager's
- * database with the reader (reader/, ScoutReporter.Reader.exe). Windows only for now.
+ * database with the reader (crates/reader, scoutreporter-reader.exe). Windows only for now.
  *
  * Layout of the installed app's resources folder:
  *   web/        Next.js standalone server (apps/web built with SCOUTREPORTER_TARGET=desktop)
- *   reader/     ScoutReporter.Reader.exe
+ *   reader/     scoutreporter-reader.exe and its upstream licence
  *   sample/     scan-sample.json (the "Load sample scan" button)
  * User data (%APPDATA%/Scout Reporter): settings.json, scans/<id>/scan.sqlite, scans/latest (work dir).
  *
@@ -16,7 +16,7 @@
 import { app, BrowserWindow, globalShortcut, ipcMain, net, session, shell, Menu, type IpcMainInvokeEvent } from "electron";
 import { existsSync } from "node:fs";
 import { appendFile, mkdir, readFile, rm, writeFile } from "node:fs/promises";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 import {
   IPC,
   DEFAULT_LOAD_SCOPE,
@@ -57,8 +57,8 @@ const paths = {
     return join(this.web, "apps", "web", ".next-desktop");
   },
   reader: resources
-    ? join(resources, "reader", "ScoutReporter.Reader.exe")
-    : join(repoRoot, "reader", "dist", "ScoutReporter.Reader.exe"),
+    ? join(resources, "reader", "scoutreporter-reader.exe")
+    : join(repoRoot, "target", "release", "scoutreporter-reader.exe"),
   sample: resources
     ? join(resources, "sample", "scan-sample.json")
     : join(repoRoot, "packages", "core", "fixtures", "scan-sample.json"),
@@ -68,9 +68,10 @@ const paths = {
 };
 
 // `--user-data-dir=<folder>` keeps settings, scans and the browser profile there instead of
-// %APPDATA%\Scout Reporter (the smoke test runs with a throwaway folder).
+// %APPDATA%\Scout Reporter (the smoke test runs with a throwaway folder). A relative folder is taken
+// from the current directory: app.setPath throws "Path must be absolute" otherwise.
 const customUserData = process.argv.find((a) => a.startsWith("--user-data-dir="))?.slice("--user-data-dir=".length);
-if (customUserData) app.setPath("userData", customUserData);
+if (customUserData) app.setPath("userData", resolve(customUserData));
 
 const userData = () => app.getPath("userData");
 const store = () => new SnapshotStore(join(userData(), "scans"));

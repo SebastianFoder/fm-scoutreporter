@@ -15,10 +15,10 @@ extraResources:
     to: web
     # electron-builder skips node_modules here; scripts/after-pack.cjs copies them in.
     filter: ["**/*"]
-  # The memory reader (bun run reader:build).
-  - from: ../../reader/dist/ScoutReporter.Reader.exe
-    to: reader/ScoutReporter.Reader.exe
-  - from: ../../reader/LICENSE-FMSuperScout
+  # The memory reader (crates/reader, Rust; bun run reader:build).
+  - from: ../../target/release/scoutreporter-reader.exe
+    to: reader/scoutreporter-reader.exe
+  - from: ../../crates/reader/LICENSE-FMSuperScout
     to: reader/LICENSE-FMSuperScout
   # The app's own licence and the licences of the projects it builds on.
   - from: ../../LICENSE

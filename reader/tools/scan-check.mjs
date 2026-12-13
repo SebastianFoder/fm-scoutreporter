@@ -4,10 +4,12 @@
  * reader can be proven to read exactly the same data (see reader/PERFORMANCE.md).
  *
  *   node reader/tools/scan-check.mjs [--exe <reader.exe>] [--out <dir>] [--db men|women|both]
- *                                    [--only-search] [--ref <scan.ndjson>] [--repeat <n>]
+ *                                    [--only-search|--only-club] [--ref <scan.ndjson>] [--repeat <n>]
  *   node reader/tools/scan-check.mjs --compare <reference.ndjson> <other.ndjson>
  *
- * Without --exe it runs reader/dist/ScoutReporter.Reader.exe (bun run reader:build). Each run prints
+ * Without --exe it runs the shipped Rust reader, target/release/scoutreporter-reader.exe (bun run
+ * reader:build). The C# reader (reader/dist/ScoutReporter.Reader.exe, built with `dotnet publish
+ * reader/ScoutReporter.Reader.csproj -c Release`) makes the reference scans. Each run prints
  * the wall time, the reader's own step timings and, with --ref, the comparison. The scan file is
  * kept in --out (default: a folder in the system temp dir) to use as a later --ref.
  *
@@ -33,7 +35,7 @@ const arg = (name) => {
 const flag = (name) => args.includes(name);
 
 function usage() {
-  console.error("Usage: scan-check.mjs [--exe <reader.exe>] [--out <dir>] [--db men|women|both] [--only-search] [--ref <scan.ndjson>] [--repeat <n>]");
+  console.error("Usage: scan-check.mjs [--exe <reader.exe>] [--out <dir>] [--db men|women|both] [--only-search|--only-club] [--ref <scan.ndjson>] [--repeat <n>]");
   console.error("       scan-check.mjs --compare <reference.ndjson> <other.ndjson>");
   process.exit(64);
 }
@@ -173,7 +175,7 @@ async function main() {
     process.exit(ok ? 0 : 1);
   }
 
-  const exe = resolve(arg("--exe") ?? join(here, "..", "dist", "ScoutReporter.Reader.exe"));
+  const exe = resolve(arg("--exe") ?? join(here, "..", "..", "target", "release", "scoutreporter-reader.exe"));
   if (!existsSync(exe)) {
     console.error(`No reader at ${exe}. Build it with: bun run reader:build`);
     process.exit(64);
@@ -182,7 +184,7 @@ async function main() {
   mkdirSync(out, { recursive: true });
   const ref = arg("--ref") ? resolve(arg("--ref")) : undefined;
   const repeat = Math.max(1, Number(arg("--repeat") ?? 1) || 1);
-  const scanArgs = ["scan", "--out", out, "--db", arg("--db") ?? "men", ...(flag("--only-search") ? ["--only-search"] : [])];
+  const scanArgs = ["scan", "--out", out, "--db", arg("--db") ?? "men", ...(flag("--only-search") ? ["--only-search"] : []), ...(flag("--only-club") ? ["--only-club"] : [])];
 
   let failed = false;
   for (let run = 1; run <= repeat; run++) {

@@ -73,7 +73,7 @@
     },
     "about": {
       "title": "Hakkında",
-      "version": "Scout Reporter masaüstü {version}. Windows'ta Steam, Epic veya Game Pass'ten Football Manager 27 (27.0) ve 26 (26.3) desteklenir.",
+      "version": "Scout Reporter masaüstü {version}. Windows'ta Steam, Epic veya Game Pass'ten Football Manager 27 ({fm27}) ve 26 ({fm26}) desteklenir.",
       "reader": "Okuyucu yalnızca Football Manager'ın belleğini okur; oyununu ya da kaydını asla değiştirmez. mavarobli'nin <link>FMSuperScout</link> projesinden uyarlanmıştır (MIT lisansı). Teşekkürler!",
       "credits": "FM27 rol ağırlıkları <matchLab>FM Match Lab</matchLab>'den; yaş referansları, MY maliyetleri ve personel ağırlıkları <scoring>jamiebolden/fm-scoring</scoring>'den; antrenman araştırması harvestgreen22'den."
     }

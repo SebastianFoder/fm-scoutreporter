@@ -1,5 +1,5 @@
 /**
- * A desktop scan: the records the reader (reader/, ScoutReporter.Reader.exe) writes, schema
+ * A desktop scan: the records the reader (crates/reader, scoutreporter-reader.exe) writes, schema
  * "scoutreporter-scan" version 2 (a lines file, one record per line; see ./README.md), which the
  * desktop app keeps as a scan database (./db). Money is in GBP (FM's internal currency), dates are
  * ISO yyyy-mm-dd, attributes are 1..20.
@@ -44,9 +44,9 @@ export interface ScanMeta {
   supportedVersion: string;
   /** False when the game version differs from the pinned one: the data may be wrong. */
   versionOk: boolean;
-  /** In-game date (the manager's next match date), null when not found. */
+  /** In-game date (FM's own date; older scans: a match date near it), null when not found. */
   gameDate: string | null;
-  gameDateSource: "schedule" | "none";
+  gameDateSource: "game" | "schedule" | "none";
   gameYear: number;
   manager: string | null;
   myClub: string | null;

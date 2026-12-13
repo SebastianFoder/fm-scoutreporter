@@ -73,7 +73,7 @@
     },
     "about": {
       "title": "このアプリについて",
-      "version": "Scout Reporter デスクトップ {version}。Windows 上の Football Manager 27（27.0）と 26（26.3）に対応（Steam、Epic、Game Pass）。",
+      "version": "Scout Reporter デスクトップ {version}。Windows 上の Football Manager 27（{fm27}）と 26（{fm26}）に対応（Steam、Epic、Game Pass）。",
       "reader": "リーダーは Football Manager のメモリを読み取るだけで、ゲームやセーブを変更することはありません。mavarobli 氏の <link>FMSuperScout</link>（MITライセンス）を元にしています。ありがとうございます！",
       "credits": "FM27 の役割ウェイトは <matchLab>FM Match Lab</matchLab>、年齢ベンチマーク・CA コスト・スタッフのウェイトは <scoring>jamiebolden/fm-scoring</scoring>、トレーニングの研究は harvestgreen22 氏によるものです。"
     }
