@@ -1,3 +1,49 @@
+# [1.32.0](https://github.com/SebastianFoder/fm-scoutreporter/compare/v1.31.1...v1.32.0) (2026-12-13)
+
+
+### Bug Fixes
+
+* **desktop:** accept a relative --user-data-dir ([140829a](https://github.com/SebastianFoder/fm-scoutreporter/commit/140829a761dfb274adc5e554bd353f92bac74824))
+* **desktop:** keep a scrolled page's pick list labels under the header (software renderer) ([b413a68](https://github.com/SebastianFoder/fm-scoutreporter/commit/b413a68dc200defdceb2a91c61d460c623a9ef0d))
+* **desktop:** key caps in empty states as their own widgets ([c874537](https://github.com/SebastianFoder/fm-scoutreporter/commit/c87453779db1eefb793324da88b89f800a04002d))
+* **desktop:** no scan buttons on the Scans page (the header has them) ([02df169](https://github.com/SebastianFoder/fm-scoutreporter/commit/02df169330b9b4eb893a34938f856a03d388151c))
+* **desktop:** no synthetic italic for Arabic or CJK text (it drew as empty boxes) ([1fcd862](https://github.com/SebastianFoder/fm-scoutreporter/commit/1fcd86220f25cef45c917c2f491ac307c74e7759))
+* **desktop:** room under the last row, Growth in the page, shared icons on Players ([3b26e3e](https://github.com/SebastianFoder/fm-scoutreporter/commit/3b26e3e7a8ff9e2101b2c52065b1a0f1da323d19))
+* **desktop:** staff in the page, shared icons, scan group dividers ([546b6be](https://github.com/SebastianFoder/fm-scoutreporter/commit/546b6be5b932d2e34714defd689be0042a4f2b7e))
+* **desktop:** staff, backroom, growth and scans polish ([1555501](https://github.com/SebastianFoder/fm-scoutreporter/commit/1555501730c752b00a9ad936f1cb3b42ac135614))
+* **desktop:** standard Cyrillic letters and side panel shadow in the software renderer ([b2e53cf](https://github.com/SebastianFoder/fm-scoutreporter/commit/b2e53cff4f9cff66c04fa02ca79f396a1276fca4))
+* **parity:** find the Rust build in CARGO_TARGET_DIR when it is set ([757bdda](https://github.com/SebastianFoder/fm-scoutreporter/commit/757bdda47af1c066b736b2239c3be920c3b9f002))
+* **reader:** ages on FM's own date, not the last match date ([eca5dc4](https://github.com/SebastianFoder/fm-scoutreporter/commit/eca5dc43709c3f5609a1e075cae54c2f7ca8ab64))
+* **reader:** read FM 27.2's Player Search (entries hold the UID, not the person) ([f57e1ca](https://github.com/SebastianFoder/fm-scoutreporter/commit/f57e1ca8f652d904c09073a8de8cf6a9b841d187))
+* **scan-db:** iterate the slots instead of indexing them (clippy 1.100) ([8ac5175](https://github.com/SebastianFoder/fm-scoutreporter/commit/8ac51758f1a3af53fef7263b36e8de6854228528))
+
+
+### Features
+
+* **desktop:** architecture brief, test automation, software renderer by default ([4dfe5a1](https://github.com/SebastianFoder/fm-scoutreporter/commit/4dfe5a1eb4276066ffc6eea14876832c47270d32))
+* **desktop:** Best XI and Squad analysis screens ([64dd3fc](https://github.com/SebastianFoder/fm-scoutreporter/commit/64dd3fc1faa39425fc90b64b4a55aa1d93944590))
+* **desktop:** Best XI and Squad open players in the side panel; shared icons and headers ([4c0ab63](https://github.com/SebastianFoder/fm-scoutreporter/commit/4c0ab633232e977fe21fe3f74120abf1d7af1a81))
+* **desktop:** Best XI and Squad polish: titles, grouped formation list, responsive pitch ([237896a](https://github.com/SebastianFoder/fm-scoutreporter/commit/237896a73769dcb71c6bfff36d39795900d17217))
+* **desktop:** closing the window quits the app by default ([f3820bb](https://github.com/SebastianFoder/fm-scoutreporter/commit/f3820bb03862dc4a07ca0cf09eb809f90d999d46))
+* **desktop:** header that fits every width, keyboard focus, one-line table headers, tables in the page ([a6bd5df](https://github.com/SebastianFoder/fm-scoutreporter/commit/a6bd5df96af7df91fa8d54afb75ff7455cf62b56))
+* **desktop:** import the Electron app's settings on the first start ([7ac0739](https://github.com/SebastianFoder/fm-scoutreporter/commit/7ac073928b6ab2779556f2a62fc8f0381850b095))
+* **desktop:** native iced app shell, desktop screens and shared widgets ([3b56f3b](https://github.com/SebastianFoder/fm-scoutreporter/commit/3b56f3b0a8e215b432f41987c812cd3d180b7995))
+* **desktop:** native installer, its tests and the release workflow (Phase 4) ([a972110](https://github.com/SebastianFoder/fm-scoutreporter/commit/a9721107905663802fc38c3a4e4945698595a902))
+* **desktop:** one shared tooltip helper ([c37b377](https://github.com/SebastianFoder/fm-scoutreporter/commit/c37b377daadd87fe858caa5bd67c8d8ff034b062))
+* **desktop:** Players list, profile, compare and the weights, columns and colour settings ([09f2b81](https://github.com/SebastianFoder/fm-scoutreporter/commit/09f2b8125f8dfa4915c7abb43a9dada4be0d1852))
+* **desktop:** Players side-by-side tooling, attribute column widths, list bench ([1693015](https://github.com/SebastianFoder/fm-scoutreporter/commit/16930156d96eca0b7488d9c8391feabe3de713be))
+* **desktop:** polish Players and Settings ([f8fe9c7](https://github.com/SebastianFoder/fm-scoutreporter/commit/f8fe9c7553586b2671c370979ac2e03e88ae4657))
+* **desktop:** select and copy any text in the player and staff views ([4060307](https://github.com/SebastianFoder/fm-scoutreporter/commit/40603077f311f459c4dd75eb3923e1c49a8bb728))
+* **desktop:** ship the Rust reader in the Electron app ([6aee100](https://github.com/SebastianFoder/fm-scoutreporter/commit/6aee10049ff3ea52609e3d7f61612e8394a8f514))
+* **desktop:** Staff and Best backroom screens, compact staff data ([3df2959](https://github.com/SebastianFoder/fm-scoutreporter/commit/3df295966e835b0b9c3487dec508da537c992ff7))
+* **desktop:** the player's name in the profile can be selected and copied ([764f6b2](https://github.com/SebastianFoder/fm-scoutreporter/commit/764f6b2f6224b5a26c1518a0a823396d2f6d1c8b))
+* **reader:** verify FM 27.2 and show the verified versions in About ([cd69e1c](https://github.com/SebastianFoder/fm-scoutreporter/commit/cd69e1c79849d8aa67c0c33f6a586f153efab708))
+
+
+### Performance Improvements
+
+* **desktop:** smooth scrolling in the software renderer; headless test runs ([23c724d](https://github.com/SebastianFoder/fm-scoutreporter/commit/23c724dba0491db7ee16150394b95465022ea54c))
+
 ## [1.31.1](https://github.com/SebastianFoder/fm-scoutreporter/compare/v1.31.0...v1.31.1) (2026-12-04)
 
 
