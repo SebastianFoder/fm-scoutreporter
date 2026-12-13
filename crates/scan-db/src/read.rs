@@ -172,14 +172,14 @@ pub(crate) fn row_to_player(row: &Row) -> ScanPlayer {
         transfer_status: ScanTransferStatus::from_flags(int(row, P_FLAGS).unwrap_or(0)),
         ..Default::default()
     };
-    for k in 0..POSITION_KEYS.len() {
-        p.positions.0[k] = small(row, P_POS + k);
+    for (k, v) in p.positions.0.iter_mut().enumerate().take(POSITION_KEYS.len()) {
+        *v = small(row, P_POS + k);
     }
     for (k, &slot) in PLAYER_ATTR_SLOTS.iter().enumerate() {
         p.attributes.0[slot] = small(row, P_ATTR + k);
     }
-    for k in 0..HIDDEN_KEYS.len() {
-        p.hidden.0[k] = small(row, P_HIDDEN + k);
+    for (k, v) in p.hidden.0.iter_mut().enumerate().take(HIDDEN_KEYS.len()) {
+        *v = small(row, P_HIDDEN + k);
     }
     p
 }
@@ -210,8 +210,8 @@ pub(crate) fn row_to_staff(row: &Row) -> ScanStaff {
         job_preferences: text(row, S_JOB + 3).map(|s| list(Some(s))),
         ..Default::default()
     };
-    for k in 0..STAFF_ATTRIBUTE_KEYS.len() {
-        s.attributes.0[k] = small(row, S_ATTR + k);
+    for (k, v) in s.attributes.0.iter_mut().enumerate().take(STAFF_ATTRIBUTE_KEYS.len()) {
+        *v = small(row, S_ATTR + k);
     }
     s
 }
